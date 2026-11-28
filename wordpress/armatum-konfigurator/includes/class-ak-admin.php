@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 class AK_Admin {
 
 	const FIELDS = array( 'role', 'image_id', 'flip', 'p1', 'p2', 'ref_mm', 'anchor', 'tube_anchor', 'schnittstelle', 'mittelrohr', 'direkt', 'gesperrt', 'gruppe', 'hinweis', 'freigestellt', 'ausgang', 'muzzle_device_if', 'muzzle_device_anchor', 'laenge', 'bottom', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear', 'waffenart', 'plattform', 'kaliber',
-		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus' );
+		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
+		'tiefe', 'kaliber_frei' ); // 1.0.13
 
 	/** Alle gespeicherten Felder inkl. Steckplätze der Waffe. */
 	public static function fields() {
@@ -100,10 +101,21 @@ class AK_Admin {
 						<?php endforeach; ?>
 					</select>
 				</label>
+				<label class="ak-only-optik">Tiefe manuell [mm]
+					<input type="text" name="ak[tiefe]" value="<?php echo esc_attr( $v['tiefe'] ); ?>" size="5" placeholder="<?php echo esc_attr( AK_Data::point( $post->ID, 'bottom' ) ? 'aus Bild' : 'leer = aus Bild' ); ?>" title="Wie weit die Optik unter die Rohrachse reicht (Objektiv/Okular). Gesetzt ersetzt es den Punkt «Tiefster Punkt», z.B. bei Schrägbildern.">
+				</label>
 				<label class="ak-only-optik ak-only-montage">Achshöhe [mm]
 					<input type="text" name="ak[achshoehe]" value="<?php echo esc_attr( $v['achshoehe'] ); ?>" size="5" placeholder="<?php echo esc_attr( 'montage' === $v['role'] && AK_Data::measured_axis_height( $post->ID ) > 0 ? 'gemessen ' . number_format( AK_Data::measured_axis_height( $post->ID ), 1, '.', '' ) : 'z.B. 39' ); ?>">
 				</label>
 			</p>
+			<?php if ( 'zubehoer' === $v['role'] ) : ?>
+			<p class="ak-row ak-only-zubehoer">
+				<label>Freigegebene Kaliber (Mündungsteil, leer = nur Bohrungsregel)
+					<input type="text" name="ak[kaliber_frei]" value="<?php echo esc_attr( $v['kaliber_frei'] ); ?>" size="40" placeholder="z.B. .300 AAC Blackout, 7.62x35 mm oder kk, pistole, gewehr">
+				</label>
+				<span class="description">Kommagetrennt: Kaliber genau wie im Attribut «Kaliber» der Waffe und/oder Klassen kk, pistole, gewehr. Gesetzt passt das Teil nur an Waffen mit einem dieser Kaliber bzw. dieser Klasse (zusätzlich zur Bohrungsregel); Waffe ohne Kaliberangabe passt dann nicht.</span>
+			</p>
+			<?php endif; ?>
 			<p class="ak-row">
 				<?php if ( 'zubehoer' === $v['role'] ) : ?>
 				<label class="ak-only-zubehoer">Für Waffenart (Lampe, Laser, Schalldämpfer)
@@ -329,7 +341,7 @@ class AK_Admin {
 					· Achshöhe über Schiene: <?php echo esc_html( number_format( AK_Data::axis_height( $post->ID ), 1, '.', '' ) ); ?> mm<?php echo AK_Data::own_axis( $post->ID ) > 0 ? ' (von Hand)' : ' (gemessen)'; ?>
 				<?php endif; ?>
 				<?php if ( 'optik' === $v['role'] && 'yes' !== $v['direkt'] && AK_Data::optic_depth( $post->ID ) > 0 ) : ?>
-					· Reicht <?php echo esc_html( number_format( AK_Data::optic_depth( $post->ID ), 1, '.', '' ) ); ?> mm unter die Rohrachse<?php echo AK_Data::point( $post->ID, 'bottom' ) ? '' : ' (geschätzt aus Objektivdurchmesser)'; ?>
+					· Reicht <?php echo esc_html( number_format( AK_Data::optic_depth( $post->ID ), 1, '.', '' ) ); ?> mm unter die Rohrachse<?php echo AK_Data::manual_depth( $post->ID ) > 0 ? ' (von Hand)' : ( AK_Data::point( $post->ID, 'bottom' ) ? '' : ' (geschätzt aus Objektivdurchmesser)' ); ?>
 				<?php endif; ?>
 			</p>
 		</div>
@@ -376,7 +388,7 @@ class AK_Admin {
 			if ( 'eingeklappt_funktion' === $f && 'nein' !== $val ) {
 				$val = '';
 			}
-			if ( in_array( $f, array( 'laenge_ohne_schaft', 'magazin', 'laenge_eingeklappt', 'magazin_plus' ), true ) ) {
+			if ( in_array( $f, array( 'laenge_ohne_schaft', 'magazin', 'laenge_eingeklappt', 'magazin_plus', 'tiefe' ), true ) ) {
 				$val = preg_match( '/\d+([.,]\d+)?/', $val, $num ) ? str_replace( ',', '.', $num[0] ) : '';
 			}
 			if ( 'plattform' === $f ) {

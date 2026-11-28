@@ -328,7 +328,23 @@ const views = [
 		});
 		await page.waitForTimeout(150);
 		await page.screenshot({ path: path.join(shotdir, `${label}-${v.name}-montage.png`) });
-		res.neu13 = { ...n13, ...o13, fails: [...n13.fails, ...o13.fails] };
+		// 1.0.13: Blast Regulator wählbar, danach sind HUB und Dämpfer ausgeblendet (Kettenende), abwählen stellt sie wieder her.
+		const b13 = await page.evaluate(async () => {
+			const out = { fails: [] };
+			const tick = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+			const st = document.querySelector('.ak-step[data-group="blastregulator"]');
+			if (!st) { out.fails.push('Schritt Blast Regulator fehlt'); return out; }
+			const sdVis = () => [...document.querySelectorAll('.ak-step[data-group="schalldaempfer"] .ak-card:not(.ak-card-none)')].filter(c => !c.classList.contains('ak-hide-fit')).length;
+			const before = sdVis();
+			st.querySelector('input[value="205"]').click(); await tick();
+			out.sdBefore = before; out.sdAfter = sdVis();
+			if (!before || out.sdAfter !== 0) { out.fails.push('Dämpfer nach Blast Regulator nicht ausgeblendet: ' + before + '/' + out.sdAfter); }
+			if (!document.querySelector('.ak-stage [data-id="205"], .ak-stage .ak-ph, .ak-stage .ak-layer')) { out.fails.push('Vorschau leer'); }
+			st.querySelector('input[value="0"]').click(); await tick();
+			if (sdVis() !== before) { out.fails.push('Dämpfer nach Abwahl nicht zurück'); }
+			return out;
+		});
+		res.neu13 = { ...n13, ...o13, br: b13, fails: [...n13.fails, ...o13.fails, ...b13.fails] };
 		const barOk = mobile
 			? bar.bar && !bar.flycart && bar.coveredCount === 0 && bar.endFree && bar.btnH >= 44 && bar.cartH >= 44 && bar.barInside
 			: !bar.bar && bar.flycart;

@@ -273,6 +273,12 @@ foreach ( array(
 $z( 309, 'Holosun IRIS-3-GR-IR – Dual Laser Zielgerät Grün & IR', 'lampe' );
 check( 'IRIS-3 Dual Laser = Laser', AK_Erwerb::is_laser( 309 ), true );
 check( 'IR-Strahler an Glock: bleibt WES', run( 2, array( 301 ) )['stufe'], AK_Erwerb::WES );
+// 1.0.13: Blast Regulator (SureFire Warden) ist kein Schalldämpfer: frei (Julia 28.11.), nur eigenes Attribut.
+$z( 310, 'SureFire Warden Blast Regulator', 'blastregulator' );
+$r = run( 1, array( 310 ) );
+check( 'SIG516 + Warden: bleibt AB (kein kantonal)', $r['stufe'], AK_Erwerb::AB );
+check( 'SIG516 + Warden: keine Zeile für den Warden', count( $r['zeilen'] ), 1 );
+check( 'Karte Warden ohne Attribut: frei', AK_Erwerb::product_text( 310 ), '' );
 check( 'Vorwärm-IDs', AK_Data::parse_warm_ids( '13269, 32948;13269 abc 0' ), array( 13269, 32948 ) );
 
 // 10. Texte je Teil und Terms.

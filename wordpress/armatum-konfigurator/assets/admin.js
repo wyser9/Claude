@@ -58,7 +58,7 @@
 			schaft: 'Passt auf (Schaftaufnahme)',
 			griff: 'Passt auf (Griffaufnahme)'
 		};
-		var GROUP_KIND = { muendungsaufsatz: 'gewinde', hub: 'gewinde', schalldaempfer: 'gewinde', handgriff: 'schiene', laser: 'schiene', lampe: 'schiene', zweibein: 'schiene', adapterschiene: 'schiene', schaft: 'schaft', griff: 'griff' };
+		var GROUP_KIND = { muendungsaufsatz: 'gewinde', blastregulator: 'gewinde', hub: 'gewinde', schalldaempfer: 'gewinde', handgriff: 'schiene', laser: 'schiene', lampe: 'schiene', zweibein: 'schiene', adapterschiene: 'schiene', schaft: 'schaft', griff: 'griff' };
 		function esc(t) { return $('<i>').text(t).html(); }
 		function norm(v) { return v.toLowerCase().replace(/\s+/g, ''); }
 		function values($in) { return $in.val().split(/\s*[,;]\s*/).map($.trim).filter(Boolean); }

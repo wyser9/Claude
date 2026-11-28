@@ -22,6 +22,7 @@ class AK_Auto {
 		'magnifier'        => array( 'magnifier', '', true, 'Magnifier mit Halterung' ),
 		'magnifier_rohr'   => array( 'magnifier', '', false, 'Magnifier ohne Halterung (braucht Montage)' ),
 		'muendungsaufsatz' => array( 'zubehoer', 'muendungsaufsatz', false, 'Mündungsaufsatz' ),
+		'blastregulator'   => array( 'zubehoer', 'blastregulator', false, 'Blast Regulator' ),
 		'hub'              => array( 'zubehoer', 'hub', false, 'HUB' ),
 		'schalldaempfer'   => array( 'zubehoer', 'schalldaempfer', false, 'Schalldämpfer' ),
 		'handgriff'        => array( 'zubehoer', 'handgriff', false, 'Frontgriff (am Handschutz)' ),
@@ -52,7 +53,7 @@ class AK_Auto {
 			return '';
 		}
 		$map   = self::cat_map();
-		$order = array( 'adapterschiene', 'schalldaempfer', 'hub', 'muendungsaufsatz', 'handgriff', 'laser', 'lampe', 'zweibein', 'schaft', 'griff', 'montage_mag', 'montage_platte', 'montage', 'magnifier', 'magnifier_rohr', 'optik_direkt', 'optik', 'waffe' );
+		$order = array( 'adapterschiene', 'schalldaempfer', 'hub', 'blastregulator', 'muendungsaufsatz', 'handgriff', 'laser', 'lampe', 'zweibein', 'schaft', 'griff', 'montage_mag', 'montage_platte', 'montage', 'magnifier', 'magnifier_rohr', 'optik_direkt', 'optik', 'waffe' );
 		foreach ( $order as $t ) {
 			if ( ! empty( $map[ $t ] ) && array_intersect( array_map( 'intval', $map[ $t ] ), $cats ) ) {
 				return $t;
@@ -259,7 +260,7 @@ class AK_Auto {
 				$bottom = array( $low_x, $a['maxy'] );
 				break;
 			case 'zubehoer':
-				if ( in_array( $group, array( 'muendungsaufsatz', 'hub', 'schalldaempfer' ), true ) ) {
+				if ( in_array( $group, array( 'muendungsaufsatz', 'blastregulator', 'hub', 'schalldaempfer' ), true ) ) {
 					$anchor = array( $rear_x, $rear_y );
 					if ( 'schalldaempfer' !== $group ) {
 						$tube_a = array( $front_x, $front_y );

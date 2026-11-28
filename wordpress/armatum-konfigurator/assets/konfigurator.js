@@ -61,7 +61,7 @@
 		return (a || []).some(function (x) { return (b || []).indexOf(x) >= 0; });
 	}
 
-	var CHAIN = ['muendungsaufsatz', 'hub', 'schalldaempfer'];
+	var CHAIN = ['muendungsaufsatz', 'blastregulator', 'hub', 'schalldaempfer']; // 1.0.13: Blast Regulator = Kettenende
 
 	/** Einstieg (z.B. produkt, startseite, teilen) aus der URL, für alle GA4-Ereignisse. */
 	var EINSTIEG = (function () {
@@ -135,6 +135,7 @@
 		optik: 'Keine Optik',
 		schaft: 'Original-Schulterstütze behalten',
 		hub: 'Kein HUB',
+		blastregulator: 'Kein Blast Regulator',
 		muendungsaufsatz: 'Original-Mündungsaufsatz behalten',
 		griff: 'Original-Griff behalten',
 		handgriff: 'Kein Frontgriff',
@@ -883,7 +884,7 @@
 				: ends.filter(function (e) { return meets(it.ifs, e.ifs); })[0];
 			if (!base) { placed[g] = null; continue; }
 			placed[g] = base.at;
-			if (it.outs && it.outs.length && it.tubeAnchor) {
+			if (g !== 'blastregulator' && it.outs && it.outs.length && it.tubeAnchor) {
 				var a = pt(it, it.anchor), t = pt(it, it.tubeAnchor);
 				ends = [{ ifs: it.outs, at: [base.at[0] + (t[0] - a[0]) * it.mmPerPx, base.at[1] + (t[1] - a[1]) * it.mmPerPx] }];
 			} else {

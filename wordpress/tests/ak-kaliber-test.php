@@ -196,6 +196,51 @@ $o = AK_Data::compute_options_for_weapon( 402 );
 check( 'Kein Dämpfer im Sortiment: kein HUB-Schritt', isset( $o['parts']['hub'] ), false );
 $GLOBALS['ak_test_roles'] = array();
 
+// --- 4. Blast Regulator (1.0.13): QD auf Aufsatz-Ausgang, Direct aufs Gewinde, Kettenende -------------------
+$mz( 431, 'SureFire WARCOMP 556 1/2x28', 'muendungsaufsatz', array( 'schnittstelle' => '1/2x28', 'ausgang' => 'surefire-socom' ), array( 'pa_kaliber' => '5.56x45 mm NATO' ) );
+$mz( 432, 'SureFire Warden QD', 'blastregulator', array( 'schnittstelle' => 'surefire-socom, surefire-socom-762', 'ausgang' => 'keine', 'kaliber' => '5.56x45mm - 7.62x51mm' ) );
+$mz( 433, 'SureFire Warden Direct 1/2x28', 'blastregulator', array( 'schnittstelle' => '1/2x28', 'ausgang' => 'keine', 'kaliber' => '5.56x45mm - 7.62x51mm' ) );
+$GLOBALS['ak_test_roles'] = array( 'zubehoer' => array( 411, 421, 423, 431, 432, 433 ) );
+$memo->setValue( null, array() );
+$o = AK_Data::compute_options_for_weapon( 402 );
+check( 'AR15: beide Warden wählbar (QD über Aufsatz, Direct aufs Gewinde)', $o['parts']['blastregulator'] ?? array(), array( 432, 433 ) );
+check( 'AR15: Aufsatz bleibt', $o['parts']['muendungsaufsatz'] ?? array(), array( 431 ) );
+check( 'AR15: HUB/Dämpfer unverändert', array( $o['parts']['hub'] ?? array(), $o['parts']['schalldaempfer'] ?? array() ), array( array( 411 ), array( 421, 423 ) ) );
+$o = AK_Data::compute_options_for_weapon( 401 );
+check( 'PCC 9 mm: kein Warden (Kaliberbereich 5.56-7.62)', isset( $o['parts']['blastregulator'] ), false );
+check( 'Kette Aufsatz + Warden QD gültig', AK_Data::muzzle_chain_valid( 402, array( 'muendungsaufsatz' => 431, 'blastregulator' => 432 ) ), true );
+check( 'Warden QD ohne Aufsatz aufs Gewinde ungültig', AK_Data::muzzle_chain_valid( 402, array( 'blastregulator' => 432 ) ), false );
+check( 'Warden Direct aufs Gewinde gültig', AK_Data::muzzle_chain_valid( 402, array( 'blastregulator' => 433 ) ), true );
+check( 'Warden Direct + Dämpfer ungültig (Kettenende)', AK_Data::muzzle_chain_valid( 402, array( 'blastregulator' => 433, 'schalldaempfer' => 423 ) ), false );
+check( 'Aufsatz + Warden QD + HUB ungültig', AK_Data::muzzle_chain_valid( 402, array( 'muendungsaufsatz' => 431, 'blastregulator' => 432, 'hub' => 411 ) ), false );
+$GLOBALS['ak_test_roles'] = array();
+
+// --- 5. Freigegebene Kaliber (1.0.13, _ak_kaliber_frei) -------------------------------------------------
+product( 501, 'Sig Cross .308', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '.308 Win' ), $long_cat );
+product( 502, 'AR15 .300 BLK', array( 'role' => 'waffe', 'plattform' => 'ar15' ), array( 'pa_kaliber' => '.300 AAC Blackout' ), $long_cat );
+product( 503, 'AR15 7.62x35', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '7.62x35mm' ), $long_cat );
+product( 504, 'Waffe ohne Kaliber', array( 'role' => 'waffe' ), array(), $long_cat );
+$sd( 511, 'Acheron ACS E1 .300 BLK', array( 'kaliber_frei' => '.300 AAC Blackout, 7.62x35 mm' ), array( 'pa_kaliber' => '.30' ) );
+$sd( 512, 'KK-Freigabe (Klasse)', array( 'kaliber_frei' => 'kk' ), array( 'pa_kaliber' => '.30' ) );
+$sd( 513, 'Dämpfer .30 ohne Freigabe-Feld', array(), array( 'pa_kaliber' => '.30' ) );
+check( 'Kaliber-Schlüssel', AK_Data::caliber_key( ' 7,62×35 mm ' ), '7.62x35' );
+check( '.300-BLK-Dämpfer nicht an .308 (gleiche Bohrung)', AK_Data::caliber_ok( 501, 511 ), false );
+check( '.300-BLK-Dämpfer an .300 AAC Blackout', AK_Data::caliber_ok( 502, 511 ), true );
+check( '.300-BLK-Dämpfer an 7.62x35mm (Schreibweise)', AK_Data::caliber_ok( 503, 511 ), true );
+check( 'Freigabe gesetzt, Waffe ohne Kaliber: passt nicht', AK_Data::caliber_ok( 504, 511 ), false );
+check( 'Freigabe Klasse kk an 10/22', AK_Data::caliber_ok( 5, 512 ), true );
+check( 'Freigabe Klasse kk nicht an .308', AK_Data::caliber_ok( 501, 512 ), false );
+check( 'Ohne Feld: Bohrungsregel wie bisher (.30 an .308)', AK_Data::caliber_ok( 501, 513 ), true );
+
+// --- 6. Tiefe manuell (1.0.13, _ak_tiefe) --------------------------------------------------------------
+product( 601, 'Optik Schrägbild', array( 'role' => 'optik', 'anchor' => '0,0', 'bottom' => '0,90', 'p1' => '0,0', 'p2' => '100,0', 'ref_mm' => '100' ) );
+product( 602, 'Optik Schrägbild mit Tiefe manuell', array( 'role' => 'optik', 'anchor' => '0,0', 'bottom' => '0,90', 'p1' => '0,0', 'p2' => '100,0', 'ref_mm' => '100', 'tiefe' => '29,5' ) );
+product( 603, 'Montage 39 mm', array( 'role' => 'montage', 'achshoehe' => '39' ) );
+check( 'Tiefe aus Bild', AK_Data::optic_depth( 601 ), 90.0 );
+check( 'Tiefe manuell ersetzt Bildpunkt', AK_Data::optic_depth( 602 ), 29.5 );
+check( 'Montage 39 mm: ohne Tiefe manuell zu tief', AK_Data::height_ok( 1, 603, 601 ), false );
+check( 'Montage 39 mm: mit Tiefe manuell passt', AK_Data::height_ok( 1, 603, 602 ), true );
+
 // Platzhalter und Kurzname.
 product( 301, 'Vortex Razor HD Gen III 6-36x56 FFP', array( 'role' => 'optik', 'warn' => 'hintergrund winkel' ) );
 product( 302, 'Aimpoint Micro T-2', array( 'role' => 'optik', 'warn' => 'klein' ) );

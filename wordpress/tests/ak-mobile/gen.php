@@ -64,6 +64,7 @@ class AK_Data {
 	const SLOTS  = array( 'muendung' => 1, 'unten' => 1, 'seite' => 1, 'vorne' => 1, 'schaft' => 1, 'griff' => 1 );
 	const GROUPS = array(
 		'muendungsaufsatz' => array( 'muendung', 'Mündungsaufsatz', 2 ),
+		'blastregulator'   => array( 'muendung', 'Blast Regulator', 3 ),
 		'hub'              => array( 'muendung', 'HUB (Schalldämpfer-Adapter)', 3 ),
 		'schalldaempfer'   => array( 'muendung', 'Schalldämpfer', 4 ),
 		'handgriff'        => array( 'unten', 'Frontgriff (am Handschutz)', 3 ),
@@ -84,6 +85,7 @@ class AK_Data {
 			'optics' => $optics, 'optic_mags' => array(), 'mounts' => range( 301, 308 ), 'magnifiers' => array(), 'mag_mounts' => array(),
 			'parts'  => array(
 				'muendungsaufsatz' => range( 201, 204 ),
+				'blastregulator'   => array( 205 ),
 				'hub'              => range( 211, 213 ),
 				'schalldaempfer'   => range( 221, 229 ),
 				'handgriff'        => range( 231, 238 ),
@@ -145,7 +147,7 @@ foreach ( $mounts as $id => $m ) {
 }
 $parts = array(
 	201 => 'SureFire SF3P Flash Hider 1/2x28', 202 => 'B&T Mündungsbremse Kompensator 1/2-28 UNEF', 203 => 'Daniel Defense Superior Suppression Device', 204 => 'Original-Mündungsfeuerdämpfer A2',
-	211 => 'HUB-Adapter 1/2x28 auf 1.375x24', 212 => 'Rugged Mündungsbremse HUB 1/2x28', 213 => 'Hausken Adapter',
+	205 => 'SureFire Warden Direct 1/2x28 Blast Regulator', 211 => 'HUB-Adapter 1/2x28 auf 1.375x24', 212 => 'Rugged Mündungsbremse HUB 1/2x28', 213 => 'Hausken Adapter',
 	241 => 'SureFire M640V-BK-PRO Scout Light Pro', 242 => 'Streamlight TLR-1 HL', 243 => 'Cloud Defensive REIN 3.0',
 	251 => 'Harris Zweibein S-BRM 6-9"', 252 => 'Magpul MOE Bipod',
 	261 => 'Magpul CTR Schaft', 262 => 'B5 Systems Bravo', 263 => 'Daniel Defense Buttstock',
@@ -153,7 +155,7 @@ $parts = array(
 foreach ( range( 221, 229 ) as $i ) { $parts[ $i ] = 'Hausken JD184 XTRM MKII Schalldämpfer ' . $i; }
 foreach ( range( 231, 238 ) as $i ) { $parts[ $i ] = 'Magpul RVG Rail Vertical Grip ' . $i; }
 foreach ( $parts as $id => $n ) {
-	item( $id, $n, strtok( $n, ' ' ), 89 + $id, $id % 4 ? null : 70 + $id, array( 'ph' => true, 'length' => 60, 'group' => '' ) );
+	item( $id, $n, strtok( $n, ' ' ), 89 + $id, $id % 4 ? null : 70 + $id, array( 'ph' => true, 'length' => 60, 'group' => '', 'ifs' => array( '1/2x28' ) ) );
 }
 
 require $plugin . '/includes/class-ak-frontend.php';

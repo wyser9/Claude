@@ -56,7 +56,7 @@ class AK_Review {
 		if ( 'optik' === $role || 'magnifier' === $role ) {
 			return 'A = Rohrachse (Rotpunkt: Mitte Unterseite), T = tiefster Punkt';
 		}
-		if ( in_array( $group, array( 'muendungsaufsatz', 'hub' ), true ) ) {
+		if ( in_array( $group, array( 'muendungsaufsatz', 'blastregulator', 'hub' ), true ) ) {
 			return 'A = hinteres Ende, R = vorderes Ende (Laufachse)';
 		}
 		if ( 'schalldaempfer' === $group ) {

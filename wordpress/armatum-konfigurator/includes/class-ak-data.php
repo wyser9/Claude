@@ -311,7 +311,7 @@ class AK_Data {
 	);
 
 	/** Mündungskette in Reihenfolge: jedes Teil sitzt auf dem Ausgang des vorherigen. */
-	const MUZZLE_CHAIN = array( 'muendungsaufsatz', 'hub', 'schalldaempfer' );
+	const MUZZLE_CHAIN = array( 'muendungsaufsatz', 'blastregulator', 'hub', 'schalldaempfer' );
 
 	/** Gewinde, die als HUB-Standard (Ausgang zum Schalldämpfer) gelten. */
 	const HUB_STANDARDS = array( '1.375x24', '1.5x24', '1.5x18', '1.75x24' );
@@ -319,6 +319,9 @@ class AK_Data {
 	/** Zubehörgruppen: Schlüssel => array( Steckplatz (mehrere mit Komma, erster passender gilt), Bezeichnung, Ebene ). */
 	const GROUPS = array(
 		'muendungsaufsatz' => array( 'muendung', 'Mündungsaufsatz', 2 ),
+		// Ab 1.0.13: Blast Regulator (z.B. SureFire Warden). Sitzt auf dem Gewinde, dem Originalaufsatz oder dem Ausgang
+		// eines Mündungsaufsatzes (QD), ist Kettenende (kein HUB/Dämpfer davor). Erwerb: nur eigenes Attribut (Julia: frei).
+		'blastregulator' => array( 'muendung', 'Blast Regulator', 3 ),
 		'hub'            => array( 'muendung', 'HUB (Schalldämpfer-Adapter)', 3 ),
 		'schalldaempfer' => array( 'muendung', 'Schalldämpfer', 4 ),
 		'handgriff'      => array( 'unten', 'Frontgriff (am Handschutz)', 3 ),
@@ -475,7 +478,7 @@ class AK_Data {
 		if ( ! $list && 'schalldaempfer' === self::group( $product_id ) ) {
 			$list = self::hub_attribute( $product_id );
 		}
-		if ( ! $list && 'zubehoer' === self::role( $product_id ) && in_array( self::group( $product_id ), array( 'muendungsaufsatz', 'schalldaempfer' ), true ) ) {
+		if ( ! $list && 'zubehoer' === self::role( $product_id ) && in_array( self::group( $product_id ), array( 'muendungsaufsatz', 'blastregulator', 'schalldaempfer' ), true ) ) {
 			$list = self::thread_attribute( $product_id );
 		}
 		// HUB: Attributwerte, die kein HUB-Standard sind, gelten als Eingang (z.B. 1/2-28" neben 1.375x24 UNEF).
@@ -758,11 +761,14 @@ class AK_Data {
 	 * HUB und Schalldämpfer: Bohrung mindestens so gross wie das Kaliber.
 	 */
 	public static function caliber_ok( $weapon_id, $part_id ) {
+		if ( ! self::released_caliber_ok( $weapon_id, $part_id ) ) {
+			return false; // Ab 1.0.13: Feld «freigegebene Kaliber» schränkt zusätzlich ein.
+		}
 		$w = self::caliber_mm( $weapon_id );
 		if ( $w <= 0 ) {
 			return true;
 		}
-		if ( 'muendungsaufsatz' === self::group( $part_id ) ) {
+		if ( in_array( self::group( $part_id ), array( 'muendungsaufsatz', 'blastregulator' ), true ) ) {
 			$ranges = self::caliber_ranges( $part_id );
 			if ( ! $ranges ) {
 				return true;
@@ -776,6 +782,53 @@ class AK_Data {
 		}
 		$p = self::caliber_mm( $part_id );
 		return $p <= 0 || $p >= $w - 0.05;
+	}
+
+	/** Kaliberbezeichnung zum Vergleichen: klein, ohne Leerzeichen, «mm», «×» und Komma vereinheitlicht. */
+	public static function caliber_key( $text ) {
+		$t = strtolower( wp_specialchars_decode( trim( (string) $text ) ) );
+		$t = str_replace( array( '×', ',', ' ', "\u{00a0}" ), array( 'x', '.', '', '' ), $t );
+		return str_replace( 'mm', '', $t );
+	}
+
+	/**
+	 * Ab 1.0.13: Feld «freigegebene Kaliber» (_ak_kaliber_frei) eines Mündungsteils, z.B. Schalldämpfer.
+	 * Liste (Komma, Semikolon oder |): Kaliberklassen «kk», «pistole», «gewehr» und/oder Kaliber genau wie im Attribut
+	 * «Kaliber» (z.B. «.300 AAC Blackout», «7.62x35 mm»). Leer = keine Einschränkung (nur die Bohrungsregel).
+	 * Gesetzt: Das Teil passt nur, wenn ein Kaliber der Waffe (Feld bzw. Attribut, gleiche Schreibweise ohne Leerzeichen,
+	 * «mm», Gross/klein) in der Liste steht oder die Klasse der Waffe genannt ist. Waffe ohne Kaliberangabe: passt nicht.
+	 * Grund: Gleiche Bohrung heisst nicht freigegeben (.300 BLK-Dämpfer an .308 / .300 WM).
+	 */
+	public static function released_calibers( $part_id ) {
+		$raw = (string) self::meta( $part_id, 'kaliber_frei' );
+		return array_values( array_filter( array_map( 'trim', preg_split( '/\s*[,;|]\s*/', $raw ) ), 'strlen' ) );
+	}
+
+	public static function released_caliber_ok( $weapon_id, $part_id ) {
+		$list = self::released_calibers( $part_id );
+		if ( ! $list ) {
+			return true;
+		}
+		$classes = self::caliber_classes( $weapon_id );
+		$w_keys  = array();
+		foreach ( preg_split( '/\s*[,|\/]\s*/', self::caliber_text( $weapon_id ) ) as $c ) {
+			if ( '' !== trim( $c ) ) {
+				$w_keys[] = self::caliber_key( $c );
+			}
+		}
+		foreach ( $list as $entry ) {
+			$e = strtolower( $entry );
+			if ( in_array( $e, array( 'kk', 'pistole', 'gewehr' ), true ) ) {
+				if ( in_array( $e, $classes, true ) ) {
+					return true;
+				}
+				continue;
+			}
+			if ( in_array( self::caliber_key( $entry ), $w_keys, true ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Mittelrohr in mm: eigenes Feld, sonst Attribut pa_mittelrohrdurchmesser. */
@@ -901,6 +954,11 @@ class AK_Data {
 	 * Aus dem Punkt «Tiefster Punkt», sonst geschätzt aus dem Attribut Objektivdurchmesser (+ 4 mm Gehäuse), sonst 0 = unbekannt.
 	 */
 	public static function optic_depth( $optic_id ) {
+		// Ab 1.0.13: «Tiefe manuell» (_ak_tiefe, mm unter der Rohrachse) ersetzt den Bildpunkt, z.B. bei Schrägbildern.
+		$own = self::manual_depth( $optic_id );
+		if ( $own > 0 ) {
+			return $own;
+		}
 		$a = self::point( $optic_id, 'anchor' );
 		$b = self::point( $optic_id, 'bottom' );
 		if ( $a && $b && self::scale( $optic_id ) > 0 ) {
@@ -909,6 +967,11 @@ class AK_Data {
 		$p   = wc_get_product( $optic_id );
 		$obj = $p ? (string) $p->get_attribute( 'pa_objektivdurchmesser' ) : '';
 		return preg_match( '/\d+(?:[.,]\d+)?/', $obj, $m ) ? (float) str_replace( ',', '.', $m[0] ) / 2 + 4 : 0.0;
+	}
+
+	/** «Tiefe manuell» in mm (Feld _ak_tiefe), 0 = nicht gesetzt. */
+	public static function manual_depth( $optic_id ) {
+		return max( 0.0, (float) str_replace( ',', '.', (string) self::meta( $optic_id, 'tiefe', '0' ) ) );
 	}
 
 	/** Freiraum der Waffe unter der Optik in mm (wie tief unter der Schienen-Oberkante vor/hinter der Montage noch Platz ist). */
@@ -1158,6 +1221,12 @@ class AK_Data {
 			foreach ( self::muzzle_ends( $weapon_id ) as $end ) {
 				$current = array_merge( $current, $end['interfaces'] );
 			}
+		}
+		if ( ! empty( $chain['blastregulator'] ) ) {
+			if ( ! array_intersect( $current, self::interfaces( $chain['blastregulator'] ) ) ) {
+				return false;
+			}
+			$current = array(); // Kettenende: nichts mehr davor.
 		}
 		if ( ! empty( $chain['hub'] ) ) {
 			if ( ! array_intersect( $current, self::interfaces( $chain['hub'] ) ) ) {
@@ -1463,6 +1532,19 @@ class AK_Data {
 			if ( $t_ifs && $cal_ok( $a ) && array_intersect( $t_ifs, self::interfaces( $a ) ) ) {
 				$ok['muendungsaufsatz'][ $a ] = true;
 				$sources[ $a ]                = self::outputs( $a );
+			}
+		}
+		// Ab 1.0.13: Blast Regulator auf einem gültigen Ende (Gewinde, Originalaufsatz, Ausgang eines Aufsatzes).
+		foreach ( isset( $muzzle['blastregulator'] ) ? $muzzle['blastregulator'] : array() as $b ) {
+			if ( ! $cal_ok( $b ) ) {
+				continue;
+			}
+			$b_ifs = self::interfaces( $b );
+			foreach ( $sources as $outs ) {
+				if ( array_intersect( $outs, $b_ifs ) ) {
+					$ok['blastregulator'][ $b ] = true;
+					break;
+				}
 			}
 		}
 		// HUBs: auf einem gültigen Ende. Merkt sich, über welche Aufsätze der HUB erreichbar ist.
