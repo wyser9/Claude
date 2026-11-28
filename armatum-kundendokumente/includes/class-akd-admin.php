@@ -117,7 +117,7 @@ class AKD_Admin {
 			$sent = (int) $order->get_meta( AKD_Check::META_REMINDED );
 			// Eigenes Formular ausserhalb des Bestellformulars geht in der Seitenleiste nicht -> Felder mit form-Attribut.
 			echo '<details' . ( $sent ? '' : ' open' ) . '><summary><strong>Erinnerung an Kunden</strong>' . ( $sent ? ' <span class="description">(gesendet ' . esc_html( wp_date( 'd.m.Y H:i', $sent ) ) . ')</span>' : '' ) . '</summary>';
-			echo '<p class="description">An ' . esc_html( $order->get_billing_email() ) . '. Text vor dem Senden anpassen.</p>';
+			echo '<p class="description">An ' . esc_html( $order->get_billing_email() ) . '. Text vor dem Senden anpassen. <a href="' . esc_url( AKD_Upload::url( $order ) ) . '" target="_blank">Upload-Link des Kunden</a></p>';
 			echo '<textarea form="akd-remind-form" name="akd_text" rows="12" style="width:100%">' . esc_textarea( AKD_Check::reminder_text( $order, $r ) ) . '</textarea>';
 			echo '<p><button class="button button-primary" form="akd-remind-form" onclick="return confirm(\'Erinnerung jetzt an den Kunden senden?\')">Erinnerung senden</button></p></details>';
 			add_action(
@@ -304,6 +304,7 @@ class AKD_Admin {
 		$synced = get_option( AKD_Index::OPTION_CONTACTS, array() );
 		echo '<p>' . ( is_array( $synced ) ? count( $synced ) : 0 ) . ' Kontakte aus bexio übertragen.</p>';
 
+		echo '<h2>Upload für Kunden</h2><p>Die Erinnerungs-Mail enthält einen persönlichen Upload-Link. Hochgeladene Dateien werden «Datum Art Name» benannt, an <strong>' . esc_html( AKD_Upload::inbox() ) . '</strong> (bexio-Posteingang) gesendet und nicht im Shop gespeichert. Die Prüfung zählt sie sofort.</p>';
 		echo '<h2>Dateiverzeichnis (bexio-Posteingang)</h2>';
 		if ( is_array( $run ) ) {
 			printf(

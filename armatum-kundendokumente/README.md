@@ -22,3 +22,6 @@ Einstellungsseite: WooCommerce → Kundendokumente (Verzeichnisstand, Kontakt te
 
 ## Userscript (ab 1.4.0)
 bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die API nicht heraus (3.0/files liefert nur den Posteingang, geprüft 28.11.2026). Das Userscript `userscript/bexio-kundendokumente.user.js` (Tampermonkey, office.bexio.com) liest beim Öffnen eines Kontakts die Dateinamen und schickt sie mit dem Schlüssel (Option `akd_bexio_key`) an `admin-post.php?action=akd_bexio_files`. Offene Bestellungen des Kontakts (90 Tage) werden sofort neu geprüft. Kontakte, die nie übertragen wurden, stehen auf «prüfen».
+
+## Upload für Kunden (ab 1.5.0)
+Persönlicher Link `/?akd_upload=<Bestell-ID>&t=<Token>` (steht in der Erinnerungs-Mail). Kunde wählt Art + Datum (Ausweis gültig bis, sonst ausgestellt am), Datei wird «TT.MM.JJJJ Art Vorname Name.ext» benannt, per wp_mail an den bexio-Posteingang (Option `akd_bexio_inbox`, Standard upload.Armatum@bexiofiles.com) geschickt und gelöscht. Der Name wird beim Kontakt (Option `akd_uploads`) und der Bestellung gemerkt und zählt sofort für die Prüfung.

@@ -140,6 +140,44 @@ function akd_test() {
 	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'nr' => '000123', 'files' => array() ) );
 	$t( 'Kontakt über Nummer (nicht gefunden) -> 400', 400 === $h[0] );
 
+	// Upload durch Kunden (Kontakt 55, nichts vorhanden).
+	if ( ! defined( 'AKD_TESTING' ) ) define( 'AKD_TESTING', true );
+	$o6 = $mk( array( $gun->get_id() ), 55 );
+	$o6->set_billing_last_name( 'Hilfiker' ); $o6->set_billing_first_name( 'Roy' ); $o6->save();
+	$url = AKD_Upload::url( $o6 );
+	$t( 'Upload-Link mit Token', false !== strpos( $url, 'akd_upload=' . $o6->get_id() ) && false !== strpos( $url, '&t=' ) );
+	$tmp = wp_tempnam( 'x.jpg' ); file_put_contents( $tmp, base64_decode( '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=' ) );
+	$f   = array( 'name' => 'IMG_1234.jpg', 'tmp_name' => $tmp, 'error' => 0, 'size' => filesize( $tmp ) );
+	$mails = array();
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'wes', '01.01.2020', $f );
+	$t( 'WES zu alt wird trotzdem angenommen (Prüfung entscheidet)', $res[0] );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '01.01.2020', $f );
+	$t( 'abgelaufener Ausweis abgelehnt', ! $res[0] && false !== strpos( $res[1], 'abgelaufen' ) );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '', $f );
+	$t( 'Datum fehlt abgelehnt', ! $res[0] );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'auslaender', '30.06.2030', $f );
+	$t( 'Ausländerausweis angenommen', $res[0], print_r( $res, true ) );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausnahme', gmdate( 'd.m.Y', strtotime( '-2 months' ) ), $f );
+	$t( 'Ausnahmebewilligung angenommen', $res[0] );
+	$m = $mails[1] ?? array();
+	$t( 'an bexio-Posteingang mit Anhang', 'upload.Armatum@bexiofiles.com' === ( $m['to'] ?? '' ) && 1 === count( $m['attachments'] ) && '30.06.2030 Ausländerausweis Roy Hilfiker.jpg' === basename( $m['attachments'][0] ) && false !== strpos( $m['subject'], 'Roy Hilfiker' ), print_r( $m, true ) );
+	$t( 'Datei danach gelöscht', ! file_exists( $m['attachments'][0] ) );
+	$o6 = wc_get_order( $o6->get_id() );
+	$r6 = $o6->get_meta( AKD_Check::META_RESULT );
+	$t( 'Prüfung nach Upload vollständig', 'ok' === $r6['status'], print_r( $r6, true ) );
+	$t( 'Upload beim Kontakt gemerkt', 3 === count( AKD_Upload::names_for_contact( 55 ) ) );
+	AKD_Index::set_contact_files( 55, array() );
+	$t( 'Userscript-Liste löscht Uploads nicht', 'ok' === AKD_Check::run( wc_get_order( $o6->get_id() ) )['status'] );
+	$bad = wp_tempnam( 'x.php' ); file_put_contents( $bad, '<?php echo 1;' );
+	$res = AKD_Upload::process( $o6, 'wes', '01.01.2026', array( 'name' => 'x.php', 'tmp_name' => $bad, 'error' => 0, 'size' => 10 ) );
+	$t( 'PHP-Datei abgelehnt', ! $res[0] );
+	$form = ( new ReflectionMethod( 'AKD_Upload', 'form' ) );
+	$form->setAccessible( true );
+	$html = $form->invoke( null, $o6, array() );
+	$t( 'Formular zeigt vollständig', false !== strpos( $html, 'alle nötigen Unterlagen' ) && false !== strpos( $html, 'Ausländerausweis' ) );
+	$txt = AKD_Check::reminder_text( $o6, array( 'missing' => array( 'x' ) ) );
+	$t( 'Erinnerung enthält Upload-Link', false !== strpos( $txt, 'akd_upload=' . $o6->get_id() ) );
+
 	// Ohne Kontakt -> warten, keine Notiz.
 	$o3 = $mk( array( $gun->get_id() ), 0 );
 	$before = count( wc_get_order_notes( array( 'order_id' => $o3->get_id() ) ) );

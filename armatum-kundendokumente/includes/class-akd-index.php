@@ -61,9 +61,10 @@ class AKD_Index {
 	public static function files_for( $contact_id ) {
 		$out = array();
 		// Dateien aus dem Reiter «Dateien» beim bexio-Kontakt (vom Userscript übertragen).
-		$c = self::contact_files( $contact_id );
-		if ( $c ) {
-			foreach ( $c['f'] as $name ) {
+		$c     = self::contact_files( $contact_id );
+		$names = array_merge( $c ? $c['f'] : array(), class_exists( 'AKD_Upload' ) ? AKD_Upload::names_for_contact( $contact_id ) : array() );
+		if ( $names ) {
+			foreach ( array_unique( $names ) as $name ) {
 				$out[] = array(
 					'id'      => 0,
 					'name'    => $name,

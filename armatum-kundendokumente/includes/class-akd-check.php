@@ -104,6 +104,12 @@ class AKD_Check {
 				AKD_Index::refresh( 40 );
 			}
 			$files   = AKD_Index::files_for( $contact );
+			$known   = wp_list_pluck( $files, 'name' );
+			foreach ( (array) $order->get_meta( AKD_Upload::META_UPLOADS ) as $up ) {
+				if ( $up && ! in_array( $up, $known, true ) ) {
+					$files[] = array( 'id' => 0, 'name' => $up, 'created' => 0 );
+				}
+			}
 			$result += AKD_Docs::evaluate( $files, time() );
 			$result['files'] = count( $files );
 			if ( ! $files && ! AKD_Index::contact_files( $contact ) ) {
@@ -198,7 +204,10 @@ class AKD_Check {
 			$lines[] = '- ' . $m;
 		}
 		$lines[] = '';
-		$lines[] = 'Du kannst die Unterlagen einfach als Foto oder PDF auf diese E-Mail zurückschicken. Sobald sie bei uns sind, geht deine Bestellung raus.';
+		$lines[] = 'Am einfachsten lädst du die Unterlagen hier hoch (Foto oder PDF):';
+		$lines[] = AKD_Upload::url( $order );
+		$lines[] = '';
+		$lines[] = 'Du kannst sie auch als Antwort auf diese E-Mail schicken. Sobald sie bei uns sind, geht deine Bestellung raus.';
 		$lines[] = '';
 		$lines[] = 'Freundliche Grüsse';
 		$lines[] = 'Armatum GmbH';
@@ -219,7 +228,7 @@ class AKD_Check {
 		}
 		$subject = sprintf( 'Bestellung %s: Unterlagen für den Waffen- und Munitionskauf', $order->get_order_number() );
 		$mailer  = WC()->mailer();
-		$body    = $mailer->wrap_message( 'Unterlagen für deine Bestellung', wpautop( esc_html( $text ) ) );
+		$body    = $mailer->wrap_message( 'Unterlagen für deine Bestellung', wpautop( make_clickable( esc_html( $text ) ) ) );
 		$sent    = $mailer->send( $to, $subject, $body, array( 'Content-Type: text/html; charset=UTF-8' ) );
 		if ( $sent ) {
 			$order->update_meta_data( self::META_REMINDED, time() );
