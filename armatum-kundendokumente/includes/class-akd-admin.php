@@ -191,6 +191,84 @@ class AKD_Admin {
 		exit;
 	}
 
+	/** Kurzbeschreibung einer bexio-Antwort ohne Texte: Anzahl und Feldnamen. */
+	private static function shape( $res ) {
+		if ( ! is_array( $res ) ) {
+			return gettype( $res );
+		}
+		$first = isset( $res[0] ) ? $res[0] : $res;
+		$keys  = is_array( $first ) ? implode( ', ', array_slice( array_keys( $first ), 0, 14 ) ) : '';
+		return ( isset( $res[0] ) ? count( $res ) . ' Einträge' : 'Objekt' ) . ( $keys ? ' – Felder: ' . $keys : '' );
+	}
+
+	/** Fehlersuche: Datei nach Namen suchen und mögliche Schnittstellen für Kontaktdateien testen. */
+	private static function diagnose() {
+		$fq  = sanitize_text_field( wp_unslash( $_GET['fq'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$dcid = absint( $_GET['dcontact'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+		echo '<h2>Fehlersuche</h2><form method="get"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="search" name="fq" value="' . esc_attr( $fq ) . '" placeholder="Teil eines Dateinamens, z.B. Waffenerwerbsschein"> <input type="number" name="dcontact" value="' . ( $dcid ? (int) $dcid : '' ) . '" placeholder="oder Kontakt-ID"> <button class="button">Prüfen</button></form>';
+		if ( '' === $fq && ! $dcid ) {
+			return;
+		}
+		if ( ! class_exists( 'BWS_Client' ) ) {
+			echo '<p>bexio-Sync-Plugin ist nicht aktiv.</p>';
+			return;
+		}
+		$client = BWS_Client::instance();
+		$rows   = array();
+		if ( '' !== $fq ) {
+			$n = 0;
+			foreach ( AKD_Index::all() as $id => $f ) {
+				if ( false !== stripos( $f['n'], $fq ) && $n++ < 10 ) {
+					try {
+						$u    = $client->get( '3.0/files/' . (int) $id . '/usage' );
+						$list = isset( $u[0] ) ? $u : ( $u ? array( $u ) : array() );
+						$use  = implode( ', ', array_map( function ( $x ) { return ( $x['ref_class'] ?? '?' ) . ' ' . ( $x['id'] ?? '' ); }, $list ) );
+					} catch ( Exception $e ) {
+						$use = 'Fehler: ' . $e->getMessage();
+					}
+					$rows[] = array( 'Verzeichnis', $f['n'], $use ?: '(keine Zuordnung)' );
+				}
+			}
+			if ( ! $rows ) {
+				$rows[] = array( 'Verzeichnis', 'keine Datei mit «' . $fq . '» unter ' . count( AKD_Index::all() ) . ' Dateien', '' );
+			}
+			try {
+				$res    = $client->post( '3.0/files/search', array( array( 'field' => 'name', 'value' => $fq, 'criteria' => 'like' ) ), array( 'archived_state' => 'all', 'limit' => 10 ) );
+				$rows[] = array( 'POST 3.0/files/search', self::shape( $res ), '' );
+			} catch ( Exception $e ) {
+				$rows[] = array( 'POST 3.0/files/search', $e->getMessage(), '' );
+			}
+		}
+		if ( $dcid ) {
+			$paths = array(
+				'3.0/files?contact_id=' . $dcid,
+				'2.0/contact/' . $dcid . '/file',
+				'2.0/contact/' . $dcid . '/files',
+				'2.0/contact/' . $dcid . '/document',
+				'3.0/contacts/' . $dcid . '/files',
+				'2.0/contact/' . $dcid,
+			);
+			foreach ( $paths as $p ) {
+				$parts = explode( '?', $p, 2 );
+				$query = array();
+				if ( isset( $parts[1] ) ) {
+					parse_str( $parts[1], $query );
+				}
+				try {
+					$res    = $client->get( $parts[0], $query );
+					$rows[] = array( 'GET ' . $p, self::shape( $res ), '' );
+				} catch ( Exception $e ) {
+					$rows[] = array( 'GET ' . $p, $e->getMessage(), '' );
+				}
+			}
+		}
+		echo '<table class="widefat striped" style="max-width:900px"><tbody>';
+		foreach ( $rows as $r ) {
+			echo '<tr><td>' . esc_html( $r[0] ) . '</td><td>' . esc_html( $r[1] ) . '</td><td>' . esc_html( $r[2] ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
 	public static function page() {
 		$run   = get_option( AKD_Index::OPTION_RUN );
 		$index = AKD_Index::all();
@@ -243,6 +321,8 @@ class AKD_Admin {
 			echo '<h3>Beispielantwort Zuordnung (ohne Texte)</h3><pre style="background:#fff;padding:8px;max-width:700px;overflow:auto">' . esc_html( wp_json_encode( $sample, JSON_PRETTY_PRINT ) ) . '</pre>';
 		}
 
+		self::diagnose();
+
 		$cid = absint( $_GET['contact'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
 		$q   = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<h2>Kunde testen</h2><form method="get"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="search" name="q" value="' . esc_attr( $q ) . '" placeholder="Name, z.B. Hans Muster" class="regular-text"> <button class="button">Suchen</button></form>';
@@ -259,7 +339,7 @@ class AKD_Admin {
 				echo '<table class="widefat striped" style="max-width:700px"><thead><tr><th>Name</th><th>Ort</th><th>Dateien</th><th></th></tr></thead><tbody>';
 				foreach ( $hits as $h ) {
 					$link = add_query_arg( array( 'page' => self::PAGE, 'q' => $q, 'contact' => $h['id'] ), admin_url( 'admin.php' ) );
-					echo '<tr><td>' . esc_html( $h['name'] ) . '</td><td>' . esc_html( $h['ort'] ) . '</td><td>' . (int) $h['files'] . '</td><td><a class="button" href="' . esc_url( $link ) . '">Dokumente anzeigen</a></td></tr>';
+					echo '<tr><td>' . esc_html( $h['name'] ) . '</td><td>' . esc_html( $h['ort'] ) . '</td><td>' . (int) $h['files'] . '</td><td><a class="button" href="' . esc_url( $link ) . '">Dokumente anzeigen</a> <a class="button" href="' . esc_url( add_query_arg( array( 'page' => self::PAGE, 'fq' => 'Waffenerwerbsschein', 'dcontact' => $h['id'] ), admin_url( 'admin.php' ) ) ) . '">Fehlersuche</a></td></tr>';
 				}
 				echo '</tbody></table>';
 			}

@@ -154,6 +154,10 @@ function akd_test() {
 	$_GET['q'] = 'Niemand';
 	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
 	$t( 'nichts gefunden', false !== strpos( $html, 'Kein bexio-Kontakt gefunden' ) );
+	unset( $_GET['q'] ); $_GET['fq'] = 'Ausweis'; $_GET['dcontact'] = 77;
+	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
+	$t( 'Fehlersuche zeigt Datei und Zuordnung', false !== strpos( $html, 'Ausweis bis 31.05.2031.pdf' ) && false !== strpos( $html, 'Contact 77' ) && false !== strpos( $html, 'GET 2.0/contact/77/files' ) );
+	unset( $_GET['fq'], $_GET['dcontact'] );
 	$_GET['contact'] = 77;
 	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
 	$t( 'Einstellungsseite listet Kontaktdateien', false !== strpos( $html, 'Ausweis bis 31.05.2031.pdf' ) && false !== strpos( $html, '154 Dateien' ) );
