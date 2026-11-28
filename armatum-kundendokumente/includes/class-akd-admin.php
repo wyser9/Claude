@@ -293,7 +293,18 @@ class AKD_Admin {
 		echo '<li>WES und Strafregister: ein Datum im Namen gilt als <strong>Ausstelldatum</strong>, z.B. <code>WES 12.03.2025.pdf</code>. Ohne Datum zählt das Upload-Datum in bexio.</li>';
 		echo '<li>Datumsformate: 31.05.2031, 2031-05-31, 20310531, 05.2031.</li></ul>';
 
-		echo '<h2>Dateiverzeichnis</h2>';
+		$script = plugins_url( 'userscript/bexio-kundendokumente.user.js', AKD_FILE );
+		echo '<h2 id="akd-script">Userscript für bexio</h2>';
+		echo '<p>bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die Schnittstelle nicht heraus. Darum liest das Userscript «bexio Kundendokumente» (Tampermonkey) die Dateinamen, sobald du einen Kontakt in bexio öffnest, und schickt sie hierher. Offene Bestellungen dieses Kunden werden dabei sofort neu geprüft. Unten rechts in bexio erscheint das Ergebnis.</p>';
+		echo '<p><a class="button button-primary" href="' . esc_url( $script ) . '">Userscript installieren</a> <span class="description">(öffnet Tampermonkey)</span></p>';
+		echo '<p>Beim ersten Mal fragt das Script nach diesem Schlüssel:</p><p><input type="text" readonly value="' . esc_attr( AKD_Bexio::key() ) . '" class="regular-text code" onclick="this.select()"></p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="akd_new_key">';
+		wp_nonce_field( 'akd_new_key' );
+		echo '<button class="button" onclick="return confirm(\'Neuen Schlüssel erzeugen? Der alte funktioniert danach nicht mehr.\')">Neuen Schlüssel erzeugen</button></form>';
+		$synced = get_option( AKD_Index::OPTION_CONTACTS, array() );
+		echo '<p>' . ( is_array( $synced ) ? count( $synced ) : 0 ) . ' Kontakte aus bexio übertragen.</p>';
+
+		echo '<h2>Dateiverzeichnis (bexio-Posteingang)</h2>';
 		if ( is_array( $run ) ) {
 			printf(
 				'<p>Letzter Lauf %s: %d Dateien in bexio, %d neu, %d Zuordnungen gelesen, %d noch offen.%s</p>',

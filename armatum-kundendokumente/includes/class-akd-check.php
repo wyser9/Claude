@@ -106,8 +106,9 @@ class AKD_Check {
 			$files   = AKD_Index::files_for( $contact );
 			$result += AKD_Docs::evaluate( $files, time() );
 			$result['files'] = count( $files );
-			if ( ! AKD_Index::complete() ) {
-				$result['note'] = 'Das Dateiverzeichnis ist noch im Aufbau, Ergebnis kann unvollständig sein (wird stündlich ergänzt).';
+			if ( ! $files && ! AKD_Index::contact_files( $contact ) ) {
+				$result['status'] = 'pruefen';
+				$result['note']   = 'Die Dateien dieses Kunden wurden noch nie aus bexio übertragen: Kontakt in bexio einmal öffnen (Userscript «bexio Kundendokumente»), die Prüfung läuft danach automatisch.';
 			}
 		}
 

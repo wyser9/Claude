@@ -19,3 +19,6 @@ Einstellungsseite: WooCommerce → Kundendokumente (Verzeichnisstand, Kontakt te
 - `php tests/test-docs.php` (ohne WordPress)
 - `wp eval-file wp-content/plugins/armatum-kundendokumente/tests/integration.php` (nur Testinstallation)
 - Ist alles vorhanden, schreibt das Plugin einmal einen internen Kommentar «Kundendokumente vorhanden …» in den bexio-Auftrag (über BWS_Order_Events::comment).
+
+## Userscript (ab 1.4.0)
+bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die API nicht heraus (3.0/files liefert nur den Posteingang, geprüft 28.11.2026). Das Userscript `userscript/bexio-kundendokumente.user.js` (Tampermonkey, office.bexio.com) liest beim Öffnen eines Kontakts die Dateinamen und schickt sie mit dem Schlüssel (Option `akd_bexio_key`) an `admin-post.php?action=akd_bexio_files`. Offene Bestellungen des Kontakts (90 Tage) werden sofort neu geprüft. Kontakte, die nie übertragen wurden, stehen auf «prüfen».

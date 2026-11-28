@@ -13,6 +13,7 @@ class AKD_Index {
 	const OPTION     = 'akd_index';
 	const OPTION_RUN = 'akd_index_run';
 	const OPTION_RAW = 'akd_index_sample';
+	const OPTION_CONTACTS = 'akd_contact_files';
 	const HOOK       = 'akd_index_refresh';
 	const PAGE       = 100;
 	const MAX_USAGE  = 150;
@@ -59,6 +60,17 @@ class AKD_Index {
 	 */
 	public static function files_for( $contact_id ) {
 		$out = array();
+		// Dateien aus dem Reiter «Dateien» beim bexio-Kontakt (vom Userscript übertragen).
+		$c = self::contact_files( $contact_id );
+		if ( $c ) {
+			foreach ( $c['f'] as $name ) {
+				$out[] = array(
+					'id'      => 0,
+					'name'    => $name,
+					'created' => 0,
+				);
+			}
+		}
 		foreach ( self::all() as $id => $f ) {
 			if ( ! empty( $f['k'] ) && in_array( (int) $contact_id, $f['k'], true ) ) {
 				$out[] = array(
@@ -69,6 +81,26 @@ class AKD_Index {
 			}
 		}
 		return $out;
+	}
+
+	/** @return array|null [t => Zeit der Übertragung, f => Dateinamen] */
+	public static function contact_files( $contact_id ) {
+		$all = get_option( self::OPTION_CONTACTS, array() );
+		return is_array( $all ) && isset( $all[ (int) $contact_id ] ) ? $all[ (int) $contact_id ] : null;
+	}
+
+	/**
+	 * Dateinamen eines Kontakts speichern (vom Userscript aus dem bexio-Kontakt).
+	 *
+	 * @param int      $contact_id Kontakt-ID.
+	 * @param string[] $names      Dateinamen.
+	 */
+	public static function set_contact_files( $contact_id, array $names ) {
+		$all = get_option( self::OPTION_CONTACTS, array() );
+		$all = is_array( $all ) ? $all : array();
+		$names = array_values( array_unique( array_filter( array_map( function ( $n ) { return substr( sanitize_text_field( (string) $n ), 0, 200 ); }, $names ) ) ) );
+		$all[ (int) $contact_id ] = array( 't' => time(), 'f' => array_slice( $names, 0, 200 ) );
+		update_option( self::OPTION_CONTACTS, $all, false );
 	}
 
 	/**

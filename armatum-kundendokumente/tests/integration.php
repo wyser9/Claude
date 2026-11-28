@@ -21,6 +21,7 @@ function akd_test() {
 		if ( false === strpos( $url, 'api.bexio.com' ) ) return $pre;
 		$GLOBALS['akd_calls'][] = $args['method'] . ' ' . $url;
 		if ( 'POST' === $args['method'] && preg_match( '#kb_order/(\d+)/comment#', $url ) ) { $GLOBALS['akd_comments'][] = array( $url, json_decode( $args['body'], true ) ); return $r( 201, array( 'id' => 1 ) ); }
+		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) && false !== strpos( $args['body'], '"nr"' ) ) return $r( 200, array() );
 		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) ) {
 			$GLOBALS['akd_search'][] = json_decode( $args['body'], true );
 			$c = json_decode( $args['body'], true );
@@ -77,7 +78,6 @@ function akd_test() {
 	$t( 'beim ersten Lauf max. 40 Zuordnungen', 40 === $run['usage'] && 114 === $run['open'] );
 	$t( 'neueste Dateien zuerst -> Kontaktdateien schon drin', 3 === $res['files'], print_r( $res, true ) );
 	$t( 'Kunde 77 vollständig', 'ok' === $res['status'] );
-	$t( 'Hinweis Verzeichnis im Aufbau', false !== strpos( $res['note'] ?? '', 'Aufbau' ) );
 	$t( 'unbekannte Datei gemeldet', array( 'Scan_0001.jpg' ) === $res['unknown'] );
 	$t( 'betroffener Artikel', array( 'Pistole' ) === $res['items'] );
 	$o1 = wc_get_order( $o1->get_id() );
@@ -120,6 +120,25 @@ function akd_test() {
 	$t( 'Mail an Kunden gesendet', $ok && 1 === count( $mails ) && 'hans@example.com' === $mails[0]['to'] && false !== strpos( $mails[0]['subject'], $o2->get_order_number() ) );
 	$o2 = wc_get_order( $o2->get_id() );
 	$t( 'Versand vermerkt', $o2->get_meta( AKD_Check::META_REMINDED ) > 0 );
+
+	// Userscript: Kontakt 99 ohne API-Dateien.
+	$o5  = $mk( array( $gun->get_id() ), 99 );
+	$o5->set_status( 'processing' ); $o5->save();
+	$res = AKD_Check::run( wc_get_order( $o5->get_id() ) );
+	$t( 'nie übertragen -> prüfen mit Hinweis', 'pruefen' === $res['status'] && false !== strpos( $res['note'], 'noch nie aus bexio' ), print_r( $res, true ) );
+	$h = AKD_Bexio::handle( array( 'key' => 'falsch', 'contact' => 99, 'files' => array() ) );
+	$t( 'falscher Schlüssel 403', 403 === $h[0] );
+	$GLOBALS['akd_comments'] = array();
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => '99', 'nr' => '000099', 'files' => array( '04.06.2026 Sammler Roy.pdf', '12.12.2025 Waffenerwerbsschein.jpg', 'Identitätskarte bis 31.12.2030.pdf', '<b>x</b>.pdf' ) ) );
+	$t( 'Userscript-Daten angenommen', 200 === $h[0] && 'ok' === $h[1]['status'] && 4 === $h[1]['files'] && false !== strpos( $h[1]['msg'], '1 offene Bestellung' ), print_r( $h, true ) );
+	$t( 'Dateinamen bereinigt', ! in_array( '<b>x</b>.pdf', AKD_Index::contact_files( 99 )['f'], true ) );
+	$o5 = wc_get_order( $o5->get_id() );
+	$t( 'offene Bestellung neu geprüft: vollständig', 'ok' === $o5->get_meta( AKD_Check::META_RESULT )['status'] );
+	$t( 'bexio-Kommentar mit Sammler-Datum', 1 === count( $GLOBALS['akd_comments'] ) && false !== strpos( $GLOBALS['akd_comments'][0][1]['text'], 'vom 04.06.2026' ) );
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => 99, 'files' => array() ) );
+	$t( 'leere Liste -> fehlt', 'fehlt' === $h[1]['status'] );
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'nr' => '000123', 'files' => array() ) );
+	$t( 'Kontakt über Nummer (nicht gefunden) -> 400', 400 === $h[0] );
 
 	// Ohne Kontakt -> warten, keine Notiz.
 	$o3 = $mk( array( $gun->get_id() ), 0 );
