@@ -170,7 +170,14 @@ check( 'Mini Jack 520 mm + Schaftlänge fehlt: Abklärung bleibt', has( run( 3, 
 $r = run( 5, array( 108 ) );
 check( 'Waffenlänge fehlt: Abklärung', has( $r['abklaerung'], 'ohne Schulterstütze ist nicht erfasst' ), true );
 check( 'Fester Schaft: keine Längenregel', run( 3, array( 110 ) )['abklaerung'], array() );
-check( 'Bauart unbekannt: Abklärung', has( run( 1, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+check( 'Bauart unbekannt, Waffenlänge fehlt: Abklärung', has( run( 5, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+check( 'Bauart unbekannt, Mini Jack 520 mm: Abklärung', has( run( 3, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+// Ab 1.0.13 (Julia/Karl 28.11.): Waffe ohne Schaft belegt ≥ 60 cm → auch bei unbekannter Bauart keine Abklärung.
+check( 'Bauart unbekannt, SIG516 760 mm: keine Abklärung (1.0.13)', run( 1, array( 111 ) )['abklaerung'], array() );
+check( 'Bauart unbekannt, SIG516 760 mm: Stufe unverändert', run( 1, array( 111 ) )['stufe'], AK_Erwerb::AB );
+check( 'Bauart unbekannt, genau 600 mm: keine Abklärung', run( 17, array( 111 ) )['abklaerung'], array() );
+check( 'Bauart unbekannt, 599 mm: Abklärung bleibt', has( run( 18, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+check( 'Bauart unbekannt, geschätzt 650 mm: Abklärung bleibt', has( run( 9, array( 111 ) )['abklaerung'], 'Bauart' ), true );
 check( 'Eingeklappt nicht schussfähig: keine Erhöhung', run( 3, array( 115 ) )['stufe'], AK_Erwerb::AB );
 // Schätzung aus Bild (Karl 27.11.: nie stillschweigend erlauben): 650 + 180 = 83 cm → trotzdem Abklärung; nur klar unter 60 cm entscheidet.
 check( 'Länge geschätzt', AK_Erwerb::length_without_stock( 9 ), array( 650.0, true ) );

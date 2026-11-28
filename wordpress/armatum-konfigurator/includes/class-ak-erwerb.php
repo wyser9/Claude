@@ -20,7 +20,7 @@
  *         Fehlt ein Wert (oder ist die Waffenlänge nur aus dem Bild geschätzt und nicht klar unter 60 cm):
  *         «Abklärung durch Armatum». Nie stillschweigend erlauben.
  *         Ab 1.0.13: Ist «laenge_ohne_schaft» erfasst (nicht geschätzt) und ≥ 60 cm, ist auch die eingeklappte Länge
- *         ≥ 60 cm: keine Abklärung wegen fehlender Schaftlänge (Fremd- und Originalschaft).
+ *         ≥ 60 cm: keine Abklärung wegen fehlender Schaftlänge oder unbekannter Schaft-Bauart (Fremd- und Originalschaft).
  *      R5 Langwaffe ohne Schulterstütze (Art. 33 Abs. 3 WV): gesperrt.
  *      R6 Repetierer mit Klapp-/Teleskopschaft oder Brace (Fremd- oder Originalschaft, Waffenfeld «schaft_art»):
  *         WES + Ausweiskopie (Pascal 17.11., Julia C5: ohne WES nur Handrepetierer nach Art. 10 Abs. 1 Bst. b WG,
@@ -465,16 +465,17 @@ class AK_Erwerb {
 		// R4: Klapp- oder Teleskopschaft (Fremdschaft) an Halbautomat.
 		// Ab 1.0.13: Ist die Länge ohne Schulterstütze erfasst (nicht nur aus dem Bild geschätzt) und mindestens 60 cm,
 		// ist die Waffe mit jedem eingeklappten Schaft mindestens 60 cm lang: Art. 5 Abs. 1 Bst. d WG greift nicht, keine
-		// Abklärung wegen fehlender Schaftlänge (Julia, Entscheide 27.11. Abschnitt C, Bestätigung über Karl 28.11.).
+		// Abklärung wegen fehlender Schaftlänge oder unbekannter Bauart (Julia, Entscheide 27.11. Abschnitt C, Karl 28.11.).
 		$long_enough = $w['laenge_ohne_schaft'] >= self::MIN_LAENGE && empty( $w['laenge_geschaetzt'] );
 		if ( $stock && $hand && in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && 'repetierer' !== $w['funktion'] ) {
 			if ( $semi ) {
-				if ( '' === $stock['schaft_art'] ) {
+				if ( $long_enough ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
+					// Ab 1.0.13: Waffe ohne Schaft belegt ≥ 60 cm: Bst. d kann nicht greifen, unabhängig von der Bauart
+					// der Schulterstütze und ihrer Länge (Julia C, Bestätigung über Karl 28.11.).
+				} elseif ( '' === $stock['schaft_art'] ) {
 					$abkl[] = 'Bauart der Schulterstütze (fest, Teleskop, Klapp) ist nicht erfasst.';
 				} elseif ( ! $stock['eingeklappt_funktion'] ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
 					// Eingeklappt nicht schussfähig (z.B. AR15 Direktgas mit umgeklapptem Buffer Tube): Art. 5 Abs. 1 Bst. d WG greift nicht.
-				} elseif ( $long_enough ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
-					// Ab 1.0.13: Waffe ohne Schaft schon belegt ≥ 60 cm, eingeklappt also sicher ≥ 60 cm (Julia C, bestätigt 28.11.).
 				} elseif ( $stock['laenge_eingeklappt'] <= 0 ) {
 					$abkl[] = 'Für diese Schulterstütze ist keine belegte Länge im eingeklappten bzw. eingeschobenen Zustand erfasst (Grenze 60 cm).';
 				} elseif ( $w['laenge_ohne_schaft'] <= 0 ) {
