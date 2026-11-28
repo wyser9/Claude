@@ -99,12 +99,22 @@ class AKD_Index {
 		set_transient( $lock, 1, 10 * MINUTE_IN_SECONDS );
 
 		$index = self::all();
+		// Ab 1.2.0 auch archivierte Dateien: Zuordnungen ohne Kontakt einmal neu lesen.
+		if ( ! get_option( 'akd_index_v12' ) ) {
+			foreach ( $index as $id => $f ) {
+				if ( empty( $f['k'] ) ) {
+					$index[ $id ]['u'] = 0;
+				}
+			}
+			update_option( 'akd_index_v12', 1, false );
+		}
 		try {
 			$client = BWS_Client::instance();
 			$seen   = array();
 			$offset = 0;
 			do {
-				$page = $client->get( '3.0/files', array( 'limit' => self::PAGE, 'offset' => $offset ) );
+				// archived_state=all: Dateien, die einem Kontakt zugeordnet sind, liegen in bexio als «archiviert» (nicht mehr in der Inbox).
+				$page = $client->get( '3.0/files', array( 'limit' => self::PAGE, 'offset' => $offset, 'archived_state' => 'all' ) );
 				$page = is_array( $page ) ? $page : array();
 				foreach ( $page as $f ) {
 					if ( empty( $f['id'] ) ) {
@@ -189,6 +199,48 @@ class AKD_Index {
 			}
 		}
 		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * bexio-Kontakte nach Name suchen (nur lesen). Ein Wort: Nachname/Firma oder Vorname.
+	 * Zwei Wörter: Vorname + Nachname in beiden Reihenfolgen.
+	 *
+	 * @param string $q Suchtext.
+	 * @return array Liste mit id, name, ort, files.
+	 */
+	public static function search_contacts( $q ) {
+		$words = array_values( array_filter( preg_split( '/\s+/', trim( (string) $q ) ) ) );
+		if ( ! $words || ! class_exists( 'BWS_Client' ) ) {
+			return array();
+		}
+		$c       = function ( $f, $v ) { return array( 'field' => $f, 'value' => $v, 'criteria' => 'like' ); };
+		$queries = array();
+		if ( 1 === count( $words ) ) {
+			$queries[] = array( $c( 'name_1', $words[0] ) );
+			$queries[] = array( $c( 'name_2', $words[0] ) );
+		} else {
+			$first     = $words[0];
+			$last      = implode( ' ', array_slice( $words, 1 ) );
+			$queries[] = array( $c( 'name_2', $first ), $c( 'name_1', $last ) );
+			$queries[] = array( $c( 'name_1', $first ), $c( 'name_2', $last ) );
+			$queries[] = array( $c( 'name_1', implode( ' ', $words ) ) );
+		}
+		$hits = array();
+		foreach ( $queries as $crit ) {
+			$res = BWS_Client::instance()->post( '2.0/contact/search', $crit, array( 'limit' => 30 ) );
+			foreach ( is_array( $res ) ? $res : array() as $h ) {
+				if ( empty( $h['id'] ) || isset( $hits[ (int) $h['id'] ] ) ) {
+					continue;
+				}
+				$hits[ (int) $h['id'] ] = array(
+					'id'    => (int) $h['id'],
+					'name'  => trim( ( $h['name_2'] ?? '' ) . ' ' . ( $h['name_1'] ?? '' ) ),
+					'ort'   => trim( ( $h['postcode'] ?? '' ) . ' ' . ( $h['city'] ?? '' ) ),
+					'files' => count( self::files_for( (int) $h['id'] ) ),
+				);
+			}
+		}
+		return array_values( $hits );
 	}
 
 	/** Beispielantwort ohne Texte (nur Feldnamen und Zahlen) für die Fehlersuche speichern. */

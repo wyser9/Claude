@@ -16,11 +16,18 @@ function akd_test() {
 	$files[] = array( 'id' => 203, 'name' => 'Scan_0001', 'extension' => 'jpg', 'created_at' => '2025-02-01T10:00:00+00:00' );
 	$files[] = array( 'id' => 301, 'name' => 'Strafregisterauszug', 'extension' => 'pdf', 'created_at' => gmdate( 'c', strtotime( '-5 months' ) ) );
 	$GLOBALS['akd_files'] = $files;
-	$GLOBALS['akd_calls'] = array(); $GLOBALS['akd_comments'] = array();
+	$GLOBALS['akd_calls'] = array(); $GLOBALS['akd_comments'] = array(); $GLOBALS['akd_search'] = array();
 	add_filter( 'pre_http_request', function ( $pre, $args, $url ) use ( $r ) {
 		if ( false === strpos( $url, 'api.bexio.com' ) ) return $pre;
 		$GLOBALS['akd_calls'][] = $args['method'] . ' ' . $url;
 		if ( 'POST' === $args['method'] && preg_match( '#kb_order/(\d+)/comment#', $url ) ) { $GLOBALS['akd_comments'][] = array( $url, json_decode( $args['body'], true ) ); return $r( 201, array( 'id' => 1 ) ); }
+		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) ) {
+			$GLOBALS['akd_search'][] = json_decode( $args['body'], true );
+			$c = json_decode( $args['body'], true );
+			$f = wp_list_pluck( $c, 'value', 'field' );
+			if ( ( $f['name_1'] ?? '' ) === 'Muster' && ( ! isset( $f['name_2'] ) || 'Hans' === $f['name_2'] ) ) return $r( 200, array( array( 'id' => 77, 'name_1' => 'Muster', 'name_2' => 'Hans', 'postcode' => '4629', 'city' => 'Fulenbach' ) ) );
+			return $r( 200, array() );
+		}
 		if ( false !== strpos( $url, '3.0/users/me' ) ) return $r( 200, array( 'id' => 1, 'firstname' => 'Pascal', 'lastname' => 'W' ) );
 		if ( 'GET' !== $args['method'] ) return $r( 405, array() );
 		if ( preg_match( '#3\.0/files/(\d+)/usage#', $url, $m ) ) {
@@ -31,6 +38,7 @@ function akd_test() {
 		}
 		if ( false !== strpos( $url, '3.0/files' ) ) {
 			parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+			if ( 'all' !== ( $q['archived_state'] ?? '' ) ) return $r( 200, array() );
 			return $r( 200, array_slice( $GLOBALS['akd_files'], (int) $q['offset'], (int) $q['limit'] ) );
 		}
 		return $r( 404, array() );
@@ -75,7 +83,7 @@ function akd_test() {
 	$o1 = wc_get_order( $o1->get_id() );
 	$notes = wc_get_order_notes( array( 'order_id' => $o1->get_id() ) );
 	$t( 'Notiz vollständig', $notes && 0 === strpos( $notes[1]->content, 'Kundendokumente vollständig' ) && ! $notes[1]->customer_note );
-	$t( 'sonst nur gelesen', ! preg_grep( '#^(PUT|DELETE)#', $GLOBALS['akd_calls'] ) && 1 === count( preg_grep( '#^POST#', $GLOBALS['akd_calls'] ) ) );
+	$t( 'sonst nur gelesen', ! preg_grep( '#^(PUT|DELETE)#', $GLOBALS['akd_calls'] ) && 1 === count( preg_grep( '#^POST.*comment#', $GLOBALS['akd_calls'] ) ) );
 	$c = $GLOBALS['akd_comments'][0] ?? null;
 	$t( 'Kommentar im bexio-Auftrag 977', $c && false !== strpos( $c[0], 'kb_order/977/comment' ) && false === $c[1]['is_public'] && false !== strpos( $c[1]['text'], 'Kundendokumente vorhanden' ) && false !== strpos( $c[1]['text'], 'gültig bis 31.05.2031' ) && false !== strpos( $c[1]['text'], 'Waffenerwerbsschein vom' ), print_r( $c, true ) );
 	$t( 'Notiz zum Kommentar', false !== strpos( wc_get_order_notes( array( 'order_id' => $o1->get_id() ) )[0]->content, 'AU202677' ) );
@@ -138,6 +146,14 @@ function akd_test() {
 	$t( 'vollständig: kein Senden-Knopf', false !== strpos( $html, 'vollständig' ) && false === strpos( $html, 'Erinnerung senden' ) );
 	ob_start(); AKD_Admin::render_box( $o0 ); $html = ob_get_clean();
 	$t( 'Holster: keine Prüfung nötig', false !== strpos( $html, 'keine Prüfung nötig' ) );
+	$_GET['q'] = 'Hans Muster';
+	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
+	$t( 'Namenssuche findet Hans Muster mit 3 Dateien', false !== strpos( $html, 'Hans Muster' ) && false !== strpos( $html, '4629 Fulenbach' ) && false !== strpos( $html, '<td>3</td>' ) && false !== strpos( $html, 'contact=77' ) );
+	$t( 'Suche Vorname+Nachname', array( 'name_2' => 'Hans', 'name_1' => 'Muster' ) === wp_list_pluck( $GLOBALS['akd_search'][0], 'value', 'field' ) );
+	$t( 'ein Wort: Nachname', 1 === count( AKD_Index::search_contacts( 'Muster' ) ) );
+	$_GET['q'] = 'Niemand';
+	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
+	$t( 'nichts gefunden', false !== strpos( $html, 'Kein bexio-Kontakt gefunden' ) );
 	$_GET['contact'] = 77;
 	ob_start(); AKD_Admin::page(); $html = ob_get_clean();
 	$t( 'Einstellungsseite listet Kontaktdateien', false !== strpos( $html, 'Ausweis bis 31.05.2031.pdf' ) && false !== strpos( $html, '154 Dateien' ) );

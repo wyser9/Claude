@@ -229,7 +229,7 @@ class AKD_Admin {
 		} else {
 			echo '<p>Noch kein Lauf.</p>';
 		}
-		echo '<p>' . (int) $with . ' Dateien hängen an Kontakten.';
+		echo '<p>' . (int) $with . ' Dateien hängen an Kontakten, ' . (int) ( count( $index ) - $with - $open ) . ' ohne Kontakt (z.B. Rechnungen, Belege).';
 		foreach ( $types as $t => $n ) {
 			echo ' ' . esc_html( $labels[ $t ] ?? $t ) . ': ' . (int) $n . '.';
 		}
@@ -244,8 +244,28 @@ class AKD_Admin {
 		}
 
 		$cid = absint( $_GET['contact'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
-		echo '<h2>Kontakt testen</h2><form method="get"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="number" name="contact" value="' . ( $cid ? (int) $cid : '' ) . '" placeholder="bexio-Kontakt-ID"> <button class="button">Anzeigen</button></form>';
+		$q   = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		echo '<h2>Kunde testen</h2><form method="get"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="search" name="q" value="' . esc_attr( $q ) . '" placeholder="Name, z.B. Hans Muster" class="regular-text"> <button class="button">Suchen</button></form>';
+		if ( '' !== $q && ! $cid ) {
+			try {
+				$hits = AKD_Index::search_contacts( $q );
+			} catch ( Exception $e ) {
+				$hits = array();
+				echo '<p style="color:#d63638">bexio-Suche fehlgeschlagen: ' . esc_html( $e->getMessage() ) . '</p>';
+			}
+			if ( ! $hits ) {
+				echo '<p>Kein bexio-Kontakt gefunden.</p>';
+			} else {
+				echo '<table class="widefat striped" style="max-width:700px"><thead><tr><th>Name</th><th>Ort</th><th>Dateien</th><th></th></tr></thead><tbody>';
+				foreach ( $hits as $h ) {
+					$link = add_query_arg( array( 'page' => self::PAGE, 'q' => $q, 'contact' => $h['id'] ), admin_url( 'admin.php' ) );
+					echo '<tr><td>' . esc_html( $h['name'] ) . '</td><td>' . esc_html( $h['ort'] ) . '</td><td>' . (int) $h['files'] . '</td><td><a class="button" href="' . esc_url( $link ) . '">Dokumente anzeigen</a></td></tr>';
+				}
+				echo '</tbody></table>';
+			}
+		}
 		if ( $cid ) {
+			echo '<h3>Dokumente</h3>';
 			$files = AKD_Index::files_for( $cid );
 			$r     = AKD_Docs::evaluate( $files, time() );
 			echo '<p>' . self::badge( $r['status'] ) . ' ' . count( $files ) . ' Datei(en).</p><table class="widefat striped" style="max-width:900px"><thead><tr><th>Datei</th><th>Erkannt als</th><th>Datum im Namen</th><th>Upload</th></tr></thead><tbody>'; // phpcs:ignore
