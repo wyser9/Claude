@@ -127,7 +127,7 @@ class AKD_Check {
 	public static function comment_text( array $r ) {
 		$a     = $r['docs'][ AKD_Docs::AUSWEIS ];
 		$parts = array( 'Ausweiskopie gültig bis ' . gmdate( 'd.m.Y', $a['until'] ) . ' (' . $a['name'] . ')' );
-		foreach ( array( AKD_Docs::WES => 'Waffenerwerbsschein', AKD_Docs::STRAF => 'Strafregisterauszug' ) as $t => $label ) {
+		foreach ( array( AKD_Docs::WES => 'Waffenerwerbsschein/Ausnahmebewilligung', AKD_Docs::STRAF => 'Strafregisterauszug' ) as $t => $label ) {
 			$d = $r['docs'][ $t ];
 			if ( AKD_Docs::OK === $d['status'] ) {
 				$parts[] = sprintf( '%s vom %s%s, gültig bis %s (%s)', $label, gmdate( 'd.m.Y', $d['date'] ), 'Upload-Datum' === $d['date_source'] ? ' (Upload-Datum)' : '', gmdate( 'd.m.Y', $d['until'] ), $d['name'] );

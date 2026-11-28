@@ -85,7 +85,7 @@ function akd_test() {
 	$t( 'Notiz vollständig', $notes && 0 === strpos( $notes[1]->content, 'Kundendokumente vollständig' ) && ! $notes[1]->customer_note );
 	$t( 'sonst nur gelesen', ! preg_grep( '#^(PUT|DELETE)#', $GLOBALS['akd_calls'] ) && 1 === count( preg_grep( '#^POST.*comment#', $GLOBALS['akd_calls'] ) ) );
 	$c = $GLOBALS['akd_comments'][0] ?? null;
-	$t( 'Kommentar im bexio-Auftrag 977', $c && false !== strpos( $c[0], 'kb_order/977/comment' ) && false === $c[1]['is_public'] && false !== strpos( $c[1]['text'], 'Kundendokumente vorhanden' ) && false !== strpos( $c[1]['text'], 'gültig bis 31.05.2031' ) && false !== strpos( $c[1]['text'], 'Waffenerwerbsschein vom' ), print_r( $c, true ) );
+	$t( 'Kommentar im bexio-Auftrag 977', $c && false !== strpos( $c[0], 'kb_order/977/comment' ) && false === $c[1]['is_public'] && false !== strpos( $c[1]['text'], 'Kundendokumente vorhanden' ) && false !== strpos( $c[1]['text'], 'gültig bis 31.05.2031' ) && false !== strpos( $c[1]['text'], 'Waffenerwerbsschein/Ausnahmebewilligung vom' ), print_r( $c, true ) );
 	$t( 'Notiz zum Kommentar', false !== strpos( wc_get_order_notes( array( 'order_id' => $o1->get_id() ) )[0]->content, 'AU202677' ) );
 	$sample = get_option( AKD_Index::OPTION_RAW );
 	$t( 'Beispielantwort ohne Namen', is_array( $sample ) && false === strpos( wp_json_encode( $sample ), 'Muster' ) && false === strpos( wp_json_encode( $sample ), 'RE' ) );

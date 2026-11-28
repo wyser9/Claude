@@ -16,6 +16,10 @@ t( 'Ausländerausweis', 'ausweis' === AKD_Docs::classify( 'Ausländerausweis B b
 t( 'Niederlassungsbewilligung', 'ausweis' === AKD_Docs::classify( 'Niederlassungsbewilligung C.pdf' ) );
 t( 'Permis de séjour', 'ausweis' === AKD_Docs::classify( 'Permis de séjour.pdf' ) );
 t( 'Führerausweis zählt nicht', null === AKD_Docs::classify( 'Führerausweis.pdf' ) );
+t( 'Sammler = WES-Gruppe', 'wes' === AKD_Docs::classify( '04.06.2026 Sammler Roy.pdf' ) );
+t( 'Ausnahmebewilligung', 'wes' === AKD_Docs::classify( 'Ausnahmebewilligung 2026-01-05.pdf' ) );
+$r = AKD_Docs::evaluate( array( array( 'name' => '04.06.2026 Sammler Roy.pdf', 'created' => 0 ), array( 'name' => '12.12.2025 Waffenerwerbsschein.jpg', 'created' => 0 ), array( 'name' => '11.10.2025 Sammler Roy TLR-8XG.pdf', 'created' => 0 ) ), $now );
+t( 'neuestes Dokument zählt (Sammler 04.06.2026)', $d( '04.06.2026' ) === $r['docs']['wes']['date'] && $d( '04.06.2028' ) === $r['docs']['wes']['until'] );
 t( 'WES', 'wes' === AKD_Docs::classify( 'WES 2025.pdf' ) );
 t( 'Waffenerwerbsschein', 'wes' === AKD_Docs::classify( 'Waffenerwerbsschein_Muster.pdf' ) );
 t( 'Strafregister', 'strafregister' === AKD_Docs::classify( 'Strafregisterauszug Muster.pdf' ) );

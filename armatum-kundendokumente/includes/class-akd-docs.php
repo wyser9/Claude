@@ -24,7 +24,7 @@ class AKD_Docs {
 	public static function labels() {
 		return array(
 			self::AUSWEIS => 'Ausweiskopie',
-			self::WES     => 'Waffenerwerbsschein',
+			self::WES     => 'Waffenerwerbsschein / Ausnahmebewilligung',
 			self::STRAF   => 'Strafregisterauszug',
 			self::JAGD    => 'Jagdschein',
 		);
@@ -38,7 +38,7 @@ class AKD_Docs {
 	public static function keywords() {
 		return array(
 			self::STRAF   => array( 'strafregister', 'registerauszug', 'casier', 'straf' ),
-			self::WES     => array( 'waffenerwerb', 'erwerbsschein', 'erwerbsbewilligung', 'wes', 'wbs', 'permis d acquisition', 'pada' ),
+			self::WES     => array( 'waffenerwerb', 'erwerbsschein', 'erwerbsbewilligung', 'wes', 'wbs', 'permis d acquisition', 'pada', 'sammler', 'ausnahmebewilligung', 'ausnahmegenehmigung', 'ausnahme', 'sportschuetze', 'sportschutze', 'autorisation exceptionnelle' ),
 			self::JAGD    => array( 'jagd', 'jagdschein', 'jagdpass', 'chasse' ),
 			self::AUSWEIS => array( 'ausweis', 'identitaetskarte', 'identitatskarte', 'identitat', 'identitaet', 'identity', 'id karte', 'idkarte', 'id', 'idk', 'pass', 'reisepass', 'passport', 'carte d identite', 'auslaenderausweis', 'aufenthaltsbewilligung', 'niederlassungsbewilligung', 'aufenthaltstitel', 'permis de sejour', 'titre de sejour', 'permis b', 'permis c' ),
 		);
@@ -259,7 +259,7 @@ class AKD_Docs {
 			$missing[] = isset( $docs[ self::AUSWEIS ]['until'] ) ? 'eine Kopie deines gültigen Ausweises (die vorhandene Kopie ist abgelaufen)' : ( self::PRUEFEN === $a ? 'eine Kopie deines gültigen Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' : 'eine Kopie deines Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' );
 		}
 		if ( self::OK !== $proof ) {
-			$missing[] = 'einen Waffenerwerbsschein (nicht älter als 2 Jahre, er darf noch leer sein) oder einen Strafregisterauszug (nicht älter als 3 Monate)';
+			$missing[] = 'einen Waffenerwerbsschein oder eine Ausnahmebewilligung (nicht älter als 2 Jahre, der Waffenerwerbsschein darf noch leer sein) oder einen Strafregisterauszug (nicht älter als 3 Monate)';
 		}
 
 		if ( self::FEHLT === $a || self::FEHLT === $proof ) {
