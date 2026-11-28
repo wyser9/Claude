@@ -303,8 +303,8 @@
 		}, 200);
 	};
 
-	Konfigurator.prototype.card = function (item, name, extra) {
-		return '<label class="ak-card" data-id="' + item.id + '" data-search="' + esc((item.name + ' ' + (item.brand || '')).toLowerCase()) + '" data-brand="' + esc(item.brand || '') + '">' +
+	Konfigurator.prototype.card = function (item, name, extra, type) {
+		return '<label class="ak-card" data-id="' + item.id + '"' + (type ? ' data-type="' + esc(type) + '"' : '') + ' data-search="' + esc((item.name + ' ' + (item.brand || '')).toLowerCase()) + '" data-brand="' + esc(item.brand || '') + '">' +
 			'<input type="radio" name="' + name + '" value="' + item.id + '">' +
 			'<img src="' + esc(item.thumb) + '" alt="" loading="lazy">' +
 			'<span class="ak-card-text"><span class="ak-card-name">' + esc(item.name) + '</span>' +
@@ -321,14 +321,22 @@
 	};
 
 	/** Suche und Herstellerfilter, sobald eine Liste mehr als FILTER_MIN Artikel hat. */
-	Konfigurator.prototype.filterBar = function (items) {
+	Konfigurator.prototype.filterBar = function (items, chips) {
 		if (items.length <= FILTER_MIN) { return ''; }
+		var chipHtml = '';
+		if (chips && chips.length) {
+			chipHtml = '<div class="ak-type-chips" role="group" aria-label="Art"><button type="button" class="ak-chip is-active" data-type="" aria-pressed="true">Alle (' + items.length + ')</button>';
+			$.each(chips, function (_, c) {
+				chipHtml += '<button type="button" class="ak-chip" data-type="' + esc(c.type) + '" aria-pressed="false" title="' + esc(c.title) + '">' + esc(c.label) + ' (' + c.n + ')</button>';
+			});
+			chipHtml += '</div>';
+		}
 		var brands = [];
 		$.each(items, function (_, it) {
 			if (it.brand && brands.indexOf(it.brand) < 0) { brands.push(it.brand); }
 		});
 		brands.sort();
-		var html = '<div class="ak-filter"><input type="search" class="ak-search" placeholder="Suchen …" aria-label="Suchen">';
+		var html = chipHtml + '<div class="ak-filter"><input type="search" class="ak-search" placeholder="Suchen …" aria-label="Suchen">';
 		if (brands.length > 1) {
 			html += '<select class="ak-brand" aria-label="Hersteller"><option value="">Alle Hersteller</option>';
 			$.each(brands, function (_, b) { html += '<option value="' + esc(b) + '">' + esc(b) + '</option>'; });
@@ -358,12 +366,21 @@
 		var pistol = this.isPistol();
 		if (this.cfg.optics.length) {
 			var list = this.noneCard('ak_optic', this.noneOptic());
+			// 1.0.13: Art-Filter «Zielfernrohr» (Mittelrohr, braucht Montage) / «Rotpunkt / direkt» (eigene Halterung
+			// oder Footprint), aus dem vorhandenen Feld direct. Nur wenn beide Arten vorkommen (Pistole: nur Rotpunkte).
+			var nZf = 0;
 			$.each(this.cfg.optics, function (_, o) {
 				var sub = o.mounts && o.mounts.length ? 'mit Adapterplatte' : (pistol ? 'direkt auf Schlitten' : 'direkt auf Schiene');
-				list += self.card(o, 'ak_optic', o.direct ? sub : 'Mittelrohr ' + o.tube + 'mm');
+				if (!o.direct) { nZf++; }
+				list += self.card(o, 'ak_optic', o.direct ? sub : 'Mittelrohr ' + o.tube + 'mm', o.direct ? 'direkt' : 'zf');
 			});
-			html += this.step('optik', pistol ? 'Rotpunkt' : 'Optik', this.filterBar(this.cfg.optics) + '<div class="ak-list" role="radiogroup">' + list + '</div>' +
-				'<div class="ak-step-mount" hidden><h4>Montage</h4><div class="ak-list ak-mounts" role="radiogroup"></div></div>' +
+			var nDir = this.cfg.optics.length - nZf;
+			var chips = !pistol && nZf && nDir ? [
+				{ type: 'zf', label: 'Zielfernrohr', n: nZf, title: 'Optik mit Mittelrohr, wird mit Montage (Ringe) aufgesetzt' },
+				{ type: 'direkt', label: 'Rotpunkt / direkt', n: nDir, title: 'Rotpunkt und Optik mit eigener Halterung oder Adapterplatte' }
+			] : null;
+			html += this.step('optik', pistol ? 'Rotpunkt' : 'Optik', this.filterBar(this.cfg.optics, chips) + '<div class="ak-list" role="radiogroup">' + list + '</div>' +
+				'<div class="ak-step-mount" hidden><h4>Montage</h4><div class="ak-mount-filter"></div><div class="ak-list ak-mounts" role="radiogroup"></div></div>' +
 				'<div class="ak-step-mag" hidden><h4>Magnifier dazu?</h4><div class="ak-list ak-mags" role="radiogroup"></div>' +
 				'<div class="ak-step-magmount" hidden><h4>Halterung für den Magnifier</h4><div class="ak-list ak-magmounts" role="radiogroup"></div></div></div>', true);
 		}
@@ -414,6 +431,11 @@
 			self.update();
 		});
 		$steps.on('input change', '.ak-search, .ak-brand', function () {
+			var $m = $(this).closest('.ak-step-mount');
+			self.applyFilter($m.length ? $m : $(this).closest('.ak-step'));
+		});
+		$steps.on('click', '.ak-chip', function () {
+			$(this).addClass('is-active').attr('aria-pressed', 'true').siblings('.ak-chip').removeClass('is-active').attr('aria-pressed', 'false');
 			self.applyFilter($(this).closest('.ak-step'));
 		});
 		this.$add.on('click', function () { self.add(); });
@@ -438,6 +460,7 @@
 			'<a class="ak-bar-cart" href="' + esc(cfg.cartUrl) + '">' + svg + '<span class="ak-bar-count">0</span></a>' +
 			'</div></div>').appendTo(document.body);
 		this.$add = this.$root.find('.ak-add').add(this.$bar.find('.ak-add'));
+		this.$bar.on('click', 'button.ak-bar-hint-btn', function () { self.showErwerb(); });
 		$(document.body).addClass('ak-konfigurator-seite ak-has-bar');
 		var root = document.documentElement;
 		var bar = this.$bar[0];
@@ -514,26 +537,62 @@
 		this.$bar.find('.ak-bar-cart').attr('aria-label', 'Warenkorb, ' + n + ' Artikel');
 	};
 
-	/** Eine Zeile in der Leiste: Meldung nach dem Hinzufügen, sonst Erwerbs-Kurzhinweis. */
-	Konfigurator.prototype.barHint = function (text, cls) {
+	/**
+	 * Eine Zeile in der Leiste: Meldung nach dem Hinzufügen (mit Link zum Warenkorb), sonst Erwerbs-Kurzhinweis.
+	 * Ab 1.0.13 ist der Erwerbshinweis ein Knopf (mind. 44 px): Antippen springt zur Erwerbs-Zusammenfassung und klappt
+	 * «Je Teil» auf, damit der abgeschnittene Text ganz lesbar ist.
+	 */
+	Konfigurator.prototype.barHint = function (text, cls, link) {
 		if (!this.$bar) { return; }
 		var $box = this.$root.find('.ak-erwerb');
+		var erwerb = false;
 		if (text === undefined) {
 			if (this.barMsgUntil && Date.now() < this.barMsgUntil) { return; }
 			var $s = $box.find('.ak-erwerb-sperre').first();
 			cls = $s.length ? 'ak-bar-sperre' : '';
 			text = $.trim(($s.length ? $s : $box.find('.ak-erwerb-satz, .ak-erwerb-abkl').first()).text());
+			erwerb = true;
 		}
-		this.$bar.find('.ak-bar-hint').attr('class', 'ak-bar-hint' + (cls ? ' ' + cls : '')).text(text).prop('hidden', !text).attr('title', text);
+		var inner = '';
+		if (text && erwerb) {
+			inner = '<button type="button" class="ak-bar-hint-btn" aria-label="' + esc(text + ' Erwerb im Detail ansehen') + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more" aria-hidden="true">Details ›</span></button>';
+		} else if (text && link) {
+			inner = '<a class="ak-bar-hint-btn" href="' + esc(link) + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more">Zum Warenkorb ›</span></a>';
+		} else {
+			inner = esc(text || '');
+		}
+		this.$bar.find('.ak-bar-hint').attr('class', 'ak-bar-hint' + (cls ? ' ' + cls : '')).html(inner).prop('hidden', !text).attr('title', text);
 	};
 
-	Konfigurator.prototype.applyFilter = function ($step) {
-		var q = ($step.find('.ak-search').val() || '').toLowerCase().trim();
-		var brand = $step.find('.ak-brand').val() || '';
-		$step.find('> .ak-step-body > .ak-list > .ak-card').each(function () {
+	/** 1.0.13: Zur Erwerbs-Zusammenfassung scrollen (unter die Sticky-Vorschau) und die Details aufklappen. */
+	Konfigurator.prototype.showErwerb = function () {
+		var box = this.$root.find('.ak-erwerb')[0];
+		if (!box) { return; }
+		$(box).find('details.ak-erwerb-details').prop('open', true);
+		var stage = this.$root.find('.ak-stage')[0];
+		var off = 8;
+		if (stage && window.getComputedStyle(stage).position === 'sticky') {
+			off += stage.offsetHeight + (parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--ak-sticky-top')) || 0);
+		}
+		var y = box.getBoundingClientRect().top + window.pageYOffset - off;
+		try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+		box.setAttribute('tabindex', '-1');
+		try { box.focus({ preventScroll: true }); } catch (e) { /* ältere Browser */ }
+	};
+
+	/** Suche, Hersteller und (Optik) Art-Chip. $box = Schritt oder (ab 1.0.13) der Montage-Teil des Optik-Schritts. */
+	Konfigurator.prototype.applyFilter = function ($box) {
+		var mount = $box.hasClass('ak-step-mount');
+		var $bar = mount ? $box.find('.ak-mount-filter') : $box.find('> .ak-step-body > .ak-filter');
+		var $chips = mount ? $() : $box.find('> .ak-step-body > .ak-type-chips');
+		var q = ($bar.find('.ak-search').val() || '').toLowerCase().trim();
+		var brand = $bar.find('.ak-brand').val() || '';
+		var type = $chips.find('.ak-chip.is-active').attr('data-type') || '';
+		var $cards = mount ? $box.find('.ak-mounts > .ak-card') : $box.find('> .ak-step-body > .ak-list > .ak-card');
+		$cards.each(function () {
 			var $c = $(this);
 			if ($c.data('id') === 0 || $c.find('input').prop('checked')) { $c.removeClass('ak-hide-filter'); return; }
-			var ok = (!q || String($c.data('search')).indexOf(q) >= 0) && (!brand || $c.data('brand') === brand);
+			var ok = (!q || String($c.data('search')).indexOf(q) >= 0) && (!brand || $c.data('brand') === brand) && (!type || $c.attr('data-type') === type);
 			$c.toggleClass('ak-hide-filter', !ok);
 		});
 	};
@@ -761,20 +820,48 @@
 		var self = this;
 		var $step = this.$root.find('.ak-step-mount');
 		if (!this.optic || !this.optic.mounts.length) {
-			$step.prop('hidden', true).find('.ak-mounts').empty();
+			$step.prop('hidden', true).find('.ak-mounts, .ak-mount-filter').empty();
 			return;
 		}
 		// Rotpunkt mit Footprint auf einer Schiene: Adapterplatte statt Ringmontage.
 		$step.find('h4').text(this.optic.direct ? 'Adapterplatte' : 'Montage');
+		var list = this.sortMounts(this.optic.mounts.map(function (id) { return self.mountsById[id]; }).filter(Boolean));
 		var html = '';
-		$.each(this.optic.mounts, function (_, id) {
-			if (self.mountsById[id]) { html += self.card(self.mountsById[id], 'ak_mount'); }
+		$.each(list, function (_, m) {
+			html += self.card(m, 'ak_mount', m.axisHeight > 0 ? 'Achshöhe ' + axisText(m.axisHeight) : '');
 		});
+		$step.find('.ak-mount-filter').html(this.filterBar(list));
 		$step.prop('hidden', false).find('.ak-mounts').html(html);
-		var $pick = mountId ? $step.find('input[value="' + mountId + '"]') : $();
-		if (!$pick.length) { $pick = $step.find('input').first(); }
+		var $pick = mountId ? $step.find('.ak-mounts input[value="' + mountId + '"]') : $();
+		if (!$pick.length) { $pick = $step.find('.ak-mounts input').first(); }
 		$pick.prop('checked', true);
 		this.mount = this.mountsById[parseInt($pick.val(), 10)] || null;
+	};
+
+	/**
+	 * 1.0.13: Montagen nach Passung sortieren, nur aus vorhandenen Feldern (Plattform der Waffe, Achshöhe der Montage).
+	 *  - Waffe mit Plattform AR-15/AR-10: zuerst Montagen in den üblichen AR-Höhen 1.5" bis 1.57" (38.1 bis 39.9 mm,
+	 *    Band AR_LO..AR_HI), nach Abstand zu 1.535" (39.0 mm); danach die übrigen aufsteigend nach Achshöhe.
+	 *  - Alle anderen Waffen (Repetierer, Flinte, AK …): aufsteigend nach Achshöhe (niedrigste passende zuerst).
+	 *  - Ohne erfasste Achshöhe: am Schluss. Gleichstand: Preis, dann bisherige Reihenfolge.
+	 * Welche Montagen überhaupt passen (Rohr, Schiene, Freiraum), entscheidet weiter der Server.
+	 */
+	var AR_AXIS = 39.0, AR_LO = 37.5, AR_HI = 40.5;
+	function axisText(h) {
+		return h.toFixed(1) + ' mm (' + (h / 25.4).toFixed(2) + '")';
+	}
+	Konfigurator.prototype.sortMounts = function (list) {
+		var plats = this.cfg.weapon.platforms || [];
+		var ar = plats.indexOf('ar15') >= 0 || plats.indexOf('ar10') >= 0;
+		var key = function (m, i) {
+			var h = m.axisHeight > 0 ? m.axisHeight : 0;
+			var band = !h ? 2 : (ar && h >= AR_LO && h <= AR_HI ? 0 : 1);
+			return [band, band === 0 ? Math.abs(h - AR_AXIS) : h, m.price || 0, i];
+		};
+		return list.map(function (m, i) { return { m: m, k: key(m, i) }; }).sort(function (a, b) {
+			for (var j = 0; j < a.k.length; j++) { if (a.k[j] !== b.k[j]) { return a.k[j] - b.k[j]; } }
+			return 0;
+		}).map(function (x) { return x.m; });
 	};
 
 	/**
@@ -1017,14 +1104,16 @@
 		if (this.adding) { return; } // Doppeltipp oder beide Knöpfe: nur ein Aufruf, GA4 nur einmal.
 		this.adding = true;
 		var $btn = this.$add.prop('disabled', true).addClass('loading');
-		var $msg = this.$root.find('.ak-msg').removeClass('ak-error').text('');
+		var $msg = this.$root.find('.ak-msg').removeClass('ak-error ak-msg-ok').text('');
 		var data = this.selection();
 		$.post(this.cfg.ajaxUrl, data).done(function (res) {
-			$msg.html(esc(res.data.message) + ' <a href="' + esc(self.cfg.cartUrl) + '">Zum Warenkorb</a>');
+			// 1.0.13: Meldung mit Warenkorb-Link und nächsten Schritten (ohne Lieferfristen, die kennt der Konfigurator nicht).
+			$msg.addClass('ak-msg-ok').html('<strong>' + esc(res.data.message) + '</strong> <a class="button ak-msg-cart" href="' + esc(self.cfg.cartUrl) + '">Zum Warenkorb</a>' +
+				'<span class="ak-msg-next">So geht es weiter: Im Warenkorb schliesst du die Bestellung ab. Die Waffe liefern wir erst nach Prüfung der Erwerbsdokumente aus. Optik und Zubehör montieren wir im Paket kostenlos.</span>');
 			if (typeof res.data.count === 'number') { self.setCount(res.data.count); }
-			self.barMsgUntil = Date.now() + 5000;
-			self.barHint(res.data.message, 'ak-bar-ok');
-			setTimeout(function () { self.barHint(); }, 5100);
+			self.barMsgUntil = Date.now() + 8000;
+			self.barHint(res.data.message, 'ak-bar-ok', self.cfg.cartUrl);
+			setTimeout(function () { self.barHint(); }, 8100);
 			// Kein added_to_cart auslösen: sonst sendet das GA-Plugin add_to_cart doppelt.
 			$(document.body).trigger('wc_fragment_refresh');
 			self.trackCart(res.data);
@@ -1099,6 +1188,6 @@
 
 	$(function () {
 		$('.ak-picker').each(function () { initPicker($(this)); });
-		$('.ak-konfigurator').not('.ak-picker').each(function () { new Konfigurator($(this)); });
+		$('.ak-konfigurator').not('.ak-picker, .ak-empty').each(function () { $(this).data('akKonfigurator', new Konfigurator($(this))); });
 	});
 })(jQuery);

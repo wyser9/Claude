@@ -154,9 +154,19 @@ check( 'Mini Jack + Klappschaft: Satz', $r['satz'], 'Für diese Zusammenstellung
 $r = run( 1, array( 108 ) );
 check( 'SIG516 + Teleskop (94 cm): bleibt Sportschütze', $r['stufe'], AK_Erwerb::AB );
 check( 'SIG516 + Teleskop: keine Abklärung', $r['abklaerung'], array() );
+// Ab 1.0.13: Waffe ohne Schaft belegt ≥ 60 cm (SIG516 760 mm) → eingeklappt sicher ≥ 60 cm, keine Abklärung (Julia C, 28.11.).
 $r = run( 1, array( 109 ) );
-check( 'Schaftlänge fehlt: Abklärung', has( $r['abklaerung'], 'keine belegte Länge' ), true );
-check( 'Schaftlänge fehlt: Stufe unverändert', $r['stufe'], AK_Erwerb::AB );
+check( 'SIG516 760 mm + Schaftlänge fehlt: keine Abklärung (1.0.13)', $r['abklaerung'], array() );
+check( 'SIG516 760 mm + Schaftlänge fehlt: Stufe unverändert', $r['stufe'], AK_Erwerb::AB );
+$r = run( 1, array( 107 ) );
+check( 'SIG516 760 mm + Zhukov: keine Abklärung, bleibt AB', array( $r['abklaerung'], $r['stufe'] ), array( array(), AK_Erwerb::AB ) );
+product( 17, 'AR15 genau 600 mm ohne Schaft', array( 'role' => 'waffe', 'plattform' => 'ar15', 'laenge_ohne_schaft' => '600' ), array( 'pa_kaliber' => '.223 Rem', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
+check( 'Genau 600 mm + Schaftlänge fehlt: keine Abklärung', run( 17, array( 109 ) )['abklaerung'], array() );
+product( 18, 'AR15 599 mm ohne Schaft', array( 'role' => 'waffe', 'plattform' => 'ar15', 'laenge_ohne_schaft' => '599' ), array( 'pa_kaliber' => '.223 Rem', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
+$r = run( 18, array( 109 ) );
+check( '599 mm + Schaftlänge fehlt: Abklärung bleibt', has( $r['abklaerung'], 'keine belegte Länge' ), true );
+check( '599 mm + Schaftlänge fehlt: Stufe unverändert', $r['stufe'], AK_Erwerb::WES );
+check( 'Mini Jack 520 mm + Schaftlänge fehlt: Abklärung bleibt', has( run( 3, array( 109 ) )['abklaerung'], 'keine belegte Länge' ), true );
 $r = run( 5, array( 108 ) );
 check( 'Waffenlänge fehlt: Abklärung', has( $r['abklaerung'], 'ohne Schulterstütze ist nicht erfasst' ), true );
 check( 'Fester Schaft: keine Längenregel', run( 3, array( 110 ) )['abklaerung'], array() );
@@ -166,6 +176,8 @@ check( 'Eingeklappt nicht schussfähig: keine Erhöhung', run( 3, array( 115 ) )
 check( 'Länge geschätzt', AK_Erwerb::length_without_stock( 9 ), array( 650.0, true ) );
 check( 'Geschätzt 83 cm: Abklärung', has( run( 9, array( 108 ) )['abklaerung'], 'nur geschätzt' ), true );
 check( 'Geschätzt 83 cm: Stufe unverändert', run( 9, array( 108 ) )['stufe'], AK_Erwerb::WES );
+// Geschätzte Länge zählt nicht als Beleg: 650 mm geschätzt + Schaft ohne Länge → Abklärung bleibt (1.0.13).
+check( 'Geschätzt 650 mm + Schaftlänge fehlt: Abklärung bleibt', has( run( 9, array( 109 ) )['abklaerung'], 'keine belegte Länge' ), true );
 product( 12, 'Kurze AR geschätzt', array( 'role' => 'waffe', 'plattform' => 'ar15', 'p1' => '500,100', 'p2' => '100,100', 'ref_mm' => '400', 'slot_schaft_anchor' => '150,100' ), array( 'pa_kaliber' => '.223 Rem', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
 check( 'Geschätzt 39 cm (klar unter 50): kantonal', run( 12, array( 107 ) )['stufe'], AK_Erwerb::KANTON );
 // Randfeuer-Halbautomat mit Klappschaft: Längenregel gilt auch (Art. 5 Abs. 1 Bst. d WG kennt keine Kaliberausnahme).
@@ -195,6 +207,19 @@ check( 'AXSR Originalklappschaft: WES', run( 15, array( 117 ) )['stufe'], AK_Erw
 check( 'AXSR Originalklappschaft + fester Fremdschaft: Strafregister', run( 15, array( 110 ) )['stufe'], AK_Erwerb::STRAF );
 product( 16, 'Halbautomat mit Originalklappschaft ohne Länge', array( 'role' => 'waffe', 'plattform' => 'ak', 'schaft_art' => 'klapp' ), array( 'pa_kaliber' => '7.62x39 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
 check( 'Halbautomat Originalklappschaft ohne Länge: Abklärung', has( run( 16, array( 202 ) )['abklaerung'], 'Originalschaft ist nicht erfasst' ), true );
+product( 19, 'Halbautomat Originalklappschaft, ohne Schaft 640 mm', array( 'role' => 'waffe', 'plattform' => 'ak', 'schaft_art' => 'klapp', 'laenge_ohne_schaft' => '640' ), array( 'pa_kaliber' => '7.62x39 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
+check( 'Originalklappschaft ohne eingeklappte Länge, Waffe 640 mm: keine Abklärung (1.0.13)', run( 19, array( 202 ) )['abklaerung'], array() );
+
+// Karl 28.11.: PCC/MP mit Schaft als Langwaffe erfasst (Pistolenkaliber) = Handfeuerwaffe, Magazingrenze 10.
+product( 20, 'B&T APC9 PRO (Langwaffe, 9 mm)', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat', 'laenge_eingeklappt' => '400' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '30 Schuss' ), $semi, array( 658, 272 ) );
+product( 21, 'PCC 9 mm Langwaffe, 15er', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat', 'laenge_ohne_schaft' => '700' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '15 Schuss' ), $semi, array( 617, 272 ) );
+product( 22, 'PCC 9 mm Langwaffe, 10er', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat', 'laenge_ohne_schaft' => '700' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
+check( 'PCC Langwaffe 9 mm: Waffenart langwaffe', AK_Data::weapon_type( 21 ), 'langwaffe' );
+$r = run( 21, array( 202 ) );
+check( 'PCC Langwaffe 9 mm, 15er: AB (Grenze 10, nicht 20)', $r['stufe'], AK_Erwerb::AB );
+check( 'PCC Langwaffe 9 mm, 15er: Grund nennt 10 Schuss', has( $r['zeilen'], 'mehr als 10 Schuss' ), true );
+check( 'PCC Langwaffe 9 mm, 10er: bleibt WES', run( 22, array( 202 ) )['stufe'], AK_Erwerb::WES );
+check( 'APC9 eingeklappt 40 cm: kantonal', run( 20, array( 202 ) )['stufe'], AK_Erwerb::KANTON );
 
 // 6. Brace/Schaft an Faustfeuerwaffe = Handfeuerwaffe; Magazin > 10 = AB.
 $r = run( 2, array( 112 ) );

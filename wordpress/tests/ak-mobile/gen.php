@@ -77,10 +77,11 @@ class AK_Data {
 	public static function options_for_weapon( $w ) {
 		$optics = array();
 		foreach ( range( 101, 112 ) as $id ) {
-			$optics[ $id ] = array();
+			// Ab 1.0.13: Zielfernrohre (Mittelrohr) mit Montagen, für Art-Filter und Montage-Sortierung.
+			$optics[ $id ] = $GLOBALS['items'][ $id ]['direct'] ? array() : range( 301, 308 );
 		}
 		return array(
-			'optics' => $optics, 'optic_mags' => array(), 'mounts' => array(), 'magnifiers' => array(), 'mag_mounts' => array(),
+			'optics' => $optics, 'optic_mags' => array(), 'mounts' => range( 301, 308 ), 'magnifiers' => array(), 'mag_mounts' => array(),
 			'parts'  => array(
 				'muendungsaufsatz' => range( 201, 204 ),
 				'hub'              => range( 211, 213 ),
@@ -100,6 +101,7 @@ class AK_Data {
 	public static function point( $id, $k ) { return array( 1950, 235 ); }
 	public static function weapon_x( $id, $k ) { return 'rail_front' === $k ? 1500 : 500; }
 	public static function weapon_type( $id ) { return 'langwaffe'; }
+	public static function platforms( $id ) { return array( 'ar15' ); }
 	public static function group_slots( $g ) { return explode( ',', self::GROUPS[ $g ][0] ); }
 }
 class AK_Erwerb {
@@ -126,8 +128,20 @@ $optic_names = array(
 	array( 'Steiner T6Xi 1-6x24 KSR', 'Steiner', 1590, null ),
 	array( 'Zeiss LRP S5 3-18x50 ZF-MRi', 'Zeiss', 3150, null ),
 );
+// Ab 1.0.13: Zielfernrohre mit Mittelrohr (direct = false), Rest direkt (Rotpunkt, eigene Halterung).
+$zf = array( 104, 106, 108, 110, 111, 112 );
 foreach ( $optic_names as $i => $o ) {
-	item( 101 + $i, $o[0], $o[1], $o[2], $o[3], array( 'img' => AK_T . 'optic.png', 'imgW' => 900, 'imgH' => 260, 'mmPerPx' => 0.3, 'anchor' => array( 450, 250 ), 'erwerb' => $i % 4 ? '' : 'ohne Bewilligung' ) );
+	item( 101 + $i, $o[0], $o[1], $o[2], $o[3], array( 'img' => AK_T . 'optic.png', 'imgW' => 900, 'imgH' => 260, 'mmPerPx' => 0.3, 'anchor' => array( 450, 250 ), 'erwerb' => $i % 4 ? '' : 'ohne Bewilligung', 'direct' => ! in_array( 101 + $i, $zf, true ) ) );
+}
+// Montagen (Achshöhe in mm, Reihenfolge absichtlich durcheinander; AR-Waffe: 38.1-39.9 mm zuerst, nahe 39.0 vorne).
+$mounts = array(
+	301 => array( 'Spuhr QDP 30mm 30mm hoch', 30.0 ), 302 => array( 'Geissele Super Precision 30mm 1.93"', 49.0 ),
+	303 => array( 'Badger Condition One 30mm 1.535"', 39.0 ), 304 => array( 'Recknagel Ringe 30mm 25mm', 25.0 ),
+	305 => array( 'Scalarworks LEAP 30mm 1.57"', 39.9 ), 306 => array( 'Aimpoint ohne Höhenangabe', 0.0 ),
+	307 => array( 'Arken Ringe 30mm 1.5"', 38.1 ), 308 => array( 'Warne Mountain Tech 30mm Low', 22.0 ),
+);
+foreach ( $mounts as $id => $m ) {
+	item( $id, $m[0], strtok( $m[0], ' ' ), 199 + $id % 7 * 20, null, array( 'direct' => false, 'axisHeight' => $m[1], 'ifs' => array( 'picatinny' ), 'tubeAnchor' => array( 150, 100 ) ) );
 }
 $parts = array(
 	201 => 'SureFire SF3P Flash Hider 1/2x28', 202 => 'B&T Mündungsbremse Kompensator 1/2-28 UNEF', 203 => 'Daniel Defense Superior Suppression Device', 204 => 'Original-Mündungsfeuerdämpfer A2',

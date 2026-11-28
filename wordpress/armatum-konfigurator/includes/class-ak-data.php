@@ -272,7 +272,7 @@ class AK_Data {
 	 */
 	const CALIBERS = array(
 		'/\.50(?!\d)|\.50\s*bmg|12[.,]7\s*x/i'                              => 12.95,
-		'/\.45(?!\d)|\.45\s*acp|11[.,]43/i'                                  => 11.5,
+		'/(?<![\d.,])\.45(?!\d)|(?<![\d.,])\.45\s*acp|11[.,]43/i'                => 11.5, // 1.0.13: nicht in «5.45».
 		'/\.416(?!\d)/i'                                                     => 10.6,
 		'/\.40(?!\d)|\.40\s*s\s*&?\s*w|(?<![.,])\b10\s*mm\b|(?<![.,])\b10mm|10x25/i' => 10.2,
 		'/\.375(?!\d)|9[.,]3\s*x/i'                                          => 9.5,
@@ -294,7 +294,7 @@ class AK_Data {
 	 * Alles andere Erkannte gilt als Gewehrkaliber (Zentralfeuer).
 	 */
 	const RIMFIRE_RE = '/\.22\s*(?:l\.?\s*r\b|long\s*rifle|wmr|win\.?\s*mag|magnum|mag\b|short|kurz)|\b22\s*(?:lr|wmr)\b|\.22(?!\d|\s*(?:-|hornet|k\s*-?\s*hornet|rem|win(?!\.?\s*mag)|swift|br\b|ppc|arc\b|nosler|creed|grendel|wylde|cal))|\.17\s*(?:hmr|hm2|mach|wsm)|5[.,]6\s*mm\s*l\.?\s*f\.?\s*b|\blfb\b|randfeuer|rimfire|kleinkaliber|\bkk\b/i';
-	const PISTOL_RE  = '/(?<![.,])\b9\s*(?:x\s*(?:19|21|18|17)(?!\d)|mm(?![.,]?\d)|(?:para|luger|pb|kurz|makarov|browning))|\.380(?!\d)|\.38(?![\d-])|\.357(?!\d)|\.40(?![\d-])|(?<![.,])\b10\s*mm|\b10x25|\.45(?![\d-])|\.44(?![\d-])|\.32\s*(?:acp|auto|s\s*&\s*w)|7[.,]65\s*(?:mm\s*)?(?:br|browning|para|x\s*(?:17|21))|5[.,]7\s*x\s*28|4[.,]6\s*x\s*30|7[.,]62\s*x\s*25|\.30\s*super|\.25\s*acp|6[.,]35\s*(?:mm|br|browning)/i';
+	const PISTOL_RE  = '/(?<![.,])\b9\s*(?:x\s*(?:19|21|18|17)(?!\d)|mm(?![.,]?\d)|(?:para|luger|pb|kurz|makarov|browning))|\.380(?!\d)|\.38(?![\d-])|\.357(?!\d)|\.40(?![\d-])|(?<![.,])\b10\s*mm|\b10x25|(?<![\d.,])\.45(?![\d-])|\.44(?![\d-])|\.32\s*(?:acp|auto|s\s*&\s*w)|7[.,]65\s*(?:mm\s*)?(?:br|browning|para|x\s*(?:17|21))|5[.,]7\s*x\s*28|4[.,]6\s*x\s*30|7[.,]62\s*x\s*25|\.30\s*super|\.25\s*acp|6[.,]35\s*(?:mm|br|browning)/i';
 
 	/** Abstand Rotpunkt – Magnifier in mm und erlaubte Abweichung der Achshöhe. */
 	const MAG_GAP = 10;
@@ -1474,12 +1474,12 @@ class AK_Data {
 			$h_ifs = self::interfaces( $h );
 			foreach ( $sources as $a => $outs ) {
 				if ( array_intersect( $outs, $h_ifs ) ) {
-					$ok['hub'][ $h ] = true;
 					$hub_out[ $h ][] = $a;
 				}
 			}
 		}
 		// Schalldämpfer: direkt auf einem Ende oder auf einem erreichbaren HUB.
+		// Ab 1.0.13: Ein HUB ist nur wählbar, wenn mindestens ein passender Dämpfer auf ihm sitzt (sonst Sackgasse).
 		foreach ( array_slice( $sds, 1 ) as $d ) {
 			if ( ! $cal_ok( $d ) ) {
 				continue;
@@ -1494,8 +1494,13 @@ class AK_Data {
 			foreach ( $hub_out as $h => $via ) {
 				if ( array_intersect( self::outputs( $h ), $d_ifs ) ) {
 					$ok['schalldaempfer'][ $d ] = true;
+					$ok['hub'][ $h ]            = true;
 				}
 			}
+		}
+		if ( ! empty( $ok['hub'] ) ) {
+			// Reihenfolge wie bisher (wie die HUB-Liste der Rolle).
+			$ok['hub'] = array_fill_keys( array_values( array_intersect( array_slice( $hubs, 1 ), array_keys( $ok['hub'] ) ) ), true );
 		}
 		foreach ( self::MUZZLE_CHAIN as $g ) {
 			if ( ! empty( $ok[ $g ] ) ) {

@@ -142,6 +142,16 @@
 	.ak-bar-cart { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #ccc; border-radius: 4px; color: inherit; text-decoration: none; }
 	.ak-bar-count { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #4e5743; color: #fff; font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
 	.ak-bar-count[hidden] { display: none; }
+	/* 1.0.13: Erwerbshinweis antippbar (springt zur Erwerbs-Zusammenfassung), Ziel mindestens 44 px hoch. */
+	.ak-bar-hint { margin: 0 0 .25em; }
+	.ak-bar-hint-btn {
+		display: flex; align-items: center; gap: .5em; width: 100%; min-height: 44px; margin: 0; padding: 0 .1em;
+		background: none; border: 0; border-radius: 4px; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+	}
+	.ak-bar .ak-bar-hint-btn { white-space: nowrap; }
+	.ak-bar-hint-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	.ak-bar-hint-more { flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+	.ak-bar-hint-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 	/* Die Leiste reserviert den Platz unten, der grosse Zusatzabstand aus 1.0.10 ist nicht mehr nötig. */
 	body.ak-has-bar .ak-konfigurator { margin-bottom: 1.5em; }
 }
@@ -172,3 +182,15 @@
 @media (max-width: 860px) and (max-height: 499px) {
 	.ak-stage { position: relative; z-index: auto; min-height: 120px; max-height: none; box-shadow: none; }
 }
+/* 1.0.13: Art-Filter in der Optik, Achshöhe auf Montage-Karten, Meldung nach dem Paket-Knopf, Seite ohne Zubehör */
+.ak-type-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-bottom: .5em; }
+.ak-konfigurator .ak-chip { min-height: 44px; padding: .3em .9em; border: 1px solid #ccc; border-radius: 22px; background: #fff; color: inherit; font: inherit; font-size: .9em; line-height: 1.2; cursor: pointer; }
+.ak-konfigurator .ak-chip.is-active { border-color: #333; background: #333; color: #fff; }
+.ak-mount-filter .ak-filter { margin-bottom: .5em; }
+.ak-step-mount > .ak-mounts { max-height: 22em; overflow-y: auto; padding: 2px; }
+.ak-msg.ak-msg-ok { padding: .6em .75em; border: 1px solid #b7dfb9; border-radius: 4px; background: #f1f8f1; }
+.ak-msg-ok strong { color: #2e7d32; }
+.ak-msg .ak-msg-cart { margin: .4em 0; }
+.ak-msg-next { display: block; font-size: .9em; }
+.ak-empty-actions { display: flex; flex-wrap: wrap; gap: .5em; }
+.ak-empty-contact { margin-top: 1em; }

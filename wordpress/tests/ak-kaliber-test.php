@@ -28,6 +28,12 @@ class AK_Test_Product {
 	public function get_name() { return $GLOBALS['ak_test_products'][ $this->id ]['name']; }
 	public function get_attribute( $a ) { return $GLOBALS['ak_test_products'][ $this->id ]['attr'][ $a ] ?? ''; }
 }
+function get_option( $k, $d = false ) { return 'ak_cache_ver' === $k ? 1 : $d; }
+// Rollen-Listen für compute_options_for_weapon (ab 1.0.13, HUB-Test): $GLOBALS['ak_test_roles'][ Rolle ] = IDs.
+function get_transient( $k ) {
+	return 0 === strpos( $k, 'ak_role_' ) ? array( 'v' => 1, 'ids' => $GLOBALS['ak_test_roles'][ substr( $k, 8 ) ] ?? array() ) : false;
+}
+function set_transient( $k, $v, $t = 0 ) {}
 function wc_get_product( $id ) { return isset( $GLOBALS['ak_test_products'][ $id ] ) ? new AK_Test_Product( $id ) : false; }
 
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-data.php';
@@ -85,6 +91,11 @@ $cal = array(
 	'.224 and 9mm'     => array( 9.1, array( 'pistole', 'gewehr' ) ),
 	'7mm - .30 (.308)' => array( 7.8, array( 'gewehr' ) ),
 	'bis 9.3 mm'       => array( 9.3, array() ),
+	// 1.0.13: «.45» darf nicht in «5.45» treffen (WBP Jack 5.45x39 wurde als 11.5 mm gelesen).
+	'5.45x39 mm'       => array( 5.7, array( 'gewehr' ) ),
+	'5.45x39'          => array( 5.7, array( 'gewehr' ) ),
+	'5,45x39 mm'       => array( 5.7, array( 'gewehr' ) ),
+	'.45 Auto'         => array( 11.5, array( 'pistole' ) ),
 );
 foreach ( $cal as $text => $want ) {
 	check( "kaliber_mm «{$text}»", AK_Data::caliber_from_text( $text, true ), $want[0] );
@@ -97,6 +108,8 @@ foreach ( $cal as $text => $want ) {
 check( 'Name «Glock 17 MOS Gen5 9x19mm»', AK_Data::caliber_from_text( 'Glock 17 MOS Gen5 9x19mm' ), 9.1 );
 check( 'Name «Glock 45» (Modell, kein Kaliber)', AK_Data::caliber_from_text( 'Glock 45' ), 0.0 );
 check( 'Name «HK416 A5 .223»', AK_Data::caliber_from_text( 'HK416 A5 .223' ), 5.7 );
+check( 'Name «WBP Jack 5.45x39 Tactical»', AK_Data::caliber_from_text( 'WBP Jack 5.45x39 Tactical' ), 5.7 );
+check( 'Name «Mini Jack 5.45x39 Wood»', AK_Data::caliber_from_text( 'Mini Jack 5.45x39 Wood' ), 5.7 );
 
 // --- 2. Waffen und Teile ------------------------------------------------------------------------
 $pistol_cat = array( 'product_cat' => array( 'Pistolen' ) );
@@ -107,6 +120,7 @@ product( 3, 'SIG Sauer P320 X-Carry', array( 'role' => 'waffe' ), array(), $pist
 product( 4, 'B&T APC9 Pro', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19 mm' ), $long_cat ); // Pistolenkaliber-Karabiner
 product( 5, 'Ruger 10/22', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '.22 LR' ), $long_cat );
 product( 6, 'Sig Cross', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '.308 Win' ), $long_cat );
+product( 8, 'WBP Jack 5.45x39 Tactical', array( 'role' => 'waffe', 'plattform' => 'ak' ), array( 'pa_kaliber' => '5.45x39 mm' ), $long_cat );
 product( 7, 'Walther PDP .22', array( 'role' => 'waffe', 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '.22 LR' ) );
 
 $sd = function ( $id, $name, $meta = array(), $attr = array() ) {
@@ -141,6 +155,9 @@ foreach ( $want as $w => $list ) {
 // Bohrungsregel bleibt: .243-Dämpfer an .22-Waffe ja, 9-mm-Dämpfer an .45 nein.
 check( 'Bohrung .243-SD an 10/22', AK_Data::caliber_ok( 5, 103 ), true );
 check( 'Bohrung 5.56-SD an .308', AK_Data::caliber_ok( 6, 105 ), false );
+check( 'Bohrung 5.56-SD an 5.45x39 (1.0.13)', AK_Data::caliber_ok( 8, 105 ), true );
+check( 'SD 5.56 an 5.45x39 (Klasse Gewehr)', AK_Data::suppressor_ok( 8, 105 ), true );
+check( '.45-ACP-SD nicht an 5.45x39 (Pistolenklasse)', AK_Data::suppressor_ok( 8, 110 ), false );
 
 // Zweibein / Frontgriff nur Langwaffen, Lampe nach Waffenart.
 product( 201, 'Harris Zweibein', array( 'role' => 'zubehoer', 'gruppe' => 'zweibein' ) );
@@ -152,6 +169,32 @@ check( 'Frontgriff an P320', AK_Data::weapon_type_ok( 3, 202 ), false );
 check( 'Frontgriff an APC9 (Karabiner)', AK_Data::weapon_type_ok( 4, 202 ), true );
 check( 'TLR-7 an Glock', AK_Data::weapon_type_ok( 2, 203 ), true );
 check( 'TLR-7 an SIG516', AK_Data::weapon_type_ok( 1, 203 ), false );
+
+// --- 3. Mündungskette (1.0.13): HUB nur, wenn mindestens ein passender Dämpfer darauf sitzt -------------
+$mz = function ( $id, $name, $gruppe, $meta = array(), $attr = array() ) {
+	product( $id, $name, array_merge( array( 'role' => 'zubehoer', 'gruppe' => $gruppe ), $meta ), $attr );
+};
+product( 401, 'PCC 9 mm 1/2x28', array( 'role' => 'waffe', 'slot_muendung_anchor' => '100,100', 'slot_muendung_if' => '1/2x28' ), array( 'pa_kaliber' => '9x19 mm' ), $long_cat );
+product( 402, 'AR15 5.56 1/2x28', array( 'role' => 'waffe', 'plattform' => 'ar15', 'slot_muendung_anchor' => '100,100', 'slot_muendung_if' => '1/2x28' ), array( 'pa_kaliber' => '5.56x45 mm NATO' ), $long_cat );
+$mz( 411, 'HUB 1/2x28 auf 1.375x24', 'hub', array( 'schnittstelle' => '1/2x28', 'ausgang' => '1.375x24' ) );
+$mz( 412, 'HUB 1/2x28 auf 3-Lug', 'hub', array( 'schnittstelle' => '1/2x28', 'ausgang' => '3-lug' ) );
+$mz( 421, 'Rifle Can 5.56 HUB', 'schalldaempfer', array( 'schnittstelle' => '1.375x24' ), array( 'pa_kaliber' => '5.56x45 mm NATO' ) );
+$mz( 422, 'Pistolendämpfer 9 mm 3-Lug', 'schalldaempfer', array( 'schnittstelle' => '3-lug', 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '9x19 mm' ) );
+$mz( 423, 'Rifle Can 5.56 direkt 1/2x28', 'schalldaempfer', array( 'schnittstelle' => '1/2x28' ), array( 'pa_kaliber' => '5.56x45 mm NATO' ) );
+$GLOBALS['ak_test_roles'] = array( 'zubehoer' => array( 411, 412, 421, 422, 423 ) );
+$o = AK_Data::compute_options_for_weapon( 401 );
+check( 'PCC 9 mm: HUB 1.375x24 ohne 9-mm-Dämpfer nicht wählbar, 3-Lug-HUB schon', $o['parts']['hub'] ?? array(), array( 412 ) );
+check( 'PCC 9 mm: nur 9-mm-Dämpfer', $o['parts']['schalldaempfer'] ?? array(), array( 422 ) );
+$o = AK_Data::compute_options_for_weapon( 402 );
+check( 'AR15 5.56: HUB 1.375x24 mit Dämpfer wählbar, 3-Lug ohne passenden Dämpfer nicht', $o['parts']['hub'] ?? array(), array( 411 ) );
+check( 'AR15 5.56: Dämpfer über HUB und direkt', $o['parts']['schalldaempfer'] ?? array(), array( 421, 423 ) );
+$GLOBALS['ak_test_roles'] = array( 'zubehoer' => array( 411, 412 ) );
+$memo = new ReflectionProperty( 'AK_Data', 'role_memo' );
+$memo->setAccessible( true );
+$memo->setValue( null, array() );
+$o = AK_Data::compute_options_for_weapon( 402 );
+check( 'Kein Dämpfer im Sortiment: kein HUB-Schritt', isset( $o['parts']['hub'] ), false );
+$GLOBALS['ak_test_roles'] = array();
 
 // Platzhalter und Kurzname.
 product( 301, 'Vortex Razor HD Gen III 6-36x56 FFP', array( 'role' => 'optik', 'warn' => 'hintergrund winkel' ) );

@@ -6,6 +6,9 @@
 // liegt über ihr (Hit-Test: oberstes Element an Punkten der Vorschau gehört zur Vorschau), Karten unter ihr bleiben
 // antippbar, Hinweistext und «Melden» sind nicht sticky, Leiste unten frei, fester Theme-Header wird berücksichtigt,
 // Querformat (Höhe < 500 px): nicht sticky. Desktop: Vorschau-Block wie bisher sticky (top 1em).
+// Ab 1.0.13: Meldung nach dem Paket-Knopf mit Warenkorb-Link (ohne Lieferfrist), Erwerbshinweis in der Leiste antippbar
+// (>= 44 px, springt zur Erwerbs-Zusammenfassung unter der Vorschau), Optik-Chips Zielfernrohr/Rotpunkt, Montage-Karten
+// mit Achshöhe, Sortierung nach Passung (AR-Höhe zuerst) und Suche in der Montage-Liste.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const page_ = path.resolve(process.argv[2]);
@@ -238,11 +241,99 @@ const views = [
 		}, mobile);
 		res.bar = bar;
 		res.ga = ga;
+		// 1.0.13: Meldung nach dem Paket-Knopf mit Warenkorb-Link, ohne Lieferfristen; Handy-Leiste: Link zum Warenkorb.
+		const n13 = await page.evaluate(async (mobile) => {
+			const out = { fails: [] };
+			const tick = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+			const msg = document.querySelector('.ak-summary .ak-msg');
+			const a = msg && msg.querySelector('a[href="/warenkorb/"]');
+			out.msg = msg ? msg.textContent.slice(0, 80) : null;
+			if (!a) { out.fails.push('Meldung ohne Link zum Warenkorb'); }
+			if (!/So geht es weiter/.test(msg ? msg.textContent : '')) { out.fails.push('Meldung ohne nächste Schritte'); }
+			if (/lieferfrist|werktag|\btage?n?\b|\bwochen?\b|innert/i.test(msg ? msg.textContent : '')) { out.fails.push('Meldung nennt eine Lieferfrist'); }
+			if (a && mobile && a.getBoundingClientRect().height < 43.5) { out.fails.push('Warenkorb-Link < 44 px'); }
+			if (mobile) {
+				const hl = document.querySelector('.ak-bar .ak-bar-hint a.ak-bar-hint-btn[href="/warenkorb/"]');
+				if (!hl) { out.fails.push('Leiste: Meldung ohne Warenkorb-Link'); } else if (hl.getBoundingClientRect().height < 43.5) { out.fails.push('Leiste: Warenkorb-Link < 44 px'); }
+			}
+			// Erwerbshinweis in der Leiste (Handy): Knopf, 44 px, Antippen zeigt die Zusammenfassung unter der Vorschau, Details offen.
+			if (mobile) {
+				const K = jQuery('.ak-konfigurator').data('akKonfigurator'); K.barMsgUntil = 0; K.barHint(); await tick();
+				const b = document.querySelector('.ak-bar .ak-bar-hint button.ak-bar-hint-btn');
+				if (!b) { out.fails.push('Erwerbshinweis nicht antippbar'); return out; }
+				out.hintBtnH = Math.round(b.getBoundingClientRect().height);
+				if (out.hintBtnH < 44) { out.fails.push('Erwerbshinweis < 44 px: ' + out.hintBtnH); }
+				const bar = document.querySelector('.ak-bar').getBoundingClientRect();
+				const br = b.getBoundingClientRect();
+				if (br.left < bar.left - 0.5 || br.right > bar.right + 0.5) { out.fails.push('Erwerbshinweis ragt aus der Leiste'); }
+				window.scrollTo(0, 0); await tick();
+				const r0 = b.getBoundingClientRect();
+				const hit = document.elementFromPoint(r0.left + r0.width / 2, r0.top + r0.height / 2);
+				if (!hit || !b.contains(hit)) { out.fails.push('Erwerbshinweis verdeckt: ' + (hit && hit.className)); }
+				document.documentElement.style.scrollBehavior = 'auto';
+				b.click();
+				await new Promise(r => setTimeout(r, 900)); await tick();
+				const box = document.querySelector('.ak-erwerb').getBoundingClientRect();
+				const st = document.querySelector('.ak-stage').getBoundingClientRect();
+				out.erwerbTop = Math.round(box.top); out.stageBottom = Math.round(st.bottom);
+				if (box.top < st.bottom - 1 || box.top > innerHeight - bar.height - 20) { out.fails.push('Erwerb nach Antippen nicht sichtbar: ' + Math.round(box.top)); }
+				const d = document.querySelector('.ak-erwerb details.ak-erwerb-details');
+				if (d && !d.open) { out.fails.push('Erwerb-Details nicht aufgeklappt'); }
+			}
+			return out;
+		}, mobile);
+		if (mobile) { await page.screenshot({ path: path.join(shotdir, `${label}-${v.name}-erwerb.png`) }); }
+		// 1.0.13: Optik-Art-Filter, Montage-Karten mit Achshöhe, Sortierung (AR: 1.5-1.57" zuerst, nahe 39.0 mm vorne), Suche.
+		const o13 = await page.evaluate(async () => {
+			const out = { fails: [] };
+			const tick = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+			const step = document.querySelector('.ak-step[data-group="optik"]');
+			step.open = true; await tick();
+			const chips = [...step.querySelectorAll(':scope > .ak-step-body > .ak-type-chips .ak-chip')];
+			out.chips = chips.map(c => c.textContent);
+			if (chips.length !== 3) { out.fails.push('Art-Chips fehlen: ' + chips.length); return out; }
+			chips.forEach(c => { if (c.getBoundingClientRect().height < 43.5) { out.fails.push('Chip < 44 px'); } });
+			const vis = () => [...step.querySelectorAll(':scope > .ak-step-body > .ak-list > .ak-card')].filter(c => c.offsetParent && c.dataset.id !== '0' && !c.querySelector('input').checked);
+			chips[1].click(); await tick();
+			out.zf = vis().length;
+			if (!out.zf || vis().some(c => c.dataset.type !== 'zf')) { out.fails.push('Chip Zielfernrohr filtert falsch'); }
+			chips[2].click(); await tick();
+			out.direkt = vis().length;
+			if (!out.direkt || vis().some(c => c.dataset.type !== 'direkt')) { out.fails.push('Chip Rotpunkt filtert falsch'); }
+			chips[0].click(); await tick();
+			out.alle = vis().length;
+			if (out.alle !== out.zf + out.direkt) { out.fails.push('Chip Alle zeigt nicht alle: ' + out.alle); }
+			// Zielfernrohr wählen: Montageliste
+			const zf = step.querySelector('.ak-card[data-type="zf"] input');
+			zf.click(); await tick();
+			const ms = step.querySelector('.ak-step-mount');
+			if (ms.hidden) { out.fails.push('Montage-Liste fehlt'); return out; }
+			const cards = [...ms.querySelectorAll('.ak-mounts > .ak-card')];
+			out.order = cards.map(c => +c.dataset.id);
+			const want = [303, 305, 307, 308, 304, 301, 302, 306];
+			if (out.order.join() !== want.join()) { out.fails.push('Sortierung ' + out.order.join() + ' statt ' + want.join()); }
+			if (!cards[0].querySelector('input').checked) { out.fails.push('beste Montage nicht vorgewählt'); }
+			if (!/Achshöhe 39\.0 mm/.test(cards[0].textContent)) { out.fails.push('Achshöhe fehlt auf der Karte'); }
+			if (/Achshöhe/.test(cards[cards.length - 1].textContent)) { out.fails.push('Achshöhe bei Montage ohne Wert'); }
+			const q = ms.querySelector('.ak-mount-filter .ak-search');
+			if (!q) { out.fails.push('Suche in der Montage-Liste fehlt'); return out; }
+			q.value = 'warne'; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
+			out.search = cards.filter(c => c.offsetParent).map(c => +c.dataset.id);
+			if (out.search.join() !== '303,308') { out.fails.push('Montage-Suche: ' + out.search.join()); }
+			const optVis = [...step.querySelectorAll(':scope > .ak-step-body > .ak-list > .ak-card')].filter(c => c.offsetParent).length;
+			if (optVis < 10) { out.fails.push('Montage-Suche filtert Optik-Liste mit'); }
+			q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
+			ms.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(document.querySelector('.ak-stage').offsetHeight + 20));
+			return out;
+		});
+		await page.waitForTimeout(150);
+		await page.screenshot({ path: path.join(shotdir, `${label}-${v.name}-montage.png`) });
+		res.neu13 = { ...n13, ...o13, fails: [...n13.fails, ...o13.fails] };
 		const barOk = mobile
 			? bar.bar && !bar.flycart && bar.coveredCount === 0 && bar.endFree && bar.btnH >= 44 && bar.cartH >= 44 && bar.barInside
 			: !bar.bar && bar.flycart;
 		const gaOk = !ga.missing && !ga.disabled && ga.posts === 1 && ga.paket === 1 && ga.add === 1 && (!mobile || ga.count === '13');
-		const ok = st.fails.length === 0 && res.sw <= res.vw && res.iw <= res.vw && res.overlapCount === 0 && (!mobile || res.small.length === 0) && !errors.length && barOk && gaOk;
+		const ok = res.neu13.fails.length === 0 && st.fails.length === 0 && res.sw <= res.vw && res.iw <= res.vw && res.overlapCount === 0 && (!mobile || res.small.length === 0) && !errors.length && barOk && gaOk;
 		if (!ok) { fail++; }
 		console.log(label, v.name, ok ? 'OK' : 'FEHLER', JSON.stringify({ ...res, errors }));
 		await ctx.close();

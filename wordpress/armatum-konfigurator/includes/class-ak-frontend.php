@@ -116,6 +116,36 @@ class AK_Frontend {
 		return array_values( array_filter( $ids, array( 'AK_Data', 'is_ready' ) ) );
 	}
 
+	/**
+	 * Ab 1.0.13: Ist für die Waffe sicher nichts wählbar? Nur zwischengespeicherte Ergebnisse (wie der Knopf auf der
+	 * Produktseite), damit Produktseite und Waffenauswahl schnell bleiben und sich nicht widersprechen.
+	 */
+	public static function known_empty( $weapon_id ) {
+		if ( ! AK_Data::options_cached( $weapon_id ) ) {
+			return false;
+		}
+		$o = AK_Data::options_for_weapon( $weapon_id );
+		return empty( $o['optics'] ) && empty( $o['parts'] );
+	}
+
+	/** Ab 1.0.13: Kontakt aus den Shop-Einstellungen (Adresse des Ladens, Absender-Mail), nichts erfunden. */
+	public static function contact_html() {
+		$street = trim( (string) get_option( 'woocommerce_store_address', '' ) . ' ' . (string) get_option( 'woocommerce_store_address_2', '' ) );
+		$place  = trim( (string) get_option( 'woocommerce_store_postcode', '' ) . ' ' . (string) get_option( 'woocommerce_store_city', '' ) );
+		$mail   = (string) get_option( 'woocommerce_email_from_address', '' );
+		if ( ! is_email( $mail ) ) {
+			$mail = (string) get_option( 'admin_email', '' );
+		}
+		$bits = array();
+		if ( '' !== $place ) {
+			$bits[] = 'im Laden ' . esc_html( trim( $street . ', ' . $place, ', ' ) );
+		}
+		if ( is_email( $mail ) ) {
+			$bits[] = 'per E-Mail an <a href="mailto:' . esc_attr( antispambot( $mail ) ) . '">' . esc_html( antispambot( $mail ) ) . '</a>';
+		}
+		return $bits ? 'Wir beraten dich gerne ' . implode( ' oder ', $bits ) . '.' : '';
+	}
+
 	/** Kommt das Produkt in den Optionen dieser Waffe vor? */
 	public static function part_fits_weapon( $weapon_id, $part_id ) {
 		return (bool) self::resolve_part( $weapon_id, $part_id );
@@ -167,11 +197,8 @@ class AK_Frontend {
 		}
 		if ( 'waffe' === $role ) {
 			// Ab 1.0.9: kein Knopf, wenn die (zwischengespeicherte) Auswahl der Waffe leer ist.
-			if ( AK_Data::options_cached( $id ) ) {
-				$o = AK_Data::options_for_weapon( $id );
-				if ( empty( $o['optics'] ) && empty( $o['parts'] ) ) {
-					return;
-				}
+			if ( self::known_empty( $id ) ) {
+				return;
 			}
 			$url   = self::page_url( array( 'waffe' => $id, 'einstieg' => 'produkt' ) );
 			$label = 'Diese Waffe konfigurieren';
@@ -285,6 +312,15 @@ class AK_Frontend {
 		if ( $part ) {
 			$weapons = self::weapons_for_part( $weapons, $part_id );
 		}
+		// Ab 1.0.13: Waffen ohne jede Option nicht anbieten (gleiche Regel wie der Knopf auf der Produktseite).
+		$weapons = array_values(
+			array_filter(
+				$weapons,
+				function ( $w ) {
+					return ! self::known_empty( $w );
+				}
+			)
+		);
 		ob_start();
 		?>
 		<section class="ak-konfigurator ak-picker" data-anzahl="<?php echo (int) count( $weapons ); ?>" data-teil="<?php echo (int) $part_id; ?>">
@@ -406,11 +442,37 @@ class AK_Frontend {
 		);
 	}
 
+	/** Ab 1.0.13: Waffe ohne Option (z.B. über einen alten Link): freundlicher Text statt Sackgasse. */
+	public static function render_empty( $weapon_id ) {
+		self::assets();
+		$change_url = remove_query_arg( array( 'waffe', 'teil', 'teile' ) );
+		$product    = function_exists( 'wc_get_product' ) ? wc_get_product( $weapon_id ) : null;
+		$contact    = self::contact_html();
+		ob_start();
+		?>
+		<section class="ak-konfigurator ak-empty">
+			<?php echo self::testmode_badge(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<h2><?php echo esc_html( get_the_title( $weapon_id ) ); ?></h2>
+			<p>Für diese Waffe haben wir im Konfigurator noch kein passendes Zubehör erfasst. Wähle eine andere Waffe oder frag uns direkt, was passt.</p>
+			<p class="ak-empty-actions">
+				<a class="button alt ak-empty-change" href="<?php echo esc_url( $change_url ); ?>">Andere Waffe wählen</a>
+				<?php if ( $product ) : ?>
+					<a class="button ak-empty-product" href="<?php echo esc_url( $product->get_permalink() ); ?>">Zur Produktseite</a>
+				<?php endif; ?>
+			</p>
+			<?php if ( $contact ) : ?>
+				<p class="ak-empty-contact"><?php echo wp_kses_post( $contact ); ?></p>
+			<?php endif; ?>
+		</section>
+		<?php
+		return ob_get_clean();
+	}
+
 	public static function render( $weapon_id, $part_id = 0, $restore = array() ) {
 		AK_Data::note_visit( $weapon_id ); // Für das Vorwärmen der meistbesuchten Waffen.
 		$options = AK_Data::options_for_weapon( $weapon_id );
 		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
-			return '<p>Für diese Waffe ist noch kein Zubehör im Konfigurator erfasst.</p>';
+			return self::render_empty( $weapon_id );
 		}
 
 		$optics = array();
@@ -446,6 +508,7 @@ class AK_Frontend {
 		$weapon['magGap']       = AK_Data::MAG_GAP;
 		$weapon['magTol']       = AK_Data::MAG_TOL;
 		$weapon['art']          = AK_Data::weapon_type( $weapon_id );
+		$weapon['platforms']    = AK_Data::platforms( $weapon_id ); // 1.0.13: Sortierung der Montagen (AR-Höhe).
 
 		$groups   = array();
 		$rail_ids = array();
