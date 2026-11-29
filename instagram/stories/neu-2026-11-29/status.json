@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "spartan-javelin",
+   "kicker": "Neu im Shop",
+   "title": "Spartan Javelin\nPro Hunt Tac",
+   "images": [
+    {
+     "src": "javelin.jpg",
+     "caption": "**Magnetischer Schnellwechsel** · Carbonbeine\nEinhändig verstellbar · dazu neu: Valhalla Gen 2"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
