@@ -15,27 +15,27 @@ const spec = JSON.parse(readFileSync(specPath, 'utf8'));
 mkdirSync(outDir, { recursive: true });
 
 const C = {
-  bg: '#313131', olive: '#4e5743', text: '#ffffff', muted: '#a7a7a7',
-  line: '#415161', warn: '#E07A1F',
+  bg: '#202020', olive: '#4e5743', text: '#ffffff', muted: '#b89b5e',
+  line: '#4a4a4a', warn: '#b5542c',
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=block');
+/* CI 29.11.2026: Arial */
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;background:${C.bg};color:${C.text};font-family:Inter,sans-serif;overflow:hidden}
+body{width:1080px;height:1350px;background:${C.bg};color:${C.text};font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .slide{position:relative;width:1080px;height:1350px;padding:120px 88px}
-.cinzel{font-family:Cinzel,serif;letter-spacing:.02em}
+.cinzel{font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
 .foot{position:absolute;left:88px;right:88px;bottom:64px;display:flex;align-items:center;justify-content:center}
 .foot img{width:270px;opacity:.9}
 .count{position:absolute;right:0;color:${C.muted};font-size:28px}
 .band{height:10px;background:${C.olive};width:180px;margin:0 auto}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:120px;padding:0 24px;border-radius:24px;background:${C.olive};font-family:Cinzel,serif;font-weight:700;font-size:64px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:120px;padding:0 24px;border-radius:24px;background:${C.olive};font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:64px}
 .kicker{color:${C.muted};font-size:32px;text-transform:uppercase;letter-spacing:.18em;margin-top:72px}
-h2{font-family:Cinzel,serif;font-weight:700;font-size:80px;line-height:1.15;margin-top:20px}
-.body{font-size:48px;line-height:1.5;margin-top:56px;color:#ececec}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:80px;line-height:1.15;margin-top:20px}
+.body{font-size:48px;line-height:1.5;margin-top:56px;color:#efefeb}
 .body strong{color:#fff}
 .hr{height:2px;background:${C.line};margin-top:48px}
 .warn{margin-top:48px;border:3px solid ${C.warn};border-radius:20px;padding:36px 40px;font-size:34px;line-height:1.5}

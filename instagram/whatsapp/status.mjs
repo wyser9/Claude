@@ -13,19 +13,19 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=block');
+/* CI 29.11.2026: Arial, Farben gemäss /mnt/project-files/ci/farben-und-schrift.md */
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1920px;background:#313131;color:#fff;font-family:Inter,sans-serif;overflow:hidden}
+body{width:1080px;height:1920px;background:#202020;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .s{width:1080px;height:1920px;padding:150px 80px 170px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .logo{width:420px}
-.kicker{color:#a7a7a7;font-size:34px;letter-spacing:.18em;text-transform:uppercase;margin-top:70px}
-h1{font-family:Cinzel,serif;font-weight:700;font-size:92px;line-height:1.1;margin-top:20px}
+.kicker{color:#b89b5e;font-size:34px;letter-spacing:.18em;text-transform:uppercase;margin-top:70px}
+h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:92px;line-height:1.1;margin-top:20px}
 .band{height:10px;width:180px;background:#4e5743;margin:44px auto}
 .card{background:#fff;border-radius:26px;padding:24px 30px;width:100%}
 .card img{width:100%;display:block}
 .cards{display:flex;flex-direction:column;gap:30px;width:100%;margin-top:20px}
-.meta{font-size:38px;line-height:1.45;color:#ececec;margin-top:16px}
-.body{font-size:46px;line-height:1.45;color:#ececec}
+.meta{font-size:38px;line-height:1.45;color:#efefeb;margin-top:16px}
+.body{font-size:46px;line-height:1.45;color:#efefeb}
 .pill{margin-top:auto;background:#4e5743;border-radius:60px;padding:30px 56px;font-size:44px;font-weight:600}
 .phone{border:16px solid #1f1f1f;border-radius:56px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);height:1000px}
 .phone img{height:100%;display:block}

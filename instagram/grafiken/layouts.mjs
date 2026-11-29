@@ -15,7 +15,7 @@ const img = (f) => b64(resolve(dirname(specPath), f));
 mkdirSync(outDir, { recursive: true });
 
 const T = {
-  dunkel: { bg: '#313131', fg: '#ffffff', muted: '#a7a7a7', acc: '#4e5743', line: '#4a4a4a', logo: 'weiss' },
+  dunkel: { bg: '#202020', fg: '#ffffff', muted: '#b89b5e', acc: '#4e5743', line: '#4a4a4a', logo: 'weiss' },
   hell: { bg: '#efe9df', fg: '#1f1f1f', muted: '#6b665d', acc: '#4e5743', line: '#d3cbbd', logo: 'schwarz' },
   oliv: { bg: '#4e5743', fg: '#ffffff', muted: '#d7dccf', acc: '#e9e4d8', line: '#66705a', logo: 'weiss' },
 };
@@ -23,11 +23,11 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
 const css = (t) => `
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600;800&display=block');
+/* CI 29.11.2026: Arial */
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;background:${t.bg};color:${t.fg};font-family:Inter,sans-serif;overflow:hidden}
+body{width:1080px;height:1350px;background:${t.bg};color:${t.fg};font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .s{position:relative;width:1080px;height:1350px}
-.cz{font-family:Cinzel,serif;font-weight:700;letter-spacing:.01em}
+.cz{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.01em}
 .k{font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:${t.muted}}
 .foot{position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:${t.muted}}
 .foot img{height:34px}
