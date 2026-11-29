@@ -234,3 +234,8 @@ Konto 18.–22.11. (ca. 3,7 Tage): Reichweite 966, interagierende Konten 34, Int
 | #27 Phoenix Predator | 08.11. | 460 | 52 | 1 | 0 | 0 |
 | #26 Rebel (K31-Umbau) | 06.11. | 2847 | 261 | 7 | 34 | 50 |
 Schluss: Stagnation bei den Followern, Produkt-/Zubehör-Posts (CZ, Holster) schwach. Für die nächste Woche Schweizer Klassiker mit Inhaber-Fotos (Occasion K31 1942, SIG P225 ex Kapo Bern) priorisieren.
+
+## Wochen-Routine 29.11.2026 (Autopilot, Konto armatum_ch, Stand 15:50 UTC)
+Follower 2514 (22.11.: 2511, +3), gefolgt 71 (gewollt, Pascal 27.11.), 367 Beiträge. Konto «armatum» ACTIVE geprüft.
+Konto 23.–29.11.: Reichweite 1051, interagierende Konten 60, Interaktionen 108, Profilbesuche 53, Website-Klicks 2. Keine Feed-Posts diese Woche, nur Neuheiten-Storys (B&T TiRe-X, Opinel D-Day, Spartan Javelin u. a.).
+Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder Feed: Advent (Di) und Schweizer Klassiker (Mi/Fr) gemäss Briefing Mark.
