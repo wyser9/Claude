@@ -1,0 +1,7 @@
+{"slides":[
+ {"type":"fototitel","image":"p-card.jpg","kicker":"Schweizer Klassiker","title":"SIG P225","sub":"Ex Kantonspolizei Bern","size":124},
+ {"type":"split","theme":"hell","image":"p-wappen.jpg","photoH":700,"tag":"Detail","title":"Das Berner Wappen","body":"Auf dem Schlitten eingraviert: Diese P225 war im Dienst der **Kantonspolizei Bern**."},
+ {"type":"liste","theme":"dunkel","kicker":"Steckbrief","title":"Auf einen Blick","items":["**9×19 mm**, einreihiges Magazin mit **8 Schuss**","**Double Action / Single Action** mit Entspannhebel","Kompakte Schwester der **P220**, der Pistole 75 der Armee","Entwickelt von **SIG** in Neuhausen am Rheinfall"]},
+ {"type":"split","theme":"oliv","image":"p-seite.jpg","photoH":760,"tag":"Seitenansicht","title":"Gebaut für den Dienst","body":"Kompakt und robust, ohne manuelle Sicherung: Der **Entspannhebel** senkt den Hahn sicher ab."},
+ {"type":"zitat","theme":"dunkel","text":"Hattest du die P225 im Dienst oder am Stand schon in der Hand?","von":"– Schreib es uns in die Kommentare"}
+]}
