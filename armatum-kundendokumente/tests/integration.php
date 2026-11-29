@@ -178,6 +178,36 @@ function akd_test() {
 	$txt = AKD_Check::reminder_text( $o6, array( 'missing' => array( 'x' ) ) );
 	$t( 'Erinnerung enthält Upload-Link', false !== strpos( $txt, 'akd_upload=' . $o6->get_id() ) );
 
+	// Kundenkonto «Meine Dokumente» (Pascal 29.11.).
+	$uid2 = wp_create_user( 'roy', 'pw', 'roy@example.com' );
+	update_user_meta( $uid2, 'billing_first_name', 'Roy' ); update_user_meta( $uid2, 'billing_last_name', 'Hilfiker' );
+	$t( 'Menüpunkt Meine Dokumente vor Abmelden', array( 'dashboard', 'meine-dokumente', 'customer-logout' ) === array_keys( AKD_Account::menu( array( 'dashboard' => 'D', 'customer-logout' => 'L' ) ) ) );
+	$st = AKD_Account::status( $uid2 );
+	$t( 'neues Konto: fehlt', 'fehlt' === $st['status'] );
+	$o7 = $mk( array( $gun->get_id() ), 0 ); $o7->set_customer_id( $uid2 ); $o7->set_status( 'processing' ); $o7->save();
+	$t( 'Danke-Seite/Mail-Link zeigt aufs Konto', AKD_Account::url() === AKD_Account::order_link( wc_get_order( $o7->get_id() ) ) );
+	$mails = array();
+	$res = AKD_Upload::process_user( $uid2, 'ausweis', '31.05.2031', $f );
+	$t( 'Konto-Upload Ausweis', $res[0] && '31.05.2031 Ausweis Roy Hilfiker.jpg' === basename( $mails[0]['attachments'][0] ) && false !== strpos( $mails[0]['subject'], 'Kundenkonto ' . $uid2 ), print_r( array( $res, $mails ), true ) );
+	$res = AKD_Upload::process_user( $uid2, 'wes', gmdate( 'd.m.Y', strtotime( '-3 months' ) ), $f );
+	$st  = AKD_Account::status( $uid2 );
+	$t( 'Konto vollständig', $res[0] && 'ok' === $st['status'] && 2 === count( $st['names'] ) );
+	$r7 = wc_get_order( $o7->get_id() )->get_meta( AKD_Check::META_RESULT );
+	$t( 'offene Bestellung ohne bexio-Kontakt sofort vollständig', is_array( $r7 ) && 'ok' === $r7['status'], print_r( $r7, true ) );
+	$t( 'kein Link mehr, wenn vollständig', '' === AKD_Account::order_link( wc_get_order( $o7->get_id() ) ) );
+	$o8 = $mk( array( $gun->get_id() ), 0 );
+	$t( 'Gastbestellung: Token-Link', false !== strpos( AKD_Account::order_link( wc_get_order( $o8->get_id() ) ), 'akd_upload=' ) );
+	$t( 'Holster: kein Link', '' === AKD_Account::order_link( $o0 ) );
+	$em = new stdClass(); $em->id = 'customer_processing_order';
+	ob_start(); AKD_Account::email( wc_get_order( $o8->get_id() ), false, true, $em ); $out = ob_get_clean();
+	$t( 'Bestell-Mail enthält Upload-Link', false !== strpos( $out, 'akd_upload=' ) );
+	ob_start(); AKD_Account::email( wc_get_order( $o8->get_id() ), true, true, $em ); $out = ob_get_clean();
+	$t( 'Admin-Mail ohne Link', '' === $out );
+	wp_set_current_user( $uid2 );
+	ob_start(); AKD_Account::render(); $html = ob_get_clean();
+	$t( 'Kontoseite zeigt Status und Formular', false !== strpos( $html, 'gültig bis 31.05.2031' ) && false !== strpos( $html, 'Unterlagen sind vollständig' ) && false !== strpos( $html, 'name="akd_file[]"' ) && false === strpos( $html, 'bexio' ) );
+	wp_set_current_user( 1 );
+
 	// Ohne Kontakt -> warten, keine Notiz.
 	$o3 = $mk( array( $gun->get_id() ), 0 );
 	$before = count( wc_get_order_notes( array( 'order_id' => $o3->get_id() ) ) );

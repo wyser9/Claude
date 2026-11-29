@@ -73,85 +73,159 @@ class AKD_Upload {
 	/**
 	 * Dateiname nach Pascals Schema: «31.05.2031 Ausweis Roy Hilfiker.pdf».
 	 *
-	 * @param string   $type  Art (Schlüssel aus types()).
-	 * @param int      $date  Zeitstempel.
-	 * @param WC_Order $order Bestellung.
-	 * @param string   $ext   Endung.
+	 * @param string $type Art (Schlüssel aus types()).
+	 * @param int    $date Zeitstempel.
+	 * @param string $who  Name des Kunden.
+	 * @param string $ext  Endung.
 	 */
-	public static function file_name( $type, $date, WC_Order $order, $ext ) {
+	public static function file_name( $type, $date, $who, $ext ) {
 		$types = self::types();
-		$who   = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
-		$who   = preg_replace( '/[^\p{L}\p{N} .\-]/u', '', $who );
-		return trim( gmdate( 'd.m.Y', $date ) . ' ' . $types[ $type ][0] . ' ' . $who ) . '.' . strtolower( $ext );
+		$who   = preg_replace( '/[^\p{L}\p{N} .\-]/u', '', (string) $who );
+		return trim( gmdate( 'd.m.Y', $date ) . ' ' . $types[ $type ][0] . ' ' . trim( $who ) ) . '.' . strtolower( $ext );
+	}
+
+	/** Dokumente (Dateinamen) eines Kundenkontos. */
+	public static function names_for_user( $user_id ) {
+		$l = $user_id ? get_user_meta( (int) $user_id, self::META_UPLOADS, true ) : array();
+		return is_array( $l ) ? array_values( array_filter( $l ) ) : array();
+	}
+
+	/** Dateiname beim Kundenkonto und beim bexio-Kontakt merken. */
+	public static function remember_for_user( $user_id, $name ) {
+		$list = self::names_for_user( $user_id );
+		$list[] = $name;
+		update_user_meta( (int) $user_id, self::META_UPLOADS, array_values( array_unique( $list ) ) );
+		$contact = (int) get_user_meta( (int) $user_id, '_bws_contact_id', true );
+		if ( $contact ) {
+			$all             = get_option( self::OPT_UPLOADS, array() );
+			$all             = is_array( $all ) ? $all : array();
+			$all[ $contact ] = array_values( array_unique( array_merge( $all[ $contact ] ?? array(), array( $name ) ) ) );
+			update_option( self::OPT_UPLOADS, $all, false );
+		}
 	}
 
 	/**
-	 * Verarbeitet einen Upload (ohne Ausgabe, testbar).
+	 * Prüft und versendet ein Dokument an den bexio-Posteingang.
 	 *
-	 * @param WC_Order $order Bestellung.
-	 * @param string   $type  Art.
-	 * @param string   $date  Datum TT.MM.JJJJ oder JJJJ-MM-TT.
-	 * @param array    $file  Eintrag aus $_FILES.
-	 * @return array [ok, Meldung]
+	 * @param string $type Art.
+	 * @param string $date Datum TT.MM.JJJJ.
+	 * @param array  $file Eintrag aus $_FILES.
+	 * @param array  $who  name, email, ref (Bestellung/Konto als Text), contact (bexio-ID).
+	 * @return array [ok, Meldung, Dateiname]
 	 */
-	public static function process( WC_Order $order, $type, $date, array $file ) {
+	public static function send_doc( $type, $date, array $file, array $who ) {
 		$types = self::types();
 		if ( ! isset( $types[ $type ] ) ) {
-			return array( false, 'Bitte die Art des Dokuments wählen.' );
+			return array( false, 'Bitte die Art des Dokuments wählen.', '' );
 		}
 		$ts = AKD_Docs::dates( trim( (string) $date ) . '.txt' ); // Endung anhängen, sonst gilt «.2030» als Dateiendung.
 		if ( ! $ts ) {
-			return array( false, 'Bitte das Datum angeben (' . $types[ $type ][2] . ', z.B. 31.05.2031).' );
+			return array( false, 'Bitte das Datum angeben (' . $types[ $type ][2] . ', z.B. 31.05.2031).', '' );
 		}
 		$ts = end( $ts );
 		if ( 'gültig bis' === $types[ $type ][2] && $ts < time() - DAY_IN_SECONDS ) {
-			return array( false, 'Der Ausweis ist abgelaufen. Bitte einen gültigen Ausweis hochladen.' );
+			return array( false, 'Der Ausweis ist abgelaufen. Bitte einen gültigen Ausweis hochladen.', '' );
 		}
 		if ( 'ausgestellt am' === $types[ $type ][2] && $ts > time() + DAY_IN_SECONDS ) {
-			return array( false, 'Das Ausstelldatum liegt in der Zukunft. Bitte prüfen.' );
+			return array( false, 'Das Ausstelldatum liegt in der Zukunft. Bitte prüfen.', '' );
 		}
 		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) || ! akd_is_uploaded_file( $file['tmp_name'] ) ) {
-			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.' );
+			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.', '' );
 		}
 		if ( (int) $file['size'] > self::MAX_BYTES ) {
-			return array( false, 'Die Datei ist zu gross (max. 12 MB).' );
+			return array( false, 'Die Datei ist zu gross (max. 12 MB).', '' );
 		}
 		$check = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], array( 'pdf' => 'application/pdf', 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'heic' => 'image/heic' ) );
 		if ( empty( $check['ext'] ) ) {
-			return array( false, 'Bitte ein PDF oder Foto (JPG, PNG, HEIC) hochladen.' );
+			return array( false, 'Bitte ein PDF oder Foto (JPG, PNG, HEIC) hochladen.', '' );
 		}
 
-		$name = self::file_name( $type, $ts, $order, $check['ext'] );
+		$name = self::file_name( $type, $ts, $who['name'], $check['ext'] );
 		$dir  = trailingslashit( get_temp_dir() ) . 'akd-' . wp_generate_password( 12, false );
 		wp_mkdir_p( $dir );
 		$path = $dir . '/' . $name;
-		$ok   = @copy( $file['tmp_name'], $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		$sent = false;
-		if ( $ok ) {
-			$contact = AKD_Check::contact_id( $order );
-			$subject = sprintf( 'Kundendokument %s – Bestellung %s – %s', $types[ $type ][0], $order->get_order_number(), trim( $order->get_formatted_billing_full_name() ) );
+		if ( @copy( $file['tmp_name'], $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$subject = sprintf( 'Kundendokument %s – %s – %s', $types[ $type ][0], $who['ref'], $who['name'] );
 			$body    = sprintf(
-				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s\nKunde: %s, %s\nBestellung: %s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
+				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
 				$types[ $type ][1],
 				ucfirst( $types[ $type ][2] ),
 				gmdate( 'd.m.Y', $ts ),
-				trim( $order->get_formatted_billing_full_name() ),
-				$order->get_billing_email(),
-				$order->get_order_number(),
-				$contact ? ' (bexio-Kontakt-ID ' . $contact . ')' : ''
+				$who['name'],
+				$who['email'],
+				$who['ref'],
+				! empty( $who['contact'] ) ? ' (bexio-Kontakt-ID ' . (int) $who['contact'] . ')' : ''
 			);
 			$sent = wp_mail( self::inbox(), $subject, $body, array(), array( $path ) );
 		}
 		@unlink( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		@rmdir( $dir );   // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( ! $sent ) {
-			akd_log( 'error', sprintf( 'Bestellung #%s: Kundendokument konnte nicht an bexio gesendet werden.', $order->get_order_number() ) );
-			return array( false, 'Das Dokument konnte gerade nicht übermittelt werden. Bitte später nochmals versuchen oder per E-Mail schicken.' );
+			akd_log( 'error', sprintf( '%s: Kundendokument konnte nicht an bexio gesendet werden.', $who['ref'] ) );
+			return array( false, 'Das Dokument konnte gerade nicht übermittelt werden. Bitte später nochmals versuchen oder per E-Mail schicken.', '' );
 		}
-		self::remember( $order, $name );
-		$order->add_order_note( 'Kunde hat «' . $name . '» hochgeladen, an den bexio-Posteingang (' . self::inbox() . ') gesendet. Bitte in bexio dem Kontakt zuordnen.' );
+		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.', $name );
+	}
+
+	/**
+	 * Upload über den Link einer Bestellung.
+	 *
+	 * @return array [ok, Meldung]
+	 */
+	public static function process( WC_Order $order, $type, $date, array $file ) {
+		$res = self::send_doc(
+			$type,
+			$date,
+			$file,
+			array(
+				'name'    => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+				'email'   => $order->get_billing_email(),
+				'ref'     => 'Bestellung ' . $order->get_order_number(),
+				'contact' => AKD_Check::contact_id( $order ),
+			)
+		);
+		if ( ! $res[0] ) {
+			return array( false, $res[1] );
+		}
+		self::remember( $order, $res[2] );
+		if ( $order->get_customer_id() ) {
+			self::remember_for_user( $order->get_customer_id(), $res[2] );
+		}
+		$order->add_order_note( 'Kunde hat «' . $res[2] . '» hochgeladen, an den bexio-Posteingang (' . self::inbox() . ') gesendet. Bitte in bexio dem Kontakt zuordnen.' );
 		AKD_Check::run( wc_get_order( $order->get_id() ), true );
-		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.' );
+		return array( true, $res[1] );
+	}
+
+	/**
+	 * Upload im Kundenkonto («Mein Konto → Meine Dokumente»).
+	 *
+	 * @return array [ok, Meldung]
+	 */
+	public static function process_user( $user_id, $type, $date, array $file ) {
+		$c   = new WC_Customer( (int) $user_id );
+		$res = self::send_doc(
+			$type,
+			$date,
+			$file,
+			array(
+				'name'    => trim( $c->get_billing_first_name() . ' ' . $c->get_billing_last_name() ) ?: $c->get_display_name(),
+				'email'   => $c->get_billing_email() ?: $c->get_email(),
+				'ref'     => 'Kundenkonto ' . (int) $user_id,
+				'contact' => (int) get_user_meta( (int) $user_id, '_bws_contact_id', true ),
+			)
+		);
+		if ( ! $res[0] ) {
+			return array( false, $res[1] );
+		}
+		self::remember_for_user( $user_id, $res[2] );
+		akd_log( 'info', sprintf( 'Kundenkonto %d: «%s» hochgeladen und an bexio gesendet.', $user_id, $res[2] ) );
+		// Offene Bestellungen dieses Kunden neu prüfen.
+		foreach ( wc_get_orders( array( 'customer_id' => (int) $user_id, 'status' => array( 'wc-pending', 'wc-processing', 'wc-on-hold' ), 'limit' => 10 ) ) as $o ) {
+			$o->add_order_note( 'Kunde hat im Kundenkonto «' . $res[2] . '» hochgeladen (an bexio-Posteingang gesendet).' );
+			AKD_Check::run( $o );
+		}
+		return array( true, $res[1] );
 	}
 
 	/** Upload-Seite ausgeben, wenn ?akd_upload=ID&t=TOKEN aufgerufen wird. */
@@ -169,22 +243,8 @@ class AKD_Upload {
 		}
 		$msgs = array();
 		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['akd_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['akd_nonce'] ) ), 'akd_upload_' . $order->get_id() ) ) {
-			foreach ( array( 0, 1 ) as $i ) {
-				if ( empty( $_FILES['akd_file']['name'][ $i ] ) ) {
-					continue;
-				}
-				$file   = array(
-					'name'     => $_FILES['akd_file']['name'][ $i ],     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-					'tmp_name' => $_FILES['akd_file']['tmp_name'][ $i ], // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-					'error'    => $_FILES['akd_file']['error'][ $i ],    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-					'size'     => $_FILES['akd_file']['size'][ $i ],     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-				);
-				$msgs[] = self::process(
-					$order,
-					sanitize_key( wp_unslash( $_POST['akd_type'][ $i ] ?? '' ) ),
-					sanitize_text_field( wp_unslash( $_POST['akd_date'][ $i ] ?? '' ) ),
-					$file
-				);
+			foreach ( self::posted_docs() as $d ) {
+				$msgs[] = self::process( $order, $d[0], $d[1], $d[2] );
 			}
 			if ( ! $msgs ) {
 				$msgs[] = array( false, 'Bitte mindestens eine Datei wählen.' );
@@ -212,20 +272,44 @@ class AKD_Upload {
 			}
 			$h .= '</ul>';
 		}
+		$h .= '<form method="post" enctype="multipart/form-data">' . wp_nonce_field( 'akd_upload_' . $order->get_id(), 'akd_nonce', true, false );
+		$h .= self::fieldset( 0, false ) . self::fieldset( 1, true );
+		$h .= '<button type="submit">Hochladen</button></form>';
+		$h .= '<p class="small">Die Dateien werden direkt an unsere Buchhaltung (bexio) übermittelt und nicht auf der Webseite gespeichert.</p>';
+		return $h;
+	}
+
+	/** Ein Formularblock (Art, Datum, Datei). */
+	public static function fieldset( $i, $optional ) {
 		$opts = '<option value="">Art des Dokuments wählen</option>';
 		foreach ( self::types() as $k => $t ) {
 			$opts .= '<option value="' . esc_attr( $k ) . '" data-q="' . esc_attr( $t[2] ) . '">' . esc_html( $t[1] ) . '</option>';
 		}
-		$h .= '<form method="post" enctype="multipart/form-data">' . wp_nonce_field( 'akd_upload_' . $order->get_id(), 'akd_nonce', true, false );
+		return '<fieldset class="akd-doc"><legend>Dokument ' . ( $i + 1 ) . ( $optional ? ' (optional)' : '' ) . '</legend>'
+			. '<label>Art<select name="akd_type[]" onchange="var q=this.options[this.selectedIndex].dataset.q||\'Datum\';this.closest(\'fieldset\').querySelector(\'.q\').textContent=q.charAt(0).toUpperCase()+q.slice(1)">' . $opts . '</select></label>'
+			. '<label><span class="q">Datum</span> (TT.MM.JJJJ)<input type="text" name="akd_date[]" inputmode="numeric" placeholder="31.05.2031" pattern="\\d{1,2}\\.\\d{1,2}\\.\\d{4}"></label>'
+			. '<label>Datei (PDF oder Foto, Vorder- und Rückseite)<input type="file" name="akd_file[]" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf"></label></fieldset>';
+	}
+
+	/** Dateien aus $_FILES['akd_file'] mit Art und Datum (bis 2). */
+	public static function posted_docs() {
+		$out = array();
 		foreach ( array( 0, 1 ) as $i ) {
-			$h .= '<fieldset><legend>Dokument ' . ( $i + 1 ) . ( $i ? ' (optional)' : '' ) . '</legend>'
-				. '<label>Art<select name="akd_type[]" onchange="var q=this.options[this.selectedIndex].dataset.q||\'Datum\';this.closest(\'fieldset\').querySelector(\'.q\').textContent=q.charAt(0).toUpperCase()+q.slice(1)">' . $opts . '</select></label>'
-				. '<label><span class="q">Datum</span> (TT.MM.JJJJ)<input type="text" name="akd_date[]" inputmode="numeric" placeholder="31.05.2031" pattern="\d{1,2}\.\d{1,2}\.\d{4}"></label>'
-				. '<label>Datei (PDF oder Foto, Vorder- und Rückseite)<input type="file" name="akd_file[]" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf"></label></fieldset>';
+			if ( empty( $_FILES['akd_file']['name'][ $i ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				continue;
+			}
+			$out[] = array(
+				sanitize_key( wp_unslash( $_POST['akd_type'][ $i ] ?? '' ) ),          // phpcs:ignore WordPress.Security.NonceVerification
+				sanitize_text_field( wp_unslash( $_POST['akd_date'][ $i ] ?? '' ) ),   // phpcs:ignore WordPress.Security.NonceVerification
+				array(
+					'name'     => $_FILES['akd_file']['name'][ $i ],     // phpcs:ignore
+					'tmp_name' => $_FILES['akd_file']['tmp_name'][ $i ], // phpcs:ignore
+					'error'    => $_FILES['akd_file']['error'][ $i ],    // phpcs:ignore
+					'size'     => $_FILES['akd_file']['size'][ $i ],     // phpcs:ignore
+				),
+			);
 		}
-		$h .= '<button type="submit">Hochladen</button></form>';
-		$h .= '<p class="small">Die Dateien werden direkt an unsere Buchhaltung (bexio) übermittelt und nicht auf der Webseite gespeichert.</p>';
-		return $h;
+		return $out;
 	}
 
 	private static function page( $title, $content ) {

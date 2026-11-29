@@ -91,7 +91,25 @@ class AKD_Check {
 			'items'   => $items,
 		);
 
-		if ( ! $contact ) {
+		$files = array();
+		if ( $contact ) {
+			$run = get_option( AKD_Index::OPTION_RUN );
+			if ( ! is_array( $run ) || empty( $run['time'] ) || time() - $run['time'] > 10 * MINUTE_IN_SECONDS ) {
+				AKD_Index::refresh( 40 );
+			}
+			$files = AKD_Index::files_for( $contact );
+		}
+		// Uploads der Bestellung und des Kundenkontos dazunehmen.
+		$known = wp_list_pluck( $files, 'name' );
+		$extra = array_merge( (array) $order->get_meta( AKD_Upload::META_UPLOADS ), AKD_Upload::names_for_user( $order->get_customer_id() ) );
+		foreach ( $extra as $up ) {
+			if ( $up && ! in_array( $up, $known, true ) ) {
+				$files[] = array( 'id' => 0, 'name' => $up, 'created' => 0 );
+				$known[] = $up;
+			}
+		}
+
+		if ( ! $contact && ! $files ) {
 			$result += array(
 				'status'  => 'warten',
 				'note'    => 'Noch kein bexio-Kontakt (Bestellung noch nicht an bexio übertragen).',
@@ -99,20 +117,9 @@ class AKD_Check {
 				'missing' => array(),
 			);
 		} else {
-			$run = get_option( AKD_Index::OPTION_RUN );
-			if ( ! is_array( $run ) || empty( $run['time'] ) || time() - $run['time'] > 10 * MINUTE_IN_SECONDS ) {
-				AKD_Index::refresh( 40 );
-			}
-			$files   = AKD_Index::files_for( $contact );
-			$known   = wp_list_pluck( $files, 'name' );
-			foreach ( (array) $order->get_meta( AKD_Upload::META_UPLOADS ) as $up ) {
-				if ( $up && ! in_array( $up, $known, true ) ) {
-					$files[] = array( 'id' => 0, 'name' => $up, 'created' => 0 );
-				}
-			}
 			$result += AKD_Docs::evaluate( $files, time() );
 			$result['files'] = count( $files );
-			if ( ! $files && ! AKD_Index::contact_files( $contact ) ) {
+			if ( $contact && ! $files && ! AKD_Index::contact_files( $contact ) ) {
 				$result['status'] = 'pruefen';
 				$result['note']   = 'Die Dateien dieses Kunden wurden noch nie aus bexio übertragen: Kontakt in bexio einmal öffnen (Userscript «bexio Kundendokumente»), die Prüfung läuft danach automatisch.';
 			}

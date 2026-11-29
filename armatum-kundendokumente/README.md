@@ -25,3 +25,6 @@ bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die API nicht he
 
 ## Upload für Kunden (ab 1.5.0)
 Persönlicher Link `/?akd_upload=<Bestell-ID>&t=<Token>` (steht in der Erinnerungs-Mail). Kunde wählt Art + Datum (Ausweis gültig bis, sonst ausgestellt am), Datei wird «TT.MM.JJJJ Art Vorname Name.ext» benannt, per wp_mail an den bexio-Posteingang (Option `akd_bexio_inbox`, Standard upload.Armatum@bexiofiles.com) geschickt und gelöscht. Der Name wird beim Kontakt (Option `akd_uploads`) und der Bestellung gemerkt und zählt sofort für die Prüfung.
+
+## Mein Konto → Meine Dokumente (ab 1.6.0)
+Endpunkt `meine-dokumente`: Kunde sieht Status (Ausweis, WES/Ausnahmebewilligung, Strafregister) aus eigenen Uploads (User-Meta `_akd_uploads`) und den Dateien beim bexio-Kontakt, und lädt neue hoch (gleiche Logik wie Upload-Link, Datei nur an bexio-Posteingang). Hinweise: Kasse (Warenkorb mit Erwerbsbedingung, Unterlagen unvollständig), Danke-Seite, Mail «Bestellung in Bearbeitung/Wartestellung» (Link aufs Konto bzw. Token-Link für Gäste). Die Bestellprüfung zählt Konto-Uploads auch ohne bexio-Kontakt.
