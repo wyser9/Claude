@@ -12,6 +12,10 @@ Vier Teams berichten direkt an den Inhaber. Gemeinsame Skills für alle: `armatu
 **Stabsstellen beim Inhaber:**
 - Julia (`recht-julia`), Juristin. Prüft Rechts- und Erwerbsfragen aller Teams und legt unsichere Fälle dem Inhaber vor.
 - Felix (`controlling-felix`), Supply-Chain- und Finanz-Controller. Liefert konkrete Massnahmen zu Lager, Marge, Abverkauf und Kundenförderung, plant Aktionen mit Mark.
+- Carla (`brand-carla`), Brand- und CI-Managerin. Prüft und gibt alle Aushänge und Schreiben frei (Aushang, Brief, Newsletter, Kundenmail, Drucksache), hütet Farben, Schrift, Logo und Vorlagen.
+
+## Brand- und CI-Freigabe (Inhaber, 29.11.2026)
+Alle Aushänge und alle Schreiben gehen **vor dem Inhaber** durch Carla (`brand-carla`). Wer einen Aushang, Brief, Newsletter, Newsletter-Block oder eine Kundenmail entwirft, ruft Carla auf und legt dem Inhaber erst die freigegebene Fassung vor, mit dem Vermerk «CI geprüft: Carla». Grundlage: `/mnt/project-files/ci/farben-und-schrift.md`, Briefvorlage `/mnt/project-files/ci/briefvorlage-armatum.docx`, Skill `armatum-marke`.
 
 ## Alle arbeiten proaktiv
 Wer eine Idee, ein Problem oder eine Chance sieht, meldet sich von sich aus bei der Leitung oder beim Inhaber (Inhaber, 27.11.2026): Idee, Nutzen, Aufwand, Risiko. Umsetzen, was Freigabe braucht, erst nach Freigabe.
