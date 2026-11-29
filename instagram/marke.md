@@ -63,41 +63,47 @@ Daraus folgt für den Content: Wiederladen bleibt das Alleinstellungsmerkmal (ü
 
 ## 5. Markenfarben und Bildsprache
 
-### Markenfarben von der Website (Theme-Palette)
+### CI-Farben (gelten überall: Shop, Newsletter, Aushang, Instagram – Inhaber 29.11.2026)
 
-| Rolle auf der Website | Hex |
+Massgebend ist `/mnt/project-files/ci/farben-und-schrift.md`, gehütet von Carla (`brand-carla`). Kein Blau, kein Blaugrau (`#2c3e50`, `#415161`, `#edeff2`, `#E2E7ED`, `#f8f9fb` sind abgelöst).
+
+| Rolle | Hex |
 |---|---|
-| Primär / Akzent (Palette 1 und 2) | `#4e5743` Olivgrün |
-| Dunkle Textfarben | `#2c3e50`, `#415161` |
-| Helle Flächen | `#E2E7ED`, `#edeff2`, `#f8f9fb`, `#ffffff` |
-| Weitere häufige Werte | `#a7a7a7`, `#313131`, `#000000` |
+| Hauptfarbe Olivgrün | `#4e5743` |
+| Olivgrün dunkel | `#3e4535` |
+| Text Anthrazit | `#202020` |
+| Text sekundär | `#555555` / `#777777` |
+| Fläche Hellgrau warm | `#efefeb` (sehr hell `#f7f7f4`) |
+| Linien | `#dcdcd6` |
+| Hinweis Rostrot | `#b5542c` (nur kurze Warnhinweise) |
 
-### Arbeitspalette für Instagram (abgeleitet aus den Website-Farben)
+### Arbeitspalette für Instagram
 
 **Dunkles Design (Standard, weisse Logo-Varianten):**
 
 | Rolle | Hex | Hinweis |
 |---|---|---|
-| Hintergrund | `#313131` Anthrazit | neutral, harmoniert mit Olivgrün |
-| Akzentfläche (Cover-Band, Nummern-Badges, Balken, CTA-Kasten) | `#4e5743` Olivgrün | Weiss auf Oliv hat einen Kontrast von ca. 7:1 |
+| Hintergrund | `#202020` Anthrazit | neutral, harmoniert mit Olivgrün |
+| Akzentfläche (Cover-Band, Nummern-Badges, Balken, CTA-Kasten) | `#4e5743` Olivgrün | Weiss auf Oliv ca. 7:1 |
 | Haupttext, Logo | `#ffffff` | |
 | Nebentext | `#a7a7a7` | |
-| Feine Linien / Trenner | `#415161` | sparsam |
+| Feine Linien / Trenner | `#555555` | sparsam |
 
 **Helles Design (Checklisten und Tabellen, schwarze Logo-Varianten):**
 
 | Rolle | Hex | Hinweis |
 |---|---|---|
-| Hintergrund | `#f8f9fb` | |
-| Kästen | `#edeff2` bzw. `#E2E7ED` | |
-| Titel | `#2c3e50` | |
-| Fliesstext | `#415161` | |
-| Akzent (Nummern, Linien, Häkchen) | `#4e5743` Olivgrün | Oliv auf `#f8f9fb` ca. 7:1, gut lesbar |
+| Hintergrund | `#f7f7f4` | |
+| Kästen | `#efefeb` | |
+| Titel | `#202020` | |
+| Fliesstext | `#3a3a3a` | |
+| Akzent (Nummern, Linien, Häkchen) | `#4e5743` Olivgrün | |
 | Logo | `#000000` (schwarze PNG-Varianten) | |
 
 **Für beide Designs:**
-- **Sicherheitshinweise:** Signalorange `#E07A1F` mit Warnsymbol, nur für Sicherheitsblöcke. Bewusst ausserhalb der Markenpalette, damit Warnungen auffallen.
-- **Messing `#B08D57`: gestrichen.** Begründung: Messing und Olivgrün harmonieren farblich zwar (beide warm und erdig), aber Oliv + Messing wirkt schnell nach Uniform und Abzeichen, also militärisch, was wir vermeiden wollen. Zudem verwässert ein zweiter Akzent die Wiedererkennung der echten Markenfarbe, und Messing auf Anthrazit ist für kleine Schrift zu kontrastschwach. Messing bleibt im Bild über die Hülsen selbst präsent, das reicht.
+- **Sicherheitshinweise:** Rostrot `#b5542c` mit Warnsymbol, nur für Sicherheitsblöcke, nie als grosse Fläche (CI 29.11.2026, ersetzt Signalorange `#E07A1F`).
+- **Messing `#b89b5e`:** auf Instagram nicht verwenden (wirkt mit Oliv schnell militärisch); in der CI nur sparsam für feine Linien im Newsletter.
+- Schrift auf Grafiken: Arial bzw. eine serifenlose Schrift wie bisher in den Vorlagen; neue Vorlagen prüft Carla.
 
 **Profilbild-Empfehlung:** `emblem-weiss.png` zentriert auf einer quadratischen Fläche in Olivgrün `#4e5743` (1080×1080 px), Emblem rund 65–70 % der Breite, damit beim runden Zuschnitt nichts abgeschnitten wird. Olivgrün ist die Markenfarbe der Website und fällt im Feed zwischen den vielen schwarzen Profilbildern auf. Die Story-Highlight-Cover (Wiederladen, Tests, Events, FAQ, Laden) bekommen dieselbe Olivfläche mit einem weissen Linien-Icon.
 
