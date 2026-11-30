@@ -168,13 +168,19 @@ class BWS_Admin {
 						</td>
 					</tr>
 					<tr>
-						<th><label for="bws_stock_import_time">Lagerimport täglich um</label></th>
+						<th><label for="bws_stock_field">Lagerfeld</label></th>
 						<td>
-							<input type="time" id="bws_stock_import_time" name="stock_import_time" value="<?php echo esc_attr( BWS_Stock_Import::normalize_time( $s['stock_import_time'] ) ); ?>">
-							<select name="stock_field">
+							<select id="bws_stock_field" name="stock_field">
 								<option value="stock_nr" <?php selected( $s['stock_field'], 'stock_nr' ); ?>>Lagerbestand (physisch)</option>
 								<option value="stock_available_nr" <?php selected( $s['stock_field'], 'stock_available_nr' ); ?>>Verfügbarer Bestand (abzüglich reserviert)</option>
 							</select>
+							<p class="description">Welcher bexio-Bestand für Lagerimport und Lagerprüfung gilt. «Verfügbar» zieht die in bexio-Aufträgen reservierten Stück ab.</p>
+						</td>
+					</tr>
+					<tr>
+						<th><label for="bws_stock_import_time">Lagerimport täglich um</label></th>
+						<td>
+							<input type="time" id="bws_stock_import_time" name="stock_import_time" value="<?php echo esc_attr( BWS_Stock_Import::normalize_time( $s['stock_import_time'] ) ); ?>">
 							<?php
 							$last = get_option( BWS_Stock_Import::OPTION_LAST );
 							$next = function_exists( 'as_next_scheduled_action' ) ? as_next_scheduled_action( BWS_Stock_Import::HOOK, array(), BWS_AS_GROUP ) : false;
