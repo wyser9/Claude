@@ -1005,4 +1005,15 @@ $creates = array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POS
 t( 'Gelöschter bexio-Artikel: mit bestehendem Artikel gleicher Nummer verknüpft statt neu angelegt', 1980 === (int) $rid && 1980 === (int) get_post_meta( $pdel->get_id(), '_bws_article_id', true ) && ! $creates, wp_json_encode( $GLOBALS['bws_requests'] ) );
 $pdel->delete( true );
 
+// --- API-Token: ungültiger oder vom Browser ausgefüllter Token ersetzt den gespeicherten nicht ---
+$bad_token = function ( $pre, $args, $url ) {
+	if ( false !== strpos( $url, '3.0/users/me' ) && 'Bearer ' . str_repeat( 'x', 50 ) === $args['headers']['Authorization'] ) return resp( array( 'message' => 'Unauthorized' ), 401 );
+	return $pre;
+};
+add_filter( 'pre_http_request', $bad_token, 30, 3 );
+t( 'Token-Prüfung: kurzes Passwort abgelehnt', '' !== BWS_Admin::check_token( 'MeinWpPass!23' ) );
+t( 'Token-Prüfung: von bexio abgelehnt (401)', false !== strpos( BWS_Admin::check_token( str_repeat( 'x', 50 ) ), '401' ) );
+t( 'Token-Prüfung: gültiger Token übernommen', '' === BWS_Admin::check_token( str_repeat( 'y', 50 ) ) );
+remove_filter( 'pre_http_request', $bad_token, 30 );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

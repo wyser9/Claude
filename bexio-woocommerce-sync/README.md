@@ -149,6 +149,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.2:** Die Prüfung läuft immer. Die Mail ist mit *Warn-Mail bei Problemen* separat abschaltbar (beim Update auf 1.13.2 einmalig ausgeschaltet, Wunsch Pascal 30.11.). Das Ergebnis der letzten Prüfung liefert `GET /wp-json/bws/v1/health` (nur Shop-Manager/Admins). Produkte ohne Artikelnummer erzeugen keinen fehlgeschlagenen Job mehr, sie erscheinen unter „neue Produkte unvollständig“.
 
+**Ab 1.13.3:** Eigene Einstellung *Lagerfeld* (physisch oder verfügbar abzüglich reserviert). Ein neu eingegebener API-Token wird vor dem Speichern bei bexio geprüft; ist er zu kurz oder lehnt bexio ihn ab, bleibt der bisherige Token aktiv (Schutz vor Browser-Autofill, Vorfall 30.11.).
+
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)

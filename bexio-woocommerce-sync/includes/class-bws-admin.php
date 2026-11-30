@@ -110,7 +110,8 @@ class BWS_Admin {
 							<?php if ( defined( 'BEXIO_API_TOKEN' ) && BEXIO_API_TOKEN ) : ?>
 								<em>Wird über die Konstante <code>BEXIO_API_TOKEN</code> in wp-config.php gesetzt.</em>
 							<?php else : ?>
-								<input type="password" id="bws_api_token" name="api_token" class="large-text" autocomplete="off" placeholder="<?php echo $s['api_token'] ? '•••••••• (gespeichert – leer lassen, um beizubehalten)' : ''; ?>">
+								<input type="password" id="bws_api_token" name="api_token" class="large-text" autocomplete="new-password" data-lpignore="true" data-1p-ignore readonly onfocus="this.removeAttribute('readonly');" placeholder="<?php echo $s['api_token'] ? '•••••••• (gespeichert – leer lassen, um beizubehalten)' : ''; ?>">
+								<p class="description">Ein neuer Token wird vor dem Speichern bei bexio geprüft. Funktioniert er nicht, bleibt der bisherige Token aktiv.</p>
 							<?php endif; ?>
 						</td>
 					</tr>
@@ -393,10 +394,14 @@ class BWS_Admin {
 		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets' ) as $key ) {
 			$values[ $key ] = isset( $_POST[ $key ] ) ? 'yes' : 'no';
 		}
-		$token = isset( $_POST['api_token'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['api_token'] ) ) ) : '';
-		if ( '' !== $token ) {
-			$values['api_token'] = $token;
-			BWS_Lookup::flush();
+		$token        = isset( $_POST['api_token'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['api_token'] ) ) ) : '';
+		$token_notice = '';
+		if ( '' !== $token && BWS_Settings::get( 'api_token' ) !== $token ) {
+			$token_notice = self::check_token( $token );
+			if ( '' === $token_notice ) {
+				$values['api_token'] = $token;
+				BWS_Lookup::flush();
+			}
 		}
 		$values['stock_mode']         = ( isset( $_POST['stock_mode'] ) && in_array( $_POST['stock_mode'], array( 'from_bexio', 'to_bexio', 'off' ), true ) ) ? sanitize_key( $_POST['stock_mode'] ) : 'from_bexio';
 		$values['stock_import_time']  = BWS_Stock_Import::normalize_time( isset( $_POST['stock_import_time'] ) ? sanitize_text_field( wp_unslash( $_POST['stock_import_time'] ) ) : '' );
@@ -431,7 +436,30 @@ class BWS_Admin {
 		BWS_Order_Events::ensure_schedule();
 		BWS_Health::ensure_schedule();
 		BWS_Twint::ensure_schedule();
-		self::redirect( 'Einstellungen gespeichert.' );
+		self::redirect( 'Einstellungen gespeichert.' . ( $token_notice ? ' ' . $token_notice : '' ) );
+	}
+
+	/**
+	 * Prüft einen neu eingegebenen API-Token, bevor er den gespeicherten ersetzt.
+	 * Schützt vor Browser-Autofill (z. B. WordPress-Passwort im Token-Feld) und Tippfehlern.
+	 *
+	 * @param string $token Neuer Token.
+	 * @return string Leer, wenn der Token übernommen werden darf, sonst ein Hinweis.
+	 */
+	public static function check_token( $token ) {
+		$keep = BWS_Settings::get( 'api_token' ) ? ' Der bisherige Token bleibt aktiv.' : '';
+		if ( strlen( $token ) < 40 || preg_match( '/\s/', $token ) ) {
+			return 'Der eingegebene API-Token wurde NICHT übernommen: Das ist kein bexio-Token (zu kurz, evtl. vom Browser automatisch ausgefüllt).' . $keep;
+		}
+		try {
+			( new BWS_Client( $token ) )->get( '3.0/users/me' );
+		} catch ( BWS_Exception $e ) {
+			if ( in_array( $e->getCode(), array( 401, 403 ), true ) ) {
+				return 'Der eingegebene API-Token wurde NICHT übernommen: bexio lehnt ihn ab (' . $e->getCode() . ').' . $keep;
+			}
+			// bexio nicht erreichbar o. ä.: Token trotzdem übernehmen, die Verbindungsanzeige zeigt den Fehler.
+		}
+		return '';
 	}
 
 	public static function handle_tool() {
