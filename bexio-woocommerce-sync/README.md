@@ -147,6 +147,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 - bezahlte bzw. wartende Bestellungen der letzten 7 Tage ohne bexio-Auftrag (Platzhalter-Bestellungen zählen nicht)
 - Produkte, die sich nicht nach bexio übertragen lassen
 
+**Ab 1.13.2:** Die Prüfung läuft immer. Die Mail ist mit *Warn-Mail bei Problemen* separat abschaltbar (beim Update auf 1.13.2 einmalig ausgeschaltet, Wunsch Pascal 30.11.). Das Ergebnis der letzten Prüfung liefert `GET /wp-json/bws/v1/health` (nur Shop-Manager/Admins). Produkte ohne Artikelnummer erzeugen keinen fehlgeschlagenen Job mehr, sie erscheinen unter „neue Produkte unvollständig“.
+
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)

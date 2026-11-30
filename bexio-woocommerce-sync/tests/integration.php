@@ -842,6 +842,24 @@ BWS_Health::run();
 t( 'Warn-Mail: gleicher Fehler nicht erneut, ohne Befund keine Mail', ! array_filter( $GLOBALS['bws_mails'], function ( $m ) { return false !== strpos( $m['subject'], 'bexio-Abgleich' ); } ) );
 BWS_Health::ensure_schedule();
 t( 'Warn-Mail täglich eingeplant', is_int( as_next_scheduled_action( BWS_Health::HOOK, array(), BWS_AS_GROUP ) ) );
+BWS_Settings::save( array( 'health_mail' => 'no' ) );
+BWS_Health::ensure_schedule();
+t( 'Prüfung läuft auch ohne Mail weiter', is_int( as_next_scheduled_action( BWS_Health::HOOK, array(), BWS_AS_GROUP ) ) );
+$fid2 = as_enqueue_async_action( 'bws_sync_order', array( 4712 ), BWS_AS_GROUP ); ActionScheduler::store()->mark_failure( $fid2 ); ActionScheduler::logger()->log( $fid2, 'Testfehler Auftrag' );
+$GLOBALS['bws_mails'] = array();
+$found2 = BWS_Health::run();
+$rh = BWS_Health::rest_health();
+t( 'Ohne Mail: Befund gespeichert, keine Mail', $found2 && ! array_filter( $GLOBALS['bws_mails'], function ( $m ) { return false !== strpos( $m['subject'], 'bexio-Abgleich' ); } ), wp_json_encode( $found2, JSON_UNESCAPED_UNICODE ) );
+t( 'REST bws/v1/health liefert den Befund', $rh['findings'] === $found2 && false === $rh['mail_sent'] && false === $rh['mail_enabled'] && null !== $rh['last_run'], wp_json_encode( $rh, JSON_UNESCAPED_UNICODE ) );
+$rr = rest_do_request( new WP_REST_Request( 'GET', '/bws/v1/health' ) );
+t( 'REST bws/v1/health nur für Shop-Manager', in_array( $rr->get_status(), array( 401, 403 ), true ), (string) $rr->get_status() );
+BWS_Settings::save( array( 'health_mail' => 'yes' ) );
+// --- Produkt ohne Artikelnummer: kein fehlgeschlagener Job ---
+BWS_Settings::save( array( 'sku_fallback' => 'no' ) );
+$nsku = new WC_Product_Simple(); $nsku->set_props( array( 'name' => 'Noch ohne SKU', 'regular_price' => '5', 'status' => 'publish' ) ); $nsku->save();
+$GLOBALS['bws_requests'] = array(); $thrown = false;
+try { BWS_Product_Sync::run_job( $nsku->get_id() ); } catch ( Exception $e ) { $thrown = true; }
+t( 'Produkt ohne SKU: Job ohne Fehler übersprungen', ! $thrown && ! get_post_meta( $nsku->get_id(), '_bws_last_error', true ) && ! $GLOBALS['bws_requests'] );
 
 // --- TWINT-Abrechnung ---
 $tw = function ( $total, $paid ) { $o = wc_create_order(); $o->set_payment_method( 'twint_regular' ); $o->set_billing_first_name( 'Kunde' ); $o->set_billing_last_name( (string) $total ); $o->set_total( $total ); $o->set_date_paid( strtotime( $paid ) ); $o->set_status( 'processing' ); $o->update_meta_data( '_bws_order_nr', 'AU-' . $total ); $o->save(); return $o; };

@@ -23,10 +23,53 @@ class BWS_Health {
 	public static function init() {
 		add_action( self::HOOK, array( __CLASS__, 'run' ) );
 		add_action( 'action_scheduler_init', array( __CLASS__, 'ensure_schedule' ) );
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest' ) );
 	}
 
+	/**
+	 * Die tägliche Prüfung läuft immer (sobald ein Token hinterlegt ist). Die Mail ist separat abschaltbar;
+	 * das Ergebnis steht dann über REST GET /bws/v1/health bereit (nur für Shop-Manager/Admins).
+	 */
 	public static function active() {
-		return BWS_Settings::enabled( 'health_mail' ) && BWS_Settings::get( 'api_token' );
+		return (bool) BWS_Settings::get( 'api_token' );
+	}
+
+	public static function mail_enabled() {
+		return BWS_Settings::enabled( 'health_mail' );
+	}
+
+	public static function register_rest() {
+		register_rest_route(
+			'bws/v1',
+			'/health',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => function () {
+					return current_user_can( 'manage_woocommerce' );
+				},
+				'callback'            => array( __CLASS__, 'rest_health' ),
+			)
+		);
+	}
+
+	/**
+	 * Ergebnis der letzten täglichen Prüfung (ohne Mail).
+	 *
+	 * @return array
+	 */
+	public static function rest_health() {
+		$last = get_option( self::OPTION );
+		$last = is_array( $last ) ? $last : array();
+		$next = function_exists( 'as_next_scheduled_action' ) ? as_next_scheduled_action( self::HOOK, array(), BWS_AS_GROUP ) : false;
+		return array(
+			'last_run'     => empty( $last['time'] ) ? null : wp_date( 'c', (int) $last['time'] ),
+			'findings'     => array_values( (array) ( $last['findings'] ?? array() ) ),
+			'mail_sent'    => ! empty( $last['sent'] ),
+			'mail_enabled' => self::mail_enabled(),
+			'next_run'     => is_int( $next ) ? wp_date( 'c', $next ) : null,
+			'products_with_errors' => self::products_with_errors(),
+			'version'      => BWS_VERSION,
+		);
 	}
 
 	/**
@@ -61,7 +104,7 @@ class BWS_Health {
 		$findings = self::findings( time() - 2 * DAY_IN_SECONDS, $reported );
 
 		$sent = false;
-		if ( $findings ) {
+		if ( $findings && self::mail_enabled() ) {
 			$sent = wp_mail(
 				BWS_Order_Events::notify_email(),
 				sprintf( '[%s] bexio-Abgleich: %d Hinweis(e)', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), count( $findings ) ),
@@ -79,7 +122,11 @@ class BWS_Health {
 			false
 		);
 		if ( $findings ) {
-			bws_log( $sent ? 'warning' : 'error', sprintf( 'Tägliche Prüfung: %d Hinweis(e)%s.', count( $findings ), $sent ? ', E-Mail an ' . BWS_Order_Events::notify_email() : ', E-Mail konnte nicht gesendet werden' ) );
+			if ( ! self::mail_enabled() ) {
+				bws_log( 'warning', sprintf( 'Tägliche Prüfung: %d Hinweis(e), keine E-Mail (abgeschaltet), abrufbar über REST bws/v1/health.', count( $findings ) ) );
+			} else {
+				bws_log( $sent ? 'warning' : 'error', sprintf( 'Tägliche Prüfung: %d Hinweis(e)%s.', count( $findings ), $sent ? ', E-Mail an ' . BWS_Order_Events::notify_email() : ', E-Mail konnte nicht gesendet werden' ) );
+			}
 		}
 		return $findings;
 	}

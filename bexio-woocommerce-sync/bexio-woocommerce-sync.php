@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       bexio WooCommerce Sync
  * Description:       Überträgt Artikel und Bestellungen inkl. Besteller (Kontakt) von WooCommerce nach bexio übernimmt täglich den Lagerstatus und stündlich den Zahlungs-/Erledigt-Status aus bexio.
- * Version:           1.13.1
+ * Version:           1.13.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BWS_VERSION', '1.13.1' );
+define( 'BWS_VERSION', '1.13.2' );
 define( 'BWS_FILE', __FILE__ );
 define( 'BWS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BWS_LOG_SOURCE', 'bexio-sync' );
@@ -73,6 +73,18 @@ add_action(
 				}
 			);
 			return;
+		}
+
+		// Einmalige Anpassungen beim Update.
+		$installed = (string) get_option( 'bws_version', '' );
+		if ( $installed !== BWS_VERSION ) {
+			// Vor 1.13.2 gab es kein bws_version – bestehende Installation an den gespeicherten Einstellungen erkennen.
+			$upgrade = '' === $installed ? false !== get_option( BWS_Settings::OPTION ) : version_compare( $installed, '1.13.2', '<' );
+			if ( $upgrade ) {
+				// Pascal 30.11.2026: Warn-Mail nicht mehr nötig, das Team prüft das Ergebnis selbst.
+				BWS_Settings::save( array( 'health_mail' => 'no' ) );
+			}
+			update_option( 'bws_version', BWS_VERSION, false );
 		}
 
 		BWS_Product_Sync::init();

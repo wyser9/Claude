@@ -109,6 +109,12 @@ class BWS_Product_Sync {
 		if ( ! $product ) {
 			return;
 		}
+		// Ohne Artikelnummer (z. B. direkt nach dem Anlegen, SKU folgt beim nächsten Speichern) nicht als Fehler werten.
+		// Fehlt die SKU dauerhaft, meldet das die tägliche Prüfung unter „neue Produkte unvollständig“.
+		if ( '' === self::sku( $product ) && ! BWS_Settings::enabled( 'sku_fallback' ) && self::is_syncable( $product ) && ! $product->get_meta( self::META_ARTICLE_ID ) ) {
+			bws_log( 'notice', sprintf( 'Produkt #%d ohne Artikelnummer (SKU) – noch nicht an bexio übertragen.', $product->get_id() ) );
+			return;
+		}
 		try {
 			self::sync( $product );
 			BWS_Retry::reset( 'bws_sync_product', array( (int) $product_id ) );
