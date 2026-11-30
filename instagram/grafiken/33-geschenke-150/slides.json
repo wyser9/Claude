@@ -1,0 +1,7 @@
+{"slides":[
+ {"type":"fototitel","image":"p-cover.jpg","kicker":"Weihnachten 2026","title":"Geschenke\nbis 150.–","sub":"Für alle, die schiessen oder jagen","size":112},
+ {"type":"split","theme":"hell","image":"p-razor.jpg","photoH":700,"tag":"Gehörschutz · CHF 98.–","title":"Walker's Razor","body":"Elektronischer Gehörschutz: dämpft den Knall, lässt Stimmen und Kommandos durch."},
+ {"type":"grid","theme":"dunkel","kicker":"Pflege und Messer","title":"Kleine Geschenke","items":[{"image":"p-realavid.jpg","label":"Real Avid Prime 9 · CHF 29.–"},{"image":"p-motorex.jpg","label":"Motorex Gun Care · CHF 14.50"},{"image":"p-fox.jpg","label":"Fox Kita Klappmesser"},{"image":"p-opinel.jpg","label":"Opinel N°08 Sonderedition"}]},
+ {"type":"split","theme":"oliv","image":"p-gutschein.jpg","photoH":700,"tag":"Gutschein · CHF 50 / 100 / 200","title":"Der Gutschein,\nder immer passt","body":"Kommt sofort per E-Mail und gilt online und im Laden in Fulenbach."},
+ {"type":"liste","theme":"hell","kicker":"Rechtzeitig unter dem Baum","title":"So klappt's","items":["Bestell bis **Samstag, 19. Dezember**","Ab **CHF 150** ist der Versand gratis","Oder hol es im Laden ab: **Do 17–21 Uhr**","**Geschenk-Samstag** 5. Dezember, 9–13 Uhr"]}
+]}

@@ -1,0 +1,6 @@
+{"slides":[
+ {"type":"fototitel","image":"p-cover.jpg","kicker":"Last Minute","title":"Der Gutschein,\nder immer passt","sub":"Online sofort per E-Mail oder im Laden","size":96},
+ {"type":"zahl","theme":"dunkel","kicker":"Du wählst den Betrag","zahl":"50 · 100 · 200","size":150,"text":"Franken – einlösbar online und im Laden in Fulenbach."},
+ {"type":"liste","theme":"hell","kicker":"Wofür?","title":"Passt für alles","items":["**Gehörschutz**, Optik und Zubehör","**Wiederlade-Werkzeug** für die Werkbank","**Werkstatt:** Reinigung und Service","**Kurse**, zum Beispiel Wiederladen"]},
+ {"type":"liste","theme":"oliv","kicker":"Zwei Wege","title":"So kommst du dazu","items":["**Online:** sofort per E-Mail, auch in letzter Minute","**Im Laden:** Do 17. Dezember, 17–21 Uhr","**Letzter Samstag:** 19. Dezember, 9–13 Uhr"]}
+]}
