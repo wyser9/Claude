@@ -104,7 +104,7 @@ class AKD_Account {
 			return;
 		}
 		foreach ( $docs as $d ) {
-			$res = AKD_Upload::process_user( get_current_user_id(), $d[0], $d[1], $d[2] );
+			$res = AKD_Upload::process_user( get_current_user_id(), $d[0], $d[1], $d[2], $d[3] );
 			wc_add_notice( $res[1], $res[0] ? 'success' : 'error' );
 		}
 		wp_safe_redirect( self::url() );

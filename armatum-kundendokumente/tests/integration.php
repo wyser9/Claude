@@ -29,6 +29,11 @@ function akd_test() {
 			if ( ( $f['name_1'] ?? '' ) === 'Muster' && ( ! isset( $f['name_2'] ) || 'Hans' === $f['name_2'] ) ) return $r( 200, array( array( 'id' => 77, 'name_1' => 'Muster', 'name_2' => 'Hans', 'postcode' => '4629', 'city' => 'Fulenbach' ) ) );
 			return $r( 200, array() );
 		}
+		if ( preg_match( '#2\.0/contact/(\d+)$#', wp_parse_url( $url, PHP_URL_PATH ), $cm ) ) {
+			if ( 'POST' === $args['method'] ) { $GLOBALS['akd_contact_posts'][] = array( (int) $cm[1], json_decode( $args['body'], true ) ); return $r( 200, array( 'id' => (int) $cm[1] ) ); }
+			$bd = array( 55 => null, 30 => '1980-01-01' );
+			return $r( 200, array( 'id' => (int) $cm[1], 'contact_type_id' => 2, 'name_1' => 'Hilfiker', 'name_2' => 'Roy', 'user_id' => 1, 'owner_id' => 1, 'birthday' => $bd[ (int) $cm[1] ] ?? null ) );
+		}
 		if ( false !== strpos( $url, '3.0/users/me' ) ) return $r( 200, array( 'id' => 1, 'firstname' => 'Pascal', 'lastname' => 'W' ) );
 		if ( 'GET' !== $args['method'] ) return $r( 405, array() );
 		if ( preg_match( '#3\.0/files/(\d+)/usage#', $url, $m ) ) {
@@ -151,15 +156,27 @@ function akd_test() {
 	$mails = array();
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'wes', '01.01.2020', $f );
 	$t( 'WES zu alt wird trotzdem angenommen (Prüfung entscheidet)', $res[0] );
-	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '01.01.2020', $f );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '01.01.2020', $f, '07.07.1990' );
 	$t( 'abgelaufener Ausweis abgelehnt', ! $res[0] && false !== strpos( $res[1], 'abgelaufen' ) );
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '', $f );
 	$t( 'Datum fehlt abgelehnt', ! $res[0] );
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'auslaender', '30.06.2030', $f );
+	$t( 'Ausweis ohne Geburtsdatum abgelehnt', ! $res[0] && false !== strpos( $res[1], 'Geburtsdatum' ) );
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'auslaender', '30.06.2030', $f, '31.12.2099' );
+	$t( 'Geburtsdatum in der Zukunft abgelehnt', ! $res[0] );
+	$GLOBALS['akd_contact_posts'] = array();
+	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'auslaender', '30.06.2030', $f, '07.07.1990' );
 	$t( 'Ausländerausweis angenommen', $res[0], print_r( $res, true ) );
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausnahme', gmdate( 'd.m.Y', strtotime( '-2 months' ) ), $f );
 	$t( 'Ausnahmebewilligung angenommen', $res[0] );
+	$cp = $GLOBALS['akd_contact_posts'];
+	$t( 'Geburtsdatum in bexio-Kontakt 55 eingetragen', 1 === count( $cp ) && 55 === $cp[0][0] && '1990-07-07' === $cp[0][1]['birthday'] && 'Hilfiker' === $cp[0][1]['name_1'] && 2 === $cp[0][1]['contact_type_id'], print_r( $cp, true ) );
+	$t( 'Notiz Geburtsdatum', (bool) array_filter( wc_get_order_notes( array( 'order_id' => $o6->get_id() ) ), function ( $n ) { return false !== strpos( $n->content, 'Geburtsdatum 07.07.1990 im bexio-Kontakt eingetragen' ); } ) );
+	AKD_Check::run( wc_get_order( $o6->get_id() ) );
+	$t( 'nicht doppelt eingetragen', 1 === count( $GLOBALS['akd_contact_posts'] ) );
+	$t( 'bexio-Abweichung wird nicht überschrieben', 'different' === AKD_Upload::bexio_birthday( 30, '1990-07-07' ) && 1 === count( $GLOBALS['akd_contact_posts'] ) );
 	$m = $mails[1] ?? array();
+	$t( 'Mail an bexio nennt Geburtsdatum', false !== strpos( $m['message'] ?? '', 'Geburtsdatum: 07.07.1990' ) );
 	$t( 'an bexio-Posteingang mit Anhang', 'upload.Armatum@bexiofiles.com' === ( $m['to'] ?? '' ) && 1 === count( $m['attachments'] ) && '30.06.2030 Ausländerausweis Roy Hilfiker.jpg' === basename( $m['attachments'][0] ) && false !== strpos( $m['subject'], 'Roy Hilfiker' ), print_r( $m, true ) );
 	$t( 'Datei danach gelöscht', ! file_exists( $m['attachments'][0] ) );
 	$o6 = wc_get_order( $o6->get_id() );
@@ -187,12 +204,16 @@ function akd_test() {
 	$o7 = $mk( array( $gun->get_id() ), 0 ); $o7->set_customer_id( $uid2 ); $o7->set_status( 'processing' ); $o7->save();
 	$t( 'Danke-Seite/Mail-Link zeigt aufs Konto', AKD_Account::url() === AKD_Account::order_link( wc_get_order( $o7->get_id() ) ) );
 	$mails = array();
-	$res = AKD_Upload::process_user( $uid2, 'ausweis', '31.05.2031', $f );
+	$res = AKD_Upload::process_user( $uid2, 'ausweis', '31.05.2031', $f, '07.07.' . ( (int) gmdate( 'Y' ) - 17 ) );
 	$t( 'Konto-Upload Ausweis', $res[0] && '31.05.2031 Ausweis Roy Hilfiker.jpg' === basename( $mails[0]['attachments'][0] ) && false !== strpos( $mails[0]['subject'], 'Kundenkonto ' . $uid2 ), print_r( array( $res, $mails ), true ) );
 	$res = AKD_Upload::process_user( $uid2, 'wes', gmdate( 'd.m.Y', strtotime( '-3 months' ) ), $f );
 	$st  = AKD_Account::status( $uid2 );
-	$t( 'Konto vollständig', $res[0] && 'ok' === $st['status'] && 2 === count( $st['names'] ) );
 	$r7 = wc_get_order( $o7->get_id() )->get_meta( AKD_Check::META_RESULT );
+	$t( 'unter 18: Bestellung fehlt mit Hinweis', is_array( $r7 ) && 'fehlt' === $r7['status'] && 17 === $r7['age'] && in_array( 'Erwerb erst ab 18 Jahren möglich', $r7['missing'], true ), print_r( $r7, true ) );
+	update_user_meta( $uid2, AKD_Check::META_BIRTH, '1990-07-07' );
+	AKD_Check::run( wc_get_order( $o7->get_id() ) );
+	$r7 = wc_get_order( $o7->get_id() )->get_meta( AKD_Check::META_RESULT );
+	$t( 'Konto vollständig', $res[0] && 'ok' === $st['status'] && 2 === count( $st['names'] ) );
 	$t( 'offene Bestellung ohne bexio-Kontakt sofort vollständig', is_array( $r7 ) && 'ok' === $r7['status'], print_r( $r7, true ) );
 	$t( 'kein Link mehr, wenn vollständig', '' === AKD_Account::order_link( wc_get_order( $o7->get_id() ) ) );
 	$o8 = $mk( array( $gun->get_id() ), 0 );

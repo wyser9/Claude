@@ -105,6 +105,9 @@ class AKD_Admin {
 					echo '<p class="description">Weitere Dateien beim Kontakt (Art nicht erkannt): ' . esc_html( implode( ', ', $r['unknown'] ) ) . '</p>';
 				}
 			}
+			if ( ! empty( $r['birthday'] ) ) {
+				echo '<p class="description">Geburtsdatum laut Ausweis-Upload: ' . esc_html( gmdate( 'd.m.Y', strtotime( $r['birthday'] ) ) . ' (' . (int) $r['age'] . ' Jahre)' ) . '</p>';
+			}
 			if ( ! empty( $r['note'] ) ) {
 				echo '<p class="description">' . esc_html( $r['note'] ) . '</p>';
 			}

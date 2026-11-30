@@ -113,7 +113,7 @@ class AKD_Upload {
 	 * @param array  $who  name, email, ref (Bestellung/Konto als Text), contact (bexio-ID).
 	 * @return array [ok, Meldung, Dateiname]
 	 */
-	public static function send_doc( $type, $date, array $file, array $who ) {
+	public static function send_doc( $type, $date, array $file, array $who, $birth = '' ) {
 		$types = self::types();
 		if ( ! isset( $types[ $type ] ) ) {
 			return array( false, 'Bitte die Art des Dokuments wählen.', '' );
@@ -122,7 +122,18 @@ class AKD_Upload {
 		if ( ! $ts ) {
 			return array( false, 'Bitte das Datum angeben (' . $types[ $type ][2] . ', z.B. 31.05.2031).', '' );
 		}
-		$ts = end( $ts );
+		$ts  = end( $ts );
+		$bts = 0;
+		if ( 'gültig bis' === $types[ $type ][2] ) {
+			$b = AKD_Docs::dates( trim( (string) $birth ) . '.txt' );
+			if ( ! $b ) {
+				return array( false, 'Bitte dein Geburtsdatum angeben (TT.MM.JJJJ).', '' );
+			}
+			$bts = end( $b );
+			if ( $bts > time() || $bts < gmmktime( 0, 0, 0, 1, 1, 1900 ) ) {
+				return array( false, 'Das Geburtsdatum stimmt nicht. Bitte prüfen.', '' );
+			}
+		}
 		if ( 'gültig bis' === $types[ $type ][2] && $ts < time() - DAY_IN_SECONDS ) {
 			return array( false, 'Der Ausweis ist abgelaufen. Bitte einen gültigen Ausweis hochladen.', '' );
 		}
@@ -148,10 +159,11 @@ class AKD_Upload {
 		if ( @copy( $file['tmp_name'], $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			$subject = sprintf( 'Kundendokument %s – %s – %s', $types[ $type ][0], $who['ref'], $who['name'] );
 			$body    = sprintf(
-				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
+				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s%s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
 				$types[ $type ][1],
 				ucfirst( $types[ $type ][2] ),
 				gmdate( 'd.m.Y', $ts ),
+				$bts ? "\nGeburtsdatum: " . gmdate( 'd.m.Y', $bts ) : '',
 				$who['name'],
 				$who['email'],
 				$who['ref'],
@@ -165,7 +177,51 @@ class AKD_Upload {
 			akd_log( 'error', sprintf( '%s: Kundendokument konnte nicht an bexio gesendet werden.', $who['ref'] ) );
 			return array( false, 'Das Dokument konnte gerade nicht übermittelt werden. Bitte später nochmals versuchen oder per E-Mail schicken.', '' );
 		}
-		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.', $name );
+		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.', $name, $bts ? gmdate( 'Y-m-d', $bts ) : '' );
+	}
+
+	/**
+	 * Geburtsdatum im bexio-Kontakt eintragen, wenn dort noch keines steht (Pascal 30.11.2026).
+	 * Ein abweichendes Datum in bexio wird nicht überschrieben, nur gemeldet.
+	 *
+	 * @param int    $contact bexio-Kontakt-ID.
+	 * @param string $ymd     Geburtsdatum JJJJ-MM-TT.
+	 * @return string set|same|different|error
+	 */
+	public static function bexio_birthday( $contact, $ymd ) {
+		if ( ! $contact || ! $ymd || ! class_exists( 'BWS_Client' ) ) {
+			return 'error';
+		}
+		try {
+			$c   = BWS_Client::instance()->get( '2.0/contact/' . (int) $contact );
+			$old = substr( (string) ( $c['birthday'] ?? '' ), 0, 10 );
+			if ( $old === $ymd ) {
+				return 'same';
+			}
+			if ( '' !== $old && '0000-00-00' !== $old ) {
+				akd_log( 'warning', sprintf( 'bexio-Kontakt %d: Geburtsdatum %s in bexio weicht vom Ausweis-Upload (%s) ab, nicht überschrieben.', $contact, $old, $ymd ) );
+				return 'different';
+			}
+			$base = array_filter( array_intersect_key( (array) $c, array_flip( array( 'contact_type_id', 'name_1', 'name_2', 'user_id', 'owner_id' ) ) ), function ( $v ) { return null !== $v && '' !== $v; } );
+			BWS_Client::instance()->post( '2.0/contact/' . (int) $contact, $base + array( 'birthday' => $ymd ) );
+			akd_log( 'info', sprintf( 'bexio-Kontakt %d: Geburtsdatum %s eingetragen.', $contact, $ymd ) );
+			return 'set';
+		} catch ( Exception $e ) {
+			akd_log( 'error', sprintf( 'bexio-Kontakt %d: Geburtsdatum nicht eingetragen: %s', $contact, $e->getMessage() ) );
+			return 'error';
+		}
+	}
+
+	/** Text für die Bestellnotiz zum Geburtsdatum. */
+	public static function birthday_note( $state, $ymd ) {
+		$d = gmdate( 'd.m.Y', strtotime( $ymd ) );
+		$m = array(
+			'set'       => 'Geburtsdatum ' . $d . ' im bexio-Kontakt eingetragen.',
+			'same'      => '',
+			'different' => 'Achtung: Geburtsdatum laut Kunde ' . $d . ' weicht vom bexio-Kontakt ab (nicht überschrieben).',
+			'error'     => 'Geburtsdatum ' . $d . ' konnte nicht in bexio eingetragen werden (wird bei der nächsten Prüfung erneut versucht).',
+		);
+		return $m[ $state ] ?? '';
 	}
 
 	/**
@@ -173,7 +229,7 @@ class AKD_Upload {
 	 *
 	 * @return array [ok, Meldung]
 	 */
-	public static function process( WC_Order $order, $type, $date, array $file ) {
+	public static function process( WC_Order $order, $type, $date, array $file, $birth = '' ) {
 		$res = self::send_doc(
 			$type,
 			$date,
@@ -183,7 +239,8 @@ class AKD_Upload {
 				'email'   => $order->get_billing_email(),
 				'ref'     => 'Bestellung ' . $order->get_order_number(),
 				'contact' => AKD_Check::contact_id( $order ),
-			)
+			),
+			$birth
 		);
 		if ( ! $res[0] ) {
 			return array( false, $res[1] );
@@ -191,6 +248,14 @@ class AKD_Upload {
 		self::remember( $order, $res[2] );
 		if ( $order->get_customer_id() ) {
 			self::remember_for_user( $order->get_customer_id(), $res[2] );
+		}
+		if ( ! empty( $res[3] ) ) {
+			$order->update_meta_data( AKD_Check::META_BIRTH, $res[3] );
+			$order->delete_meta_data( AKD_Check::META_BIRTH_SENT );
+			$order->save();
+			if ( $order->get_customer_id() ) {
+				update_user_meta( $order->get_customer_id(), AKD_Check::META_BIRTH, $res[3] );
+			}
 		}
 		$order->add_order_note( 'Kunde hat «' . $res[2] . '» hochgeladen, an den bexio-Posteingang (' . self::inbox() . ') gesendet. Bitte in bexio dem Kontakt zuordnen.' );
 		AKD_Check::run( wc_get_order( $order->get_id() ), true );
@@ -202,7 +267,7 @@ class AKD_Upload {
 	 *
 	 * @return array [ok, Meldung]
 	 */
-	public static function process_user( $user_id, $type, $date, array $file ) {
+	public static function process_user( $user_id, $type, $date, array $file, $birth = '' ) {
 		$c   = new WC_Customer( (int) $user_id );
 		$res = self::send_doc(
 			$type,
@@ -213,12 +278,20 @@ class AKD_Upload {
 				'email'   => $c->get_billing_email() ?: $c->get_email(),
 				'ref'     => 'Kundenkonto ' . (int) $user_id,
 				'contact' => (int) get_user_meta( (int) $user_id, '_bws_contact_id', true ),
-			)
+			),
+			$birth
 		);
 		if ( ! $res[0] ) {
 			return array( false, $res[1] );
 		}
 		self::remember_for_user( $user_id, $res[2] );
+		if ( ! empty( $res[3] ) ) {
+			update_user_meta( (int) $user_id, AKD_Check::META_BIRTH, $res[3] );
+			$contact = (int) get_user_meta( (int) $user_id, '_bws_contact_id', true );
+			if ( $contact && 'error' !== self::bexio_birthday( $contact, $res[3] ) ) {
+				update_user_meta( (int) $user_id, AKD_Check::META_BIRTH_SENT, $res[3] );
+			}
+		}
 		akd_log( 'info', sprintf( 'Kundenkonto %d: «%s» hochgeladen und an bexio gesendet.', $user_id, $res[2] ) );
 		// Offene Bestellungen dieses Kunden neu prüfen.
 		foreach ( wc_get_orders( array( 'customer_id' => (int) $user_id, 'status' => array( 'wc-pending', 'wc-processing', 'wc-on-hold' ), 'limit' => 10 ) ) as $o ) {
@@ -244,7 +317,7 @@ class AKD_Upload {
 		$msgs = array();
 		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['akd_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['akd_nonce'] ) ), 'akd_upload_' . $order->get_id() ) ) {
 			foreach ( self::posted_docs() as $d ) {
-				$msgs[] = self::process( $order, $d[0], $d[1], $d[2] );
+				$msgs[] = self::process( $order, $d[0], $d[1], $d[2], $d[3] );
 			}
 			if ( ! $msgs ) {
 				$msgs[] = array( false, 'Bitte mindestens eine Datei wählen.' );
@@ -286,7 +359,8 @@ class AKD_Upload {
 			$opts .= '<option value="' . esc_attr( $k ) . '" data-q="' . esc_attr( $t[2] ) . '">' . esc_html( $t[1] ) . '</option>';
 		}
 		return '<fieldset class="akd-doc"><legend>Dokument ' . ( $i + 1 ) . ( $optional ? ' (optional)' : '' ) . '</legend>'
-			. '<label>Art<select name="akd_type[]" onchange="var q=this.options[this.selectedIndex].dataset.q||\'Datum\';this.closest(\'fieldset\').querySelector(\'.q\').textContent=q.charAt(0).toUpperCase()+q.slice(1)">' . $opts . '</select></label>'
+			. '<label>Art<select name="akd_type[]" onchange="var q=this.options[this.selectedIndex].dataset.q||\'Datum\',f=this.closest(\'fieldset\');f.querySelector(\'.q\').textContent=q.charAt(0).toUpperCase()+q.slice(1);f.querySelector(\'.akd-birth\').style.display=(q===\'gültig bis\')?\'block\':\'none\'">' . $opts . '</select></label>'
+			. '<label class="akd-birth" style="display:none">Geburtsdatum (TT.MM.JJJJ)<input type="text" name="akd_birth[]" inputmode="numeric" placeholder="07.07.1990"></label>'
 			. '<label><span class="q">Datum</span> (TT.MM.JJJJ)<input type="text" name="akd_date[]" inputmode="numeric" placeholder="31.05.2031" pattern="\\d{1,2}\\.\\d{1,2}\\.\\d{4}"></label>'
 			. '<label>Datei (PDF oder Foto, Vorder- und Rückseite)<input type="file" name="akd_file[]" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf"></label></fieldset>';
 	}
@@ -307,6 +381,7 @@ class AKD_Upload {
 					'error'    => $_FILES['akd_file']['error'][ $i ],    // phpcs:ignore
 					'size'     => $_FILES['akd_file']['size'][ $i ],     // phpcs:ignore
 				),
+				sanitize_text_field( wp_unslash( $_POST['akd_birth'][ $i ] ?? '' ) ),  // phpcs:ignore WordPress.Security.NonceVerification
 			);
 		}
 		return $out;

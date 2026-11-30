@@ -28,3 +28,6 @@ Persönlicher Link `/?akd_upload=<Bestell-ID>&t=<Token>` (steht in der Erinnerun
 
 ## Mein Konto → Meine Dokumente (ab 1.6.0)
 Endpunkt `meine-dokumente`: Kunde sieht Status (Ausweis, WES/Ausnahmebewilligung, Strafregister) aus eigenen Uploads (User-Meta `_akd_uploads`) und den Dateien beim bexio-Kontakt, und lädt neue hoch (gleiche Logik wie Upload-Link, Datei nur an bexio-Posteingang). Hinweise: Kasse (Warenkorb mit Erwerbsbedingung, Unterlagen unvollständig), Danke-Seite, Mail «Bestellung in Bearbeitung/Wartestellung» (Link aufs Konto bzw. Token-Link für Gäste). Die Bestellprüfung zählt Konto-Uploads auch ohne bexio-Kontakt.
+
+## Geburtsdatum (ab 1.7.0)
+Bei Ausweis/Ausländerausweis fragt das Upload-Formular das Geburtsdatum. Es wird in der Bestellung/im Konto gemerkt (`_akd_birthday`), ins leere Feld «Geburtstag» des bexio-Kontakts geschrieben (vorhandenes abweichendes Datum wird nicht überschrieben, nur gemeldet) und prüft das Mindestalter 18.

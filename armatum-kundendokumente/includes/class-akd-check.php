@@ -9,6 +9,8 @@ class AKD_Check {
 	const META_RESULT   = '_akd_result';
 	const META_REMINDED = '_akd_reminded';
 	const META_COMMENT  = '_akd_bexio_comment';
+	const META_BIRTH      = '_akd_birthday';
+	const META_BIRTH_SENT = '_akd_birthday_sent';
 	const HOOK          = 'akd_check_order';
 	const TAXONOMY      = 'pa_erwerbsbedingungen';
 
@@ -122,6 +124,35 @@ class AKD_Check {
 			if ( $contact && ! $files && ! AKD_Index::contact_files( $contact ) ) {
 				$result['status'] = 'pruefen';
 				$result['note']   = 'Die Dateien dieses Kunden wurden noch nie aus bexio übertragen: Kontakt in bexio einmal öffnen (Userscript «bexio Kundendokumente»), die Prüfung läuft danach automatisch.';
+			}
+		}
+
+		// Geburtsdatum aus dem Ausweis-Upload: Mindestalter 18 und Eintrag im bexio-Kontakt.
+		$birth = (string) $order->get_meta( self::META_BIRTH );
+		if ( ! $birth && $order->get_customer_id() ) {
+			$birth = (string) get_user_meta( $order->get_customer_id(), self::META_BIRTH, true );
+		}
+		if ( $birth && ! empty( $result['docs'] ) ) {
+			$result['birthday'] = $birth;
+			$age = (int) ( new DateTime( $birth ) )->diff( new DateTime( 'today' ) )->y;
+			$result['age'] = $age;
+			if ( $age < 18 ) {
+				$result['status']    = 'fehlt';
+				$result['missing'][] = 'Erwerb erst ab 18 Jahren möglich';
+				$result['note']      = trim( ( $result['note'] ?? '' ) . ' Kunde ist laut Geburtsdatum ' . $age . ' Jahre alt (unter 18).' );
+			}
+			if ( $contact && $order->get_meta( self::META_BIRTH_SENT ) !== $birth ) {
+				$state = AKD_Upload::bexio_birthday( $contact, $birth );
+				if ( 'error' !== $state ) {
+					$order->update_meta_data( self::META_BIRTH_SENT, $birth );
+					if ( $order->get_customer_id() ) {
+						update_user_meta( $order->get_customer_id(), self::META_BIRTH_SENT, $birth );
+					}
+				}
+				$bn = AKD_Upload::birthday_note( $state, $birth );
+				if ( $bn ) {
+					$order->add_order_note( $bn );
+				}
 			}
 		}
 
