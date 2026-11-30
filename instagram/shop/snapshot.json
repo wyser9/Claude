@@ -547,21 +547,6 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-lens-cleaning-pen/"
 },
-"12949": {
-"cats": [
-"Holosun",
-"Rotpunkt / Red Dots",
-"Visiere / Optik"
-],
-"images": 9,
-"name": "Holosun HS407C-X2 Rotpunktvisier",
-"on_sale": false,
-"price": "33995",
-"regular": "33995",
-"short": "Entdecken Sie das Holosun HS407C-X2 Rotpunktvisier– Ihr Partner für präzises Zielen Das Holosun HS407C-X2 ist ein hochmodernes Rotpunktvisier , das Schützen aller Erfahrungsstufen begeistert. Mit seiner innovativen Technologie und seinem robusten Design setzt dieses Visier Massstäbe in Sachen Präzis",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/holosun-hs407c-x2-rotpunktvisier/"
-},
 "12950": {
 "cats": [
 "Holosun",
@@ -1982,7 +1967,7 @@
 "price": "58900",
 "regular": "65500",
 "short": "Die HS SF19 4.5 AFDE ist eine Selbstladepistole im Kaliber 9mm mit einer 4,5-Zoll-Lauflänge und einem robusten Edelstahl-Schlitten. Das «AFDE»-Finish sorgt für Widerstandsfähigkeit und ein ansprechendes Design. Ideal für Präzisionsschüsse und den täglichen Einsatz.",
-"stock": "out-of-stock",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hs-sf19-4-5-afde/"
 },
 "14256": {
@@ -7851,7 +7836,7 @@
 "price": "19900",
 "regular": "19900",
 "short": "2 MOA Red Dot mit MOTAC, 12 Helligkeitsstufen, IPX7-Schutz & 40.000h Laufzeit – der Romeo5 GenII für Sport, Jagd & Einsatz.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-romeo5-genii-kompaktes-red-dot-mit-motac-40-000h-laufzeit/"
 },
 "17942": {
@@ -34555,21 +34540,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wbp-ak47-jack-holz-kaufen-5-45x39-ak-gewehr/"
 },
-"23720": {
-"cats": [
-"Holosun",
-"Rotpunkt / Red Dots",
-"Visiere / Optik"
-],
-"images": 4,
-"name": "Holosun HS407C-CO-X2 Reflexvisier – 8 MOA Circle Only",
-"on_sale": false,
-"price": "37990",
-"regular": "37990",
-"short": "Offenes Reflexvisier mit 8 MOA Circle Only Absehen für extrem schnelle Zielerfassung auf Pistolen.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/holosun-hs407c-co-x2-reflexvisier-8-moa-circle-only/"
-},
 "23721": {
 "cats": [
 "Holosun",
@@ -35110,7 +35080,7 @@
 "price": "39990",
 "regular": "39990",
 "short": "Kompaktes Micro Reflexvisier für Subcompact Pistolen (z. B. Glock® 43/48) mit rotem, wechselbarem Absehen: 2 MOA Punkt und 32 MOA Kreis.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-hs507k-x2-micro-reflexvisier-6-moa-rmsc-footprint/"
 },
 "23830": {
@@ -35529,7 +35499,7 @@
 "price": "27990",
 "regular": "27990",
 "short": "Geschlossenes Reflexvisier mit Red Circle Dot und Multi-Reticle System. Aluminiumgehäuse, geneigte Frontlinse, Shake Awake und IP67. Nachfolger des Holosun ARO-MRS-RD.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-aro-mrs-rd-red-circle-dot-reflexvisier/"
 },
 "23863": {
@@ -36069,7 +36039,7 @@
 "price": "43990",
 "regular": "43990",
 "short": "Closed Emitter Reflexvisier mit 2 MOA Red Dot und X2 Upgrade. Kompakt, robust und ideal für dynamisches Schiessen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-aems-core-x2-rd-red-dot-reflexvisier/"
 },
 "23899": {
@@ -37476,7 +37446,7 @@
 "price": "38900",
 "regular": "38900",
 "short": "Kompaktes Red Dot mit 2 MOA Punkt. Schnell, präzise und ideal für Pistolen und Carbine.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-hs407c-x3-red-dot/"
 },
 "24446": {
@@ -37910,7 +37880,7 @@
 "price": "23890",
 "regular": "23890",
 "short": "Kompaktes Red Dot mit 2 MOA Punkt. Robust, präzise und ideal für Carbine und dynamische Einsätze.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-aro-core-rd2/"
 },
 "24560": {
@@ -45079,8 +45049,8 @@
 "images": 1,
 "name": "Ruger AR Upper Receiver Stripped Original Obergehäuse",
 "on_sale": false,
-"price": "6590",
-"regular": "6590",
+"price": "10900",
+"regular": "10900",
 "short": "Original Ruger AR Upper Receiver Stripped aus hochwertigem Aluminium. Passgenaue Basis für individuelle AR-15 Projekte, Umbauten oder Reparaturen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ruger-ar-upper-receiver-stripped-original-obergehaeuse/"
@@ -45093,8 +45063,8 @@
 "images": 2,
 "name": "Ruger AR Upper Parts Kit Original Ersatzteilset",
 "on_sale": false,
-"price": "6590",
-"regular": "6590",
+"price": "3890",
+"regular": "3890",
 "short": "Original Ruger AR Upper Parts Kit mit präzise gefertigten Kleinteilen für den Aufbau, die Wartung oder die Reparatur eines AR-15 Upper Receivers.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ruger-ar-upper-parts-kit-original-ersatzteilset/"
@@ -70968,8 +70938,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 2.5 mm Standardkolben",
-"on_sale": true,
-"price": "1550",
+"on_sale": false,
+"price": "3100",
 "regular": "3100",
 "short": "Zusatzerhöhung 2,5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -70982,8 +70952,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 5 mm Standardkolben",
-"on_sale": true,
-"price": "1800",
+"on_sale": false,
+"price": "3600",
 "regular": "3600",
 "short": "Zusatzerhöhung 5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -70996,8 +70966,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 7.5 mm Standardkolben",
-"on_sale": true,
-"price": "2100",
+"on_sale": false,
+"price": "4200",
 "regular": "4200",
 "short": "Zusatzerhöhung 7,5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71010,8 +70980,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 10 mm Standardkolben",
-"on_sale": true,
-"price": "2500",
+"on_sale": false,
+"price": "5000",
 "regular": "5000",
 "short": "Zusatzerhöhung 10 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71024,8 +70994,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 12.5 mm Standardkolben",
-"on_sale": true,
-"price": "2950",
+"on_sale": false,
+"price": "5900",
 "regular": "5900",
 "short": "Zusatzerhöhung 12,5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71038,8 +71008,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 15 mm Standardkolben",
-"on_sale": true,
-"price": "3450",
+"on_sale": false,
+"price": "6900",
 "regular": "6900",
 "short": "Zusatzerhöhung 15 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71052,8 +71022,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 17.5 mm Standardkolben",
-"on_sale": true,
-"price": "3700",
+"on_sale": false,
+"price": "7400",
 "regular": "7400",
 "short": "Zusatzerhöhung 17,5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71066,8 +71036,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 20 mm Standardkolben",
-"on_sale": true,
-"price": "3900",
+"on_sale": false,
+"price": "7800",
 "regular": "7800",
 "short": "Zusatzerhöhung 20 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71080,8 +71050,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 22.5 mm Standardkolben",
-"on_sale": true,
-"price": "4150",
+"on_sale": false,
+"price": "8300",
 "regular": "8300",
 "short": "Zusatzerhöhung 22,5 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71094,8 +71064,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 25 mm Standardkolben",
-"on_sale": true,
-"price": "4300",
+"on_sale": false,
+"price": "8600",
 "regular": "8600",
 "short": "Zusatzerhöhung 25 mm für die G+E Schafterhöhung am Standardkolben des Stgw 90.",
 "stock": "available-on-backorder",
@@ -71108,8 +71078,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Schafterhöhung fest Schiebekolben Set",
-"on_sale": true,
-"price": "8900",
+"on_sale": false,
+"price": "17800",
 "regular": "17800",
 "short": "Feste Schafterhöhung für den Schiebekolben des Stgw 90, Grundausstattung mit 15-mm-Backe.",
 "stock": "available-on-backorder",
@@ -71122,8 +71092,8 @@
 ],
 "images": 1,
 "name": "G+E Stgw 90 Schafterhöhung fest Schiebekolben +20 mm",
-"on_sale": true,
-"price": "9250",
+"on_sale": false,
+"price": "18500",
 "regular": "18500",
 "short": "Feste Schafterhöhung für den Schiebekolben +20 mm des Stgw 90, Grundausstattung mit 15-mm-Backe.",
 "stock": "available-on-backorder",
@@ -75707,7 +75677,7 @@
 "price": "2290",
 "regular": "2290",
 "short": "6 Picatinny-Schienenabdeckungen von Strike Industries mit Kabelführung für Lampen- und Laserkabel.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-schienenabdeckung-mit-kabelmanagement-6-stueck/"
 },
 "38427": {
@@ -75721,7 +75691,7 @@
 "price": "1990",
 "regular": "1990",
 "short": "Kompakter Handstopp für Picatinny von Strike Industries mit Kabelführung, in FDE.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-mini-handstopp-mit-kabelmanagement-fde/"
 },
 "38440": {
@@ -75735,7 +75705,7 @@
 "price": "1990",
 "regular": "1990",
 "short": "Kompakter Handstopp für Picatinny von Strike Industries mit Kabelführung, in Schwarz.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-mini-handstopp-mit-kabelmanagement-schwarz/"
 },
 "38443": {
@@ -76085,7 +76055,7 @@
 "price": "178900",
 "regular": "178900",
 "short": "Pistole von Walther im Kaliber 9 mm Para (9×19), 15 Schuss.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/walther-pdp-steel-frame-compact-4-optic-ready/"
 },
 "38512": {
@@ -76351,7 +76321,7 @@
 "price": "228900",
 "regular": "228900",
 "short": "Die 1911 DS Prodigy Comp hat einen integrierten Kompensator, der den Hochschlag der Mündung reduziert.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/springfield-armory-1911-ds-prodigy-comp-coyote-pistole-9mm-para-5-aos/"
 },
 "38552": {
@@ -76564,6 +76534,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walther-ppq-m2-9-mm-4/"
 },
+"38573": {
+"cats": [
+"Carl Walther",
+"Pistolen"
+],
+"images": 2,
+"name": "Walther PPQ Q4 9 mm 4″",
+"on_sale": false,
+"price": "121900",
+"regular": "121900",
+"short": "Pistole von Walther im Kaliber 9 mm Para (9×19), 2 Magazine à 17 und 1 Magazin à 15 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/walther-ppq-q4-9-mm-4/"
+},
 "38575": {
 "cats": [
 "Carl Walther",
@@ -76717,6 +76701,34 @@
 "short": "Pistole von Walther im Kaliber 9 mm Para (9×19), 18 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walther-pdp-steel-frame-black-ribbon-5/"
+},
+"38590": {
+"cats": [
+"Barrels / Läufe",
+"Carl Walther"
+],
+"images": 2,
+"name": "Walther SD-Lauf 4.6″ mit Gewinde für PDP Polymer 4″",
+"on_sale": false,
+"price": "27900",
+"regular": "27900",
+"short": "Wechsellauf von Walther im Kaliber 9 mm Para (9×19).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/walther-sd-lauf-4-6-mit-gewinde-fuer-pdp-polymer-4/"
+},
+"38591": {
+"cats": [
+"Barrels / Läufe",
+"Carl Walther"
+],
+"images": 2,
+"name": "Walther SD-Lauf 5.1″ mit Gewinde für PDP Polymer 4.5″",
+"on_sale": false,
+"price": "27900",
+"regular": "27900",
+"short": "Wechsellauf von Walther im Kaliber 9 mm Para (9×19).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/walther-sd-lauf-5-1-mit-gewinde-fuer-pdp-polymer-4-5/"
 },
 "38592": {
 "cats": [
@@ -81699,7 +81711,7 @@
 "price": "278900",
 "regular": "278900",
 "short": "DD4 MK18 RIII mit 10.3″-Lauf, schwarz.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/daniel-defense-dd4-mk18-riii-halbautomat-5-56-nato-10-3/"
 },
 "39319": {
@@ -86020,6 +86032,62 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-zweibein-laufmontage-klemmmontage-fuer-laeufe-von-12-18-mm/"
 },
+"40200": {
+"cats": [
+"Bipod / Zweibein",
+"Hawke"
+],
+"images": 1,
+"name": "Hawke Swivel & Tilt Zweibein, 23-33 cm, für Riemenbügel, mit Hebel",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Hawke Swivel & Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Schwenk- und neigbar, mit Hebelverriegelung, Beine federbelastet und in der Höhe verstellbar von 23-33 cm. Der Riemen kann montiert bleiben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hawke-swivel-tilt-zweibein-23-33-cm-fuer-riemenbuegel-mit-hebel/"
+},
+"40201": {
+"cats": [
+"Bipod / Zweibein",
+"Hawke"
+],
+"images": 1,
+"name": "Hawke Swivel & Tilt Zweibein, 15-23 cm, für Riemenbügel, mit Hebel",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Hawke Swivel & Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Schwenk- und neigbar, mit Hebelverriegelung, Beine federbelastet und in der Höhe verstellbar von 15-23 cm. Der Riemen kann montiert bleiben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hawke-swivel-tilt-zweibein-15-23-cm-fuer-riemenbuegel-mit-hebel/"
+},
+"40202": {
+"cats": [
+"Bipod / Zweibein",
+"Hawke"
+],
+"images": 1,
+"name": "Hawke Tilt Zweibein, 23-33 cm, für Riemenbügel",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Hawke Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Neigbar, Beine federbelastet und in der Höhe verstellbar von 23-33 cm. Der Riemen kann montiert bleiben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hawke-tilt-zweibein-23-33-cm-fuer-riemenbuegel/"
+},
+"40203": {
+"cats": [
+"Bipod / Zweibein",
+"Hawke"
+],
+"images": 1,
+"name": "Hawke Tilt Zweibein, 15-23 cm, für Riemenbügel",
+"on_sale": false,
+"price": "14900",
+"regular": "14900",
+"short": "Hawke Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Neigbar, Beine federbelastet und in der Höhe verstellbar von 15-23 cm. Der Riemen kann montiert bleiben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hawke-tilt-zweibein-15-23-cm-fuer-riemenbuegel/"
+},
 "40204": {
 "cats": [
 "Bipod / Zweibein",
@@ -88204,6 +88272,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-30-wa-2-12x50-zielfernrohr-30-mm-lr2-fd-beleuchtet/"
 },
+"40360": {
+"cats": [
+"Hawke",
+"Rotpunkt / Red Dots"
+],
+"images": 1,
+"name": "Hawke Endurance 1×21 Reflexvisier, Circle Dot, 3 MOA, Weaver / Shield RMSc, grün",
+"on_sale": false,
+"price": "28900",
+"regular": "28900",
+"short": "Hawke Reflexvisier Endurance 1×21 mit 3 MOA Grünpunkt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hawke-endurance-1x21-reflexvisier-circle-dot-3-moa-weaver-shield-rmsc-gruen/"
+},
 "40361": {
 "cats": [
 "Fernglas / Monkular / Binokular",
@@ -88315,5 +88397,1265 @@
 "short": "Hawke Rotpunktvisier Endurance 1×30 mit 3 MOA Grünpunkt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x30-rotpunktvisier-3-moa-gruen/"
+},
+"40373": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense RIS III 12.5″ Handschutz FDE",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ris-iii-12-5-handschutz-fde/"
+},
+"40375": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense RIS III 10.5″ Handschutz schwarz",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ris-iii-10-5-handschutz-schwarz/"
+},
+"40377": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense RIS III 10.5″ Handschutz FDE",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ris-iii-10-5-handschutz-fde/"
+},
+"40379": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MK18 RIS II 9.55″ Handschutz schwarz",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mk18-ris-ii-9-55-handschutz-schwarz/"
+},
+"40381": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MK18 RIS II 9.55″ Handschutz FDE",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mk18-ris-ii-9-55-handschutz-fde/"
+},
+"40383": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense M4A1 RIS II 12.25″ Handschutz FDE",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m4a1-ris-ii-12-25-handschutz-fde/"
+},
+"40385": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense M4A1 RIS II 12.25″ Handschutz schwarz",
+"on_sale": false,
+"price": "73900",
+"regular": "73900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m4a1-ris-ii-12-25-handschutz-schwarz/"
+},
+"40387": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR XL 13.5 M-LOK Handschutz",
+"on_sale": false,
+"price": "47900",
+"regular": "47900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-xl-13-5-m-lok-handschutz/"
+},
+"40389": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR XL 15.0 M-LOK Handschutz",
+"on_sale": false,
+"price": "50900",
+"regular": "50900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-xl-15-0-m-lok-handschutz/"
+},
+"40391": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR 10.0 M-LOK Handschutz",
+"on_sale": false,
+"price": "45900",
+"regular": "45900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-10-0-m-lok-handschutz/"
+},
+"40393": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR 9.0 M-LOK Handschutz",
+"on_sale": false,
+"price": "45900",
+"regular": "45900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-9-0-m-lok-handschutz/"
+},
+"40395": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR 13.5 M-LOK Handschutz schwarz",
+"on_sale": false,
+"price": "47900",
+"regular": "47900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-13-5-m-lok-handschutz-schwarz/"
+},
+"40397": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense MFR 15.0 M-LOK Handschutz",
+"on_sale": false,
+"price": "50900",
+"regular": "50900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mfr-15-0-m-lok-handschutz/"
+},
+"40399": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense Hardware Pack für DDM4 Rail / SLiM Rail / LITE Rail III",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-hardware-pack-fuer-ddm4-rail-slim-rail-lite-rail-iii/"
+},
+"40401": {
+"cats": [
+"Daniel Defense",
+"Handschutz"
+],
+"images": 1,
+"name": "Daniel Defense Laufmutter (Barrel Nut) AR-15",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-laufmutter-barrel-nut-ar-15/"
+},
+"40403": {
+"cats": [
+"Daniel Defense",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Daniel Defense Schlüssel für Bolt-Up-Laufmutter",
+"on_sale": false,
+"price": "1790",
+"regular": "1790",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-schluessel-fuer-bolt-up-laufmutter/"
+},
+"40405": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 PDW Cobalt Halbautomat .300 Blackout 7″",
+"on_sale": false,
+"price": "296900",
+"regular": "296900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-pdw-cobalt-halbautomat-300-blackout-7/"
+},
+"40407": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V4 S Halbautomat 5.56 NATO 11.5″ Schwarz",
+"on_sale": false,
+"price": "258900",
+"regular": "258900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v4-s-halbautomat-5-56-nato-11-5-schwarz/"
+},
+"40409": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 LE Edition Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "252900",
+"regular": "252900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-le-edition-halbautomat-5-56-nato-16/"
+},
+"40411": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Rattlecan Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "269900",
+"regular": "269900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-rattlecan-halbautomat-5-56-nato-16/"
+},
+"40413": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Mil Spec+ Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "269900",
+"regular": "269900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-mil-spec-halbautomat-5-56-nato-16/"
+},
+"40415": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Cobalt Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "269900",
+"regular": "269900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-cobalt-halbautomat-5-56-nato-16/"
+},
+"40417": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Tornado Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "284900",
+"regular": "284900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-tornado-halbautomat-5-56-nato-16/"
+},
+"40419": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Deep Woods Halbautomat 5.56 NATO 16″",
+"on_sale": false,
+"price": "269900",
+"regular": "269900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-deep-woods-halbautomat-5-56-nato-16/"
+},
+"40421": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 PRO FDE Halbautomat 5.56 NATO 18″",
+"on_sale": false,
+"price": "312900",
+"regular": "312900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-pro-fde-halbautomat-5-56-nato-18/"
+},
+"40423": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 Hunter Kryptek Highlander Halbautomat 5.56 NATO 18″",
+"on_sale": false,
+"price": "278900",
+"regular": "278900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-hunter-kryptek-highlander-halbautomat-5-56-nato-18/"
+},
+"40425": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V4 Mil Spec+ Halbautomat 6.5 Creedmoor 18″",
+"on_sale": false,
+"price": "358900",
+"regular": "358900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v4-mil-spec-halbautomat-6-5-creedmoor-18/"
+},
+"40427": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V5 Mil Spec+ Halbautomat 6.5 Creedmoor 20″",
+"on_sale": false,
+"price": "357900",
+"regular": "357900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v5-mil-spec-halbautomat-6-5-creedmoor-20/"
+},
+"40441": {
+"cats": [
+"Daniel Defense",
+"Maschinenpistolen"
+],
+"images": 1,
+"name": "Daniel Defense DD PCC 916 Halbautomat 9mm Para 16″",
+"on_sale": false,
+"price": "234900",
+"regular": "234900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd-pcc-916-halbautomat-9mm-para-16/"
+},
+"40443": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense SPR III Halbautomat 5.56 NATO 18″",
+"on_sale": false,
+"price": "323900",
+"regular": "323900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-spr-iii-halbautomat-5-56-nato-18/"
+},
+"40445": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 K Law Tactical Halbautomat 5.56 NATO 10.3″",
+"on_sale": false,
+"price": "308900",
+"regular": "308900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-k-law-tactical-halbautomat-5-56-nato-10-3/"
+},
+"40447": {
+"cats": [
+"Daniel Defense",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DD4 V7 SLW Halbautomat 5.56 NATO 14.5″",
+"on_sale": false,
+"price": "258900",
+"regular": "258900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd4-v7-slw-halbautomat-5-56-nato-14-5/"
+},
+"40449": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 Repetierer .308 Win 20″",
+"on_sale": false,
+"price": "238900",
+"regular": "238900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-repetierer-308-win-20/"
+},
+"40451": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 Repetierer 6.5 Creedmoor 24″",
+"on_sale": false,
+"price": "238900",
+"regular": "238900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-repetierer-6-5-creedmoor-24/"
+},
+"40453": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 PRO Repetierer 6.5 Creedmoor 18″ Varmint Schwarz",
+"on_sale": false,
+"price": "372900",
+"regular": "372900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-pro-repetierer-6-5-creedmoor-18-varmint-schwarz/"
+},
+"40455": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 PRO Repetierer .308 Win 16″ Varmint Schwarz",
+"on_sale": false,
+"price": "372900",
+"regular": "372900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-pro-repetierer-308-win-16-varmint-schwarz/"
+},
+"40457": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 PRO Repetierer 6.5 Creedmoor 24″ Heavy Palma Schwarz",
+"on_sale": false,
+"price": "372900",
+"regular": "372900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-pro-repetierer-6-5-creedmoor-24-heavy-palma-schwarz/"
+},
+"40459": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 PRO Repetierer .308 Win 20″ Heavy Palma Schwarz",
+"on_sale": false,
+"price": "372900",
+"regular": "372900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-pro-repetierer-308-win-20-heavy-palma-schwarz/"
+},
+"40461": {
+"cats": [
+"Daniel Defense",
+"Präzisionsgewehre"
+],
+"images": 1,
+"name": "Daniel Defense DELTA 5 PRO Repetierer 6.5 Creedmoor 26″ Varmint Schwarz",
+"on_sale": false,
+"price": "372900",
+"regular": "372900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-delta-5-pro-repetierer-6-5-creedmoor-26-varmint-schwarz/"
+},
+"40483": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense M4A1 RIS III Upper Receiver Group 14.5″ Schwarz 5.56 NATO",
+"on_sale": false,
+"price": "221900",
+"regular": "221900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m4a1-ris-iii-upper-receiver-group-14-5-schwarz-5-56-nato/"
+},
+"40485": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense M4A1 FSP Upper Receiver Group 14.5″ FDE 5.56 NATO",
+"on_sale": false,
+"price": "222900",
+"regular": "222900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m4a1-fsp-upper-receiver-group-14-5-fde-5-56-nato/"
+},
+"40487": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense MK18 RIS III Upper Receiver Group 10.3″ Schwarz 5.56 NATO",
+"on_sale": false,
+"price": "208900",
+"regular": "208900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mk18-ris-iii-upper-receiver-group-10-3-schwarz-5-56-nato/"
+},
+"40489": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DDM4 V7 Upper Receiver Group 16″ Schwarz 5.56 NATO",
+"on_sale": false,
+"price": "178900",
+"regular": "178900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-upper-receiver-group-16-schwarz-5-56-nato/"
+},
+"40491": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V3 Upper Receiver Group 16″ 7.62×51",
+"on_sale": false,
+"price": "285900",
+"regular": "285900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v3-upper-receiver-group-16-7-62x51/"
+},
+"40493": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V4 Upper Receiver Group 18″ 6.5 Creedmoor",
+"on_sale": false,
+"price": "285900",
+"regular": "285900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v4-upper-receiver-group-18-6-5-creedmoor/"
+},
+"40495": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V4 Upper Receiver Group 18″ .260 Remington",
+"on_sale": false,
+"price": "285900",
+"regular": "285900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v4-upper-receiver-group-18-260-remington/"
+},
+"40497": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD5 V4 Upper Receiver Group 18″ 7.62×51",
+"on_sale": false,
+"price": "285900",
+"regular": "285900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd5-v4-upper-receiver-group-18-7-62x51/"
+},
+"40499": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD4 RIII Upper Receiver Group 16″ Schwarz 5.56 NATO",
+"on_sale": false,
+"price": "221900",
+"regular": "221900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd4-riii-upper-receiver-group-16-schwarz-5-56-nato/"
+},
+"40501": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense DD4 RIII Upper Receiver Group 16″ FDE 5.56 NATO",
+"on_sale": false,
+"price": "221900",
+"regular": "221900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-dd4-riii-upper-receiver-group-16-fde-5-56-nato/"
+},
+"40503": {
+"cats": [
+"Barrels / Läufe",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense Lauf 10.3″ Carbine 1:7 Government 5.56 NATO",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lauf-10-3-carbine-17-government-5-56-nato/"
+},
+"40505": {
+"cats": [
+"Barrels / Läufe",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense Lauf 11.5″ Carbine 1:7 Government 5.56 NATO",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lauf-11-5-carbine-17-government-5-56-nato/"
+},
+"40507": {
+"cats": [
+"Barrels / Läufe",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense Lauf 12.5″ Carbine 1:7 Government 5.56 NATO",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lauf-12-5-carbine-17-government-5-56-nato/"
+},
+"40509": {
+"cats": [
+"Barrels / Läufe",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense Lauf 14.5″ Mid-length 1:7 Government 5.56 NATO",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lauf-14-5-mid-length-17-government-5-56-nato/"
+},
+"40511": {
+"cats": [
+"Barrels / Läufe",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense Lauf 16″ Mid-length 1:7 Lightweight 5.56 NATO",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lauf-16-mid-length-17-lightweight-5-56-nato/"
+},
+"40513": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense Verschlussträgergruppe (BCG) 5.56 NATO / .300 Blackout",
+"on_sale": false,
+"price": "32900",
+"regular": "32900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-verschlusstraegergruppe-bcg-5-56-nato-300-blackout/"
+},
+"40515": {
+"cats": [
+"Daniel Defense",
+"Upper"
+],
+"images": 1,
+"name": "Daniel Defense Verschluss (Bolt Assembly) 5.56 NATO / .300 Blackout",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-verschluss-bolt-assembly-5-56-nato-300-blackout/"
+},
+"40517": {
+"cats": [
+"Daniel Defense",
+"Gewehrriemen"
+],
+"images": 1,
+"name": "Daniel Defense M-LOK QD-Riemenbefestigung",
+"on_sale": false,
+"price": "6090",
+"regular": "6090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m-lok-qd-riemenbefestigung/"
+},
+"40519": {
+"cats": [
+"Bipod / Zweibein",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense M-LOK Zweibeinadapter",
+"on_sale": false,
+"price": "8390",
+"regular": "8390",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m-lok-zweibeinadapter/"
+},
+"40521": {
+"cats": [
+"Daniel Defense",
+"Ladehebel / Charging Handle"
+],
+"images": 1,
+"name": "Daniel Defense Ladehebel AR-15",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-ladehebel-ar-15/"
+},
+"40523": {
+"cats": [
+"Daniel Defense",
+"Lower"
+],
+"images": 1,
+"name": "Daniel Defense Lower Receiver Parts Kit Mil-Spec",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-lower-receiver-parts-kit-mil-spec/"
+},
+"40525": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Castle Nut",
+"on_sale": false,
+"price": "990",
+"regular": "990",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-castle-nut/"
+},
+"40527": {
+"cats": [
+"Daniel Defense",
+"Visiere / Optik"
+],
+"images": 1,
+"name": "Daniel Defense Klappvisier-Set AR-15",
+"on_sale": false,
+"price": "20900",
+"regular": "20900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-klappvisier-set-ar-15/"
+},
+"40529": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Klappschaftadapter für Pro Chassis",
+"on_sale": false,
+"price": "27900",
+"regular": "27900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-klappschaftadapter-fuer-pro-chassis/"
+},
+"40543": {
+"cats": [
+"Daniel Defense",
+"Griffe"
+],
+"images": 1,
+"name": "Daniel Defense Vordergriff Picatinny Tornado",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-vordergriff-picatinny-tornado/"
+},
+"40545": {
+"cats": [
+"Daniel Defense",
+"Griffe"
+],
+"images": 1,
+"name": "Daniel Defense M-LOK Vordergriff FDE",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m-lok-vordergriff-fde/"
+},
+"40547": {
+"cats": [
+"Daniel Defense",
+"Griffe"
+],
+"images": 1,
+"name": "Daniel Defense M-LOK Vordergriff Tornado",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-m-lok-vordergriff-tornado/"
+},
+"40549": {
+"cats": [
+"Daniel Defense",
+"Pistolengriffe"
+],
+"images": 1,
+"name": "Daniel Defense Pistolengriff mit Abzugsbügel schwarz",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-pistolengriff-mit-abzugsbuegel-schwarz/"
+},
+"40551": {
+"cats": [
+"Daniel Defense",
+"Pistolengriffe"
+],
+"images": 1,
+"name": "Daniel Defense Pistolengriff mit Abzugsbügel Tornado",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-pistolengriff-mit-abzugsbuegel-tornado/"
+},
+"40553": {
+"cats": [
+"Daniel Defense",
+"Pistolengriffe"
+],
+"images": 1,
+"name": "Daniel Defense Pistolengriff ohne Abzugsbügel schwarz",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-pistolengriff-ohne-abzugsbuegel-schwarz/"
+},
+"40555": {
+"cats": [
+"Daniel Defense",
+"Pistolengriffe"
+],
+"images": 1,
+"name": "Daniel Defense Pistolengriff ohne Abzugsbügel FDE",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-pistolengriff-ohne-abzugsbuegel-fde/"
+},
+"40557": {
+"cats": [
+"Daniel Defense",
+"Pistolengriffe"
+],
+"images": 1,
+"name": "Daniel Defense Pistolengriff ohne Abzugsbügel Tornado",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-pistolengriff-ohne-abzugsbuegel-tornado/"
+},
+"40559": {
+"cats": [
+"Daniel Defense",
+"Gassystem"
+],
+"images": 1,
+"name": "Daniel Defense Gasröhrchen Rifle-length",
+"on_sale": false,
+"price": "4290",
+"regular": "4290",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-gasroehrchen-rifle-length/"
+},
+"40561": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Mil-Spec Buffer Tube 6 Positionen",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-mil-spec-buffer-tube-6-positionen/"
+},
+"40563": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Carbine Buffer Feder",
+"on_sale": false,
+"price": "2390",
+"regular": "2390",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-carbine-buffer-feder/"
+},
+"40565": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Carbine H-Buffer",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-carbine-h-buffer/"
+},
+"40567": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Hinterschaft Tornado",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-hinterschaft-tornado/"
+},
+"40569": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und M-LOK-Vordergriff schwarz",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-m-lok-vordergriff-schwarz/"
+},
+"40571": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und M-LOK-Vordergriff FDE",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-m-lok-vordergriff-fde/"
+},
+"40573": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und M-LOK-Vordergriff Tornado",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-m-lok-vordergriff-tornado/"
+},
+"40575": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und Picatinny-Vordergriff schwarz",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-picatinny-vordergriff-schwarz/"
+},
+"40577": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und Picatinny-Vordergriff FDE",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-picatinny-vordergriff-fde/"
+},
+"40579": {
+"cats": [
+"Daniel Defense",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Daniel Defense Set Hinterschaft, Pistolengriff und Picatinny-Vordergriff Tornado",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-set-hinterschaft-pistolengriff-und-picatinny-vordergriff-tornado/"
+},
+"40581": {
+"cats": [
+"Daniel Defense",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Daniel Defense Waffenmechaniker-Werkzeugset DDM4 / DD5",
+"on_sale": false,
+"price": "193900",
+"regular": "193900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-waffenmechaniker-werkzeugset-ddm4-dd5/"
+},
+"40583": {
+"cats": [
+"Daniel Defense",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Daniel Defense Otis M4 Reinigungsset 5.56 / .223",
+"on_sale": false,
+"price": "9890",
+"regular": "9890",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-otis-m4-reinigungsset-5-56-223/"
+},
+"40585": {
+"cats": [
+"Daniel Defense",
+"Montagen"
+],
+"images": 1,
+"name": "Daniel Defense Micro Mount Rock & Lock",
+"on_sale": false,
+"price": "14900",
+"regular": "14900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-micro-mount-rock-lock/"
+},
+"40587": {
+"cats": [
+"Daniel Defense",
+"Montagen"
+],
+"images": 1,
+"name": "Daniel Defense Zielfernrohrmontage 30 mm Doppelring",
+"on_sale": false,
+"price": "24900",
+"regular": "24900",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-zielfernrohrmontage-30-mm-doppelring/"
+},
+"40589": {
+"cats": [
+"Adapter",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense H9 RDS Adapterplatte Platte 1 (Shield STD)",
+"on_sale": false,
+"price": "9790",
+"regular": "9790",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-h9-rds-adapterplatte-platte-1-shield-std/"
+},
+"40591": {
+"cats": [
+"Adapter",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense H9 RDS Adapterplatte Platte 3 (C-MORE STD)",
+"on_sale": false,
+"price": "9790",
+"regular": "9790",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-h9-rds-adapterplatte-platte-3-c-more-std/"
+},
+"40593": {
+"cats": [
+"Adapter",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense H9 RDS Adapterplatte Platte 4 (Docter/Noblex)",
+"on_sale": false,
+"price": "9790",
+"regular": "9790",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-h9-rds-adapterplatte-platte-4-docter-noblex/"
+},
+"40595": {
+"cats": [
+"Daniel Defense",
+"Lampen / Laser"
+],
+"images": 1,
+"name": "Daniel Defense Offset-Lampenmontage",
+"on_sale": false,
+"price": "8790",
+"regular": "8790",
+"short": "",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-offset-lampenmontage/"
 }
 }
