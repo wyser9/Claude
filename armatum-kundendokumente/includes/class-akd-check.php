@@ -226,8 +226,46 @@ class AKD_Check {
 		return $text;
 	}
 
+	/**
+	 * Nur Munition bestellt? Alle Artikel mit Erwerbsbedingung haben eine Bedingung, die auch
+	 * Jagdschein oder Polizeiausweis erlaubt (Munitions-Bedingung im Shop, z. B. «WES, Jagdschein,
+	 * Strafregisterauszug oder Polizeiausweis (eines davon, ab 18)»).
+	 *
+	 * @param WC_Order $order Bestellung.
+	 * @return bool
+	 */
+	public static function is_ammo( WC_Order $order ) {
+		$tax   = apply_filters( 'akd_taxonomy', self::TAXONOMY );
+		$found = false;
+		foreach ( $order->get_items() as $item ) {
+			if ( ! is_callable( array( $item, 'get_product_id' ) ) ) {
+				continue;
+			}
+			$names = array();
+			foreach ( array_unique( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) ) as $pid ) {
+				$terms = get_the_terms( $pid, $tax );
+				if ( $terms && ! is_wp_error( $terms ) ) {
+					foreach ( $terms as $t ) {
+						$names[] = $t->name;
+					}
+				}
+			}
+			if ( ! $names ) {
+				continue; // Artikel ohne Erwerbsbedingung.
+			}
+			if ( ! preg_match( '/jagdschein|polizei|munition/i', implode( ' ', $names ) ) ) {
+				return false; // Waffe oder anderer bewilligungspflichtiger Artikel.
+			}
+			$found = true;
+		}
+		return (bool) apply_filters( 'akd_is_ammo', $found, $order );
+	}
+
 	/** Vorschlag für die Erinnerungs-Mail. */
 	public static function reminder_text( WC_Order $order, array $r ) {
+		if ( self::is_ammo( $order ) ) {
+			return self::ammo_text( $order, $r );
+		}
 		$name    = trim( $order->get_billing_first_name() );
 		$missing = $r['missing'] ?? array();
 		if ( ! $missing ) {
@@ -253,6 +291,64 @@ class AKD_Check {
 	}
 
 	/**
+	 * Standard-Mail für fehlende Unterlagen beim Munitionskauf (Pascal 30.11.).
+	 *
+	 * @param WC_Order $order Bestellung.
+	 * @param array    $r     Prüfergebnis.
+	 * @return string
+	 */
+	public static function ammo_text( WC_Order $order, array $r ) {
+		$name    = trim( $order->get_billing_first_name() );
+		$docs    = $r['docs'] ?? array();
+		$known   = ! empty( $r['status'] ) && 'warten' !== $r['status'];
+		$need_id = ! $known || 'ok' !== ( $docs[ AKD_Docs::AUSWEIS ]['status'] ?? '' );
+		$need_pr = ! $known || ! array_filter(
+			array( AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD ),
+			function ( $k ) use ( $docs ) {
+				return in_array( $docs[ $k ]['status'] ?? '', array( 'ok', 'pruefen' ), true );
+			}
+		);
+		$expired = isset( $docs[ AKD_Docs::AUSWEIS ]['until'] ) && $need_id;
+		$young   = in_array( 'Erwerb erst ab 18 Jahren möglich', $r['missing'] ?? array(), true );
+
+		$l   = array();
+		$l[] = 'Hallo' . ( $name ? ' ' . $name : '' );
+		$l[] = '';
+		$l[] = sprintf( 'Vielen Dank für deine Bestellung %s bei Armatum.', $order->get_order_number() );
+		$l[] = 'Munition dürfen wir nach dem Waffengesetz nur abgeben, wenn uns deine Unterlagen vorliegen. Bei uns fehlt noch:';
+		$l[] = '';
+		if ( $need_id ) {
+			$l[] = $expired
+				? '- eine Kopie deines gültigen Ausweises (die Kopie, die wir haben, ist abgelaufen)'
+				: '- eine Kopie deines gültigen Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)';
+		}
+		if ( $need_pr ) {
+			$l[] = ( $need_id ? '- und ' : '- ' ) . 'eines der folgenden Dokumente:';
+			$l[] = '  - Waffenerwerbsschein oder Ausnahmebewilligung, nicht älter als 2 Jahre (der Waffenerwerbsschein darf leer sein)';
+			$l[] = '  - Strafregisterauszug, nicht älter als 3 Monate (online bestellen unter www.strafregister.admin.ch)';
+			$l[] = '  - gültiger Jagdschein (Jagdpass)';
+			$l[] = '  - Dienstausweis der Polizei';
+		}
+		if ( ! $need_id && ! $need_pr ) {
+			foreach ( $r['missing'] ?? array() as $m ) {
+				$l[] = '- ' . $m;
+			}
+		}
+		$l[] = '';
+		$l[] = $young ? 'Bitte beachte: Munition dürfen wir erst ab 18 Jahren abgeben.' : 'Munition geben wir nur an Personen ab 18 Jahren ab.';
+		$l[] = '';
+		$l[] = 'Am einfachsten lädst du die Unterlagen hier hoch (Foto oder PDF genügt):';
+		$l[] = AKD_Upload::url( $order );
+		$l[] = '';
+		$l[] = 'Du kannst sie auch als Antwort auf diese E-Mail schicken. Wir legen sie bei deinen Kundendaten ab, damit du sie beim nächsten Kauf nicht nochmals schicken musst, solange sie gültig sind.';
+		$l[] = 'Sobald die Unterlagen bei uns sind, geht deine Bestellung raus.';
+		$l[] = '';
+		$l[] = 'Freundliche Grüsse';
+		$l[] = 'Armatum GmbH';
+		return implode( "\n", $l );
+	}
+
+	/**
 	 * Erinnerungs-Mail über den WooCommerce-Mailer senden (Absender = Shop-Absender).
 	 *
 	 * @param WC_Order $order Bestellung.
@@ -264,7 +360,9 @@ class AKD_Check {
 		if ( ! $to || ! is_email( $to ) ) {
 			return false;
 		}
-		$subject = sprintf( 'Bestellung %s: Unterlagen für den Waffen- und Munitionskauf', $order->get_order_number() );
+		$subject = self::is_ammo( $order )
+			? sprintf( 'Bestellung %s: Unterlagen für deinen Munitionskauf', $order->get_order_number() )
+			: sprintf( 'Bestellung %s: Unterlagen für den Waffen- und Munitionskauf', $order->get_order_number() );
 		$mailer  = WC()->mailer();
 		$body    = $mailer->wrap_message( 'Unterlagen für deine Bestellung', wpautop( make_clickable( esc_html( $text ) ) ) );
 		$sent    = $mailer->send( $to, $subject, $body, array( 'Content-Type: text/html; charset=UTF-8' ) );

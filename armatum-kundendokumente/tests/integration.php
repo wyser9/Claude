@@ -195,6 +195,23 @@ function akd_test() {
 	$txt = AKD_Check::reminder_text( $o6, array( 'missing' => array( 'x' ) ) );
 	$t( 'Erinnerung enthält Upload-Link', false !== strpos( $txt, 'akd_upload=' . $o6->get_id() ) );
 
+	// Munition (Pascal 30.11.): eigene Standard-Mail.
+	$tm   = wp_insert_term( 'WES, Jagdschein, Strafregisterauszug oder Polizeiausweis (eines davon, ab 18)', 'pa_erwerbsbedingungen' );
+	$ammo = new WC_Product_Simple(); $ammo->set_props( array( 'name' => 'Munition 9 mm', 'regular_price' => '30' ) ); $ammo->save();
+	wp_set_object_terms( $ammo->get_id(), array( (int) $tm['term_id'] ), 'pa_erwerbsbedingungen' );
+	$oa = $mk( array( $ammo->get_id(), $hol->get_id() ), 0 );
+	$t( 'Munitionsbestellung erkannt', AKD_Check::is_ammo( $oa ) );
+	$t( 'Waffe + Munition keine Munitionsbestellung', ! AKD_Check::is_ammo( $mk( array( $ammo->get_id(), $gun->get_id() ), 0 ) ) && ! AKD_Check::is_ammo( $o2 ) );
+	$ta = AKD_Check::reminder_text( $oa, array( 'status' => 'fehlt', 'docs' => array(), 'missing' => array( 'a', 'b' ) ) );
+	$t( 'Munitions-Mail: alle Nachweise und Link', false !== strpos( $ta, 'Munition dürfen wir' ) && false !== strpos( $ta, 'Jagdschein' ) && false !== strpos( $ta, 'Polizei' ) && false !== strpos( $ta, 'strafregister.admin.ch' ) && false !== strpos( $ta, 'akd_upload=' . $oa->get_id() ) && false === strpos( $ta, 'ß' ), $ta );
+	$ta2 = AKD_Check::reminder_text( $oa, array( 'status' => 'fehlt', 'docs' => array( 'ausweis' => array( 'status' => 'ok' ) ), 'missing' => array( 'b' ) ) );
+	$t( 'Munitions-Mail: Ausweis vorhanden -> nur Nachweis', false === strpos( $ta2, 'Ausweises' ) && false !== strpos( $ta2, 'eines der folgenden' ) );
+	$ta3 = AKD_Check::reminder_text( $oa, array( 'status' => 'fehlt', 'docs' => array( 'jagdschein' => array( 'status' => 'pruefen' ) ), 'missing' => array( 'a' ) ) );
+	$t( 'Munitions-Mail: Jagdschein vorhanden -> nur Ausweis', false !== strpos( $ta3, 'Ausweises' ) && false === strpos( $ta3, 'eines der folgenden' ) );
+	$mails = array();
+	AKD_Check::send_reminder( $oa, $ta );
+	$t( 'Munitions-Betreff', isset( $mails[0] ) && false !== strpos( $mails[0]['subject'], 'Munitionskauf' ) && false === strpos( $mails[0]['subject'], 'Waffen' ) );
+
 	// Kundenkonto «Meine Dokumente» (Pascal 29.11.).
 	$uid2 = wp_create_user( 'roy', 'pw', 'roy@example.com' );
 	update_user_meta( $uid2, 'billing_first_name', 'Roy' ); update_user_meta( $uid2, 'billing_last_name', 'Hilfiker' );

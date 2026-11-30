@@ -31,3 +31,6 @@ Endpunkt `meine-dokumente`: Kunde sieht Status (Ausweis, WES/Ausnahmebewilligung
 
 ## Geburtsdatum (ab 1.7.0)
 Bei Ausweis/Ausländerausweis fragt das Upload-Formular das Geburtsdatum. Es wird in der Bestellung/im Konto gemerkt (`_akd_birthday`), ins leere Feld «Geburtstag» des bexio-Kontakts geschrieben (vorhandenes abweichendes Datum wird nicht überschrieben, nur gemeldet) und prüft das Mindestalter 18.
+
+## Munitions-Mail (ab 1.8.0)
+Besteht eine Bestellung nur aus Artikeln, deren Erwerbsbedingung Jagdschein, Polizeiausweis oder Munition nennt (z. B. «WES, Jagdschein, Strafregisterauszug oder Polizeiausweis (eines davon, ab 18)»), schlägt die Bestellung die Standard-Mail für den Munitionskauf vor (`AKD_Check::ammo_text`): Betreff «Bestellung {Nr}: Unterlagen für deinen Munitionskauf», nur die fehlenden Punkte (Ausweis und/oder einer der Nachweise WES/Ausnahmebewilligung, Strafregisterauszug, Jagdschein, Polizei-Dienstausweis), Hinweis ab 18, persönlicher Upload-Link. Mit Waffen in derselben Bestellung bleibt die bisherige Mail. Filter `akd_is_ammo` zum Übersteuern. Die Mail wird nie automatisch verschickt, nur über den Knopf in der Bestellung.
