@@ -234,3 +234,115 @@ Konto 18.–22.11. (ca. 3,7 Tage): Reichweite 966, interagierende Konten 34, Int
 | #27 Phoenix Predator | 08.11. | 460 | 52 | 1 | 0 | 0 |
 | #26 Rebel (K31-Umbau) | 06.11. | 2847 | 261 | 7 | 34 | 50 |
 Schluss: Stagnation bei den Followern, Produkt-/Zubehör-Posts (CZ, Holster) schwach. Für die nächste Woche Schweizer Klassiker mit Inhaber-Fotos (Occasion K31 1942, SIG P225 ex Kapo Bern) priorisieren.
+
+## 27.11.2026 Kickoff Tina
+
+Erstellt von: Tina (Social-Media-Analyse) · Stand Fr 27.11.2026, 16:25 · Datenbasis Composio, nur gelesen, Instagram immer mit Konto «armatum» (@armatum_ch, BUSINESS), Facebook-Seite «Armatum GmbH». Nichts gepostet, nichts geändert. Zeitraum Konto-Insights: 30 Tage, 28.10.–26.11.2026.
+
+### 1. Kennzahlen Instagram (30 Tage)
+
+| Kennzahl | Wert | Einordnung |
+|---|---|---|
+| Follower | 2514 (31.10.: 2478, 22.11.: 2511) | +73 neue, −29 Entfolgungen, netto +44 in 30 Tagen (ca. +10/Woche) |
+| Gefolgt | **69** (22.11.: 1514) | sehr starker Rückgang in 5 Tagen, siehe Punkt 6 |
+| Beiträge gesamt | 367 | 9 Feed-Beiträge im Zeitraum (ca. 2 pro Woche, Ziel 3) |
+| Erreichte Konten | 5579, davon 4046 Nicht-Follower (73 %) | Konto wird ausserhalb der Follower empfohlen |
+| Reichweite nach Format | Karussell 4704 · Story 1029 · Reel 695 · Einzelbild 77 | Karussell trägt das Konto |
+| Views | 28 218 | |
+| Interagierende Konten / Interaktionen | 540 / 1153 | |
+| Likes · Kommentare · Shares · Saves | 836 · 14 · 109 · 65 | Shares und Saves fast nur von #26 und #21 |
+| Profilaufrufe / Website-Klicks | 384 / 59 | Website-Klicks gegenüber Sept./Okt. (8 in 28 Tagen) deutlich höher |
+| Reichweite pro Tag | 127–1452, Spitze 08.11. (Shares «Rebel»); seit 22.11. ohne Feed-Post nur 290–400 | |
+
+Neue Follower pro Tag: meist 0–4, Spitzen 30.10. (7, nach K31) und 08.11. (20, nach «Rebel»).
+
+Stories: Die API liefert nur aktive Stories. Aktiv am 27.11. (gepostet 11:57): Reichweite 95, Views 109, 0 Antworten, 0 Profilbesuche. Story-Reichweite im Zeitraum gesamt 1029 Konten. Eine Auswertung je Story im Rückblick ist über die API nicht möglich.
+
+### 2. Beiträge im Zeitraum
+
+| Beitrag | Datum (CH) | Format | Reichweite | Views | Likes | Komm. | Saves | Shares |
+|---|---|---|---|---|---|---|---|---|
+| #26 «Rebel» K31-Umbau (Werkstatt, Inhaber-Fotos) | Fr 06.11. 18:31 | Karussell | **3192** | 5780 | 291 | 7 | 38 | 75 |
+| #21 Schweizer Klassiker K31 | Mi 28.10. 22:00 | Karussell | 1707 | 3233 | 162 | 4 | 18 | 22 |
+| #23 Das Geschoss (Wiederladen) | Fr 30.10. 18:31 | Karussell | 636 | 1298 | 29 | 0 | 2 | 1 |
+| #24 FFP + MIL | So 01.11. 20:02 | Reel | 617 | 735 | 9 | 0 | 1 | 0 |
+| #28 Stoeger M3000 Umbau | Fr 13.11. 18:31 | Karussell | 468 | 997 | 27 | 0 | 2 | 2 |
+| #27 Phoenix Predator | So 08.11. 19:01 | Karussell | 466 | 1059 | 52 | 1 | 0 | 0 |
+| #22 Gehörschutz am Stand | Do 29.10. 19:15 | Karussell | 395 | 892 | 8 | 0 | 1 | 0 |
+| #29 CZ TS 2 Orange | Mo 16.11. 18:31 | Karussell | 350 | 823 | 27 | 0 | 0 | 0 |
+| #30 Kydex-Holster CGS | Sa 21.11. 08:31 | Karussell | 232 | 586 | 10 | 0 | 0 | 0 |
+
+**Top 3**
+1. **#26 «Rebel»**: Schweizer Ordonnanz plus sichtbare Werkstattarbeit, eigene Fotos, Geschichte statt Datenblatt. Die 75 Shares bringen die Reichweite zu Nicht-Followern und lösen den Follower-Sprung vom 08.11. aus.
+2. **#21 K31 Klassiker**: Gleiches Muster «Swissness», erklärt (Geschichte, Kaliber), kein Verkauf. Trotz später Zeit (22 Uhr) zweitbester Beitrag.
+3. **#23 Das Geschoss**: bester Wissensbeitrag. Er hat ein Inhaber-Foto als Titelbild statt einer reinen Grafik, ist aber weit hinter den Swissness-Beiträgen.
+
+**Flop 3**
+1. **#30 Holster CGS** (232 Reichweite, 0 Saves): Zubehör ohne Shop-Bezug, Samstag 08:30 (rund 25 % weniger Follower online als am Abend), Fremdmarke im Mittelpunkt.
+2. **#22 Gehörschutz** (395, 8 Likes): Ratgeber zu einem Alltagsartikel ohne eigenes Bild und ohne Swissness-Bezug.
+3. **#24 Reel FFP + MIL** (617 Reichweite, aber 9 Likes, 1 Save): Grafik-Reel mit Stimme. Es wird ausgespielt, aber nicht angeschaut (Skip-Rate früher 76 %). Der Hook fehlt, eigene Bilder fehlen.
+
+**Muster**
+- **Thema:** Schweizer Ordonnanz und eigene Custom-Umbauten bringen das 4- bis 8-Fache von Produkt- und Zubehörposts. Das ist bereits zum dritten Mal bestätigt.
+- **Bild:** Eigenes Foto einer konkreten Waffe oder Arbeit ist Pflicht. Hersteller- und Grafikbilder bleiben bei 5–30 Likes.
+- **Format:** Das Karussell trägt 84 % der Reichweite. Grafik-Reels funktionieren nicht.
+- **Zeit:** Abends (Mi–So, 18:30–22:00) ist gut. Samstagmorgen ist der schwächste Slot. Die Zeit wirkt aber weniger als das Thema.
+- **Rhythmus:** Ohne Feed-Post fällt die Reichweite sofort auf ca. 300 pro Tag. Der letzte Feed-Post war am 21.11.
+- **Interaktion:** 14 Kommentare in 30 Tagen. Fragen in Captions allein reichen nicht.
+
+### 3. Facebook «Armatum GmbH»
+
+53 Follower. 30 Tage: 220 Aufrufe, 74 erreichte Personen, 7 Interaktionen, 2 neue Follower. 5 Beiträge seit 19.11. (CZ TS 2, Fox-Messer, Geschenkidee, Holster CGS, Vorneigungs-Rechner), alle mit 0 Reaktionen und 0 Kommentaren. Facebook ist derzeit kein Reichweitenkanal. Es lohnt sich nur als Spiegel ohne Zusatzaufwand.
+
+### 4. Trends Dezember (öffentliche Quellen)
+
+- **Jagd:** Im Kanton Solothurn ist die Jagdzeit auf Rothirsch in den Rotwildräumen Bucheggberg-Wasseramt und Olten-Gösgen-Gäu bis 15.12.2026 verlängert ([Verfügung AWJF SO](https://so.ch/fileadmin/internet/vwd/vwd-awjf-jagd/pdf/Rothirsch/Verfuegung_Verlaengerte_Jagdzeit_2026_DEF.pdf)). Dazu laufen die Bewegungsjagden der Saison. Passende Themen in unserer Region: Waffenpflege nach nasser Jagd, Optik in der Dämmerung, Bekleidung, Gehörschutz auf der Drückjagd.
+- **Advent und Weihnachten:** Geschenkideen- und Adventsformate sind in der Branche etabliert (z. B. Adventskalender und Adventsgewinnspiele bei Waffen Ferkinghoff und RWS, [all4shooters](https://www.all4shooters.com/de/shooting/waffenkultur/waffen-ferkinghoff-weihnachten-adventskalender-kultur), [RWS-Adventskalender](https://www.all4shooters.com/de/jagd/zubehoer/rws-rottweil-adventskalender-taeglich-gewinne-und-aktionen-bis-weihnachten/)). Für uns gilt: nur unkritische Artikel (Gutscheine, Pflege, Gehörschutz, Messer, Bekleidung, Kurse), Gewinnspiele nur gratis und ohne Kaufzwang.
+- **Wiederladen im Winter:** Die Werkbank-Saison ist die Zeit, um Hülsen und Material für 2027 vorzubereiten. Das passt zu den mietbaren Wiederladeplätzen und den Blogartikeln «Matrizensatz» und «Pulverwaage». Zeigen und erklären ist erlaubt, Ladedaten nie.
+- **Instagram 2026** (offizieller Reels-Guide, [t3n](https://t3n.de/news/offizieller-guide-von-instagram-so-holst-du-2026-das-maximum-aus-deinen-reels-heraus-1765849/)): Shares und Saves zählen mehr als Views. Für den Einstieg empfiehlt der Guide 15-Sekunden-Reels mit Text-Hook im ersten Bild und Untertiteln. Collab-Posts mit bis zu 5 Konten. Personen- und Ortsmarkierungen helfen.
+
+### 5. Mitbewerber (öffentliche Quellen)
+
+1. **Thoron** (Steinen SZ) und **WaffenZimmi** (Höri ZH) stellen ihr Sortiment, auch Waffentresore und Gehörschutz, auf den Marktplatz swisswaffen.com ([Thoron](https://www.swisswaffen.com/markt/thoron/gun-rack-1031/m93rr8r0cssl), [Zimmi](https://www.swisswaffen.com/markt/zimmi/hornady-gun-box-keypad-vault/med7uxg1s3u5)). Armatum ist dort auch gelistet ([Beispiel](https://swisswaffen.com/markt/armatum/bt-maschinenpistole-apc9-pro/m8jf3n3ozadk)). Der Verkauf läuft bei allen über Shop und Marktplatz, nicht über Meta.
+2. swisswaffen.com betreibt zusätzlich einen **Telegram-Kanal** ([Hinweis](https://www.swisswaffen.com/de/produkt/idpa-pdr-pro-ii)). Die Szene nutzt also Kanäle ausserhalb von Meta für Angebote.
+3. Die Instagram-Zahlen von Thoron, WaffenZimmi und Gunlex liessen sich ohne kostenpflichtigen Scraper nicht öffentlich prüfen. Ein Bright-Data-Scraper wäre über Composio verfügbar (ca. USD 0.015 pro 10 Datensätze), wurde ohne Freigabe aber nicht verwendet. Vorschlag: einmal pro Monat ein Profil-Snapshot der drei Konten, wenn Mark zustimmt.
+
+### 6. Auffälligkeiten
+
+- **Gefolgt 69 statt 1514** (22.11.): Innerhalb von 5 Tagen sind rund 1450 Konten entfolgt worden. Falls das über ein Tool oder in einem Schub geschah, droht eine Aktionssperre. Vereine, Marken und Kunden sollten wieder gefolgt werden (B&T, Custom Gear, Schützenvereine), sonst fehlt die Gegenseitigkeit für Collabs. Der Inhaber sollte prüfen, ob das gewollt war.
+- **Regel-Hinweis:** Laut armatum-werberegeln dürfen Occasionen auf Meta **nur als Story ohne Preis** erscheinen. Die geplanten Feed-Kandidaten K31 1942 und SIG P225 ex Kapo Bern deshalb im Feed als «Schweizer Klassiker im Fokus» zeigen, ohne Hinweis auf den Verkauf. Den Occasions-Hinweis nur in der Story, ohne Preis.
+- Seit 21.11. kein Feed-Beitrag. Die Reichweite ist seither auf das Niveau ohne Posts gefallen.
+
+### 7. Drei Empfehlungen an Irene (regelkonform)
+
+1. **Swissness wöchentlich, ab nächster Woche:** Mindestens 1 Feed-Karussell pro Woche «Schweizer Klassiker im Fokus» mit Inhaber-Fotos. Zuerst SIG P225 ex Kapo Bern (Fotos liegen in stories/neu-2026-11-22, Seriennummern verwischt), danach der K31 1942 (Foto nötig). Inhalt: Geschichte, Kaliber, Besonderheiten und Pflege. Kein Preis, kein Verkaufshinweis, Occasions-Hinweis nur als Story. Dazu 2 weitere Feed-Posts pro Woche (Mi und Fr 18:30–21:00), kein Samstagmorgen mehr.
+2. **Advent mit 4 Geschenk-Karussells** (jeweils Sonntag 30.11., 07.12., 14.12., 21.12., abends): «Geschenkideen für Schützen, Jägerinnen und Wiederlader». Nur unkritische Artikel (Gutschein, Pflege-Set, Gehörschutz, Fox-Messer, Bekleidung, Wiederlade-Werkzeug), Preise nur bei Pflege, Bekleidung, Gehörschutz und Gutscheinen und im Zweifel ohne. Titelbild als Inhaber-Foto vom Gabentisch im Laden (am Donnerstag fotografieren). Dazu Stories mit Ladenöffnungen und Bestellschluss für Weihnachten (Daten auf armatum.ch prüfen, nichts erfinden). Ziel sind Saves und Shares («für deinen Schützen speichern»).
+3. **Erstes Reel mit eigenen Bildern:** 15 Sekunden Vorher/Nachher eines Werkstatt-Umbaus im Stil «Rebel», mit Text-Hook im ersten Bild und Untertiteln. Nur das Ergebnis zeigen, keine Umbau-Schritte (keine Anleitung). Als Collab-Post mit dem Partner, falls einer beteiligt ist (z. B. @custom_gear.ch). Grafik-Reels nicht mehr verwenden.
+
+### 8. Weitere Ideen (proaktiv, entscheidet Mark oder der Inhaber)
+
+| Idee | Nutzen | Aufwand | Risiko |
+|---|---|---|---|
+| «Werkstatt-Jahr 2026» als Rückblick-Karussell (Ende Dez., die besten Umbauten mit Inhaber-Fotos) | hoch: Swissness- und Custom-Muster, viele Shares | gering, Fotos vorhanden | gering |
+| «Werkbank-Winter»: Story-Serie am Donnerstag 17–21 Uhr aus dem Laden, Wiederladeplatz zum Mieten zeigen (auf Meta ohne Preis) | mittel: stärkt Wiederladen als Kernmarke, lokale Follower (ca. 135 aus der Region) | gering | gering, ohne Ladedaten |
+| Interaktion über Story-Sticker statt Caption-Fragen (Quiz «Welche Ordonnanzwaffe?», Umfrage) | mittel: 14 Kommentare in 30 Tagen, Sticker sind niederschwelliger | gering | gering |
+| Lokaler Jagd-Hook bis 15.12. (Rothirsch Olten-Gösgen-Gäu): Pflege nach nasser Jagd, Optik in der Dämmerung | mittel: regionale Relevanz | gering | gering, ohne Abschuss- oder Trophäenbilder |
+| Facebook nur noch als 1:1-Spiegel, kein eigener Aufwand mehr | spart Zeit (0 Reaktionen auf 5 Posts) | keiner | gering |
+| Telegram-Kanal für Occasionen und Neuheiten mit Link auf armatum.ch (wie swisswaffen.com) | mittel: Angebote ausserhalb der Meta-Regeln, Szene ist dort aktiv | mittel | mittel: neuer Kanal, Werbe- und Erwerbsregeln gelten weiter, Inhaber-Entscheid nötig |
+| Monatlicher Mitbewerber-Snapshot per Bright Data (Thoron, Zimmi, Gunlex) | Vergleichswerte für Follower und Formate | gering, wenige Rappen pro Abruf | gering, braucht Kostenfreigabe |
+
+**Zugänge:** Instagram (Konto «armatum») und Facebook-Seite haben funktioniert. Meta Ads ist nicht verbunden und wird nicht gebraucht (keine bezahlte Werbung). Mitbewerber-Profile auf Instagram sind ohne Scraper nicht abrufbar.
+
+### 9. Branchen-Trends aus fremden Beiträgen (Ergänzung Inhaber 27.11.)
+
+Quellen sind öffentliche Branchenbeiträge von Herstellern, Händlern und Fachmedien. Profile von Influencern auf Instagram waren ohne Scraper nicht auswertbar (siehe Punkt 5). Neue Produkte sind nur als **Hinweis an Mike** (Produkt-Team) gedacht. Er macht die Hersteller- und Messe-Recherche. Ob ein Artikel im Shop ist, ob er an Lager ist und was er kostet, prüfen Paul oder Salome. Hier ist nichts davon erfunden.
+
+| # | Beobachtung (Quelle) | Vorschlag | Nutzen | Aufwand | Risiko |
+|---|---|---|---|---|---|
+| 1 | **Kompakte Wärmebild-Handgeräte mit KI-Autofokus** für die Jagd sind das Optik-Thema des Herbsts: Conotech Lipot, 4 neue Monokulare (all4shooters 25.11.2026) und ein Praxistest Lipot 635LRF (06.11.2026), [Übersicht all4shooters](https://www.all4shooters.com/de/?page=12) | **Produktförderung:** Die vorhandenen Wärmebild- und Dämmerungsoptiken im Dezember fördern: Startseite oder Newsletter «Jagd im Dezember» und ein Insta-Karussell «Wärmebild oder Restlicht: was hilft bei der Drückjagd?» (zeigen und erklären, mit Inhaber-Foto). **Hinweis an Mike:** Conotech Lipot als mögliche neue Marke prüfen. | hoch: Optiken haben einen hohen Warenkorb, sind saisonal gefragt, und Optik ist auf Meta unkritisch | mittel: Sortiment prüfen, Foto | gering. Keine Preise, solange unklar ist, ob ein Artikel als unkritisch gilt. Keine Abschuss- oder Trophäenbilder |
+| 2 | **Bleifreie Jagdmunition für Bewegungsjagden**: Blaser stellt die CDS als neue bleifreie Patrone für Drück- und Waldjagd vor (all4shooters 03.11.2026, gleiche Quelle) | **Aktion nur im Shop und Newsletter, nicht auf Meta:** Kategorie oder Seite «Bleifrei auf der Bewegungsjagd» mit dem vorhandenen Sortiment, im Newsletter ohne Erwerbshinweise. Auf Instagram nur ein Wissenspost «Warum bleifrei? Was sich am Schuss ändert», ohne Kauf-Aufruf und ohne Ladedaten. **Hinweis an Mike:** Blaser CDS prüfen. | mittel: Jagdsaison läuft bis 15.12. (Rothirsch SO), Fragen von Jägern | gering | mittel: Munition auf Meta nie mit Kaufbezug; Newsletter braucht Freigabe des Inhabers |
+| 3 | **Hersteller fahren Black-Friday- und Jahresend-Aktionen**: Beretta Black Friday 2026 für Jäger und Sportschützen (all4shooters 27.11.2026, gleiche Quelle). Bei deutschen Händlern sind Advents-Aktionen üblich (Ferkinghoff, RWS, siehe Punkt 4) | **Aktion (Freigabe Inhaber):** Statt Rabatten auf Waffen ein «Advents-Service»: Werkstatt-Reinigung als Geschenkgutschein und Pflege- und Zubehör-Aktion mit klarer Dauer (UWG). Auf Meta nur mit Preis für Pflege und Gutscheine. Bestehende Seite /jahresend-angebote weiterverwenden. | mittel: nutzt die Kauflaune ohne Meta-Risiko, Werkstatt-Gutschein ist ein Alleinstellungsmerkmal | gering bis mittel | gering. Preis und Dauer nur mit Freigabe, keine «statt»-Preise ohne echten Vorpreis |
+| 4 | **Wiederladen: Hornady-Neuheiten 2026 und Pulverknappheit.** Hornady bringt das Lock-N-Load Classic Pro Accuracy Kit (Einsteiger-Set mit Auto Charge Pro), eine Universal Mounting Plate, 6.8 Western Essentials und den Jet Blower ([SSUSA](https://www.ssusa.org/content/new-for-2026-hornady-reloading-products/)). US-Händler berichten von ungleichmässiger Pulver-Verfügbarkeit 2026 ([Detroit Ammo, 05.08.2026](https://detroitammoco.com/blog/the-2026-gunpowder-shortage-what-reloaders-need-to-know)) | **Produktförderung:** Wiederlade-Einsteiger-Sets und Werkzeug (Pressen, Matrizen, Pulverwaage, vorhandenes Hornady-Sortiment) als Weihnachtsgeschenk fördern, im Geschenk-Karussell (Empfehlung 2) und mit Verweis auf die Blogartikel und die Miet-Wiederladeplätze. Pulver und Zündhütchen nicht auf Meta. **Hinweis an Mike:** Classic Pro Accuracy Kit, Jet Blower und Mounting Plate prüfen, und ob die Pulverlage in der Schweiz ähnlich ist. | hoch: stärkt Wiederladen als Kernmarke, Winter ist Werkbank-Saison | gering | gering. Keine Ladedaten, keine Anleitung |
+| 5 | **Lever-Action- und AR-Flinten als Gesprächsthema**: EGE Arms LEVAR12S (11.11.2026), SAN TAN STT-AR15 EU-Variante (22.11.2026), gleiche Quelle | Nur beobachten. Für den Feed gilt weiter die Regel «eigenes Foto». Liegt so eine Waffe im Laden, ist ein «Im Fokus»-Karussell möglich, ohne Preis. **Hinweis an Mike.** | gering bis mittel | gering | gering |
+
+**Schluss:** Für Dezember lohnen sich **Optik für die Jagd** (Punkt 1) und **Wiederlade-Einstieg als Geschenk** (Punkt 4) am meisten. Beide sind auf Meta unkritisch und passen zu Saison und Kernmarke.
