@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "walther-pdp-sf",
+   "kicker": "Neu an Lager",
+   "title": "Walther PDP\nSteel Frame",
+   "images": [
+    {
+     "src": "pdp.jpg",
+     "caption": "**9×19 mm** · 15 Schuss · Compact, 4-Zoll-Lauf\nDynamic Performance Trigger · Optic Ready"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
