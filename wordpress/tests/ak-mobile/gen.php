@@ -75,6 +75,8 @@ class AK_Data {
 	const MAG_GAP = 5;
 	const MAG_TOL = 10;
 	public static function note_visit() {}
+	// Ab 1.0.14: Abgleich ohne Gewinde mit offener Drehrichtung (Platzhalter wie im Plugin).
+	public static function matchable( $list ) { return array_values( array_diff( (array) $list, array( 'm13.5x1' ) ) ); }
 	public static function options_for_weapon( $w ) {
 		$optics = array();
 		foreach ( range( 101, 112 ) as $id ) {
