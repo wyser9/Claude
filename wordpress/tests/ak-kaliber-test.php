@@ -241,6 +241,56 @@ check( 'Tiefe manuell ersetzt Bildpunkt', AK_Data::optic_depth( 602 ), 29.5 );
 check( 'Montage 39 mm: ohne Tiefe manuell zu tief', AK_Data::height_ok( 1, 603, 601 ), false );
 check( 'Montage 39 mm: mit Tiefe manuell passt', AK_Data::height_ok( 1, 603, 602 ), true );
 
+// --- 7. Gewinde und ZF-Schienen (1.0.14) --------------------------------------------------------------
+$norm = array(
+	'M13.5 x 1 mm'  => array( 'm13.5x1' ),
+	'M13.5x1 LH'    => array( 'm13.5x1-lh' ),
+	'M13.5x1LH'     => array( 'm13.5x1-lh' ),
+	'M13.5x1 RH'    => array( 'm13.5x1-rh' ),
+	'M13.5x1 rechts' => array( 'm13.5x1-rh' ),
+	'M16x1 LH'      => array( 'm16x1-lh' ),
+	'M16x1LH'       => array( 'm16x1-lh' ),
+	'M16 x 1 links' => array( 'm16x1-lh' ),
+	'M14x1 left'    => array( 'm14x1-lh' ),
+	'M15x1 RH'      => array( 'm15x1' ),
+	'.578x28'       => array( '.578x28' ),
+	'.578-28 UNEF'  => array( '.578x28' ),
+	'0.578x28'      => array( '.578x28' ),
+	'1/2-28"'       => array( '1/2x28' ),
+	'Zeiss-Schiene' => array( 'zeiss-schiene' ),
+	'ZM/VM'         => array( 'zeiss-schiene' ),
+	'Swarovski SR'  => array( 'swarovski-schiene' ),
+	'SR-Schiene'    => array( 'swarovski-schiene' ),
+);
+foreach ( $norm as $raw => $exp ) {
+	check( 'Schreibweise «' . $raw . '»', AK_Data::split( $raw ), $exp );
+}
+check( 'Art .578x28 = gewinde', AK_Data::interface_kind( '.578x28' ), 'gewinde' );
+check( 'Art m16x1-lh = gewinde', AK_Data::interface_kind( 'm16x1-lh' ), 'gewinde' );
+check( 'Art zeiss-schiene = optik', AK_Data::interface_kind( 'zeiss-schiene' ), 'optik' );
+product( 701, 'SIG MPX 9 mm (Drehrichtung offen)', array( 'role' => 'waffe', 'slot_muendung_anchor' => '1,1' ), array( 'pa_kaliber' => '9 mm Luger', 'pa_muendungsgewinde' => 'M13.5 x 1 mm' ), $long_cat );
+product( 702, 'SIG MPX 9 mm LH', array( 'role' => 'waffe', 'slot_muendung_anchor' => '1,1', 'slot_muendung_if' => 'M13.5x1 LH' ), array( 'pa_kaliber' => '9 mm Luger' ), $long_cat );
+product( 703, 'KRISS Vector .45 Gen2', array( 'role' => 'waffe', 'slot_muendung_anchor' => '1,1' ), array( 'pa_kaliber' => '.45 ACP', 'pa_muendungsgewinde' => 'M16x1 LH' ), $long_cat );
+product( 704, 'KRISS Vector .45 Gen3', array( 'role' => 'waffe', 'slot_muendung_anchor' => '1,1' ), array( 'pa_kaliber' => '.45 ACP', 'pa_muendungsgewinde' => '.578x28' ), $long_cat );
+$mz( 711, 'Dämpfer 9 mm M13.5x1 (offen)', 'schalldaempfer', array( 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '9x19 mm', 'pa_muendungsgewinde' => 'M13.5x1' ) );
+$mz( 712, 'Dämpfer 9 mm M13.5x1 LH', 'schalldaempfer', array( 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '9x19 mm', 'pa_muendungsgewinde' => 'M13.5x1 LH' ) );
+$mz( 713, 'Dämpfer .45 M16x1 LH', 'schalldaempfer', array( 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '.45 ACP', 'pa_muendungsgewinde' => 'M16x1 LH' ) );
+$mz( 714, 'Dämpfer .45 .578x28', 'schalldaempfer', array( 'waffenart' => 'pistole' ), array( 'pa_kaliber' => '.45 ACP', 'pa_muendungsgewinde' => '.578-28' ) );
+check( 'MPX offen: kein Gewinde für den Abgleich', AK_Data::weapon_slot( 701, 'muendung' )['interfaces'], array() );
+check( 'MPX offen + Dämpfer offen: passt nicht', AK_Data::muzzle_chain_valid( 701, array( 'schalldaempfer' => 711 ) ), false );
+check( 'MPX offen + Dämpfer LH: passt nicht', AK_Data::muzzle_chain_valid( 701, array( 'schalldaempfer' => 712 ) ), false );
+check( 'MPX LH + Dämpfer LH: passt', AK_Data::muzzle_chain_valid( 702, array( 'schalldaempfer' => 712 ) ), true );
+check( 'Vector Gen2 Kaliberklasse', AK_Data::caliber_classes( 703 ), array( 'pistole' ) );
+check( 'Vector Gen2 + Dämpfer M16x1 LH', AK_Data::muzzle_chain_valid( 703, array( 'schalldaempfer' => 713 ) ) && AK_Data::suppressor_ok( 703, 713 ), true );
+check( 'Vector Gen2 + Dämpfer .578x28: nein', AK_Data::muzzle_chain_valid( 703, array( 'schalldaempfer' => 714 ) ), false );
+check( 'Vector Gen3 + Dämpfer .578x28', AK_Data::muzzle_chain_valid( 704, array( 'schalldaempfer' => 714 ) ) && AK_Data::suppressor_ok( 704, 714 ), true );
+check( 'Vector Gen3 + 9-mm-Dämpfer: Bohrung zu klein', AK_Data::caliber_ok( 704, 712 ), false );
+product( 721, 'Steiner ZF mit Zeiss-Schiene', array( 'role' => 'optik', 'direkt' => 'yes', 'schnittstelle' => 'Zeiss-Schiene' ) );
+product( 722, 'Rotpunkt', array( 'role' => 'optik', 'direkt' => 'yes', 'schnittstelle' => 'picatinny' ) );
+check( 'ZF mit Schiene ist Schienen-ZF', AK_Data::is_rail_scope( 721 ), true );
+check( 'ZF mit Schiene nimmt keinen Magnifier', AK_Data::takes_magnifier( 721 ), false );
+check( 'Rotpunkt nimmt Magnifier', AK_Data::takes_magnifier( 722 ), true );
+
 // Platzhalter und Kurzname.
 product( 301, 'Vortex Razor HD Gen III 6-36x56 FFP', array( 'role' => 'optik', 'warn' => 'hintergrund winkel' ) );
 product( 302, 'Aimpoint Micro T-2', array( 'role' => 'optik', 'warn' => 'klein' ) );

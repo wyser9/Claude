@@ -501,7 +501,7 @@ class AK_Frontend {
 		}
 		$thread                 = AK_Data::weapon_slot( $weapon_id, 'muendung' );
 		$weapon['threadIfs']    = $thread ? $thread['interfaces'] : array();
-		$weapon['deviceIfs']    = AK_Data::split( AK_Data::meta( $weapon_id, 'muzzle_device_if' ) );
+		$weapon['deviceIfs']    = AK_Data::matchable( AK_Data::split( AK_Data::meta( $weapon_id, 'muzzle_device_if' ) ) );
 		$weapon['deviceAnchor'] = AK_Data::point( $weapon_id, 'muzzle_device_anchor' );
 		$weapon['railFront']    = AK_Data::weapon_x( $weapon_id, 'rail_front' );
 		$weapon['railRear']     = AK_Data::weapon_x( $weapon_id, 'rail_rear' );

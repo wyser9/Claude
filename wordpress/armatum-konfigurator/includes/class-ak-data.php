@@ -313,6 +313,15 @@ class AK_Data {
 	/** Mündungskette in Reihenfolge: jedes Teil sitzt auf dem Ausgang des vorherigen. */
 	const MUZZLE_CHAIN = array( 'muendungsaufsatz', 'blastregulator', 'hub', 'schalldaempfer' );
 
+	/**
+	 * Ab 1.0.14: Gewinde, die es links- und rechtsgängig gibt. Ohne Drehrichtung (z.B. «M13.5 x 1 mm», SIG MPX)
+	 * bleibt der Wert «offen» gespeichert, wird aber mit nichts abgeglichen. Zuordnung nur mit -lh bzw. -rh.
+	 */
+	const THREADS_NEED_DIRECTION = array( 'm13.5x1' );
+
+	/** Ab 1.0.14: Schienen unter Zielfernrohren ohne Mittelrohr (untereinander nicht kompatibel). */
+	const OPTIC_RAILS = array( 'zeiss-schiene', 'swarovski-schiene' );
+
 	/** Gewinde, die als HUB-Standard (Ausgang zum Schalldämpfer) gelten. */
 	const HUB_STANDARDS = array( '1.375x24', '1.5x24', '1.5x18', '1.75x24' );
 
@@ -350,12 +359,17 @@ class AK_Data {
 		'5/8x24'      => 'gewinde',
 		'm14x1-lh'    => 'gewinde',
 		'm13.5x1-lh'  => 'gewinde',
+		'm13.5x1-rh'  => 'gewinde',
 		'm15x1'       => 'gewinde',
+		'm16x1-lh'    => 'gewinde',
+		'.578x28'     => 'gewinde',
 		'1.375x24'    => 'gewinde',
 		'1.5x24'      => 'gewinde',
 		'1.75x24'     => 'gewinde',
 		'3-lug'       => 'gewinde',
 		'taper-lok'   => 'gewinde',
+		'zeiss-schiene'     => 'optik',
+		'swarovski-schiene' => 'optik',
 		'ar15-buffer' => 'schaft',
 		'ar15-griff'  => 'griff',
 	);
@@ -399,6 +413,21 @@ class AK_Data {
 		't1'                 => 'micro',
 		't2'                 => 'micro',
 		't1/t2'              => 'micro',
+		// Ab 1.0.14: Zielfernrohr-Schienen (Zeiss ZM/VM und Swarovski SR passen nicht aufeinander).
+		'zeissschiene'       => 'zeiss-schiene',
+		'zeiss-rail'         => 'zeiss-schiene',
+		'zeissrail'          => 'zeiss-schiene',
+		'zm/vm'              => 'zeiss-schiene',
+		'zm-vm'              => 'zeiss-schiene',
+		'zeiss-zm/vm'        => 'zeiss-schiene',
+		'swarovskischiene'   => 'swarovski-schiene',
+		'swarovski-rail'     => 'swarovski-schiene',
+		'swarovskirail'      => 'swarovski-schiene',
+		'swarovskisr'        => 'swarovski-schiene',
+		'swarovski-sr'       => 'swarovski-schiene',
+		'sr-schiene'         => 'swarovski-schiene',
+		'srschiene'          => 'swarovski-schiene',
+		'sr-rail'            => 'swarovski-schiene',
 	);
 
 	/** Steckplätze einer Gruppe in Reihenfolge. */
@@ -489,7 +518,7 @@ class AK_Data {
 		if ( ! $list && self::role( $product_id ) && 'waffe' !== self::role( $product_id ) && ! in_array( self::group( $product_id ), array_merge( self::MUZZLE_CHAIN, array( 'schaft', 'griff' ) ), true ) ) {
 			$list = self::attribute_interfaces( $product_id );
 		}
-		return $list;
+		return self::matchable( $list );
 	}
 
 	/** Schnittstellen aus dem Attribut «Montage» (nur bekannte Schienen und Footprints). */
@@ -1035,9 +1064,14 @@ class AK_Data {
 		return $tube > 0 && abs( $tube - self::tube( $mount_id ) ) < 0.01 && array_intersect( self::interfaces( $weapon_id ), self::interfaces( $mount_id ) );
 	}
 
-	/** Kann ein Magnifier hinter diese Optik? Nur Rotpunkte (direkt, ohne Mittelrohr). */
+	/** Kann ein Magnifier hinter diese Optik? Nur Rotpunkte (direkt, ohne Mittelrohr, ab 1.0.14 kein Zielfernrohr mit Schiene). */
 	public static function takes_magnifier( $optic_id ) {
-		return self::is_direct( $optic_id ) && self::tube( $optic_id ) <= 0;
+		return self::is_direct( $optic_id ) && self::tube( $optic_id ) <= 0 && ! self::is_rail_scope( $optic_id );
+	}
+
+	/** Ab 1.0.14: Zielfernrohr mit Schiene statt Mittelrohr (Zeiss- oder Swarovski-Schiene)? */
+	public static function is_rail_scope( $optic_id ) {
+		return (bool) array_intersect( self::interfaces( $optic_id ), self::OPTIC_RAILS );
 	}
 
 	/** Achshöhe des Rotpunkts über der Schiene (mit Adapterplatte), 0 = unbekannt. */
@@ -1128,14 +1162,15 @@ class AK_Data {
 		}
 		return array(
 			'anchor'     => $anchor,
-			'interfaces' => $list,
+			'interfaces' => self::matchable( $list ),
 		);
 	}
 
 	/**
 	 * Schnittstellen-Liste vereinheitlichen, damit Attributwerte und Eingaben vergleichbar sind:
 	 * «1/2-28"» → 1/2x28, «1.375x24 UNEF» → 1.375x24, «MT5/8-24» → 5/8x24, «M14x1 L» → m14x1-lh,
-	 * «3-Lug und 1/2-28"» → 3-lug, 1/2x28.
+	 * «3-Lug und 1/2-28"» → 3-lug, 1/2x28. Ab 1.0.14: «M16x1LH» → m16x1-lh, «.578-28» → .578x28,
+	 * «M13.5 x 1 mm» → m13.5x1 (Drehrichtung offen, siehe matchable()), «M13.5x1 RH» → m13.5x1-rh, «M15x1 RH» → m15x1.
 	 */
 	public static function split( $raw ) {
 		$raw   = strtolower( str_replace( array( '×', '"', '″' ), array( 'x', '', '' ), (string) $raw ) );
@@ -1147,14 +1182,31 @@ class AK_Data {
 				continue;
 			}
 			$p = preg_replace( '/\s+(unef|unf|uns|un|tpi)$/', '', $p );
-			$p = preg_replace( '/\s+(links|lh|l)$/', '-lh', $p );
+			// Ab 1.0.14: metrisch mit «mm» («M13.5 x 1 mm»), Drehrichtung auch angehängt oder englisch («M16x1LH», «left»).
+			$p = preg_replace( '/^(m\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?)\s*mm(?=\s|-|$)/', '$1', $p );
+			$p = preg_replace( '/^(m\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?)-?(lh|rh)$/', '$1 $2', $p );
+			$p = preg_replace( '/\s+(links|lh|l|left)$/', '-lh', $p );
+			$p = preg_replace( '/\s+(rechts|rh|r|right)$/', '-rh', $p );
 			$p = preg_replace( '/^mt(?=\d)/', '', $p );
-			$p = preg_replace( '/^(\d+(?:[\/.]\d+)?)\s*-\s*(\d+)$/', '$1x$2', $p );
+			$p = preg_replace( '/^0(?=\.\d)/', '', $p ); // «0.578x28» → .578x28.
+			$p = preg_replace( '/^(\d+(?:[\/.]\d+)?|\.\d+)\s*-\s*(\d+)$/', '$1x$2', $p );
 			$p = preg_replace( '/\s+/', '', $p );
+			// Rechtsgewinde ist der Normalfall ohne Zusatz; -rh bleibt nur, wo es beide Richtungen gibt (m13.5x1-rh).
+			if ( '-rh' === substr( $p, -3 ) && ! in_array( substr( $p, 0, -3 ), self::THREADS_NEED_DIRECTION, true ) ) {
+				$p = substr( $p, 0, -3 );
+			}
 			$p = isset( self::ALIASES[ $p ] ) ? self::ALIASES[ $p ] : $p;
 			$out[] = $p;
 		}
 		return array_values( array_unique( $out ) );
+	}
+
+	/**
+	 * Ab 1.0.14: Schnittstellen für den Abgleich. Gewinde ohne nötige Drehrichtung (THREADS_NEED_DIRECTION) fallen weg,
+	 * damit «M13.5 x 1 mm» weder auf M13.5x1 LH noch RH passt. Gespeichert und angezeigt bleibt der Wert.
+	 */
+	public static function matchable( $list ) {
+		return array_values( array_diff( $list, self::THREADS_NEED_DIRECTION ) );
 	}
 
 	/** HUB-Gewinde (Schalldämpfer-Seite) aus dem Produktattribut «HUB-Gewinde». */
@@ -1178,7 +1230,7 @@ class AK_Data {
 		if ( ! $list && 'hub' === self::group( $product_id ) ) {
 			$list = array_values( array_intersect( self::thread_attribute( $product_id ), self::HUB_STANDARDS ) );
 		}
-		return $list;
+		return self::matchable( $list );
 	}
 
 	/**
@@ -1192,7 +1244,7 @@ class AK_Data {
 		if ( $thread ) {
 			$ends[] = array( 'type' => 'gewinde', 'interfaces' => $thread['interfaces'] );
 		}
-		$dev_if = self::split( self::meta( $weapon_id, 'muzzle_device_if' ) );
+		$dev_if = self::matchable( self::split( self::meta( $weapon_id, 'muzzle_device_if' ) ) );
 		if ( $dev_if && self::point( $weapon_id, 'muzzle_device_anchor' ) ) {
 			$ends[] = array( 'type' => 'original', 'interfaces' => $dev_if );
 		}
@@ -1430,8 +1482,8 @@ class AK_Data {
 		$pistol = 'pistole' === self::weapon_type( $weapon_id );
 		foreach ( $allowed( self::products_by_role( 'optik' ) ) as $optic_id ) {
 			$direct = self::is_direct( $optic_id );
-			if ( $pistol && ! $direct ) {
-				continue; // Pistole: nur Rotpunkte (direkt oder über Adapterplatte), keine Zielfernrohre.
+			if ( $pistol && ( ! $direct || self::is_rail_scope( $optic_id ) ) ) {
+				continue; // Pistole: nur Rotpunkte (direkt oder über Adapterplatte), keine Zielfernrohre (auch nicht mit Schiene).
 			}
 			if ( $direct ) {
 				$o_ifs = self::interfaces( $optic_id );
