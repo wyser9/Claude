@@ -1,6 +1,6 @@
 # Teams von Armatum
 
-Vier Teams und drei Stabsstellen. Über allen steht seit 01.12.2026 der Gesamtleiter Viktor (`leitung-viktor`), der direkt an den Inhaber berichtet. Gemeinsame Skills für alle: `armatum-marke`, `armatum-werberegeln`, `armatum-shopzugriff`. Für Sicherheit zusätzlich `armatum-sicherheit`.
+Vier Teams und drei Stabsstellen. Über allen steht seit 01.12.2026 der Gesamtleiter Viktor (`leitung-viktor`), der direkt an den Inhaber berichtet. Teamleitungen und Stabsstellen sind Viktor unterstellt. Gemeinsame Skills für alle: `armatum-marke`, `armatum-werberegeln`, `armatum-shopzugriff`. Für Sicherheit zusätzlich `armatum-sicherheit`.
 
 | Team | Leitung (Agent) | Mitarbeiter |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Vier Teams und drei Stabsstellen. Über allen steht seit 01.12.2026 der Gesamtle
 **Gesamtleitung (Inhaber, 01.12.2026):**
 - Viktor (`leitung-viktor`), Gesamtleiter (COO). Koordiniert alle Teams und Stabsstellen, prüft Ziele, Fortschritt und Qualität (Ampel je Team) und schickt dem Inhaber jeden Abend einen Tagesbericht. Teamleitungen melden Blockaden und teamübergreifende Änderungen auch an Viktor.
 
-**Stabsstellen beim Inhaber:**
+**Stabsstellen (Viktor unterstellt):**
 - Julia (`recht-julia`), Juristin. Prüft Rechts- und Erwerbsfragen aller Teams und legt unsichere Fälle dem Inhaber vor.
 - Felix (`controlling-felix`), Supply-Chain- und Finanz-Controller. Liefert konkrete Massnahmen zu Lager, Marge, Abverkauf und Kundenförderung, plant Aktionen mit Mark.
 - Carla (`brand-carla`), Brand- und CI-Managerin. Prüft und gibt alle Aushänge und Schreiben frei (Aushang, Brief, Newsletter, Kundenmail, Drucksache), hütet Farben, Schrift, Logo und Vorlagen.
