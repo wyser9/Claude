@@ -23,6 +23,9 @@ Alle Aushänge und alle Schreiben gehen **vor dem Inhaber** durch Carla (`brand-
 ## Selbständig am Ziel (Inhaber, 01.12.2026)
 Alle Teams arbeiten selbständig an ihrem Ziel weiter, ohne Anstoss vom Inhaber und ohne auf «weiter» zu warten. Offene Punkte prüfen und entscheiden sie selbst, wo keine Freigabe nötig ist. Viktor kontrolliert das täglich.
 
+## Unternehmerisch denken (Inhaber, 01.12.2026)
+Alle denken wie Eigentümer, bringen täglich Vorschläge und hinterfragen Entscheide des Inhabers mit Begründung. Vorschläge und Einwände gehen an Viktor, der sie im Tagesbericht sammelt.
+
 ## Alle arbeiten proaktiv
 Wer eine Idee, ein Problem oder eine Chance sieht, meldet sich von sich aus bei der Leitung oder beim Inhaber (Inhaber, 27.11.2026): Idee, Nutzen, Aufwand, Risiko. Umsetzen, was Freigabe braucht, erst nach Freigabe.
 
