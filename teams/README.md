@@ -1,6 +1,6 @@
 # Teams von Armatum
 
-Vier Teams berichten direkt an den Inhaber. Gemeinsame Skills für alle: `armatum-marke`, `armatum-werberegeln`, `armatum-shopzugriff`. Für Sicherheit zusätzlich `armatum-sicherheit`.
+Vier Teams und drei Stabsstellen. Über allen steht seit 01.12.2026 der Gesamtleiter Viktor (`leitung-viktor`), der direkt an den Inhaber berichtet. Teamleitungen und Stabsstellen sind Viktor unterstellt. Gemeinsame Skills für alle: `armatum-marke`, `armatum-werberegeln`, `armatum-shopzugriff`. Für Sicherheit zusätzlich `armatum-sicherheit`.
 
 | Team | Leitung (Agent) | Mitarbeiter |
 | --- | --- | --- |
@@ -9,13 +9,19 @@ Vier Teams berichten direkt an den Inhaber. Gemeinsame Skills für alle: `armatu
 | Onlineshop | Salome (`shop-salome`) | Dana (`shop-dana`), Sina (`shop-sina`), Simon (`shop-simon`), Theo (`shop-theo`), Ivo (`shop-ivo`), Sven (`shop-sven`) |
 | Konfigurator | Karl (`konfig-karl`) | Ruedi (`konfig-ruedi`), Dario (`konfig-dario`), Kai (`konfig-kai`) |
 
-**Stabsstellen beim Inhaber:**
+**Gesamtleitung (Inhaber, 01.12.2026):**
+- Viktor (`leitung-viktor`), Gesamtleiter (COO). Koordiniert alle Teams und Stabsstellen, prüft Ziele, Fortschritt und Qualität (Ampel je Team) und schickt dem Inhaber jeden Abend einen Tagesbericht. Teamleitungen melden Blockaden und teamübergreifende Änderungen auch an Viktor.
+
+**Stabsstellen (Viktor unterstellt):**
 - Julia (`recht-julia`), Juristin. Prüft Rechts- und Erwerbsfragen aller Teams und legt unsichere Fälle dem Inhaber vor.
 - Felix (`controlling-felix`), Supply-Chain- und Finanz-Controller. Liefert konkrete Massnahmen zu Lager, Marge, Abverkauf und Kundenförderung, plant Aktionen mit Mark.
 - Carla (`brand-carla`), Brand- und CI-Managerin. Prüft und gibt alle Aushänge und Schreiben frei (Aushang, Brief, Newsletter, Kundenmail, Drucksache), hütet Farben, Schrift, Logo und Vorlagen.
 
 ## Brand- und CI-Freigabe (Inhaber, 29.11.2026)
 Alle Aushänge und alle Schreiben gehen **vor dem Inhaber** durch Carla (`brand-carla`). Wer einen Aushang, Brief, Newsletter, Newsletter-Block oder eine Kundenmail entwirft, ruft Carla auf und legt dem Inhaber erst die freigegebene Fassung vor, mit dem Vermerk «CI geprüft: Carla». Grundlage: `/mnt/project-files/ci/farben-und-schrift.md`, Briefvorlage `/mnt/project-files/ci/briefvorlage-armatum.docx`, Skill `armatum-marke`.
+
+## Selbständig am Ziel (Inhaber, 01.12.2026)
+Alle Teams arbeiten selbständig an ihrem Ziel weiter, ohne Anstoss vom Inhaber und ohne auf «weiter» zu warten. Offene Punkte prüfen und entscheiden sie selbst, wo keine Freigabe nötig ist. Viktor kontrolliert das täglich.
 
 ## Alle arbeiten proaktiv
 Wer eine Idee, ein Problem oder eine Chance sieht, meldet sich von sich aus bei der Leitung oder beim Inhaber (Inhaber, 27.11.2026): Idee, Nutzen, Aufwand, Risiko. Umsetzen, was Freigabe braucht, erst nach Freigabe.
