@@ -719,7 +719,7 @@
 "price": "199900",
 "regular": "225000",
 "short": "Die Springfield Armory Prodigy mit Hex Dragonfly ist eine hochpräzise Pistole, die durch ihre robuste Konstruktion und die fortschrittliche Hex Dragonfly Optik überzeugt. Ideal für Wettkämpfe und taktische Einsätze.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-prodigy-1911-mit-hex-dragonfly-2/"
 },
 "13226": {
@@ -6186,7 +6186,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Das Hornady Dieset 3 9mm Luger bietet drei Matrizen für präzises und effizientes Wiederladen. Perfekt für gleichmässige Patronenqualität!",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-dieset-3-9mm-luger-matrizenset-fuer-praezises-wiederladen/"
 },
 "17021": {
@@ -9493,7 +9493,7 @@
 "price": "63900",
 "regular": "63900",
 "short": "Der Hornady Lock-N-Load AP Pistol Bullet Feeder 220V ist ein automatisches Geschosszuführsystem mit 7/8″-14 Gewinde – für höhere Präzision und Geschwindigkeit.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-lock-n-load-ap-pistol-bullet-feeder-220v-geschosszufuehrsystem/"
 },
 "18897": {
@@ -9504,8 +9504,8 @@
 "images": 2,
 "name": "Hornady Lock-N-Load Precision Reloaders Accessory Kit",
 "on_sale": false,
-"price": "61900",
-"regular": "61900",
+"price": "83900",
+"regular": "83900",
 "short": "Das Hornady Lock-N-Load Precision Reloaders Accessory Kit bietet Zubehör wie Bushings, Pulvertrichter, Waage und Tools – für exaktes und effizientes Wiederladen. Lieferumfang (Mess-/Kalibrier-Zubehör): • Concentricity Tool • Cam Lock™ Trimmer • Cam Lock™ Power Adapter • Lock-N-Load® OAL Gauge (gekrü",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-lock-n-load-precision-reloaders-kit-zubehoer-fuer-praezises-wiederladen/"
@@ -10730,7 +10730,7 @@
 "on_sale": false,
 "price": "243900",
 "regular": "243900",
-"short": "Die Ruger Mini-14 Tactical kombiniert ein stabiles Garand-Verschlusssystem, einen kompakt gehaltenen kaltgehämmerten Lauf und flexible Optikmontagen. Ideal für taktische Anwendungen und dynamisches Sportschiessen.",
+"short": "Die Ruger Mini-14 Tactical 5895 ist eine Selbstladebüchse im Kaliber 5.56 NATO aus Edelstahl, mit Walnussschaft, seitlich klappbarer Schulterstütze und 46.9 cm langem Lauf. Zielfernrohrringe, Picatinny-Schiene und zwei Magazine bekommst du mitgeliefert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ruger-mini-14-ranch-tactical-223-matte-stainless/"
 },
@@ -11143,7 +11143,7 @@
 "on_sale": true,
 "price": "441750",
 "regular": "465000",
-"short": "Das SIG Sauer SG563 LB in FDE überzeugt mit 12-Zoll-Lauf, Magpul-Schubschaft, M-LOK-Handschutz und Magpul- oder SIG-Magazinen – ideal für dynamische Einsätze und Sport.",
+"short": "Das SIG Sauer SG563 LB in FDE: kompakte Selbstladebüchse der SG56X-Familie im Kaliber .223 Rem / 5.56×45 mit 12-Zoll-Lauf, Magpul-Schubschaft, M-LOK-Handschutz und Magpul- oder SIG-Magazinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg563-lb-fde/"
 },
@@ -22110,7 +22110,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Universelle Entzündermatrize für das saubere Ausstossen von Zündhütchen vor Kalibrierung und Hülsenreinigung.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-decapping-die-entzuendermatrize-fuer-wiederlader/"
 },
 "21542": {
@@ -22474,7 +22474,7 @@
 "price": "7790",
 "regular": "7790",
 "short": "Hochwertiger Hornady Matrizensatz für 308 Win (.308). Präzise Kalibrierung und Setztiefe für Sportschützen und Jäger.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-308-win-308/"
 },
 "21568": {
@@ -22866,7 +22866,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Series II 3-Die Matrizensatz von Hornady für .50 AE (.500) für präzise, sichere und reproduzierbare Grosskaliber-Pistolenlaborierungen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-50-ae-matrizensatz-series-ii-3-die/"
 },
 "21596": {
@@ -23216,7 +23216,7 @@
 "price": "1950",
 "regular": "1950",
 "short": ".50AE Präzisionsmunition mit 300 gr Teilmantel-Geschoss für kontrollierte Leistung und stabile Funktion in Sport- und Trainingsdisziplinen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-50ae-300gr-tc-praezisionsmunition-fuer-50-action-express/"
 },
 "21854": {
@@ -23227,8 +23227,8 @@
 "images": 2,
 "name": "Armatum .500 S&W 300 gr TC 10 Stück",
 "on_sale": false,
-"price": "1975",
-"regular": "1975",
+"price": "2690",
+"regular": "2690",
 "short": ".500 S&W Munition mit 300 gr Teilmantel-Geschoss: kraftvolle Leistung, stabile Ballistik und zuverlässige Funktion für Sport und Training.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/armatum-500-sw-300-gr-tc-praezisionsmunition-fuer-magnum/"
@@ -23528,7 +23528,7 @@
 "on_sale": false,
 "price": "284900",
 "regular": "284900",
-"short": "Halbautomatische Büchse im Kaliber .223 Rem mit Kurzhub-Gaskolbensystem, beidhändiger Bedienung und NATO-Zubehörschienen für Optiken und Zubehör.",
+"short": "Mit dem B&T SPC223 bekommst du ein halbautomatisches Gewehr im Kaliber .223 Rem. mit 308-mm-Lauf, hydraulisch gepuffertem Gasdrucksystem und beidseitigen AR-15-Bedienelementen. Es gehört zur SPC-Familie (Special Purpose Carbine), die B&T für polizeiliche Einsatzanforderungen entwickelt hat.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-spc223-halbautomatische-buechse-223-rem/"
 },
@@ -47475,7 +47475,7 @@
 "price": "3990",
 "regular": "3990",
 "short": "Hornady BTHP Matchgeschoss in .224 mit 75gr, Hohlspitze und aerodynamischem Boat-Tail-Heck für anspruchsvolle Match- und Präzisionsanwendungen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-75gr-bthp-match/"
 },
 "28705": {
@@ -50065,7 +50065,7 @@
 "price": "61700",
 "regular": "61700",
 "short": "Hornady FMJ-RN-BT Vollmantelgeschoss in 9mm / .355 mit 147gr und Rundkopfprofil und Boat-Tail-Heck. Packung mit 2500 Geschossen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-9mm-355-147gr-fmj-rn-bt-bulk-2500/"
 },
 "29050": {
@@ -54861,8 +54861,8 @@
 "images": 1,
 "name": "Agilite Pincer PLACARD Multi-Caliber Triple Mag Pouch Ranger Green – Placard für 3 Gewehrmagazine",
 "on_sale": false,
-"price": "8390",
-"regular": "8390",
+"price": "11900",
+"regular": "11900",
 "short": "Elastisches Placard von Agilite mit drei Magazinschächten für 5.56-, 7.62×39- oder PCC-Magazine oder sechs verlängerte 9mm-Glock-Magazine. Trichterförmige Polymer-Schächte für einhändiges Greifen, G-Haken und MOLLE-Placard-Schnallen inklusive. Ausführung: Ranger Green.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/agilite-pincer-placard-multi-caliber-triple-mag-pouch-ranger-green/"
@@ -71446,8 +71446,8 @@
 "images": 4,
 "name": "B&T Industries Zweibein Atlas PSR BT46 7″–13″ – schwarz",
 "on_sale": false,
-"price": "38900",
-"regular": "38900",
+"price": "45900",
+"regular": "45900",
 "short": "Atlas-Zweibein für 1913er Picatinny-Schienen, ausgewählt für das SOCOM PSR Waffensystem. Montage über den mitgelieferten ADM-170-S Hebel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-industries-zweibein-atlas-psr-bt46-7%e2%80%b3-13%e2%80%b3-schwarz/"
@@ -71488,8 +71488,8 @@
 "images": 1,
 "name": "B&T Industries M-LOK-Schiene BT73 für Atlas-Zweibein – schwarz",
 "on_sale": false,
-"price": "3690",
-"regular": "3690",
+"price": "4890",
+"regular": "4890",
 "short": "M-LOK-Schiene aus 6061-T6 Aluminium für Atlas-Zweibeine, Accu-Shot Monopods und Klapp-Vordergriffe, mit drei nutzbaren Schlitzen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-industries-m-lok-schiene-bt73-fuer-atlas-zweibein-schwarz/"
@@ -74580,8 +74580,8 @@
 "images": 2,
 "name": "Strike Industries Magazinhalter für Glock Gen 4-5 schwarz",
 "on_sale": false,
-"price": "2890",
-"regular": "2890",
+"price": "3690",
+"regular": "3690",
 "short": "Modularer, vergrösserter Magazinhalter von Strike Industries für Glock Gen 4 und Gen 5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-magazinhalter-fuer-glock-gen-4-5-schwarz/"
@@ -82336,11 +82336,11 @@
 "Springfield Armory"
 ],
 "images": 1,
-"name": "Springfield Armory SAINT Victor 8.5″ 9mm Magpul DT-PR",
+"name": "Springfield Armory SAINT Victor 8.5″ 9mm SBA3 Brace",
 "on_sale": false,
 "price": "148900",
 "regular": "148900",
-"short": "",
+"short": "Die SAINT Victor 9mm von Springfield Armory mit 8.5″-Lauf, frei schwebendem M-LOK-Handschutz und SB Tactical SBA3 Brace. Damit bekommst du eine kompakte AR-Plattform in 9mm mit Masseverschluss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-saint-victor-8-5-9mm-magpul-dt-pr/"
 },
@@ -114111,7 +114111,7 @@
 "price": "3490",
 "regular": "3490",
 "short": "9x19mm Unterschall-Munition mit schwerem 147 gr Vollmantel-Geschoss von Hornady: leiser Knall, sanfter Rückstoss und saubere Funktion. Ideal mit Schalldämpfer, im Training und beim Sportschiessen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-9x19mm-subsonic-147-gr-fmj-50-stueck/"
 },
 "43200": {
@@ -114155,5 +114155,200 @@
 "short": "Extra schmale und leichte Gegenlichtblende von Gehmann, 35 mm lang, schwarz, mit Innengewinde M9,5 x 1. Lässt sich mit weiteren 556-Blenden kombinieren und als Rückverlagerung der Iris-Diopterscheibe nutzen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gehmann-556-35-gegenlichtblende-schwarz-35-mm/"
+},
+"43247": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 1,
+"name": "Fortmeier Zweibein Universal-QD-Picatinny-Adapter – Schnellspannadapter für 6 und 12 Uhr",
+"on_sale": false,
+"price": "23900",
+"regular": "23900",
+"short": "Schnellspannadapter mit AMD-Hebel, mit dem du dein Fortmeier-Zweibein an beliebiger Stelle einer Picatinny-Schiene befestigst. Verwendbar in 6-Uhr- und 12-Uhr-Position.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-universal-qd-picatinny-adapter-schnellspannadapter-fuer-6-und-12-uhr/"
+},
+"43248": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein-Adapter Ruger Precision Rifle Gen2 – 12-Uhr-Montage",
+"on_sale": false,
+"price": "9390",
+"regular": "9390",
+"short": "Adapter für den Vorderschaft der Ruger Precision Rifle Gen2. Du montierst dein Fortmeier-Zweibein damit in der 12-Uhr-Position.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-adapter-ruger-precision-rifle-gen2-12-uhr-montage/"
+},
+"43249": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Versa Pod Arca Montage – Zweibein-Adapter für Arca-Schiene, 6 und 12 Uhr",
+"on_sale": false,
+"price": "9990",
+"regular": "9990",
+"short": "Arca-Montage für dein Fortmeier-Zweibein, verwendbar in 6-Uhr- und 12-Uhr-Position.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-versa-pod-arca-montage-zweibein-adapter-fuer-arca-schiene-6-und-12-uhr/"
+},
+"43250": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein-Adapter UIT – Montage am Ende einer UIT-Schiene",
+"on_sale": false,
+"price": "9390",
+"regular": "9390",
+"short": "Adapter, mit dem du dein Fortmeier-Zweibein am Ende einer UIT-Schiene montierst.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-adapter-uit-montage-am-ende-einer-uit-schiene/"
+},
+"43251": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein Picatinny-Adapter 12 Uhr – Montage am Schienenende",
+"on_sale": false,
+"price": "9390",
+"regular": "9390",
+"short": "Picatinny-Adapter für dein Fortmeier-Zweibein, geliefert in 12-Uhr-Position und auf 6 Uhr umrüstbar. Montage am Ende der Picatinny-Schiene.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-picatinny-adapter-12-uhr-montage-am-schienenende/"
+},
+"43252": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein Picatinny-Adapter 6 Uhr – Montage am Schienenende",
+"on_sale": false,
+"price": "9390",
+"regular": "9390",
+"short": "Picatinny-Adapter für dein Fortmeier-Zweibein, geliefert in 6-Uhr-Position und auf 12 Uhr umrüstbar. Montage am Ende der Picatinny-Schiene.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-picatinny-adapter-6-uhr-montage-am-schienenende/"
+},
+"43253": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein M-LOK-Adapter – Montage im M-LOK-Vorderschaft",
+"on_sale": false,
+"price": "14900",
+"regular": "14900",
+"short": "M-LOK-Adapter für dein Fortmeier-Zweibein, sitzt in anderthalb M-LOK-Schlitzen und wird mit 3 Schrauben gesichert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-m-lok-adapter-montage-im-m-lok-vorderschaft/"
+},
+"43254": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H171 6 Uhr – Präzisionszweibein 17.1–21 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage unter der Waffe, Höhe 17.1–21 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h171-6-uhr-praezisionszweibein-17-1-21-cm-bruecke-3-oder-5-positionen/"
+},
+"43255": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H184 6 Uhr – Präzisionszweibein 18.4–23.5 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage unter der Waffe, Höhe 18.4–23.5 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h184-6-uhr-praezisionszweibein-18-4-23-5-cm-bruecke-3-oder-5-positionen/"
+},
+"43256": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H210 6 Uhr – Präzisionszweibein 21–30 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage unter der Waffe, Höhe 21–30 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h210-6-uhr-praezisionszweibein-21-30-cm-bruecke-3-oder-5-positionen/"
+},
+"43257": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H171 12 Uhr – Präzisionszweibein 17.1–21 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage über dem Lauf, Höhe 17.1–21 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h171-12-uhr-praezisionszweibein-17-1-21-cm-bruecke-3-oder-5-positionen/"
+},
+"43258": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H184 12 Uhr – Präzisionszweibein 18.4–23.5 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage über dem Lauf, Höhe 18.4–23.5 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h184-12-uhr-praezisionszweibein-18-4-23-5-cm-bruecke-3-oder-5-positionen/"
+},
+"43259": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein H210 12 Uhr – Präzisionszweibein 21–30 cm, Brücke 3 oder 5 Positionen",
+"on_sale": false,
+"price": "22890",
+"regular": "22890",
+"short": "Präzisionszweibein für die Montage über dem Lauf, Höhe 21–30 cm. Wähle die Brücke mit 3 oder 5 Beinstellungen. Adapter für die Waffe separat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-h210-12-uhr-praezisionszweibein-21-30-cm-bruecke-3-oder-5-positionen/"
+},
+"43260": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein Brücke 12 Uhr – Ersatz- und Wechselbrücke, 3 oder 5 Positionen",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Brücke für die Montage deines Fortmeier-Zweibeins über der Waffe, mit 3 oder 5 Beinstellungen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-bruecke-12-uhr-ersatz-und-wechselbruecke-3-oder-5-positionen/"
+},
+"43261": {
+"cats": [
+"Bipod / Zweibein"
+],
+"images": 2,
+"name": "Fortmeier Zweibein Brücke 6 Uhr – Ersatz- und Wechselbrücke mit Klemmhebel, 3 oder 5 Positionen",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Brücke für die Montage deines Fortmeier-Zweibeins unter der Waffe, mit Klemmhebel und 3 oder 5 Beinstellungen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/fortmeier-zweibein-bruecke-6-uhr-ersatz-und-wechselbruecke-mit-klemmhebel-3-oder-5-positionen/"
 }
 }

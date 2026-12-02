@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "fortmeier-zweibein",
+   "kicker": "Neu im Sortiment",
+   "title": "Fortmeier\nPräzisionszweibeine",
+   "images": [
+    {
+     "src": "fm.jpg",
+     "caption": "**H171 · H184 · H210** · Höhe 17 bis 30 cm\n6 oder 12 Uhr · Adapter für M-LOK, Picatinny, Arca"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
