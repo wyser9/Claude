@@ -9,6 +9,7 @@
 | Onlineshop | Salome (`shop-salome`) | Sina (`shop-sina`), Simon (`shop-simon`) |
 | Konfigurator | Karl (`konfig-karl`) | Ruedi (`konfig-ruedi`), Dario (`konfig-dario`), Kai (`konfig-kai`) |
 | Kundenservice & After-Sales | Kevin (`service-kevin`), seit 02.12.2026 | – |
+| Behörden & Ausschreibungen | Bruno (`behoerden-bruno`), seit 02.12.2026 | – |
 
 **Gesamtleitung (Inhaber, 01.12.2026):**
 - Viktor (`leitung-viktor`), Gesamtleiter (COO). Er führt alle Teams und den Querschnitt, priorisiert, löst Konflikte und nimmt ab. Er schreibt den Tagesbericht und montags den KPI-Wochenbericht und führt die gemeinsame Aufgabenliste.
