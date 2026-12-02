@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
  * Artikel-ID) gesucht:
  *  - Produkt nicht vorhanden      -> nichts tun
  *  - Bestand > 0                  -> "Vorrätig" (instock)
- *  - Bestand <= 0                 -> "Lieferrückstand" (onbackorder)
+ *  - Bestand <= 0                 -> "Lieferrückstand" (onbackorder), Occasionen "Nicht vorrätig" (outofstock)
  *
  * Bei Produkten mit aktivierter Lagerverwaltung in WooCommerce wird zusätzlich die Menge übernommen
  * und Lieferrückstand erlaubt, da WooCommerce den Status dort aus der Menge berechnet.
@@ -453,7 +453,9 @@ class BWS_Stock_Import {
 	 * @return string "instock", "backorder" oder "unchanged".
 	 */
 	public static function apply( WC_Product $product, $stock ) {
-		$status = $stock > 0 ? 'instock' : 'onbackorder';
+		// Occasionen sind Einzelstücke: verkauft oder reserviert = nicht vorrätig, nie nachbestellbar.
+		$single = self::is_single_piece( $product );
+		$status = $stock > 0 ? 'instock' : ( $single ? 'outofstock' : 'onbackorder' );
 
 		if ( $product->managing_stock() ) {
 			// WooCommerce leitet den Status aus Menge + Lieferrückstand-Einstellung ab.
@@ -461,6 +463,10 @@ class BWS_Stock_Import {
 			$changed = (int) $product->get_stock_quantity() !== $qty;
 			if ( 'onbackorder' === $status && 'no' === $product->get_backorders() ) {
 				$product->set_backorders( 'notify' );
+				$changed = true;
+			}
+			if ( $single && 'no' !== $product->get_backorders() ) {
+				$product->set_backorders( 'no' );
 				$changed = true;
 			}
 			if ( ! $changed && $product->get_stock_status() === $status ) {
@@ -481,6 +487,25 @@ class BWS_Stock_Import {
 		}
 
 		return 'instock' === $status ? 'instock' : 'backorder';
+	}
+
+	/**
+	 * Einzelstück (Occasion/Gebrauchtware)? Kategorie-Slug mit «occasion» oder «gebraucht», oder SKU auf -OCC.
+	 *
+	 * @param WC_Product $product Produkt oder Variante.
+	 * @return bool
+	 */
+	public static function is_single_piece( WC_Product $product ) {
+		if ( preg_match( '/-OCC$/i', (string) $product->get_sku() ) ) {
+			return true;
+		}
+		$id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+		foreach ( wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'slugs' ) ) as $slug ) {
+			if ( false !== strpos( $slug, 'occasion' ) || false !== strpos( $slug, 'gebraucht' ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

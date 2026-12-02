@@ -151,6 +151,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.3:** Eigene Einstellung *Lagerfeld* (physisch oder verfügbar abzüglich reserviert). Ein neu eingegebener API-Token wird vor dem Speichern bei bexio geprüft; ist er zu kurz oder lehnt bexio ihn ab, bleibt der bisherige Token aktiv (Schutz vor Browser-Autofill, Vorfall 30.11.).
 
+**Ab 1.13.4:** Occasionen (Kategorie mit «occasion»/«gebraucht» im Slug oder SKU auf -OCC) werden beim Lagerimport bei Bestand 0 auf «Nicht vorrätig» gesetzt, ohne Nachbestellung. Normale Artikel bleiben bei «Lieferrückstand».
+
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)

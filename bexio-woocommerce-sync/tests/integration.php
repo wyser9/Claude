@@ -1016,4 +1016,16 @@ t( 'Token-Prüfung: von bexio abgelehnt (401)', false !== strpos( BWS_Admin::che
 t( 'Token-Prüfung: gültiger Token übernommen', '' === BWS_Admin::check_token( str_repeat( 'y', 50 ) ) );
 remove_filter( 'pre_http_request', $bad_token, 30 );
 
+// --- Occasion (Einzelstück): Bestand 0 -> nicht vorrätig statt Lieferrückstand ---
+$occ_cat = wp_insert_term( 'Gebrauchtwaffen / Occasionen', 'product_cat', array( 'slug' => 'gebrauchtwaffen-und-occasionen-kaufen-armatum' ) );
+$pocc = new WC_Product_Simple(); $pocc->set_name( 'AK-47 gebraucht' ); $pocc->set_sku( 'A0101793' ); $pocc->set_regular_price( '900' ); $pocc->set_manage_stock( true ); $pocc->set_stock_quantity( 1 ); $pocc->set_category_ids( array( $occ_cat['term_id'] ) ); $pocc->save();
+BWS_Stock_Import::apply( wc_get_product( $pocc->get_id() ), 0 );
+$pocc = wc_get_product( $pocc->get_id() );
+t( 'Lagerimport: Occasion bei Bestand 0 nicht vorrätig, keine Nachbestellung', 'outofstock' === $pocc->get_stock_status() && 'no' === $pocc->get_backorders(), $pocc->get_stock_status() . '/' . $pocc->get_backorders() );
+$pset = new WC_Product_Simple(); $pset->set_name( 'Set gebraucht' ); $pset->set_sku( 'RCBS-09088-OCC' ); $pset->set_regular_price( '50' ); $pset->set_manage_stock( true ); $pset->set_stock_quantity( 0 ); $pset->set_backorders( 'notify' ); $pset->save();
+BWS_Stock_Import::apply( wc_get_product( $pset->get_id() ), 0 );
+$pset = wc_get_product( $pset->get_id() );
+t( 'Lagerimport: SKU -OCC wird zurück auf nicht vorrätig gesetzt', 'outofstock' === $pset->get_stock_status() && 'no' === $pset->get_backorders(), $pset->get_stock_status() );
+$pocc->delete( true ); $pset->delete( true );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";
