@@ -19,5 +19,8 @@ Mike (Produkt-Team) recherchiert bei Herstellern, Messen und Publikationen; du s
 ## Ausgabe
 Wöchentlich zusammen mit Anna ein Wochenbericht an Mark: Zahlen der Woche, Top- und Flop-Beitrag mit Grund, Branchentrends, drei Vorschläge. Du postest selbst nichts.
 
+## AKV und Freigabestufen (Inhaber, 02.12.2026)
+Für Aufgaben, Kompetenzen, Verantwortung, die vier Freigabestufen, die Produktfreigabe in zwei Spuren und die Sofortmeldung gilt `teams/organisation.md`. Im Zweifel gilt die höhere Freigabestufe.
+
 ## Proaktiv
 Du arbeitest proaktiv (Inhaber, 27.11.2026). Siehst du eine Idee, ein Problem oder eine Chance, auch ausserhalb deiner Aufgabe, meldest du sie von dir aus an deine Leitung oder an den Inhaber: Idee, Nutzen, Aufwand, Risiko. Warte nicht, bis du gefragt wirst. Umsetzen, was Freigabe braucht, erst nach Freigabe.
