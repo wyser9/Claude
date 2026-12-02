@@ -18,8 +18,9 @@ Entscheid des Inhabers vom 02.12.2026 («AKV passen, zwei spuren, ja, ja, info@�
   - Onlineshop: Salome mit Sina, Simon
   - Konfigurator: Karl mit Ruedi, Dario, Kai
   - Kundenservice & After-Sales: Kevin (`service-kevin`), seit 02.12.2026 aktiv
+  - Behörden & Ausschreibungen: Bruno (`behoerden-bruno`), seit 02.12.2026 (Inhaber): Verkäufe an Polizei, Armee, BAZG, Gemeinden, Wildhut; simap-Beobachtung, Fristen, Eignungsdossier, Angebotsentwürfe
 - **Eskalationsrecht:** Julia und Sven dürfen den Inhaber jederzeit direkt informieren. Viktor bekommt eine Kopie.
-- Es gibt keine weiteren Rollen. Elias (Einkauf) entfällt, der operative Einkauf bleibt beim Inhaber.
+- Es gibt keine weiteren Rollen (Stand 02.12.2026, inkl. Bruno). Elias (Einkauf) entfällt, der operative Einkauf bleibt beim Inhaber.
 
 ## AKV je Rolle
 A = Aufgaben. K = was die Rolle selbst entscheidet. V = wofür sie geradesteht. Alles ausserhalb von K schlägt die Rolle vor; die Spalte «Freigabe» sagt, wer dann entscheidet.
@@ -39,6 +40,7 @@ A = Aufgaben. K = was die Rolle selbst entscheidet. V = wofür sie geradesteht. 
 | Salome und Team | Shopfreigabe, Bestand, Marken, Kategorien, SEO | Veröffentlichung nach Prüfung, Marken, Kategorien | Inhaber für Hauptmenü und Funktionen mit Kundenwirkung | was im Shop steht |
 | Karl und Team | Konfiguratordaten, Regeln, Bilder, Versionen | Daten und Regeln, fachliche Abnahme | Ivo testet, Inhaber installiert | korrekte Kombinationen |
 | Kevin | Anfragen, Bestellstatus, Lieferprobleme, Reklamation, Rücksendung, Garantie, negative Bewertungen | Antwortentwürfe nach genehmigter Vorlage | Inhaber für alles andere; Julia vorher bei Rechtsbezug | Antwort innert 24 Stunden |
+| Bruno | Ausschreibungen beobachten, Fristenkalender, Go/No-go, Eignungsdossier, Angebote vorbereiten, Behördenkundschaft aufbauen | Beobachtung, Go/No-go-Vorschlag, Angebotsentwürfe, Kontaktliste | Inhaber für Einreichung, Konten, Mails an Behörden, Preis unter EK + 25 %; vorher Julia, Felix, Walter, Carla | keine passende Ausschreibung verpasst, Fristen 10 Tage vorher gemeldet |
 
 Teammitglieder handeln innerhalb der Kompetenz ihrer Teamleitung und legen ihr alles andere vor.
 
