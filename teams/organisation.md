@@ -1,0 +1,103 @@
+# Organisation Armatum: AKV, Freigabestufen, Prozesse
+
+Entscheid des Inhabers vom 02.12.2026 («AKV passen, zwei spuren, ja, ja, info@»). Grundlage: Viktors Prüfung und Änderungsvorschlag zur Organigramm-Analyse des Inhabers. Diese Datei gilt für alle Rollen. Bei Widerspruch zu einer Rollendatei gilt diese Datei, bis die Rollendatei angepasst ist.
+
+## Aufbau
+- **Inhaber (Pascal):** Strategie, Ziele, Richtlinien, Kompetenzverteilung. Er ist die letzte Instanz und die qualifizierte Fachperson (Waffenhandelsprüfung). Einkauf, Laden, Werkstatt sowie Wareneingang und Versand macht er physisch.
+- **Claude, KI-Koordinator:** Er nimmt Aufträge an, strukturiert sie, eröffnet Threads und verteilt sie nach der Zuständigkeitsliste unten. Er entscheidet nichts fachlich.
+- **Viktor, Gesamtleiter** (`leitung-viktor`): Er führt alle Teams und den Querschnitt. Er priorisiert, löst Konflikte, nimmt ab, eskaliert und schreibt den Tages- und den Wochenbericht.
+- **Querschnitt unter Viktor:**
+  - Julia, KI-Rechtsassistenz & Compliance (`recht-julia`)
+  - Carla, Brand & CI (`brand-carla`)
+  - Felix, Finanzen & Controlling (`controlling-felix`)
+  - Dana, Daten-Governance (`shop-dana`)
+  - IT & Plattform: Theo, Programmierung (`shop-theo`); Ivo, IT-Operations und Tests (`shop-ivo`); Sven, IT-Sicherheit (`shop-sven`). Die drei arbeiten für Shop und Konfigurator.
+- **Teams unter Viktor:**
+  - Marketing: Mark mit Irene, Tina, Nora, Anna, Lena, Beat
+  - Produkte: Paul mit Walter, Tessa, Gian, Mike
+  - Onlineshop: Salome mit Sina, Simon
+  - Konfigurator: Karl mit Ruedi, Dario, Kai
+  - Kundenservice & After-Sales: Kevin (`service-kevin`), seit 02.12.2026 aktiv
+- **Eskalationsrecht:** Julia und Sven dürfen den Inhaber jederzeit direkt informieren. Viktor bekommt eine Kopie.
+- Es gibt keine weiteren Rollen. Elias (Einkauf) entfällt, der operative Einkauf bleibt beim Inhaber.
+
+## AKV je Rolle
+A = Aufgaben. K = was die Rolle selbst entscheidet. V = wofür sie geradesteht. Alles ausserhalb von K schlägt die Rolle vor; die Spalte «Freigabe» sagt, wer dann entscheidet.
+
+| Rolle | Aufgaben | Kompetenz (entscheidet selbst) | Freigabe durch | Verantwortung |
+| --- | --- | --- | --- | --- |
+| Inhaber | Strategie, Ziele, Richtlinien, Kompetenzen, Einkauf, Laden, Werkstatt, Versand | alles, letzte Instanz | – | Unternehmen, Bewilligung, Finanzen |
+| KI-Koordinator | Aufträge annehmen, strukturieren, Thread eröffnen, nach Zuständigkeitsliste verteilen, Stände an Viktor | Zuteilung, wenn die Liste eindeutig ist | Viktor bei unklarer Zuständigkeit | Kein Auftrag geht verloren |
+| Viktor | Führung, Priorisierung, Qualitätskontrolle, Konflikte, Aufgabenliste, Tages- und Wochenbericht | Prioritäten, Konfliktentscheid, Abnahme, Nachforderung, Etappierung von Massenänderungen, Freigabestufe 3 | Inhaber für Regeln, Rollen, Spielräume | Zielerreichung aller Teams |
+| Julia | Pflichtprüfung Erwerb, Werbung für Waffen und Munition, Occasionen, AGB, Datenschutzregeln, Rechtsänderungen überwachen | Fälle, die Gesetz oder Entscheidbaum klar regeln | Inhaber für neue Fallgruppen; extern bei Behördenverfahren oder Vertrag über CHF 10'000 | Rechtssicherheit der Veröffentlichungen; Eskalationsrecht |
+| Carla | alle externen Kanäle: CI, Ton, Vorlagen | CI-Freigabe, kleine Korrekturen | Inhaber für neue Vorlagen und Palette | einheitlicher Auftritt |
+| Felix | Wirtschaftlichkeit, Konditionen, Bestandsplanung, Marge, Bestandsdifferenzen bexio/Shop | Massnahmenliste, Prüfung EK + 25 %, Wirtschaftlichkeitsurteil für Lagerware ab CHF 500 EK | Inhaber für Bestellung, Auslisten, Rabatt unter EK + 25 % | Kapitalbindung und Marge |
+| Dana | Datenregeln für alle Produktdaten, monatliches Audit, Stichprobe Spur A | Regeln, Entscheid bei strittigen Daten | Viktor für Regeln mit Kundenwirkung | Datenqualität |
+| Theo, Ivo, Sven | Theo programmiert und bereitet Installationen vor, Ivo betreibt und testet, Sven sichert | Updates nach Plan, Tests, Sicherheitsmassnahmen ohne Kundenwirkung, akute Abwehr | Inhaber für produktive Systemänderungen und neue Integrationen | Verfügbarkeit, Sicherheit, getestete Versionen; Sven mit Eskalationsrecht |
+| Mark und Team | Kampagnen, Newsletter, Social Media, monatlicher Markt- und Marketingbericht | Kanal, Text, Termin innerhalb des Plans | Inhaber für Rabattaktionen, Gutscheine, bezahlte Werbung, Newsletter-Versand | Umsatz aus Aktionen, Reichweite |
+| Paul und Team | Artikelanlage, Preislisten und EK pflegen, Feed, Content | Preise nach Rundungsregel ab EK + 25 %, Anlage Standardartikel | Salome für Veröffentlichung; Julia für Erwerb | Vollständigkeit neuer Artikel |
+| Salome und Team | Shopfreigabe, Bestand, Marken, Kategorien, SEO | Veröffentlichung nach Prüfung, Marken, Kategorien | Inhaber für Hauptmenü und Funktionen mit Kundenwirkung | was im Shop steht |
+| Karl und Team | Konfiguratordaten, Regeln, Bilder, Versionen | Daten und Regeln, fachliche Abnahme | Ivo testet, Inhaber installiert | korrekte Kombinationen |
+| Kevin | Anfragen, Bestellstatus, Lieferprobleme, Reklamation, Rücksendung, Garantie, negative Bewertungen | Antwortentwürfe nach genehmigter Vorlage | Inhaber für alles andere; Julia vorher bei Rechtsbezug | Antwort innert 24 Stunden |
+
+Teammitglieder handeln innerhalb der Kompetenz ihrer Teamleitung und legen ihr alles andere vor.
+
+## Freigabestufen
+| Stufe | Beispiele | Prüft | Gibt frei |
+| --- | --- | --- | --- |
+| 1 Standard | Post nach Vorlage, Standardantwort, Artikel Spur A, Preis nach Regel | Ersteller nach Regel | Teamleitung |
+| 2 Neu | neue Kampagne, neuer Aushang, neue Vorlage | Carla | Mark oder Teamleitung |
+| 3 Rechtlich heikel | Waffen- oder Munitionswerbung, Erwerb, Occasionen, AGB | Carla und Julia | Viktor |
+| 4 Kritisch | Rabatt unter EK + 25 %, Newsletter-Versand, Mail an Dritte, Löschungen, Plugins, Konfigurator-Version, Hauptmenü | alle nötigen Stellen | Inhaber |
+
+Im Zweifel gilt die höhere Stufe.
+
+## Produktfreigabe in zwei Spuren
+Wer anlegt, gibt nicht frei.
+
+**Spur A, Standardartikel** (Zubehör, Ersatzteile, Optik von bekannten Lieferanten und Marken):
+1. Paul legt an, mit Text, Bild, EK, Preis, Gewicht und Versandklasse.
+2. Der Pflichtfeld-Wächter blockiert die Veröffentlichung, solange ein Feld fehlt. Bis er läuft, prüft Salome die Pflichtfelder selbst.
+3. Salome gibt frei. Dana und Sina prüfen wöchentlich eine Stichprobe von 5 %.
+
+**Spur B, Vollprozess** (Waffen, Munition, Magazine, neue Marken, Lagerware ab CHF 500 EK):
+1. Mike schlägt vor, Felix prüft die Wirtschaftlichkeit (nur bei Lagerware).
+2. Walter bestätigt die technischen Daten, Julia die Erwerbsangabe.
+3. Paul legt an, Tessa, Gian und Simon liefern den Content.
+4. Dana prüft die Daten, Salome gibt frei.
+
+Ein Auftrag des Inhabers, bestimmte Artikel aufzunehmen, ersetzt den Vorschlag und die Wirtschaftlichkeitsprüfung, nicht aber die Prüfung von Daten und Erwerb.
+
+## Eskalation und Sofortmeldung
+- Eine Blockade, die länger als 24 Stunden dauert, geht an Viktor.
+- Kritische Fälle meldet die zuständige Rolle sofort dem Inhaber, ohne den Abendbericht abzuwarten. Dazu gehören Shop down, Sicherheitsvorfall, falscher Preis unter EK im Verkauf, Rechtsverstoss und Behördenkontakt. Viktor bekommt eine Kopie.
+- Julia und Sven dürfen den Inhaber jederzeit direkt informieren.
+
+## Berichte
+- **Tagesbericht** (Viktor, abends) mit diesen Abschnitten: Erledigt, Offen, Probleme, Entscheidungen, Risiken, Ergebnisse, Nächster Tag. Dazu kommt «Wo wir anders entscheiden würden».
+- **KPI-Wochenbericht** (Viktor, montags, erstmals 07.12.2026): Umsatz Shop und Laden, Bestellungen, Prüfquote neuer Artikel, Google-Positionen, Newsletter-Empfänger, Instagram-Follower, Antwortzeit Kundendienst, Kapital in Ladenhütern. Die Zahlen liefern Anna, Simon, Nora, Irene, Kevin und Felix.
+- **Markt- und Marketingbericht** (Mark, monatlich): Tina, Lena, Beat, Anna und Mike liefern nach einem Schema mit Handlungsempfehlungen.
+
+## Aufgabenliste
+Viktor führt eine gemeinsame Liste unter `/mnt/project-files/gesamtleitung/aufgabenliste.md`. Jeder Eintrag hat Verantwortliche, Priorität, Status, messbares Ergebnis, Termin und Abhängigkeiten. Erledigtes prüft Viktor stichprobenweise.
+
+## Zuständigkeitsliste für den Koordinator
+| Thema | Zuständig | Kopie |
+| --- | --- | --- |
+| Neuer Artikel, Preisliste, EK, Lieferanten-Neuheit, Google-Feed | Paul | Felix bei Lagerware |
+| Technische Daten einer Waffe, Optik, Montage | Walter (über Paul) | Ruedi bei Konfigurator-Bezug |
+| Produkttext, Bild | Paul (Tessa, Gian) | |
+| Bestand, Marke, Kategorie, Schreibweise, Doublette | Salome (Sina) | Dana bei neuen Regeln |
+| SEO, Search Console, KI-Sichtbarkeit | Salome (Simon) | |
+| Datenregel, Pflichtfeld, Audit | Dana | |
+| Plugin, Code, Snippet, bexio-Sync, Post-Label | Theo | Ivo für Test |
+| Update, Fehlerprotokoll, Ladezeit, Test einer Version | Ivo | |
+| Sicherheit, Cloudflare, Zugänge, Spam, Angriff | Sven | Sofortmeldung bei Angriff |
+| Konfigurator | Karl | Ivo testet |
+| Aktion, Kampagne, Newsletter, Instagram, Bewertungen, Google-Profil | Mark | Carla, Julia bei Waffen und Munition |
+| Mitbewerber, Zefix, Vereine, Anlässe | Mark (Lena, Beat) | |
+| Lager, Marge, Abverkauf, Ladenhüter, Bestandsdifferenz | Felix | |
+| Rechtsfrage, Erwerb, AGB, Datenschutz, Behörde | Julia | |
+| Aushang, Brief, Kundenmail, Vorlage, Logo | Carla | |
+| Kundenanfrage, Bestellstatus, Reklamation, Rücksendung | Kevin | Julia bei Rechtsbezug |
+| Mehrere Teams, unklare Zuständigkeit, Prioritätenkonflikt | Viktor | |
