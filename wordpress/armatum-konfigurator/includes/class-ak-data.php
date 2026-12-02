@@ -1189,7 +1189,8 @@ class AK_Data {
 			$p = preg_replace( '/\s+(rechts|rh|r|right)$/', '-rh', $p );
 			$p = preg_replace( '/^mt(?=\d)/', '', $p );
 			$p = preg_replace( '/^0(?=\.\d)/', '', $p ); // «0.578x28» → .578x28.
-			$p = preg_replace( '/^(\d+(?:[\/.]\d+)?|\.\d+)\s*-\s*(\d+)$/', '$1x$2', $p );
+			// «1/2-28 RH» → 1/2x28: Bindestrich auch vor angehängter Drehrichtung umwandeln (Befund Ivo 02.12.).
+			$p = preg_replace( '/^(\d+(?:[\/.]\d+)?|\.\d+)\s*-\s*(\d+)(?=-lh$|-rh$|$)/', '$1x$2', $p );
 			$p = preg_replace( '/\s+/', '', $p );
 			// Rechtsgewinde ist der Normalfall ohne Zusatz; -rh bleibt nur, wo es beide Richtungen gibt (m13.5x1-rh).
 			if ( '-rh' === substr( $p, -3 ) && ! in_array( substr( $p, 0, -3 ), self::THREADS_NEED_DIRECTION, true ) ) {
