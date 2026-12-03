@@ -105,6 +105,36 @@ class AKD_Upload {
 	}
 
 	/**
+	 * Datum aus einem Formularfeld lesen (1.8.1, Fehler Kunde 03.12.2026: Geburtsjahre vor 1990 wurden abgelehnt).
+	 * Versteht 7.7.1975, 07.07.1975, 07/07/1975, 07-07-1975, «07. 07. 1975», 1975-07-07, 07071975 und zweistellige Jahre.
+	 *
+	 * @param string $s     Eingabe.
+	 * @param bool   $birth Geburtsdatum (zweistelliges Jahr eher 19xx, Jahre ab 1900).
+	 * @return int Zeitstempel (UTC, 00:00) oder 0.
+	 */
+	public static function input_date( $s, $birth = false ) {
+		$s = trim( preg_replace( '/[^0-9]+/', '.', (string) $s ), '.' );
+		if ( preg_match( '/^(\d{2})(\d{2})(\d{4}|\d{2})$/', $s, $m ) ) { // 07071975, 070775
+			$s = $m[1] . '.' . $m[2] . '.' . $m[3];
+		}
+		if ( preg_match( '/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/', $s, $m ) ) {
+			list( , $y, $mo, $d ) = $m;
+		} elseif ( preg_match( '/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/', $s, $m ) ) {
+			list( , $d, $mo, $y ) = $m;
+		} else {
+			return 0;
+		}
+		$y = (int) $y;
+		if ( $y < 100 ) {
+			$y += ( $birth && $y > (int) gmdate( 'y' ) ) ? 1900 : 2000;
+		}
+		if ( $y < 1900 || $y > 2100 || ! checkdate( (int) $mo, (int) $d, $y ) ) {
+			return 0;
+		}
+		return gmmktime( 0, 0, 0, (int) $mo, (int) $d, $y );
+	}
+
+	/**
 	 * Prüft und versendet ein Dokument an den bexio-Posteingang.
 	 *
 	 * @param string $type Art.
@@ -118,27 +148,33 @@ class AKD_Upload {
 		if ( ! isset( $types[ $type ] ) ) {
 			return array( false, 'Bitte die Art des Dokuments wählen.', '' );
 		}
-		$ts = AKD_Docs::dates( trim( (string) $date ) . '.txt' ); // Endung anhängen, sonst gilt «.2030» als Dateiendung.
+		$q  = $types[ $type ][2];
+		$ts = self::input_date( $date, false );
 		if ( ! $ts ) {
-			return array( false, 'Bitte das Datum angeben (' . $types[ $type ][2] . ', z.B. 31.05.2031).', '' );
+			return array( false, '' === trim( (string) $date )
+				? 'Bitte das Datum angeben (' . $q . ', z.B. 31.05.2031).'
+				: sprintf( 'Das Datum «%s» (%s) können wir nicht lesen. Bitte so eingeben: 31.05.2031.', trim( (string) $date ), $q ), '' );
 		}
-		$ts  = end( $ts );
 		$bts = 0;
-		if ( 'gültig bis' === $types[ $type ][2] ) {
-			$b = AKD_Docs::dates( trim( (string) $birth ) . '.txt' );
-			if ( ! $b ) {
-				return array( false, 'Bitte dein Geburtsdatum angeben (TT.MM.JJJJ).', '' );
+		if ( 'gültig bis' === $q ) {
+			$bts = self::input_date( $birth, true );
+			if ( ! $bts ) {
+				return array( false, '' === trim( (string) $birth )
+					? 'Bitte dein Geburtsdatum angeben (z.B. 07.07.1975).'
+					: sprintf( 'Das Geburtsdatum «%s» können wir nicht lesen. Bitte so eingeben: 07.07.1975.', trim( (string) $birth ) ), '' );
 			}
-			$bts = end( $b );
-			if ( $bts > time() || $bts < gmmktime( 0, 0, 0, 1, 1, 1900 ) ) {
-				return array( false, 'Das Geburtsdatum stimmt nicht. Bitte prüfen.', '' );
+			if ( $bts > time() && $ts < time() ) {
+				return array( false, 'Geburtsdatum und Ablaufdatum scheinen vertauscht. Bitte prüfen.', '' );
+			}
+			if ( $bts > time() ) {
+				return array( false, sprintf( 'Das Geburtsdatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $bts ) ), '' );
 			}
 		}
-		if ( 'gültig bis' === $types[ $type ][2] && $ts < time() - DAY_IN_SECONDS ) {
-			return array( false, 'Der Ausweis ist abgelaufen. Bitte einen gültigen Ausweis hochladen.', '' );
+		if ( 'gültig bis' === $q && $ts < time() - DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Der Ausweis ist laut deiner Angabe am %s abgelaufen. Bitte das Ablaufdatum prüfen oder einen gültigen Ausweis hochladen.', gmdate( 'd.m.Y', $ts ) ), '' );
 		}
-		if ( 'ausgestellt am' === $types[ $type ][2] && $ts > time() + DAY_IN_SECONDS ) {
-			return array( false, 'Das Ausstelldatum liegt in der Zukunft. Bitte prüfen.', '' );
+		if ( 'ausgestellt am' === $q && $ts > time() + DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Das Ausstelldatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $ts ) ), '' );
 		}
 		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) || ! akd_is_uploaded_file( $file['tmp_name'] ) ) {
 			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.', '' );
@@ -360,9 +396,11 @@ class AKD_Upload {
 		}
 		return '<fieldset class="akd-doc"><legend>Dokument ' . ( $i + 1 ) . ( $optional ? ' (optional)' : '' ) . '</legend>'
 			. '<label>Art<select name="akd_type[]" onchange="var q=this.options[this.selectedIndex].dataset.q||\'Datum\',f=this.closest(\'fieldset\');f.querySelector(\'.q\').textContent=q.charAt(0).toUpperCase()+q.slice(1);f.querySelector(\'.akd-birth\').style.display=(q===\'gültig bis\')?\'block\':\'none\'">' . $opts . '</select></label>'
-			. '<label class="akd-birth" style="display:none">Geburtsdatum (TT.MM.JJJJ)<input type="text" name="akd_birth[]" inputmode="numeric" placeholder="07.07.1990"></label>'
-			. '<label><span class="q">Datum</span> (TT.MM.JJJJ)<input type="text" name="akd_date[]" inputmode="numeric" placeholder="31.05.2031" pattern="\\d{1,2}\\.\\d{1,2}\\.\\d{4}"></label>'
-			. '<label>Datei (PDF oder Foto, Vorder- und Rückseite)<input type="file" name="akd_file[]" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf"></label></fieldset>';
+			. '<label class="akd-birth" style="display:none">Geburtsdatum (TT.MM.JJJJ)<input type="text" name="akd_birth[]" inputmode="decimal" autocomplete="off" placeholder="07.07.1975"></label>'
+			. '<label><span class="q">Datum</span> (TT.MM.JJJJ)<input type="text" name="akd_date[]" inputmode="decimal" autocomplete="off" placeholder="31.05.2031"></label>'
+			. '<label>Datei (PDF oder Foto, Vorder- und Rückseite)<input type="file" name="akd_file[]" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf"></label>'
+			// Nach Neuladen/Zurück behält der Browser die Auswahl: Feld Geburtsdatum und Beschriftung dann trotzdem richtig zeigen.
+			. '<script>(function(f){var s=f.querySelector("select");if(s&&s.onchange){s.onchange.call(s);}})(document.currentScript.parentNode);</script></fieldset>';
 	}
 
 	/** Dateien aus $_FILES['akd_file'] mit Art und Datum (bis 2). */
