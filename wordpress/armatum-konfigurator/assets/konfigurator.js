@@ -949,6 +949,14 @@
 			}
 			list.push($.extend(place(x.item, x.item.anchor, at[0], at[1]), { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph }));
 		});
+		// Ab 1.0.15 (Pascal 03.12.): Sitzt ein Mündungsteil direkt auf dem Laufgewinde (Punkt M), den Original-Aufsatz der Waffe
+		// abdecken: alles vor M (Mündung zeigt nach rechts). Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.
+		if (mz.thread && CHAIN.some(function (g) { return mz.placed[g] === mz.thread.at; })) {
+			var wm = list[0], mx = mz.thread.at[0], right = wm.left + wm.w;
+			if (mx > wm.left && mx < right) {
+				list.push({ mask: true, left: mx, top: wm.top, w: right - mx, h: wm.h, z: 1 });
+			}
+		}
 		// Mit Magnifier: Rotpunkt nach vorne, Magnifier dahinter.
 		var off = this.optic && this.mag ? this.pairOffsets(this.mag, this.magMount) : null;
 		var dx = off ? off[0] : 0;
