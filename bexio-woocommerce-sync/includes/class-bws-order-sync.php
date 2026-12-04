@@ -534,7 +534,95 @@ class BWS_Order_Sync {
 			);
 		}
 
+		// Waffe auf Kundenbestellung: Hinweis zu den Umtriebskosten unter die Positionen (AGB, Reservation bei Bewilligungspflicht).
+		$note = trim( (string) BWS_Settings::get( 'special_order_note' ) );
+		if ( '' !== $note && self::has_special_order_weapon( $order ) ) {
+			$positions[] = array(
+				'type'        => 'KbPositionText',
+				'text'        => nl2br( esc_html( $note ) ),
+				'show_pos_nr' => false,
+			);
+		}
+
 		return $positions;
+	}
+
+	/** Erwerbsbedingungen, die eine Waffe kennzeichnen: WES, Ausnahmebewilligungen, Vertrag/Strafregister. */
+	const WEAPON_TERMS = array( 617, 649, 10794, 658, 11242, 271 );
+
+	/** Erwerbsbedingung Munition: nie Hinweis. */
+	const AMMO_TERMS = array( 11629 );
+
+	/**
+	 * Enthält die Bestellung eine Waffe, die beim Bestellen nicht an Lager war (Lieferrückstand)?
+	 * Nicht bei Lagerwaffen, Munition und Occasionen.
+	 *
+	 * @param WC_Order $order Bestellung.
+	 * @return bool
+	 */
+	public static function has_special_order_weapon( WC_Order $order ) {
+		$weapon = apply_filters( 'bws_weapon_term_ids', self::WEAPON_TERMS );
+		$ammo   = apply_filters( 'bws_ammo_term_ids', self::AMMO_TERMS );
+		foreach ( $order->get_items( 'line_item' ) as $item ) {
+			/** @var WC_Order_Item_Product $item */
+			$product = $item->get_product();
+			if ( ! $product || ! self::item_backordered( $item, $product ) || BWS_Stock_Import::is_single_piece( $product ) ) {
+				continue;
+			}
+			$terms = self::attribute_term_ids( $product );
+			if ( array_intersect( $terms, $ammo ) ) {
+				continue;
+			}
+			if ( array_intersect( $terms, $weapon ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * War die Position beim Bestellen nicht an Lager? WooCommerce vermerkt die Rückstandsmenge an der Position.
+	 *
+	 * @param WC_Order_Item_Product $item    Position.
+	 * @param WC_Product            $product Produkt.
+	 * @return bool
+	 */
+	private static function item_backordered( WC_Order_Item_Product $item, WC_Product $product ) {
+		$keys = array_unique( array( apply_filters( 'woocommerce_backordered_item_meta_name', __( 'Backordered', 'woocommerce' ), $item ), 'Backordered', 'Lieferrückstand' ) );
+		foreach ( $keys as $key ) {
+			if ( (float) $item->get_meta( $key, true ) > 0 ) {
+				return true;
+			}
+		}
+		// Ohne Bestandsführung gibt es keinen Vermerk: dann zählt der Lagerstatus.
+		return ! $product->managing_stock() && 'onbackorder' === $product->get_stock_status();
+	}
+
+	/**
+	 * Term-IDs aller Taxonomie-Attribute eines Produkts (bei Varianten inkl. Hauptprodukt).
+	 *
+	 * @param WC_Product $product Produkt.
+	 * @return int[]
+	 */
+	private static function attribute_term_ids( WC_Product $product ) {
+		$ids    = array();
+		$source = $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product;
+		foreach ( array( $product, $source ) as $p ) {
+			if ( ! $p ) {
+				continue;
+			}
+			foreach ( $p->get_attributes() as $taxonomy => $attr ) {
+				if ( $attr instanceof WC_Product_Attribute && $attr->is_taxonomy() ) {
+					$ids = array_merge( $ids, array_map( 'intval', $attr->get_options() ) );
+				} elseif ( is_string( $attr ) && taxonomy_exists( $taxonomy ) ) {
+					$term = get_term_by( 'slug', $attr, $taxonomy );
+					if ( $term ) {
+						$ids[] = (int) $term->term_id;
+					}
+				}
+			}
+		}
+		return array_values( array_unique( $ids ) );
 	}
 
 	/**

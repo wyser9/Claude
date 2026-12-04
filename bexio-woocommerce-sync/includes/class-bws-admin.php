@@ -224,6 +224,11 @@ class BWS_Admin {
 						<td><input type="text" id="bws_order_title_prefix" name="order_title_prefix" value="<?php echo esc_attr( $s['order_title_prefix'] ); ?>" class="regular-text"> <code>#&lt;Bestellnummer&gt;</code>
 							<p class="description">Leer lassen, damit der Auftrag nur die Bestellnummer als Titel erhält. Vor dem Anlegen prüft das Plugin, ob in bexio schon ein Auftrag mit dieser Nummer im Titel existiert, und verknüpft dann nur.</p></td>
 					</tr>
+					<tr>
+						<th><label for="bws_special_order_note">Hinweis Waffe auf Kundenbestellung</label></th>
+						<td><textarea id="bws_special_order_note" name="special_order_note" rows="3" class="large-text"><?php echo esc_textarea( $s['special_order_note'] ); ?></textarea>
+							<p class="description">Erscheint als Textposition unter den Positionen des bexio-Auftrags, wenn eine Waffe (Erwerbsbedingung WES, Ausnahmebewilligung, Vertrag/Strafregister) beim Bestellen nicht an Lager war. Nicht bei Lagerwaffen, Munition und Occasionen. Der Fusstext der bexio-Vorlage bleibt unverändert. Leer = kein Hinweis.</p></td>
+					</tr>
 				</table>
 
 				<h2>bexio-Zuordnungen</h2>
@@ -412,6 +417,7 @@ class BWS_Admin {
 		$values['payment_reminder_days'] = isset( $_POST['payment_reminder_days'] ) ? min( 365, absint( $_POST['payment_reminder_days'] ) ) : 0;
 		$values['notify_email']          = isset( $_POST['notify_email'] ) ? sanitize_email( wp_unslash( $_POST['notify_email'] ) ) : '';
 		$values['order_title_prefix'] = isset( $_POST['order_title_prefix'] ) ? sanitize_text_field( wp_unslash( $_POST['order_title_prefix'] ) ) : '';
+		$values['special_order_note'] = isset( $_POST['special_order_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['special_order_note'] ) ) : '';
 
 		$values['serial_categories'] = isset( $_POST['serial_categories'] ) ? array_values( array_filter( array_map( 'absint', (array) wp_unslash( $_POST['serial_categories'] ) ) ) ) : array();
 		$values['category_groups'] = array();

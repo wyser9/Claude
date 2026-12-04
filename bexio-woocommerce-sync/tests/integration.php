@@ -1028,4 +1028,41 @@ $pset = wc_get_product( $pset->get_id() );
 t( 'Lagerimport: SKU -OCC wird zurück auf nicht vorrätig gesetzt', 'outofstock' === $pset->get_stock_status() && 'no' === $pset->get_backorders(), $pset->get_stock_status() );
 $pocc->delete( true ); $pset->delete( true );
 
+// --- Hinweis Waffe auf Kundenbestellung (Textposition) ---
+$GLOBALS['wpdb']->insert( $GLOBALS['wpdb']->prefix . 'woocommerce_attribute_taxonomies', array( 'attribute_name' => 'erwerb', 'attribute_label' => 'Erwerbsbedingungen', 'attribute_type' => 'select', 'attribute_orderby' => 'menu_order', 'attribute_public' => 0 ) );
+delete_transient( 'wc_attribute_taxonomies' ); WC_Cache_Helper::invalidate_cache_group( 'woocommerce-attributes' );
+register_taxonomy( 'pa_erwerb', 'product' );
+$t_wes  = wp_insert_term( 'WES', 'pa_erwerb' );
+$t_ammo = wp_insert_term( 'Munition', 'pa_erwerb' );
+$t_id   = wp_insert_term( 'Ausweiskopie', 'pa_erwerb' );
+$wf = function () use ( $t_wes ) { return array( (int) $t_wes['term_id'] ); };
+$af = function () use ( $t_ammo ) { return array( (int) $t_ammo['term_id'] ); };
+add_filter( 'bws_weapon_term_ids', $wf ); add_filter( 'bws_ammo_term_ids', $af );
+$mkp = function ( $name, array $term_ids, $cats = array() ) {
+	$p = new WC_Product_Simple(); $p->set_name( $name ); $p->set_regular_price( '1000' ); $p->set_manage_stock( true ); $p->set_stock_quantity( 0 ); $p->set_backorders( 'notify' );
+	$a = new WC_Product_Attribute(); $a->set_id( 1 ); $a->set_name( 'pa_erwerb' ); $a->set_options( $term_ids ); $a->set_visible( true );
+	$p->set_attributes( array( $a ) ); $p->set_category_ids( $cats ); $p->save();
+	return $p;
+};
+$mko = function ( WC_Product $p, $backordered ) {
+	$o = wc_create_order(); $iid = $o->add_product( $p, 1 );
+	if ( $backordered ) { wc_add_order_item_meta( $iid, 'Backordered', 1 ); }
+	$o->calculate_totals(); return wc_get_order( $o->get_id() );
+};
+$has_note = function ( WC_Order $o ) { foreach ( BWS_Order_Sync::build_positions( $o ) as $pos ) { if ( 'KbPositionText' === $pos['type'] && false !== strpos( $pos['text'], 'extra für dich' ) ) return true; } return false; };
+$gun_b = $mkp( 'Büchse auf Bestellung', array( (int) $t_wes['term_id'] ) );
+t( 'Kundenbestellung: Waffe im Rückstand -> Hinweis', $has_note( $mko( $gun_b, true ) ) );
+$gun_s = $mkp( 'Lagerbüchse', array( (int) $t_wes['term_id'] ) ); $gun_s->set_stock_quantity( 3 ); $gun_s->save();
+t( 'Kundenbestellung: Lagerwaffe -> kein Hinweis', ! $has_note( $mko( wc_get_product( $gun_s->get_id() ), false ) ) );
+$ammo_b = $mkp( 'Munition', array( (int) $t_ammo['term_id'], (int) $t_wes['term_id'] ) );
+t( 'Kundenbestellung: Munition -> kein Hinweis', ! $has_note( $mko( $ammo_b, true ) ) );
+$id_b = $mkp( 'Messer', array( (int) $t_id['term_id'] ) );
+t( 'Kundenbestellung: nur Ausweiskopie -> kein Hinweis', ! $has_note( $mko( $id_b, true ) ) );
+$occ_c = wp_insert_term( 'Occasionen Test', 'product_cat', array( 'slug' => 'occasionen-test' ) );
+$occ_b = $mkp( 'Occasion', array( (int) $t_wes['term_id'] ), array( $occ_c['term_id'] ) );
+t( 'Kundenbestellung: Occasion -> kein Hinweis', ! $has_note( $mko( $occ_b, true ) ) );
+BWS_Settings::save( array( 'special_order_note' => '' ) );
+t( 'Kundenbestellung: leerer Text -> kein Hinweis', ! $has_note( $mko( $gun_b, true ) ) );
+remove_filter( 'bws_weapon_term_ids', $wf ); remove_filter( 'bws_ammo_term_ids', $af );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

@@ -50,6 +50,7 @@ class BWS_Settings {
 			'contact_group_id'   => '',
 			'language_id'        => '',
 			'order_title_prefix' => 'WooCommerce Bestellung',
+			'special_order_note' => 'Diese Waffe bestellen wir extra für dich. Trittst du vom Kauf zurück oder wird die Bewilligung abgelehnt, behalten wir 10 % des Kaufpreises, höchstens CHF 300 für unsere Umtriebe und zahlen dir den Rest der Anzahlung zurück (AGB, «Reservation bei Bewilligungspflicht»).',
 			'update_contacts'    => 'no',
 		);
 	}
