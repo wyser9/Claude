@@ -238,6 +238,7 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
 ## Neu in 1.0.15
 
 - **Mündungsteil ersetzt den Werks-Aufsatz in der Vorschau (Pascal 03.12.):** Sitzt ein Mündungsaufsatz, Blast Regulator, HUB oder Schalldämpfer direkt auf dem Laufgewinde (Punkt M), wird das Waffenbild vor M abgedeckt (wie bei der Schulterstütze). Der Original-Feuerdämpfer der Waffe liegt damit nicht mehr sichtbar unter dem neuen Teil. Sitzt ein Teil auf dem Werks-Aufsatz (z. B. Dämpfer auf QDN), bleibt dieser sichtbar.
+- **Merkliste (Pascal 04.12.):** In der Zusammenfassung hat jede Zeile ein Herz, das den Artikel auf die Blocksy-Merkliste legt; «Alles auf die Merkliste» legt Waffe und alle gewählten Teile ab. Endpunkt `?wc-ajax=ak_merkliste` (`ids=1,2,3`, höchstens 30, nur veröffentlichte sichtbare Produkte, Variation → Elternprodukt). Gespeichert wie Blocksy: angemeldet in der Benutzer-Meta `blc_products_wish_list` (`{"v":2,"items":[{"id":…}]}`), Gast im gleichnamigen Cookie. Neue Artikel vorne, keine Doppelten. Knöpfe nur, wenn das Theme eine Merkliste-Seite hat (`woocommerce_wish_list_page`, heute 43303). GA4-Ereignis `konfigurator_merkliste`. Tests: `wordpress/tests/ak-merkliste-test.php`.
 
 ## Neu in 1.0.14
 

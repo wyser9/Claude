@@ -23,6 +23,7 @@ require_once AK_DIR . 'includes/class-ak-erwerb.php';
 require_once AK_DIR . 'includes/class-ak-admin.php';
 require_once AK_DIR . 'includes/class-ak-frontend.php';
 require_once AK_DIR . 'includes/class-ak-cart.php';
+require_once AK_DIR . 'includes/class-ak-merkliste.php';
 require_once AK_DIR . 'includes/class-ak-settings.php';
 require_once AK_DIR . 'includes/class-ak-auto.php';
 require_once AK_DIR . 'includes/class-ak-report.php';
@@ -39,6 +40,7 @@ add_action(
 		AK_Admin::init();
 		AK_Frontend::init();
 		AK_Cart::init();
+		AK_Merkliste::init();
 		AK_Settings::init();
 		AK_Auto::init();
 		AK_Report::init();

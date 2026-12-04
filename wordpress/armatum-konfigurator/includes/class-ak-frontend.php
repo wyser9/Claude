@@ -548,6 +548,8 @@ class AK_Frontend {
 			'erwerbUrl' => WC_AJAX::get_endpoint( 'ak_erwerb' ),
 			'reportUrl' => WC_AJAX::get_endpoint( 'ak_report' ),
 			'cartUrl'   => wc_get_cart_url(),
+			'merkUrl'   => WC_AJAX::get_endpoint( 'ak_merkliste' ),
+			'merkPage'  => AK_Merkliste::page_url(),
 			'cartCount' => self::cart_count(),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
@@ -590,6 +592,9 @@ class AK_Frontend {
 						<button type="button" class="button alt ak-add" disabled>Paket in den Warenkorb</button>
 						<p class="ak-msg" role="status"></p>
 						<p class="ak-share"><button type="button" class="button ak-share-copy">Link kopieren</button> <span class="ak-share-msg" role="status"></span></p>
+						<?php if ( AK_Merkliste::page_url() ) : ?>
+						<p class="ak-merk-all"><button type="button" class="button ak-merk-alle">Alles auf die Merkliste</button> <span class="ak-merk-msg" role="status"></span></p>
+						<?php endif; ?>
 						<p class="ak-legal">Die Waffe wird erst nach Prüfung der Erwerbsdokumente ausgeliefert. Im Paket montieren wir Optik und Zubehör kostenlos.</p>
 					</div>
 				</div>

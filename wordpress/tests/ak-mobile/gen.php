@@ -34,6 +34,7 @@ function wc_get_cart_url() { return '/warenkorb/'; }
 function get_woocommerce_currency_symbol() { return 'CHF'; }
 function wc_get_price_decimals() { return 2; }
 function get_option( $k, $d = false ) { $o = array( 'ak_testmode' => 'yes' ); $o = array_merge( $o, json_decode( (string) getenv( 'AK_OPTS' ), true ) ?: array() ); return array_key_exists( $k, $o ) ? $o[ $k ] : $d; }
+class AK_Merkliste { public static function page_url() { return '/merkliste/'; } } // Ab 1.0.15.
 class WC_AJAX { public static function get_endpoint( $e ) { return '/?wc-ajax=' . $e; } }
 
 function price_html( $reg, $sale = null ) {

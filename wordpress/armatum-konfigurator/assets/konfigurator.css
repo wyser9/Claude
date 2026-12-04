@@ -194,3 +194,10 @@
 .ak-msg-next { display: block; font-size: .9em; }
 .ak-empty-actions { display: flex; flex-wrap: wrap; gap: .5em; }
 .ak-empty-contact { margin-top: 1em; }
+/* Ab 1.0.15: Merkliste */
+.ak-merk { background: none; border: 0; padding: 0; margin: -8px -6px -8px .2em; cursor: pointer; color: #6b7a3a; vertical-align: middle; line-height: 1; min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; box-shadow: none; }
+.ak-merk:hover, .ak-merk:focus-visible { color: #4b5a1f; }
+.ak-merk.is-on path { fill-opacity: 1; }
+.ak-merk-all { margin: .5em 0 0; font-size: .9em; display: flex; flex-wrap: wrap; align-items: center; gap: .3em .4em; }
+.ak-merk-msg { color: #2e7d32; }
+.ak-merk-msg.ak-error { color: #b00020; }

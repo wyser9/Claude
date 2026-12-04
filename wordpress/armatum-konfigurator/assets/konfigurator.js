@@ -8,6 +8,9 @@
 		return cfg.currency + ' ' + parts.join('.');
 	}
 
+	/** Herz für «Auf die Merkliste» (ab 1.0.15). */
+	var HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="2"/></svg>';
+
 	function esc(s) {
 		return String(s).replace(/[&<>"']/g, function (c) {
 			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -158,6 +161,7 @@
 		this.magMountsById = {};
 		$.each(this.cfg.magMounts || [], function (_, m) { self.magMountsById[m.id] = m; });
 		this.rails = {};
+		this.merked = {}; // Ab 1.0.15: in dieser Sitzung auf die Merkliste gelegte IDs.
 		this.optic = null;
 		this.mount = null;
 		this.mag = null;
@@ -442,6 +446,31 @@
 		this.$add.on('click', function () { self.add(); });
 		this.$root.find('.ak-report-send').on('click', function () { self.report(); });
 		this.$root.find('.ak-share-copy').on('click', function () { self.copyLink(); });
+		this.$root.find('.ak-lines').on('click', '.ak-merk', function () { self.remember([parseInt($(this).data('id'), 10)], $(this)); });
+		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });
+	};
+
+	/** Ab 1.0.15: Artikel auf die Merkliste legen (Server schreibt in Blocksys Liste: Benutzer-Meta bzw. Cookie). */
+	Konfigurator.prototype.remember = function (ids, $btn) {
+		var self = this;
+		ids = $.grep(ids, function (id) { return id > 0; });
+		if (!ids.length || !this.cfg.merkUrl) { return; }
+		var $msg = this.$root.find('.ak-merk-msg').removeClass('ak-error').text('');
+		$btn.prop('disabled', true);
+		$.post(this.cfg.merkUrl, { ids: ids.join(',') }).done(function (res) {
+			$.each(ids, function (_, id) { self.merked[id] = true; });
+			self.$root.find('.ak-merk').each(function () {
+				if (self.merked[$(this).data('id')]) { $(this).addClass('is-on'); }
+			});
+			var link = res.data.url || self.cfg.merkPage;
+			$msg.html(esc(res.data.message) + ' <a href="' + esc(link) + '">Zur Merkliste</a>');
+			self.barMsgUntil = Date.now() + 6000;
+			self.barHint(res.data.message, 'ak-bar-ok', link);
+			setTimeout(function () { self.barHint(); }, 6100);
+			track('konfigurator_merkliste', { waffe_id: self.cfg.weapon.id, anzahl: ids.length });
+		}).fail(function (xhr) {
+			$msg.addClass('ak-error').text(xhr.responseJSON && xhr.responseJSON.data ? xhr.responseJSON.data.message : 'Merken fehlgeschlagen.');
+		}).always(function () { $btn.prop('disabled', false); });
 	};
 
 	/**
@@ -1042,9 +1071,12 @@
 		});
 		var total = 0;
 		var html = '';
+		var merk = !!cfg.merkPage;
 		$.each(lines, function (_, l) {
 			total += l.price;
-			html += '<li><span>' + esc(l.name) + '</span><span>' + fmt(l.price, cfg) + '</span></li>';
+			// Ab 1.0.15: Herz je Zeile legt den Artikel auf die Merkliste (Blocksy), wenn es die Seite gibt.
+			var heart = merk ? ' <button type="button" class="ak-merk' + (self.merked[l.id] ? ' is-on' : '') + '" data-id="' + l.id + '" aria-label="' + esc(l.name) + ' auf die Merkliste" title="Auf die Merkliste">' + HEART + '</button>' : '';
+			html += '<li><span>' + esc(l.name) + '</span><span>' + fmt(l.price, cfg) + heart + '</span></li>';
 		});
 		if (lines.length > 1) {
 			html += '<li class="ak-free"><span>Montage</span><span>gratis</span></li>';
