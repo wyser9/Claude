@@ -20,7 +20,7 @@
 "Mechanix Wear"
 ],
 "images": 3,
-"name": "Mechanix Specialty 0.5mm Covert",
+"name": "Mechanix Specialty 0.5mm Gen II Covert",
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
@@ -2121,7 +2121,7 @@
 "price": "24900",
 "regular": "24900",
 "short": "Der Sordin Supreme Pro-X Headband PVC bietet exzellenten Gehörschutz mit hoher Geräuschdämpfung und Komfort. Ideal für Schiesssport und Jagd, robust und wetterfest.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/sordin-supreme-pro-x/"
 },
 "14328": {
@@ -2135,7 +2135,7 @@
 "price": "24900",
 "regular": "24900",
 "short": "Elektronischer Gehörschutz Sordin Supreme Pro-X mit Kopfbügel in Schwarz: verstärkt Umgebungsgeräusche, begrenzt Schussknall auf 82 dB(A) und bietet vier Klangprofile für Schiessstand und Jagd.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/sordin-supreme-pro-x-headband-pvc-schwarz/"
 },
 "14333": {
@@ -2523,7 +2523,7 @@
 "Hinterschäfte / Stock",
 "Magpul"
 ],
-"images": 10,
+"images": 5,
 "name": "Magpul CTR Carbine Stock – Mil Spec – Schwarz",
 "on_sale": false,
 "price": "8990",
@@ -3834,9 +3834,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Gehörschutz ComTac VIII – Anthrazit",
-"on_sale": true,
-"price": "49900",
-"regular": "56900",
+"on_sale": false,
+"price": "48890",
+"regular": "48890",
 "short": "Der 3M Peltor Gehörschutz ComTac VIII kombiniert exzellenten Lärmschutz und klare Kommunikation für professionelle Einsätze. Perfekt für militärische und polizeiliche Anwendungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-comtac-viii-hochmoderner-taktischer-schutz/"
@@ -3848,9 +3848,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Gehörschutz ComTac VIII – OD Grün",
-"on_sale": true,
-"price": "49900",
-"regular": "56900",
+"on_sale": false,
+"price": "48890",
+"regular": "48890",
 "short": "Der 3M Peltor Gehörschutz ComTac VIII kombiniert exzellenten Lärmschutz und klare Kommunikation für professionelle Einsätze. Perfekt für militärische und polizeiliche Anwendungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/peltor-gehoerschutz-comtac-viii-hochmoderner-taktischer-schutz/"
@@ -3876,9 +3876,9 @@
 ],
 "images": 5,
 "name": "3M Peltor Gehörschutz ProTac Hunter – Grün",
-"on_sale": true,
-"price": "13410",
-"regular": "14900",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
 "short": "Der 3M Peltor Gehörschutz ProTac Hunter – Grün vereint effektiven Gehörschutz mit klarer Umgebungswahrnehmung, perfekt für Jäger und Outdoor-Fans.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-protac-hunter-gruener-gehoerschutz-fuer-jaeger/"
@@ -3890,9 +3890,9 @@
 ],
 "images": 4,
 "name": "3M Peltor Gehörschutz ProTac Shooter – Grün",
-"on_sale": true,
-"price": "13410",
-"regular": "14900",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
 "short": "Der 3M Peltor Gehörschutz ProTac Shooter – Grün bietet aktiven Gehörschutz mit Pegelregelung und hohen Komfort für Schützen und Outdoor-Fans. Ideal für professionelle Nutzung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-protac-shooter-gruener-gehoerschutz-fuer-schuetzen/"
@@ -3964,7 +3964,7 @@
 "price": "3591",
 "regular": "3990",
 "short": "Der 3M Peltor Gehörschutz X3A bietet erstklassigen Schutz bis zu 33 dB in einem leichten, komfortablen Design. Perfekt für den Einsatz in lauten Umgebungen.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-x3a-hoher-laermschutz-in-rot-grau/"
 },
 "15569": {
@@ -3988,9 +3988,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Helmadapter P3EG-F/SP – 1 Stück",
-"on_sale": true,
-"price": "810",
-"regular": "900",
+"on_sale": false,
+"price": "790",
+"regular": "790",
 "short": "Der 3M Peltor Helmadapter P3EG-F/SP bietet eine zuverlässige Befestigung des Peltor Gehörschutzes an Schutzhelmen. Perfekt für den Einsatz in lauten Umgebungen und bei intensiven Aktivitäten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-helmadapter-p3eg-f-sp-fuer-gehoerschutz-einfacher-helmadapter/"
@@ -4016,9 +4016,9 @@
 ],
 "images": 3,
 "name": "3M Peltor Kinder Kapselgehörschutz – Grün",
-"on_sale": true,
-"price": "2610",
-"regular": "2900",
+"on_sale": false,
+"price": "2500",
+"regular": "2500",
 "short": "Der 3M Peltor Kinder Kapselgehörschutz in Grün bietet bis zu 27 dB Lärmschutz, ist leicht, komfortabel und ideal für Kinder in lauten Umgebungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-kinder-kapselgehoerschutz-gruen-fuer-optimalen-schutz/"
@@ -4030,9 +4030,9 @@
 ],
 "images": 3,
 "name": "3M Peltor Kinder Kapselgehörschutz – Pink",
-"on_sale": true,
-"price": "2610",
-"regular": "2900",
+"on_sale": false,
+"price": "2500",
+"regular": "2500",
 "short": "Der 3M Peltor Kinder Kapselgehörschutz – Pink bietet sicheren Schutz für empfindliche Kinderohren. Mit weichen Ohrmuscheln, verstellbarem Bügel und leichtem Design ist er perfekt für lange Tragezeiten bei lauten Veranstaltungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-kinder-kapselgehoerschutz-pink-sicherer-schutz-fuer-empfindliche-ohren/"
@@ -4048,7 +4048,7 @@
 "price": "1495",
 "regular": "1495",
 "short": "Das Wiley X Brillenetui schwarz schützt Ihre Brille zuverlässig mit robustem Material und weicher Innenpolsterung. Ideal für unterwegs und Reisen.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/wiley-x-brillenetui-schwarz-schuetzt-ihre-brille-zuverlaessig/"
 },
 "15638": {
@@ -4059,8 +4059,8 @@
 "images": 2,
 "name": "Wiley X NERVE ARC Rail Attachment System (RAS) Black",
 "on_sale": false,
-"price": "2495",
-"regular": "2495",
+"price": "2390",
+"regular": "2390",
 "short": "Das Wiley X NERVE ARC Rail Attachment System Black ist ein robustes Befestigungssystem für ARC-kompatible Helme und sorgt für sicheren Halt Ihrer Schutzbrille.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nerve-arc-rail-attachment-system-black-zuverlaessige-helm-befestigung/"
@@ -4073,8 +4073,8 @@
 "images": 2,
 "name": "Wiley X NERVE ARC Rail Attachment System (RAS) Tan",
 "on_sale": false,
-"price": "2495",
-"regular": "2495",
+"price": "2390",
+"regular": "2390",
 "short": "Das Wiley X NERVE ARC Rail Attachment System Tan ist ein strapazierfähiges Befestigungssystem für ARC-kompatible Helme. Perfekt für taktische Tarnumgebungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nerve-arc-rail-attachment-system-tan-helm-befestigung-fuer-schutzbrillen/"
@@ -4087,8 +4087,8 @@
 "images": 2,
 "name": "Wiley X Schutzbrille CLIMB Matte Grey – Captivate Blue Mirror",
 "on_sale": false,
-"price": "19900",
-"regular": "19900",
+"price": "13890",
+"regular": "13890",
 "short": "Die Wiley X Schutzbrille CLIMB Matte Grey mit Captivate Blue Mirror-Gläsern bietet blendfreie Sicht, UV-Schutz und ein robustes Design für vielseitige Einsätze.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-climb-matte-grey-captivate-blue-mirror-glaeser/"
@@ -4160,7 +4160,7 @@
 "price": "14900",
 "regular": "14900",
 "short": "Die Wiley X Schutzbrille ROGUE COMM Tan überzeugt mit robusten Gläsern, ergonomischem Design und Headset-kompatiblem Rahmen. Perfekt für Einsätze und Outdoor-Aktivitäten.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-rogue-comm-tan-robuster-schutz-und-komfortable-passform/"
 },
 "15672": {
@@ -4171,8 +4171,8 @@
 "images": 1,
 "name": "Wiley X Ersatzbügel SABER ADV schwarz",
 "on_sale": false,
-"price": "1490",
-"regular": "1490",
+"price": "1390",
+"regular": "1390",
 "short": "Die Wiley X Ersatzbügel SABER ADV schwarz sind robust, komfortabel und einfach zu montieren. Perfekter Ersatz für beschädigte Bügel Ihrer Schutzbrille.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-ersatzbuegel-saber-adv-schwarz-robust-und-ergonomisch/"
@@ -4185,8 +4185,8 @@
 "images": 1,
 "name": "Wiley X Ersatzbügel SABER ADV Tan",
 "on_sale": false,
-"price": "1490",
-"regular": "1490",
+"price": "1390",
+"regular": "1390",
 "short": "Die Wiley X Ersatzbügel SABER ADV Tan sind langlebig, ergonomisch und einfach austauschbar. Perfekt für beschädigte oder verlorene Bügel Ihrer Schutzbrille.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-ersatzbuegel-saber-adv-tan-passgenauer-ersatz-fuer-ihre-schutzbrille/"
@@ -4227,8 +4227,8 @@
 "images": 1,
 "name": "Wiley X Nasensteg ROGUE schwarz",
 "on_sale": false,
-"price": "1490",
-"regular": "1490",
+"price": "1390",
+"regular": "1390",
 "short": "Der Wiley X Nasensteg ROGUE schwarz bietet ergonomischen Komfort, sicheren Halt und ein dezentes Design. Ideal als Ersatzteil für Ihre Wiley X ROGUE Schutzbrille.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nasensteg-rogue-schwarz-komfortabler-ersatz-fuer-ihre-schutzbrille/"
@@ -4241,8 +4241,8 @@
 "images": 1,
 "name": "Wiley X Nasensteg ROGUE Tan",
 "on_sale": false,
-"price": "1490",
-"regular": "1490",
+"price": "1390",
+"regular": "1390",
 "short": "Der Wiley X Nasensteg ROGUE Tan sorgt für rutschfesten Halt und höchsten Komfort. Robust, ergonomisch und perfekt für Ihre Wiley X ROGUE Schutzbrille.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nasensteg-rogue-tan-komfort-und-stabilitaet-fuer-ihre-schutzbrille/"
@@ -4255,8 +4255,8 @@
 "images": 1,
 "name": "Wiley X Nasensteg SABER ADV schwarz",
 "on_sale": false,
-"price": "1495",
-"regular": "1495",
+"price": "1390",
+"regular": "1390",
 "short": "Der Wiley X Nasensteg SABER ADV Schwarz verbessert den Sitz Ihrer Schutzbrille. Ergonomisch, langlebig und mit rutschfestem Design für maximale Stabilität.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nasensteg-saber-adv-schwarz-perfekte-ergaenzung-fuer-ihre-schutzbrille/"
@@ -4269,8 +4269,8 @@
 "images": 1,
 "name": "Wiley X Nasensteg SABER ADV Tan",
 "on_sale": false,
-"price": "1495",
-"regular": "1495",
+"price": "1390",
+"regular": "1390",
 "short": "Der Wiley X Nasensteg SABER ADV Tan sorgt für perfekten Sitz und hohen Komfort. Passend für die SABER ADV-Serie, mit rutschfestem Design und taktischem Tan-Finish.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-nasensteg-saber-adv-tan-komfort-und-stabilitaet-fuer-ihre-schutzbrille/"
@@ -4286,7 +4286,7 @@
 "price": "12900",
 "regular": "12900",
 "short": "Die Wiley X Schutzbrille NERVE Tan bietet ballistischen Schutz, Anti-Beschlag-Gläser und sandfarbenes Design. Ideal für taktische Anwendungen und Outdoor-Aktivitäten.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-nerve-tan-ballistischer-schutz-in-sandfarbenem-design/"
 },
 "15683": {
@@ -4311,8 +4311,8 @@
 "images": 8,
 "name": "Wiley X Schutzbrille SABER ADV – OD Green",
 "on_sale": false,
-"price": "9900",
-"regular": "9900",
+"price": "9390",
+"regular": "9390",
 "short": "Die Wiley X Schutzbrille SABER ADV – OD Green bietet splitterfeste Gläser, UV-Schutz und olivgrünes Design. Optimal für taktische Anwendungen und Outdoor-Aktivitäten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-saber-adv-od-green-ballistischer-schutz-in-taktischem-design/"
@@ -4353,8 +4353,8 @@
 "images": 1,
 "name": "Wiley X Schutzbrille SABER ADV Black – Set 2in1",
 "on_sale": false,
-"price": "7900",
-"regular": "7900",
+"price": "7490",
+"regular": "7490",
 "short": "Die Wiley X Schutzbrille SABER ADV Black schützt mit splitterfesten Gläsern, flexiblen Bügeln und taktischem Design. Perfekt für professionelle und sportliche Einsätze.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-saber-adv-black-robust-sicher-vielseitig-2/"
@@ -4367,8 +4367,8 @@
 "images": 5,
 "name": "Wiley X Schutzbrille SABER ADV Black – Set 3in1",
 "on_sale": false,
-"price": "9900",
-"regular": "9900",
+"price": "9390",
+"regular": "9390",
 "short": "Die Wiley X Schutzbrille SABER ADV Black schützt mit splitterfesten Gläsern, flexiblen Bügeln und taktischem Design. Perfekt für professionelle und sportliche Einsätze.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-saber-adv-black-robust-sicher-vielseitig/"
@@ -4381,8 +4381,8 @@
 "images": 6,
 "name": "Wiley X Schutzbrille SABER ADV Tan – Set 3in1",
 "on_sale": false,
-"price": "9900",
-"regular": "9900",
+"price": "9390",
+"regular": "9390",
 "short": "Die Wiley X Schutzbrille SABER ADV Tan überzeugt mit splitterfesten Gläsern, robustem Design und verstellbarem Komfort. Ideal für taktische Einsätze und Outdoor-Abenteuer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-saber-adv-tan-taktisch-robust-zuverlaessig/"
@@ -4549,8 +4549,8 @@
 "images": 6,
 "name": "Wiley X Sonnenbrille ALFA Black – Grey",
 "on_sale": false,
-"price": "12900",
-"regular": "12900",
+"price": "11900",
+"regular": "11900",
 "short": "Die Wiley X ALFA Black – Grey überzeugt mit UV-Schutz, grauen Gläsern und schlankem Design – der perfekte Begleiter für helle Lichtverhältnisse.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-alfa-black-grey-stilvoller-schutz-fuer-helle-tage/"
@@ -4577,8 +4577,8 @@
 "images": 5,
 "name": "Wiley X Sonnenbrille ALFA Crystal Green – Grey",
 "on_sale": false,
-"price": "12900",
-"regular": "12900",
+"price": "11900",
+"regular": "11900",
 "short": "Die Wiley X ALFA Crystal Green überzeugt mit modernen Gläsern, UV-Schutz und einem leichten, robusten Design – ideal für Sport und Freizeit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-alfa-crystal-green-stilvolle-sonnenbrille-mit-uv-schutz/"
@@ -4605,8 +4605,8 @@
 "images": 1,
 "name": "Wiley X Sonnenbrille HELIX Black – Grey",
 "on_sale": false,
-"price": "12900",
-"regular": "12900",
+"price": "9890",
+"regular": "9890",
 "short": "Die Wiley X HELIX Black kombiniert sportliches Design mit CAPTIVATE™ Polarized Gläsern für klare Sicht und 100% UV-Schutz – perfekt für aktive Nutzer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-helix-black-sportliche-sonnenbrille-mit-polarized-glaesern/"
@@ -4619,8 +4619,8 @@
 "images": 6,
 "name": "Wiley X Sonnenbrille OVATION Black – Grey",
 "on_sale": false,
-"price": "12900",
-"regular": "12900",
+"price": "11900",
+"regular": "11900",
 "short": "Die Wiley X OVATION Black verbindet elegantes Design mit 100% UV-Schutz und hohem Komfort – perfekt für Alltag, Sport und Outdoor-Abenteuer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-ovation-black-stilvoller-augenschutz-fuer-jeden-tag/"
@@ -4647,8 +4647,8 @@
 "images": 6,
 "name": "Wiley X Sonnenbrille RECON Black – CAPTIVATE™ Grey",
 "on_sale": false,
-"price": "14990",
-"regular": "14990",
+"price": "14890",
+"regular": "14890",
 "short": "Die Wiley X RECON Black mit CAPTIVATE™ Grey Gläsern kombiniert blendfreie Sicht, 100% UV-Schutz und modernes Design für vielseitige Outdoor-Aktivitäten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-recon-black-captivate-grey-glaeser-fuer-klare-sicht/"
@@ -4661,8 +4661,8 @@
 "images": 6,
 "name": "Wiley X Sonnenbrille RECON Black – CAPTIVATE™ Polarized Black",
 "on_sale": false,
-"price": "20990",
-"regular": "20990",
+"price": "20890",
+"regular": "20890",
 "short": "Die Wiley X RECON Black mit CAPTIVATE™ Polarized Black Gläsern überzeugt durch blendfreie Sicht, umfassenden UV-Schutz und ein modernes, robustes Design.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-recon-black-captivate-polarisierte-glaeser-in-schwarz/"
@@ -4675,8 +4675,8 @@
 "images": 6,
 "name": "Wiley X Sonnenbrille RECON Grey – CAPTIVATE™ Polarized Black",
 "on_sale": false,
-"price": "20990",
-"regular": "20990",
+"price": "14890",
+"regular": "14890",
 "short": "Die Wiley X RECON Grey mit CAPTIVATE™ Polarized Black Gläsern kombiniert moderne Ästhetik, blendfreie Sicht und umfassenden UV-Schutz für höchste Ansprüche.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-recon-grey-captivate-polarisierte-glaeser-in-schwarz/"
@@ -4703,8 +4703,8 @@
 "images": 2,
 "name": "Wiley X SPEAR ARC Rail Attachment System (RAS) Black",
 "on_sale": false,
-"price": "2495",
-"regular": "2495",
+"price": "2390",
+"regular": "2390",
 "short": "Das Wiley X SPEAR ARC Rail Attachment System bietet eine zuverlässige und flexible Lösung zur Befestigung von Zubehör an Ihrem Helm. Ideal für militärische und taktische Anwendungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-arc-rail-attachment-system-flexibilitaet-sicherheit-fuer-ihren-helm/"
@@ -4717,8 +4717,8 @@
 "images": 3,
 "name": "Wiley X SPEAR ARC Rail Attachment System (RAS) Tan",
 "on_sale": false,
-"price": "2495",
-"regular": "2495",
+"price": "2390",
+"regular": "2390",
 "short": "Das Wiley X SPEAR ARC Rail Attachment System (RAS) Tan ermöglicht eine sichere und stabile Befestigung Ihrer SPEAR-Schutzbrille an ARC-kompatiblen Helmen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-spear-arc-rail-attachment-system-ras-tan-perfekte-helm-kompatibilitaet/"
@@ -4734,7 +4734,7 @@
 "price": "7900",
 "regular": "7900",
 "short": "Das G-Code RTI Accessory Kit (SERPA Holsters) ermöglicht die Integration von SERPA-Holstern in G-Code RTI-Systeme. Robust, leicht und vielseitig einsetzbar.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-accessory-kit-adapter-fuer-serpa-holster-gca98/"
 },
 "15911": {
@@ -4759,8 +4759,8 @@
 "images": 5,
 "name": "G-Code RTI Belt Slide – GCA37",
 "on_sale": false,
-"price": "5900",
-"regular": "5900",
+"price": "5490",
+"regular": "5490",
 "short": "G-Code RTI Belt Slide: Gürtelaufnahme für Gurtbreiten von 38 bis 57 mm, mit der Holster und Taschen mit RTI-Aufnahme am Gürtel befestigt werden. Erhältlich in OD Green, Schwarz und Tan.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/der-g-code-rti-belt-slide-ist-ein-stabiler-guerteladapter-fuer-rti-systeme-kompatibel-langlebig-und-perfekt-fuer-taktische-anwendungen-und-schiesssport/"
@@ -4773,8 +4773,8 @@
 "images": 4,
 "name": "G-Code RTI H-MAR MOLLE Adaptor – GCA42",
 "on_sale": false,
-"price": "4900",
-"regular": "4900",
+"price": "4490",
+"regular": "4490",
 "short": "Der G-Code RTI H-MAR MOLLE Adapter bietet eine stabile und flexible Holster-Montage auf MOLLE-Plattformen. Perfekt für professionelle Nutzer, die schnellen Zugriff benötigen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-h-mar-molle-adapter-sichere-holster-montage/"
@@ -4815,8 +4815,8 @@
 "images": 10,
 "name": "G-Code RTI Paddle Adapter – GCA29",
 "on_sale": false,
-"price": "5500",
-"regular": "5500",
+"price": "5190",
+"regular": "5190",
 "short": "Der G-Code RTI Paddle Adapter ist eine praktische und komfortable Lösung zur Befestigung von RTI-kompatiblen Holstern. Robust, ergonomisch und vielseitig einsetzbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-paddle-adapter-komfortable-holster-befestigung/"
@@ -5754,8 +5754,8 @@
 "images": 3,
 "name": "Helikon-Tex Patriot Jacket Double Fleece Black",
 "on_sale": false,
-"price": "7900",
-"regular": "7900",
+"price": "6890",
+"regular": "6890",
 "short": "Die Helikon-Tex Patriot Jacket Double Fleece Black kombiniert Wärmeisolierung, Funktionalität und Strapazierfähigkeit – ideal für Outdoor und taktische Einsätze.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/helikon-tex-patriot-jacket-double-fleece-black-waerme-und-funktionalitaet/"
@@ -6657,7 +6657,7 @@
 "Glock",
 "Lampen / Laser"
 ],
-"images": 2,
+"images": 3,
 "name": "Glock Tactical Lampe GTL II",
 "on_sale": false,
 "price": "19200",
@@ -9633,7 +9633,7 @@
 "price": "5990",
 "regular": "5990",
 "short": "G-Code RTI Duty Kydex Holster (GCA30) – langlebiges, modulares Holster mit einstellbarer Retention und RTI-Adapter für schnellen Systemwechsel.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-duty-kydex-holster-gca30-gurtsteg/"
 },
 "18976": {
@@ -38603,7 +38603,7 @@
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
-"images": 3,
+"images": 4,
 "name": "GPO SPECTRA 8X 2-16X50i G4i Fiber",
 "on_sale": false,
 "price": "119900",
@@ -38864,7 +38864,7 @@
 "price": "11900",
 "regular": "11900",
 "short": "Robuste RTI Pistolenplattform mit abgesenkter Waffenposition und modularem Holstersystem für taktische Anwendungen und Training. Mit Oberschenkelgurt und Cobra Schnalle",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-platform-optimal-drop-schwarz/"
 },
 "25068": {
@@ -53731,7 +53731,7 @@
 "price": "7250",
 "regular": "7250",
 "short": "Direct Action Magnetic Shotgun Holder in Coyote Brown. Kompakte magnetische Flintenhalterung zur Integration in kompatible taktische Tragesysteme.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/direct-action-magnetic-shotgun-holder-coyote-brown/"
 },
 "30104": {
@@ -53744,7 +53744,7 @@
 "price": "7250",
 "regular": "7250",
 "short": "Direct Action Magnetic Shotgun Holder in Schwarz. Kompakte magnetische Flintenhalterung zur Integration in kompatible taktische Tragesysteme.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/direct-action-magnetic-shotgun-holder-schwarz/"
 },
 "30105": {
@@ -59918,8 +59918,8 @@
 "images": 2,
 "name": "Leatherman Bit Kit",
 "on_sale": false,
-"price": "3490",
-"regular": "3490",
+"price": "3390",
+"regular": "3390",
 "short": "Das Leatherman Bit Kit von Leatherman erweitert die Kapazität Ihres Bithalters um 21 beidseitige Bits, also insgesamt 42 Werkzeuge.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-bit-kit/"
@@ -59932,8 +59932,8 @@
 "images": 6,
 "name": "Leatherman Charge Plus TTi Titanium",
 "on_sale": false,
-"price": "29990",
-"regular": "29990",
+"price": "29890",
+"regular": "29890",
 "short": "Das Leatherman Charge Plus TTi von Leatherman ist eines der beliebtesten Multitools von Leatherman.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-charge-plus-tti-titanium/"
@@ -59946,8 +59946,8 @@
 "images": 5,
 "name": "Leatherman Free K2",
 "on_sale": false,
-"price": "13990",
-"regular": "13990",
+"price": "13890",
+"regular": "13890",
 "short": "Das Leatherman Free K2 von Leatherman ist ein leichtes, handliches Klappmesser mit sieben weiteren Werkzeugen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-free-k2/"
@@ -59960,8 +59960,8 @@
 "images": 6,
 "name": "Leatherman Free K4X",
 "on_sale": false,
-"price": "15990",
-"regular": "15990",
+"price": "15890",
+"regular": "15890",
 "short": "Das Leatherman Free K4X von Leatherman bietet leichten Zugriff auf den Mini-Nagelheber, die Schere mit Federbetätigung und die Klinge aus 420HC-Edelstahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-free-k4x/"
@@ -59974,8 +59974,8 @@
 "images": 6,
 "name": "Leatherman MUT Black Multitool",
 "on_sale": false,
-"price": "26990",
-"regular": "26990",
+"price": "26890",
+"regular": "26890",
 "short": "Das Leatherman MUT Black von Leatherman ist ein Multitool für die Instandhaltung von Militär- und Polizeiausrüstung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-mut-black-multitool/"
@@ -59988,8 +59988,8 @@
 "images": 6,
 "name": "Leatherman Raptor MOLLE Holster",
 "on_sale": false,
-"price": "2490",
-"regular": "2490",
+"price": "2390",
+"regular": "2390",
 "short": "Das Leatherman Raptor MOLLE Holster von Leatherman ist ein schwarzes, MOLLE-kompatibles Etui aus spritzgegossenem Polymer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-raptor-molle-holster/"
@@ -60002,8 +60002,8 @@
 "images": 5,
 "name": "Leatherman Signal Multitool Coyote Tan",
 "on_sale": false,
-"price": "16990",
-"regular": "16990",
+"price": "16890",
+"regular": "16890",
 "short": "Das Leatherman Signal von Leatherman in Coyote Tan kombiniert 19 nützliche Werkzeuge in einem kompakten 4,5-Zoll-Format.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-signal-multitool-coyote-tan/"
@@ -60016,8 +60016,8 @@
 "images": 6,
 "name": "Leatherman Skeletool RX",
 "on_sale": false,
-"price": "12990",
-"regular": "12990",
+"price": "12890",
+"regular": "12890",
 "short": "Das Leatherman Skeletool RX von Leatherman ist ein Multitool für Rettungssanitäter und Ersthelfer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-skeletool-rx/"
@@ -60030,8 +60030,8 @@
 "images": 6,
 "name": "Leatherman Super Tool 300 EOD Black",
 "on_sale": false,
-"price": "14990",
-"regular": "14990",
+"price": "14890",
+"regular": "14890",
 "short": "Das Leatherman Super Tool 300 EOD Black von Leatherman ist ein Hochleistungs-Multitool mit kraftvollen Funktionen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-super-tool-300-eod-black/"
@@ -60044,8 +60044,8 @@
 "images": 6,
 "name": "Team Wendy EXFIL Oxygen Mask Strap Kit",
 "on_sale": false,
-"price": "10990",
-"regular": "10990",
+"price": "10890",
+"regular": "10890",
 "short": "Das EXFIL Oxygen Mask Strap Kit von Team Wendy dient der Befestigung von Sauerstoffmasken am Helm.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/team-wendy-exfil-oxygen-mask-strap-kit/"
@@ -60061,7 +60061,7 @@
 "price": "10990",
 "regular": "10990",
 "short": "Das EXFIL SAR Visor von Team Wendy ist ein Visier für Rettungshelme.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/team-wendy-exfil-sar-visor/"
 },
 "31908": {
@@ -60072,8 +60072,8 @@
 "images": 6,
 "name": "Team Wendy EXFIL SOLAS Reflective Kit",
 "on_sale": false,
-"price": "3990",
-"regular": "3990",
+"price": "3790",
+"regular": "3790",
 "short": "Das EXFIL SOLAS Reflective Kit von Team Wendy verbessert die Sichtbarkeit Ihres Helms mit Reflexband und Patches.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/team-wendy-exfil-solas-reflective-kit/"
@@ -60086,8 +60086,8 @@
 "images": 3,
 "name": "Mechanix Breacher FR Covert Handschuhe",
 "on_sale": false,
-"price": "8990",
-"regular": "8990",
+"price": "8890",
+"regular": "8890",
 "short": "Der Mechanix Breacher FR von Mechanix Wear ist ein flammfester Einsatzhandschuh für Streitkräfte und Spezialeinheiten bei risikoreichen Einsätzen mit gewaltsamem Eindringen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mechanix-breacher-fr-covert-handschuhe/"
@@ -114350,5 +114350,986 @@
 "short": "Brücke für die Montage deines Fortmeier-Zweibeins unter der Waffe, mit Klemmhebel und 3 oder 5 Beinstellungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fortmeier-zweibein-bruecke-6-uhr-ersatz-und-wechselbruecke-mit-klemmhebel-3-oder-5-positionen/"
+},
+"43318": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Schutzbrille LYNX Matte Black",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Faltbare ballistische Schutzbrille mit grauem und klarem Wechselglas, Dichtung gegen Wind und Staub und Elastikband.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-schutzbrille-lynx-matte-black/"
+},
+"43323": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Schutzbrille LYNX Matte Tan",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Faltbare ballistische Schutzbrille mit grauem und klarem Wechselglas, Dichtung gegen Wind und Staub und Elastikband.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-schutzbrille-lynx-matte-tan/"
+},
+"43328": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Schutzbrille LYNX OD Green",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Faltbare ballistische Schutzbrille mit grauem und klarem Wechselglas, Dichtung gegen Wind und Staub und Elastikband.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-schutzbrille-lynx-od-green/"
+},
+"43333": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Schutzbrille LYNX Arctic White",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Faltbare ballistische Schutzbrille mit grauem und klarem Wechselglas, Dichtung gegen Wind und Staub und Elastikband.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-schutzbrille-lynx-arctic-white/"
+},
+"43334": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Sonnenbrille CITADEL Matte Black – CAPTIVATE™ Tungsten Mirror",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "Ballistische Sonnenbrille mit CAPTIVATE™ Tungsten Mirror Gläsern, abnehmbaren Seitenschildern und Schutz nach ANSI Z87.1+.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-sonnenbrille-citadel-matte-black-captivate-tungsten-mirror/"
+},
+"43335": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Sonnenbrille CITADEL Matte Black / Tan – CAPTIVATE™ Tungsten Mirror",
+"on_sale": false,
+"price": "16890",
+"regular": "16890",
+"short": "Ballistische Sonnenbrille mit CAPTIVATE™ Tungsten Mirror Gläsern, abnehmbaren Seitenschildern und Schutz nach ANSI Z87.1+.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-sonnenbrille-citadel-matte-black-tan-captivate-tungsten-mirror/"
+},
+"43336": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Sonnenbrille JAKL Matte Black – Set 3in1 (Grey, Clear, Light Rust)",
+"on_sale": false,
+"price": "14890",
+"regular": "14890",
+"short": "Sonnen- und Schutzbrille mit den Wechselgläsern Grey, Clear und Light Rust und Schutz nach ANSI Z87.1.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-sonnenbrille-jakl-matte-black-set-3in1-grey-clear-light-rust/"
+},
+"43337": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Sonnenbrille JAKL Matte Black – CAPTIVATE™ Polarized Black Mirror",
+"on_sale": false,
+"price": "20890",
+"regular": "20890",
+"short": "Ballistische Sonnenbrille mit polarisierten CAPTIVATE™ Black Mirror Gläsern und Schutz nach ANSI Z87.1.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-sonnenbrille-jakl-matte-black-captivate-polarized-black-mirror/"
+},
+"43338": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 4,
+"name": "Wiley X Sonnenbrille JAKL American Sniper Signature Series – Matte Black / Red",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Sonderedition der Wiley X JAKL mit CAPTIVATE™ Black Mirror Gläsern und mattschwarz-rotem Rahmen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-sonnenbrille-jakl-american-sniper-signature-series-matte-black-red/"
+},
+"43339": {
+"cats": [
+"Schutzbrillen / Brillen",
+"Wiley X"
+],
+"images": 1,
+"name": "Wiley X PTX RX Insert für Korrekturgläser (SABER ADV, ROGUE COMM, VAPOR)",
+"on_sale": false,
+"price": "2590",
+"regular": "2590",
+"short": "Einsatz für Korrekturgläser, passend zu Wiley X SABER ADVANCED, ROGUE COMM und VAPOR.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/wiley-x-ptx-rx-insert-fuer-korrekturglaeser-saber-adv-rogue-comm-vapor/"
+},
+"43340": {
+"cats": [
+"Behälter",
+"Helikon-Tex"
+],
+"images": 4,
+"name": "Helikon-Tex Camp Cup Aluminium 0.85 l",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Becher und Kochtopf aus hartanodisiertem Aluminium mit 0.85 l, Klappgriff und Deckel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-camp-cup-aluminium-0-85-l/"
+},
+"43341": {
+"cats": [
+"Behälter",
+"Helikon-Tex"
+],
+"images": 4,
+"name": "Helikon-Tex Camp Kettle Wasserkessel 1.4 l",
+"on_sale": false,
+"price": "3290",
+"regular": "3290",
+"short": "Leichter Wasserkessel aus eloxiertem Aluminium mit 1.4 l für Kocher und Lagerfeuer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-camp-kettle-wasserkessel-1-4-l/"
+},
+"43342": {
+"cats": [
+"Helikon-Tex",
+"Rucksack / Taschen"
+],
+"images": 4,
+"name": "Helikon-Tex Numbat® Chest Pack Brusttasche",
+"on_sale": false,
+"price": "7490",
+"regular": "7490",
+"short": "Brusttasche aus Cordura® mit herausnehmbarem Organizer, Kartenfach, VIS®-Paneel und MOLLE/PALS.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-numbat-chest-pack-brusttasche/"
+},
+"43347": {
+"cats": [
+"Ausrüstung",
+"Helikon-Tex"
+],
+"images": 3,
+"name": "Helikon-Tex Lightstick 6″ Leuchtstab",
+"on_sale": false,
+"price": "290",
+"regular": "290",
+"short": "Chemischer Leuchtstab 6″ mit bis zu 6 Stunden Leuchtdauer, ohne Batterie, in 7 Farben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-lightstick-6-leuchtstab/"
+},
+"43355": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Level 7 Lightweight Winter Jacket Black",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
+"short": "Leichte, komprimierbare Winterjacke mit Climashield® Apex™ Isolation und verstaubarer Kapuze.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-level-7-lightweight-winter-jacket-black/"
+},
+"43362": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 3,
+"name": "Helikon-Tex Organic Cotton T-Shirt Slim Black",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Schmal geschnittenes T-Shirt aus Bio-Baumwolle mit Elastan, ideal als Basisschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-organic-cotton-t-shirt-slim-black/"
+},
+"43369": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 3,
+"name": "Helikon-Tex Organic Cotton T-Shirt Slim Coyote",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Schmal geschnittenes T-Shirt aus Bio-Baumwolle mit Elastan, ideal als Basisschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-organic-cotton-t-shirt-slim-coyote/"
+},
+"43376": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 3,
+"name": "Helikon-Tex Organic Cotton T-Shirt Slim U.S. Green",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Schmal geschnittenes T-Shirt aus Bio-Baumwolle mit Elastan, ideal als Basisschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-organic-cotton-t-shirt-slim-u-s-green/"
+},
+"43383": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot Jacket Double Fleece Coyote",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Warme Double-Fleece-Jacke mit Kapuze, vielen Taschen, Unterarmbelüftung und verstärkten Ellbogen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-jacket-double-fleece-coyote/"
+},
+"43391": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot Jacket Double Fleece Olive Green",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Warme Double-Fleece-Jacke mit Kapuze, vielen Taschen, Unterarmbelüftung und verstärkten Ellbogen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-jacket-double-fleece-olive-green/"
+},
+"43398": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot PRO Fleece Black",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Strapazierfähige, windabweisende Fleecejacke mit hohem Kragen und Verstärkungen, als Aussen- oder Zwischenschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-pro-fleece-black/"
+},
+"43406": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot PRO Fleece Coyote",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Strapazierfähige, windabweisende Fleecejacke mit hohem Kragen und Verstärkungen, als Aussen- oder Zwischenschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-pro-fleece-coyote/"
+},
+"43414": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot PRO Fleece Shadow Grey",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Strapazierfähige, windabweisende Fleecejacke mit hohem Kragen und Verstärkungen, als Aussen- oder Zwischenschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-pro-fleece-shadow-grey/"
+},
+"43422": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Patriot PRO Fleece Taiga Green",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Strapazierfähige, windabweisende Fleecejacke mit hohem Kragen und Verstärkungen, als Aussen- oder Zwischenschicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-patriot-pro-fleece-taiga-green/"
+},
+"43430": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Rogue Hoodie (FullZip)® Black-Multicam",
+"on_sale": false,
+"price": "7390",
+"regular": "7390",
+"short": "Taktischer Hoodie mit durchgehendem Reissverschluss, 10 Taschen, Ripstop-Einsätzen und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-rogue-hoodie-fullzip-black-multicam/"
+},
+"43437": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Rogue Hoodie (FullZip)® Black-Tiger stripe",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Taktischer Hoodie mit durchgehendem Reissverschluss, 10 Taschen, Ripstop-Einsätzen und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-rogue-hoodie-fullzip-black-tiger-stripe/"
+},
+"43444": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 2,
+"name": "Helikon-Tex Tactical T-Shirt TopCool Black",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Schnell trocknendes Funktions-T-Shirt mit Ärmeltaschen, Brillenschlaufe und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-tactical-t-shirt-topcool-black/"
+},
+"43450": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 2,
+"name": "Helikon-Tex Tactical T-Shirt TopCool Coyote",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Schnell trocknendes Funktions-T-Shirt mit Ärmeltaschen, Brillenschlaufe und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-tactical-t-shirt-topcool-coyote/"
+},
+"43456": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Urban Tactical Hoodie (FullZip)® Black",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Leichte Kapuzenjacke mit durchgehendem Reissverschluss, versteckten Taschen und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-urban-tactical-hoodie-fullzip-black/"
+},
+"43463": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Urban Tactical Hoodie (FullZip)® Melange Black-Grey",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Leichte Kapuzenjacke mit durchgehendem Reissverschluss, versteckten Taschen und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-urban-tactical-hoodie-fullzip-melange-black-grey/"
+},
+"43470": {
+"cats": [
+"Helikon-Tex",
+"Oberbekleidung"
+],
+"images": 4,
+"name": "Helikon-Tex Urban Tactical Hoodie (FullZip)® Melange Grey",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Leichte Kapuzenjacke mit durchgehendem Reissverschluss, versteckten Taschen und Klettflächen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-urban-tactical-hoodie-fullzip-melange-grey/"
+},
+"43477": {
+"cats": [
+"Helikon-Tex",
+"Rucksack / Taschen"
+],
+"images": 4,
+"name": "Helikon-Tex Raider Backpack® Rucksack",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Tagesrucksack aus Cordura® mit VIS®-Klettflächen, Organizerfach, Beaver Tail und Hüftgurt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-raider-backpack-rucksack/"
+},
+"43481": {
+"cats": [
+"Helikon-Tex",
+"Rucksack / Taschen"
+],
+"images": 2,
+"name": "Helikon-Tex SAR Admin Pouch Schwarz",
+"on_sale": false,
+"price": "1790",
+"regular": "1790",
+"short": "Kleine Organisationstasche mit weichem Futter, Trenner und Klettfläche, MOLLE/PALS- und VIS-kompatibel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-sar-admin-pouch-schwarz/"
+},
+"43482": {
+"cats": [
+"Helikon-Tex",
+"Medics"
+],
+"images": 4,
+"name": "Helikon-Tex SAR Large Pouch Schwarz",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Grosse Sanitäts- und Rettungstasche mit herausnehmbarem Einsatz, Reflektor und MOLLE/PALS.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-sar-large-pouch-schwarz/"
+},
+"43483": {
+"cats": [
+"Helikon-Tex",
+"Medics"
+],
+"images": 4,
+"name": "Helikon-Tex SAR Medium Pouch Schwarz",
+"on_sale": false,
+"price": "2290",
+"regular": "2290",
+"short": "Mittelgrosse Tasche mit herausnehmbarem Einsatz, Klettfläche und MOLLE/PALS-Befestigung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-sar-medium-pouch-schwarz/"
+},
+"43484": {
+"cats": [
+"Helikon-Tex",
+"Medics"
+],
+"images": 4,
+"name": "Helikon-Tex SAR Scissors Pouch Schwarz",
+"on_sale": false,
+"price": "1190",
+"regular": "1190",
+"short": "Kompakte Tasche für Rettungsscheren mit Klettriemen, senkrecht oder waagrecht an MOLLE/PALS montierbar.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-sar-scissors-pouch-schwarz/"
+},
+"43485": {
+"cats": [
+"Helikon-Tex",
+"Westen + Chest Rig"
+],
+"images": 4,
+"name": "Helikon-Tex SAR Vest Rettungsweste",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Leichte Mesh-Einsatzweste mit MOLLE/PALS, Reflexstreifen, Bergeschlaufe und vier Taschen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-sar-vest-rettungsweste/"
+},
+"43490": {
+"cats": [
+"Ausrüstung",
+"Helikon-Tex"
+],
+"images": 4,
+"name": "Helikon-Tex Scout MK2 Firestarter Feuerstahl-Set",
+"on_sale": false,
+"price": "990",
+"regular": "990",
+"short": "Feuerstarter-Set in Stahlbox mit Feuerstahl, Schaber, Brennstofftabletten und Watte.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-scout-mk2-firestarter-feuerstahl-set/"
+},
+"43491": {
+"cats": [
+"Ausrüstung",
+"Helikon-Tex"
+],
+"images": 4,
+"name": "Helikon-Tex Signalisationsspiegel mit Kompass",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Kompakter Signalspiegel mit Zielfenster, Knopfkompass und aufgedruckter Anleitung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-signalisationsspiegel-mit-kompass/"
+},
+"43492": {
+"cats": [
+"Ausrüstung",
+"Helikon-Tex"
+],
+"images": 3,
+"name": "Helikon-Tex T25 Armbandkompass Schwarz",
+"on_sale": false,
+"price": "890",
+"regular": "890",
+"short": "Kleiner Armbandkompass mit elastischem Band und robustem Gehäuse, ideal als Reserve.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-t25-armbandkompass-schwarz/"
+},
+"43493": {
+"cats": [
+"Helikon-Tex",
+"Westen + Chest Rig"
+],
+"images": 4,
+"name": "Helikon-Tex Training Mini Rig (TMR)® Chest Rig",
+"on_sale": false,
+"price": "9490",
+"regular": "9490",
+"short": "Chest Rig für Training und Wettkampf mit Taschen für Gewehr- und Pistolenmagazine und abnehmbarem H-Geschirr.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-training-mini-rig-tmr-chest-rig/"
+},
+"43497": {
+"cats": [
+"Helikon-Tex",
+"Medics"
+],
+"images": 4,
+"name": "Helikon-Tex Vehicle Med Kit Erste-Hilfe-Tasche fürs Auto",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Flache Erste-Hilfe-Tasche für die Kopfstütze im Auto, mit Reflektoren und geordnetem Innenraum (ohne Inhalt).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/helikon-tex-vehicle-med-kit-erste-hilfe-tasche-fuers-auto/"
+},
+"43500": {
+"cats": [
+"Leatherman",
+"Multitools"
+],
+"images": 2,
+"name": "Leatherman Bit Verlängerung 1/4″",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Bit-Verlängerung für 1/4″-Bits, passend zu vielen Leatherman Multitools.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/leatherman-bit-verlaengerung-1-4/"
+},
+"43503": {
+"cats": [
+"Leatherman",
+"Multitools"
+],
+"images": 4,
+"name": "Leatherman Charge® Plus Multitool mit Holster",
+"on_sale": false,
+"price": "23890",
+"regular": "23890",
+"short": "Multitool mit 19 Werkzeugen, 154CM-Klinge, Einhandbedienung und Holster.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/leatherman-charge-plus-multitool-mit-holster/"
+},
+"43506": {
+"cats": [
+"Leatherman",
+"Multitools"
+],
+"images": 4,
+"name": "Leatherman Wave® Plus Multitool mit Holster",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "Meistverkauftes Leatherman Multitool mit 18 Werkzeugen und austauschbarem Drahtschneider, mit Holster.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/leatherman-wave-plus-multitool-mit-holster/"
+},
+"43509": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix ColdWork™ Base Layer Coyote Handschuhe",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Leichter Winterhandschuh mit Mikrofleece, Silikongriff und Touchscreen-Fingern, auch als Innenhandschuh.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-coldwork-base-layer-coyote-handschuhe/"
+},
+"43515": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Durahide™ Needlestick LE Handschuhe Schwarz",
+"on_sale": false,
+"price": "8890",
+"regular": "8890",
+"short": "Einsatzhandschuh aus Ziegenleder mit Nadelstichschutz (ASTM F2878 Level 2) und Schnittschutz ANSI A7.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-durahide-needlestick-le-handschuhe-schwarz/"
+},
+"43521": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Pursuit D5 Covert Schnittschutz-Handschuhe",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Schnitthemmender Einsatzhandschuh mit Armortex® (EN 388 Stufe D, ANSI A5), touchscreen-fähig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-pursuit-d5-covert-schnittschutz-handschuhe/"
+},
+"43527": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Women’s Pursuit D5 Covert Schnittschutz-Handschuhe",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Schnitthemmender Einsatzhandschuh für Frauen mit Armortex® (EN 388 D, ANSI A5).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-womens-pursuit-d5-covert-schnittschutz-handschuhe/"
+},
+"43531": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Recon Covert Lederhandschuhe",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Einsatzhandschuh mit Ziegenleder-Handfläche, verstärktem Daumen und feinem Abzugsfinger.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-recon-covert-lederhandschuhe/"
+},
+"43536": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Specialty 0.5 mm Gen II Coyote Handschuhe",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Dünner Schiesshandschuh mit 0.5 mm AX-Suede™-Handfläche für maximales Gefühl am Abzug.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-specialty-0-5-mm-gen-ii-coyote-handschuhe/"
+},
+"43541": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix The Original® Coyote Handschuhe",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Klassischer Einsatzhandschuh mit touchscreen-fähiger Kunstleder-Handfläche und TrekDry®-Handrücken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-the-original-coyote-handschuhe/"
+},
+"43546": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix The Original® Wolf Grey Handschuhe",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Klassischer Einsatzhandschuh mit touchscreen-fähiger Kunstleder-Handfläche und TrekDry®-Handrücken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-the-original-wolf-grey-handschuhe/"
+},
+"43551": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix The Original® Gen3 OD Green Handschuhe",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Neue Generation des Original-Handschuhs mit CoolPlus®-Mesh, Lock Ring™ und Ballenpolster.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-the-original-gen3-od-green-handschuhe/"
+},
+"43557": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix The Original® Gen3 Coyote Handschuhe",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Neue Generation des Original-Handschuhs mit CoolPlus®-Mesh, Lock Ring™ und Ballenpolster.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-the-original-gen3-coyote-handschuhe/"
+},
+"43563": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix M-Pact® 3 Gen II Covert Handschuhe",
+"on_sale": false,
+"price": "4990",
+"regular": "4990",
+"short": "Einsatzhandschuh mit TPR-Knöchelschutz nach EN 13594, EVA-Polstern und touchscreen-fähiger Handfläche.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-m-pact-3-gen-ii-covert-handschuhe/"
+},
+"43569": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix M-Pact® 3 Gen II Coyote Handschuhe",
+"on_sale": false,
+"price": "4990",
+"regular": "4990",
+"short": "Einsatzhandschuh mit TPR-Knöchelschutz nach EN 13594, EVA-Polstern und touchscreen-fähiger Handfläche.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-m-pact-3-gen-ii-coyote-handschuhe/"
+},
+"43575": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Tactical ColdWork™ Original Schwarz Handschuhe",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Gefütterter Einsatzhandschuh mit 60 g Thinsulate™, wasserabweisend und touchscreen-fähig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-tactical-coldwork-original-schwarz-handschuhe/"
+},
+"43581": {
+"cats": [
+"Handschuhe",
+"Mechanix Wear"
+],
+"images": 4,
+"name": "Mechanix Tactical ColdWork™ Original Coyote Handschuhe",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Gefütterter Einsatzhandschuh mit 60 g Thinsulate™, wasserabweisend und touchscreen-fähig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mechanix-tactical-coldwork-original-coyote-handschuhe/"
+},
+"43587": {
+"cats": [
+"Gehörschutz",
+"Peltor"
+],
+"images": 3,
+"name": "3M Peltor Gehörschutz X4A Hi-Vis Grün/Grau SNR 33 dB",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Passiver Kapselgehörschutz mit SNR 33 dB, leichten Kapseln und weichen Dichtungsringen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-x4a-hi-vis-gruen-grau-snr-33-db/"
+},
+"43588": {
+"cats": [
+"Helmzubehör",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy CAM FIT™ Retention System Helm-Haltesystem",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "Nachrüst-Haltesystem mit Boa®-Drehrad und Kinnschale für ACH/MICH/FAST/AirFrame oder USMC LWH/PASGT Helme.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-cam-fit-retention-system-helm-haltesystem/"
+},
+"43601": {
+"cats": [
+"Helmzubehör",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EPIC Air™ Combat Helmet Liner System",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Polstersystem für Einsatzhelme mit belüftetem Zorbium®-Schlagfutter und Komfortpolstern in zwei Stärken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-epic-air-combat-helmet-liner-system/"
+},
+"43604": {
+"cats": [
+"Helmzubehör",
+"Team Wendy"
+],
+"images": 1,
+"name": "Team Wendy EPIC™ Combat Helmet Liner System",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Polstersystem für Einsatzhelme mit Zorbium®-Schaum und Komfortpolstern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-epic-combat-helmet-liner-system/"
+},
+"43610": {
+"cats": [
+"Helmzubehör",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EXFIL® Counterweight Kit Gegengewicht",
+"on_sale": false,
+"price": "9990",
+"regular": "9990",
+"short": "Gegengewicht-Set für Team Wendy EXFIL Helme, gleicht Nachtsichtgerät und Zubehör aus.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-exfil-counterweight-kit-gegengewicht/"
+},
+"43617": {
+"cats": [
+"Helmzubehör",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EXFIL® Rail 3.0 Retrofit Kit",
+"on_sale": false,
+"price": "9090",
+"regular": "9090",
+"short": "Nachrüstsatz mit Rail-3.0-Seitenschienen für Team Wendy EXFIL Helme.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-exfil-rail-3-0-retrofit-kit/"
+},
+"43621": {
+"cats": [
+"Helm Cover",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy Helm Cover für EXFIL mit Rail 3.0",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Passgenauer Helmbezug für Team Wendy EXFIL Helme mit Rail 3.0, in sechs Farben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-helm-cover-fuer-exfil-mit-rail-3-0/"
+},
+"43646": {
+"cats": [
+"Schutzhelme",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EXFIL® Carbon Helm mit Rail 3.0",
+"on_sale": false,
+"price": "101890",
+"regular": "101890",
+"short": "Leichter Bump-Helm aus Carbon mit Zorbium® Liner, Wilcox-Shroud und Rail 3.0.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-exfil-carbon-helm-mit-rail-3-0/"
+},
+"43651": {
+"cats": [
+"Schutzhelme",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EXFIL® SAR Backcountry Berg- und Rettungshelm",
+"on_sale": false,
+"price": "31890",
+"regular": "31890",
+"short": "Berg- und Rettungshelm mit glasfaserverstärkter Schale, Lüftung und Fidlock®-Magnetschnalle.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-exfil-sar-backcountry-berg-und-rettungshelm/"
+},
+"43655": {
+"cats": [
+"Schutzhelme",
+"Team Wendy"
+],
+"images": 4,
+"name": "Team Wendy EXFIL® SAR Tactical Rettungshelm",
+"on_sale": false,
+"price": "48900",
+"regular": "48900",
+"short": "Taktischer Such- und Rettungshelm mit Wilcox®-Shroud, Picatinny-Schienen und CAM FIT™ mit Boa®.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/team-wendy-exfil-sar-tactical-rettungshelm/"
+},
+"43930": {
+"cats": [
+"Burris",
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
+],
+"images": 1,
+"name": "Burris RT-6 1-6×24 Kit mit FastFire E Rotpunkt und P.E.P.R.-Montage",
+"on_sale": false,
+"price": "84900",
+"regular": "84900",
+"short": "Das Burris RT-6 1-6×24 Kit kombiniert das kompakte LPVO mit beleuchtetem Ballistic-AR-Absehen, einer P.E.P.R.-Montage und dem Rotpunktvisier FastFire E. So hast du für kurze Distanzen den Rotpunkt und für Schüsse auf mittlere Distanz die 6-fache Vergrösserung, alles in einem Paket.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-rt-6-1-6x24-kit-mit-fastfire-e-rotpunkt-und-p-e-p-r-montage/"
 }
 }

@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "leatherman-wave-plus-story",
+   "kicker": "Neu im Sortiment",
+   "title": "Leatherman\nWave® Plus",
+   "images": [
+    {
+     "src": "lm.jpg",
+     "caption": "**18 Werkzeuge** · austauschbarer Drahtschneider\nmit Holster · Silber oder Schwarz"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
