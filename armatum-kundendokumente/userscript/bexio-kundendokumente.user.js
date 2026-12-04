@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bexio Kundendokumente
 // @namespace    armatum.ch
-// @version      1.1
+// @version      1.2
 // @description  Knopf «Kundendokumente» in bexio: schickt beim Kontakt die Dateinamen aus dem Reiter «Dateien» an den Shop (Prüfung Ausweis/WES/Strafregister).
 // @match        https://office.bexio.com/*
 // @match        https://*.bexio.com/*
@@ -19,7 +19,7 @@
   'use strict';
 
   const SHOP = 'https://armatum.ch';
-  const VERSION = '1.1';
+  const VERSION = '1.2';
   const log = (...a) => console.log('[bexio-Kundendokumente]', ...a);
   const EXT = /\.(pdf|jpe?g|png|gif|heic|heif|tiff?|bmp|webp|docx?|xlsx?|odt)$/i;
 
@@ -76,7 +76,8 @@
     const names = new Set();
     docs().forEach(d => d.querySelectorAll('td, a, span, div, p, li').forEach(e => {
       if (e.children.length > 1) return;
-      const s = (e.textContent || '').trim();
+      if (!e.getClientRects().length) return; // unsichtbare Kopien (Tooltips, Vorlagen) nicht zählen
+      const s = (e.textContent || '').replace(/\s+/g, ' ').trim();
       if (s.length > 3 && s.length < 200 && EXT.test(s) && !/\n/.test(s)) names.add(s);
     }));
     return [...names].sort();
