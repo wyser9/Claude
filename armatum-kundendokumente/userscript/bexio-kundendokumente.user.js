@@ -78,7 +78,7 @@
       if (e.children.length > 1) return;
       if (!e.getClientRects().length) return; // unsichtbare Kopien (Tooltips, Vorlagen) nicht zählen
       const s = (e.textContent || '').replace(/\s+/g, ' ').trim();
-      if (s.length > 3 && s.length < 200 && EXT.test(s) && !/\n/.test(s)) names.add(s);
+      if (s.length < 200 && EXT.test(s) && /[\p{L}\d]{2,}.*\./u.test(s)) names.add(s); // nur echte Namen, nicht «.pdf»-Symbole
     }));
     return [...names].sort();
   }

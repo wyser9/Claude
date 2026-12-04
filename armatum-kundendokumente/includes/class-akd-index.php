@@ -99,7 +99,7 @@ class AKD_Index {
 	public static function set_contact_files( $contact_id, array $names ) {
 		$all = get_option( self::OPTION_CONTACTS, array() );
 		$all = is_array( $all ) ? $all : array();
-		$names = array_values( array_unique( array_filter( array_map( function ( $n ) { return substr( sanitize_text_field( (string) $n ), 0, 200 ); }, $names ) ) ) );
+		$names = array_values( array_unique( array_filter( array_map( function ( $n ) { return substr( sanitize_text_field( (string) $n ), 0, 200 ); }, $names ), function ( $n ) { return (bool) preg_match( '/[\p{L}\d]{2,}.*\./u', $n ); } ) ) );
 		$all[ (int) $contact_id ] = array( 't' => time(), 'f' => array_slice( $names, 0, 200 ) );
 		update_option( self::OPTION_CONTACTS, $all, false );
 	}

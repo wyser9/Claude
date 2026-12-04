@@ -144,8 +144,8 @@ function akd_test() {
 	$t( 'leere Liste -> fehlt', 'fehlt' === $h[1]['status'] );
 	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'nr' => '000123', 'files' => array() ) );
 	$t( 'Kontakt über Nummer (nicht gefunden) -> 400', 400 === $h[0] );
-	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => 7, 'nr' => '000648', 'files' => array( 'a.pdf' ) ) );
-	$t( 'Kontaktnummer aus Titel hat Vorrang vor Zahl in Adresse', 648 === $h[1]['contact'] && AKD_Index::contact_files( 648 ) && ! AKD_Index::contact_files( 7 ) && false !== strpos( $h[1]['msg'], 'Kontakt 648' ), print_r( $h, true ) );
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => 7, 'nr' => '000648', 'files' => array( 'ab.pdf', '.pdf' ) ) );
+	$t( 'Kontaktnummer aus Titel hat Vorrang vor Zahl in Adresse', 648 === $h[1]['contact'] && array( 'ab.pdf' ) === AKD_Index::contact_files( 648 )['f'] && ! AKD_Index::contact_files( 7 ) && false !== strpos( $h[1]['msg'], 'Kontakt 648' ), print_r( $h, true ) );
 	$t( 'Übertragung protokolliert', 648 === get_option( 'akd_bexio_log' )[0]['c'] && 7 === get_option( 'akd_bexio_log' )[0]['u'] );
 
 	// Upload durch Kunden (Kontakt 55, nichts vorhanden).
