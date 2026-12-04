@@ -2303,7 +2303,7 @@
 "price": "115000",
 "regular": "115000",
 "short": "Die Springfield Armory SA-35 ist eine moderne Neuauflage der Hi-Power-Pistole in 9 mm, die durch ein verbessertes Design, erhöhte Feuerkraft und zuverlässige Leistung besticht.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/springfield-armory-sa-35/"
 },
 "14462": {
@@ -4958,7 +4958,7 @@
 "price": "16990",
 "regular": "16990",
 "short": "Der Magpul Bipod für 1913 Picatinny Rail überzeugt durch Stabilität, höhenverstellbare Beine und Schwenk-/Neigungssteuerung – perfekt für Präzisionsschützen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-bipod-fuer-1913-picatinny-rail-praezision-und-stabilitaet/"
 },
 "16138": {
@@ -6186,7 +6186,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Das Hornady Dieset 3 9mm Luger bietet drei Matrizen für präzises und effizientes Wiederladen. Perfekt für gleichmässige Patronenqualität!",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-dieset-3-9mm-luger-matrizenset-fuer-praezises-wiederladen/"
 },
 "17021": {
@@ -7159,7 +7159,7 @@
 "price": "38500",
 "regular": "38500",
 "short": "Mit dem CMMG Conversion Kit rüsten Sie Ihr AR-15 einfach und werkzeuglos auf .22 LR um – ideal für kostengünstiges Training.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/cmmg-conversion-kit-ar-15-umruestsatz-auf-22-lr/"
 },
 "17527": {
@@ -7522,7 +7522,7 @@
 "price": "6590",
 "regular": "6590",
 "short": "Der Tikka Ace Bagrider sorgt für maximale Stabilität und Kontrolle beim Distanzschiessen. Ideal für Rear Bags und Long-Range-Anwendungen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-ace-bagrider-optimale-stabilitaet-fuer-praezisionsschuetzen/"
 },
 "17777": {
@@ -7634,7 +7634,7 @@
 "price": "960",
 "regular": "960",
 "short": "Der Tikka Ace Thumb Rest bietet eine ergonomische Daumenauflage für das Tikka Ace Chassis – für optimale Kontrolle und maximale Präzision.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-ace-thumb-rest-ergonomische-daumenauflage-fuer-mehr-praezision/"
 },
 "17811": {
@@ -9493,7 +9493,7 @@
 "price": "63900",
 "regular": "63900",
 "short": "Der Hornady Lock-N-Load AP Pistol Bullet Feeder 220V ist ein automatisches Geschosszuführsystem mit 7/8″-14 Gewinde – für höhere Präzision und Geschwindigkeit.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-lock-n-load-ap-pistol-bullet-feeder-220v-geschosszufuehrsystem/"
 },
 "18897": {
@@ -11989,7 +11989,7 @@
 "price": "1350",
 "regular": "1350",
 "short": "CCI Zündhütchen Small Pistol 500 (Ø 4.45 mm) für das Wiederladen von Pistolen- und Revolverpatronen mit kleiner Zündglocke, 100 Stück.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/cci-primer-small-pistol-500/"
 },
 "20090": {
@@ -14436,7 +14436,7 @@
 "price": "3990",
 "regular": "3990",
 "short": "Vollmantelmunition mit 174gr Geschossgewicht für präzises und wirtschaftliches Training im Kaliber 7.5×55 Swiss.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/sb-7-5x55-fmj-174gr-trainingsmunition-kaliber-7-5x55-swiss/"
 },
 "20534": {
@@ -22110,7 +22110,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Universelle Entzündermatrize für das saubere Ausstossen von Zündhütchen vor Kalibrierung und Hülsenreinigung.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-decapping-die-entzuendermatrize-fuer-wiederlader/"
 },
 "21542": {
@@ -22474,7 +22474,7 @@
 "price": "7790",
 "regular": "7790",
 "short": "Hochwertiger Hornady Matrizensatz für 308 Win (.308). Präzise Kalibrierung und Setztiefe für Sportschützen und Jäger.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-308-win-308/"
 },
 "21568": {
@@ -22866,7 +22866,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Series II 3-Die Matrizensatz von Hornady für .50 AE (.500) für präzise, sichere und reproduzierbare Grosskaliber-Pistolenlaborierungen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-50-ae-matrizensatz-series-ii-3-die/"
 },
 "21596": {
@@ -23126,7 +23126,7 @@
 "Brügger & Thomet",
 "Mündungsfeuerdämpfer"
 ],
-"images": 1,
+"images": 2,
 "name": "B&T 2-Kammer Kompensator für M.A.R.S QD 5/8-24 UNEF",
 "on_sale": false,
 "price": "9900",
@@ -23216,7 +23216,7 @@
 "price": "1950",
 "regular": "1950",
 "short": ".50AE Präzisionsmunition mit 300 gr Teilmantel-Geschoss für kontrollierte Leistung und stabile Funktion in Sport- und Trainingsdisziplinen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/armatum-50ae-300gr-tc-praezisionsmunition-fuer-50-action-express/"
 },
 "21854": {
@@ -23230,7 +23230,7 @@
 "price": "2690",
 "regular": "2690",
 "short": "Wiedergeladene Munition, in Fulenbach geladen. .500 S&W Munition mit 300 gr Teilmantel-Geschoss für Sport und Training.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-500-sw-300-gr-tc-praezisionsmunition-fuer-magnum/"
 },
 "21855": {
@@ -23680,7 +23680,7 @@
 "Brügger & Thomet",
 "Mündungsfeuerdämpfer"
 ],
-"images": 1,
+"images": 2,
 "name": "B&T 2-Kammer Kompensator für M.A.R.S. QD 1/2×28",
 "on_sale": false,
 "price": "9900",
@@ -24174,7 +24174,7 @@
 "on_sale": false,
 "price": "279900",
 "regular": "279900",
-"short": "Benelli Lupo Alpha .308 Win mit präzisem Lauf, Muzzle Brake und ergonomischem Schaft für vielseitige Anwendungen.",
+"short": "Benelli Lupo Alpha .308 Win mit präzisem Lauf, Mündungsgewinde mit 5/8×24-Adapter und ergonomischem Schaft für vielseitige Anwendungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/benelli-lupo-alpha-308-win-kaufen-praezise-repetierbuechse/"
 },
@@ -31972,7 +31972,7 @@
 "on_sale": false,
 "price": "2190",
 "regular": "2190",
-"short": "Kompaktes 10 Schuss AR15 Magazin im Kaliber 5.56×45 für präzises und kontrolliertes Schiessen.",
+"short": "Kompaktes 10 Schuss AR15 Magazin im Kaliber 5.56×45 für präzises und kontrolliertes Schiessen. Passt auch in den Springfield Armory Hellion, der ab Werk mit diesem Magazin geliefert wird.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-pmag-10-gen-m3-kaufen-ar15-magazin-5-56-2/"
 },
@@ -41953,7 +41953,7 @@
 "price": "2990",
 "regular": "2990",
 "short": "Die GECO 7.65 Browning FMJ mit 73 Grain Vollmantelgeschoss bietet zuverlässige Funktion, konstante Präzision und bewährte GECO Qualität. Ideal für Sportschützen, Training und klassische Pistolen im Kaliber 7.65 Browning.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/geco-7-65-browning-fmj-73gr-munition/"
 },
 "26500": {
@@ -50065,7 +50065,7 @@
 "price": "61700",
 "regular": "61700",
 "short": "Hornady FMJ-RN-BT Vollmantelgeschoss in 9mm / .355 mit 147gr und Rundkopfprofil und Boat-Tail-Heck. Packung mit 2500 Geschossen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-geschoss-9mm-355-147gr-fmj-rn-bt-bulk-2500/"
 },
 "29050": {
@@ -60555,7 +60555,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Original CZ Magazinboden für die CZ Shadow 2 in Schwarz, ohne Mag-Funnel (ohne Einführtrichter).",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/cz-magazinboden-fuer-shadow-2-schwarz-ohne-mag-funnel/"
 },
 "32142": {
