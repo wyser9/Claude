@@ -132,6 +132,7 @@ class AK_Merkliste {
 				'added'   => $added,
 				'count'   => count( $items ),
 				'url'     => $url,
+				'ids'     => $ids,
 			)
 		);
 	}

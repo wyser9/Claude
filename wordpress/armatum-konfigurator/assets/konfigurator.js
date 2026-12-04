@@ -458,14 +458,15 @@
 		var $msg = this.$root.find('.ak-merk-msg').removeClass('ak-error').text('');
 		$btn.prop('disabled', true);
 		$.post(this.cfg.merkUrl, { ids: ids.join(',') }).done(function (res) {
-			$.each(ids, function (_, id) { self.merked[id] = true; });
+			// Nur als gemerkt markieren, was der Server angenommen hat (Hinweis Ivo 04.12.).
+			$.each(res.data.ids || [], function (_, id) { self.merked[id] = true; });
 			self.$root.find('.ak-merk').each(function () {
 				if (self.merked[$(this).data('id')]) { $(this).addClass('is-on'); }
 			});
 			var link = res.data.url || self.cfg.merkPage;
 			$msg.html(esc(res.data.message) + ' <a href="' + esc(link) + '">Zur Merkliste</a>');
 			self.barMsgUntil = Date.now() + 6000;
-			self.barHint(res.data.message, 'ak-bar-ok', link);
+			self.barHint(res.data.message, 'ak-bar-ok', link, 'Zur Merkliste');
 			setTimeout(function () { self.barHint(); }, 6100);
 			track('konfigurator_merkliste', { waffe_id: self.cfg.weapon.id, anzahl: ids.length });
 		}).fail(function (xhr) {
@@ -572,7 +573,7 @@
 	 * Ab 1.0.13 ist der Erwerbshinweis ein Knopf (mind. 44 px): Antippen springt zur Erwerbs-Zusammenfassung und klappt
 	 * «Je Teil» auf, damit der abgeschnittene Text ganz lesbar ist.
 	 */
-	Konfigurator.prototype.barHint = function (text, cls, link) {
+	Konfigurator.prototype.barHint = function (text, cls, link, linkLabel) {
 		if (!this.$bar) { return; }
 		var $box = this.$root.find('.ak-erwerb');
 		var erwerb = false;
@@ -587,7 +588,7 @@
 		if (text && erwerb) {
 			inner = '<button type="button" class="ak-bar-hint-btn" aria-label="' + esc(text + ' Erwerb im Detail ansehen') + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more" aria-hidden="true">Details ›</span></button>';
 		} else if (text && link) {
-			inner = '<a class="ak-bar-hint-btn" href="' + esc(link) + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more">Zum Warenkorb ›</span></a>';
+			inner = '<a class="ak-bar-hint-btn" href="' + esc(link) + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more">' + esc(linkLabel || 'Zum Warenkorb') + ' ›</span></a>';
 		} else {
 			inner = esc(text || '');
 		}
