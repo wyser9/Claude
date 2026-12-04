@@ -298,7 +298,7 @@ class AKD_Admin {
 
 		$script = plugins_url( 'userscript/bexio-kundendokumente.user.js', AKD_FILE );
 		echo '<h2 id="akd-script">Userscript für bexio</h2>';
-		echo '<p>bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die Schnittstelle nicht heraus. Darum liest das Userscript «bexio Kundendokumente» (Tampermonkey) die Dateinamen, sobald du einen Kontakt in bexio öffnest, und schickt sie hierher. Offene Bestellungen dieses Kunden werden dabei sofort neu geprüft. Unten rechts in bexio erscheint das Ergebnis.</p>';
+		echo '<p>bexio gibt die Dateien im Reiter «Dateien» beim Kontakt über die Schnittstelle nicht heraus. Darum liest das Userscript «bexio Kundendokumente» (Tampermonkey) die Dateinamen, sobald du einen Kontakt in bexio öffnest, und schickt sie hierher. Offene Bestellungen dieses Kunden werden dabei sofort neu geprüft. Unten rechts in bexio erscheint ab Skript-Version 1.1 immer ein Knopf «📄 Kundendokumente», der zeigt, dass das Skript läuft, und nach dem Senden das Ergebnis. Klick sendet von Hand, Alt+Klick zeigt die Fehlersuche.</p>';
 		echo '<p><a class="button button-primary" href="' . esc_url( $script ) . '">Userscript installieren</a> <span class="description">(öffnet Tampermonkey)</span></p>';
 		echo '<p>Beim ersten Mal fragt das Script nach diesem Schlüssel:</p><p><input type="text" readonly value="' . esc_attr( AKD_Bexio::key() ) . '" class="regular-text code" onclick="this.select()"></p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="akd_new_key">';

@@ -34,3 +34,6 @@ Bei Ausweis/Ausländerausweis fragt das Upload-Formular das Geburtsdatum. Es wir
 
 ## Munitions-Mail (ab 1.8.0)
 Besteht eine Bestellung nur aus Artikeln, deren Erwerbsbedingung Jagdschein, Polizeiausweis oder Munition nennt (z. B. «WES, Jagdschein, Strafregisterauszug oder Polizeiausweis (eines davon, ab 18)»), schlägt die Bestellung die Standard-Mail für den Munitionskauf vor (`AKD_Check::ammo_text`): Betreff «Bestellung {Nr}: Unterlagen für deinen Munitionskauf», nur die fehlenden Punkte (Ausweis und/oder einer der Nachweise WES/Ausnahmebewilligung, Strafregisterauszug, Jagdschein, Polizei-Dienstausweis), Hinweis ab 18, persönlicher Upload-Link. Mit Waffen in derselben Bestellung bleibt die bisherige Mail. Filter `akd_is_ammo` zum Übersteuern. Die Mail wird nie automatisch verschickt, nur über den Knopf in der Bestellung.
+
+## Userscript 1.1 (Plugin 1.8.1)
+Knopf «📄 Kundendokumente» unten rechts auf jeder bexio-Seite (zeigt, dass das Skript läuft): grau = kein Kontakt, oliv = Kontakt erkannt, grün/gelb/rot = Ergebnis vom Shop. Klick sendet von Hand (fragt nach Kontaktnummer, falls nicht erkannt), Alt+Klick zeigt und kopiert die Fehlersuche. Liest auch gleichartige iframes. Tampermonkey aktualisiert das Skript selbst über die Adresse im Plugin.
