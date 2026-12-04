@@ -21,7 +21,7 @@ function akd_test() {
 		if ( false === strpos( $url, 'api.bexio.com' ) ) return $pre;
 		$GLOBALS['akd_calls'][] = $args['method'] . ' ' . $url;
 		if ( 'POST' === $args['method'] && preg_match( '#kb_order/(\d+)/comment#', $url ) ) { $GLOBALS['akd_comments'][] = array( $url, json_decode( $args['body'], true ) ); return $r( 201, array( 'id' => 1 ) ); }
-		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) && false !== strpos( $args['body'], '"nr"' ) ) return $r( 200, array() );
+		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) && false !== strpos( $args['body'], '"nr"' ) ) return $r( 200, false !== strpos( $args['body'], '000648' ) ? array( array( 'id' => 648, 'nr' => '000648' ) ) : array() );
 		if ( 'POST' === $args['method'] && false !== strpos( $url, 'contact/search' ) ) {
 			$GLOBALS['akd_search'][] = json_decode( $args['body'], true );
 			$c = json_decode( $args['body'], true );
@@ -144,6 +144,9 @@ function akd_test() {
 	$t( 'leere Liste -> fehlt', 'fehlt' === $h[1]['status'] );
 	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'nr' => '000123', 'files' => array() ) );
 	$t( 'Kontakt über Nummer (nicht gefunden) -> 400', 400 === $h[0] );
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => 7, 'nr' => '000648', 'files' => array( 'a.pdf' ) ) );
+	$t( 'Kontaktnummer aus Titel hat Vorrang vor Zahl in Adresse', 648 === $h[1]['contact'] && AKD_Index::contact_files( 648 ) && ! AKD_Index::contact_files( 7 ) && false !== strpos( $h[1]['msg'], 'Kontakt 648' ), print_r( $h, true ) );
+	$t( 'Übertragung protokolliert', 648 === get_option( 'akd_bexio_log' )[0]['c'] && 7 === get_option( 'akd_bexio_log' )[0]['u'] );
 
 	// Upload durch Kunden (Kontakt 55, nichts vorhanden).
 	if ( ! defined( 'AKD_TESTING' ) ) define( 'AKD_TESTING', true );

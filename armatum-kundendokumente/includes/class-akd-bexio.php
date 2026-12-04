@@ -42,6 +42,27 @@ class AKD_Bexio {
 	 * @param string $nr Kontaktnummer.
 	 * @return int
 	 */
+	/** id_from_nr mit Zwischenspeicher (1 Tag), damit nicht jedes Öffnen eine Abfrage kostet. */
+	public static function id_from_nr_cached( $nr ) {
+		$t  = 'akd_nr_' . ltrim( $nr, '0' );
+		$id = (int) get_transient( $t );
+		if ( ! $id ) {
+			$id = self::id_from_nr( $nr );
+			if ( $id ) {
+				set_transient( $t, $id, DAY_IN_SECONDS );
+			}
+		}
+		return $id;
+	}
+
+	/** Letzte Übertragungen für die Fehlersuche (Seite Kundendokumente). */
+	public static function remember( $contact, $nr, $url_id, $count ) {
+		$log = get_option( 'akd_bexio_log', array() );
+		$log = is_array( $log ) ? $log : array();
+		array_unshift( $log, array( 't' => time(), 'c' => (int) $contact, 'nr' => (string) $nr, 'u' => (int) $url_id, 'n' => (int) $count ) );
+		update_option( 'akd_bexio_log', array_slice( $log, 0, 20 ), false );
+	}
+
 	public static function id_from_nr( $nr ) {
 		if ( '' === $nr || ! class_exists( 'BWS_Client' ) ) {
 			return 0;
@@ -88,16 +109,19 @@ class AKD_Bexio {
 		if ( '' === $key || ! hash_equals( self::key(), $key ) ) {
 			return array( 403, array( 'ok' => false, 'msg' => 'Schlüssel falsch. Umschalt+Klick auf die Meldung, um ihn neu einzugeben.' ) );
 		}
-		$contact = absint( $data['contact'] ?? 0 );
+		$url_id  = absint( $data['contact'] ?? 0 );
 		$nr      = preg_replace( '/\D/', '', (string) ( $data['nr'] ?? '' ) );
-		if ( ! $contact && $nr ) {
-			$contact = self::id_from_nr( $nr );
+		// Die Kontaktnummer im Titel («000648 - Name») ist eindeutig; die Zahl aus der Adresse nur Ersatz.
+		$contact = $nr ? self::id_from_nr_cached( $nr ) : 0;
+		if ( ! $contact ) {
+			$contact = $url_id;
 		}
 		if ( ! $contact ) {
 			return array( 400, array( 'ok' => false, 'msg' => 'Kontakt nicht erkannt.' ) );
 		}
 		$files = isset( $data['files'] ) && is_array( $data['files'] ) ? $data['files'] : array();
 		AKD_Index::set_contact_files( $contact, $files );
+		self::remember( $contact, $nr, $url_id, count( $files ) );
 
 		$r     = AKD_Docs::evaluate( AKD_Index::files_for( $contact ), time() );
 		$redo  = self::recheck_orders( $contact );
@@ -110,7 +134,7 @@ class AKD_Bexio {
 				'contact' => $contact,
 				'files'   => count( $files ),
 				'status'  => $r['status'],
-				'msg'     => sprintf( 'Shop: %d Datei(en) übernommen – Dokumente %s.', count( $files ), $label[ $r['status'] ] ?? $r['status'] ) . ( $redo ? ' ' . $redo . ' offene Bestellung(en) neu geprüft.' : '' ),
+				'msg'     => sprintf( 'Shop, Kontakt %d: %d Datei(en) übernommen – Dokumente %s.', $contact, count( $files ), $label[ $r['status'] ] ?? $r['status'] ) . ( $redo ? ' ' . $redo . ' offene Bestellung(en) neu geprüft.' : '' ),
 				'docs'    => array_map( function ( $d ) { return $d['note']; }, $r['docs'] ),
 			),
 		);

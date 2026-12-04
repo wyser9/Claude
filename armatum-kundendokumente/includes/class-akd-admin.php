@@ -306,6 +306,21 @@ class AKD_Admin {
 		echo '<button class="button" onclick="return confirm(\'Neuen Schlüssel erzeugen? Der alte funktioniert danach nicht mehr.\')">Neuen Schlüssel erzeugen</button></form>';
 		$synced = get_option( AKD_Index::OPTION_CONTACTS, array() );
 		echo '<p>' . ( is_array( $synced ) ? count( $synced ) : 0 ) . ' Kontakte aus bexio übertragen.</p>';
+		$blog = get_option( 'akd_bexio_log', array() );
+		if ( is_array( $blog ) && $blog ) {
+			echo '<p>Letzte Übertragungen:</p><ul style="list-style:disc;margin-left:20px">';
+			foreach ( $blog as $b ) {
+				printf(
+					'<li>%s: Kontakt %d (Nr. %s, Adresse %s), %d Datei(en)</li>',
+					esc_html( wp_date( 'd.m.Y H:i', $b['t'] ) ),
+					(int) $b['c'],
+					esc_html( $b['nr'] ?: '–' ),
+					$b['u'] ? (int) $b['u'] : '–',
+					(int) $b['n']
+				);
+			}
+			echo '</ul>';
+		}
 
 		echo '<h2>Upload für Kunden</h2><p>Die Erinnerungs-Mail enthält einen persönlichen Upload-Link. Hochgeladene Dateien werden «Datum Art Name» benannt, an <strong>' . esc_html( AKD_Upload::inbox() ) . '</strong> (bexio-Posteingang) gesendet und nicht im Shop gespeichert. Die Prüfung zählt sie sofort.</p>';
 		echo '<h2>Dateiverzeichnis (bexio-Posteingang)</h2>';
