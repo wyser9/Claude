@@ -202,3 +202,6 @@ fertige Captions zum Kopieren, und am Ende eine Zeile «Nächster Schritt».
 - **Theme pro Beitrag wechseln** (z. B. hell → dunkel → oliv), damit das Profilraster abwechslungsreich wirkt.
 - Formate mischen: Karussell, Einzelbild (nur starkes Foto + kurzer Text), Reel aus echtem Video; nicht jede Woche gleiche Reihenfolge.
 - Aufbau variieren: mal Fakt/Zahl zuerst, mal Vergleich, mal Werkstatt-Geschichte (vorher/nachher), mal Frage an die Community.
+
+## UTM-Links (ab 05.12.2026, Mark/Viktor)
+Jeder Link auf Instagram/Facebook: `?utm_source=instagram|facebook&utm_medium=social&utm_campaign=<beitragsnummer>` (z. B. 34-werkbank). Bio: `https://armatum.ch/insta/?utm_source=instagram&utm_medium=social&utm_campaign=bio` (ändert nur Pascal in der App). Interne Links auf /insta ohne UTM.
