@@ -2121,7 +2121,7 @@
 "price": "24900",
 "regular": "24900",
 "short": "Der Sordin Supreme Pro-X Headband PVC bietet exzellenten Gehörschutz mit hoher Geräuschdämpfung und Komfort. Ideal für Schiesssport und Jagd, robust und wetterfest.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sordin-supreme-pro-x/"
 },
 "14328": {
@@ -2135,7 +2135,7 @@
 "price": "24900",
 "regular": "24900",
 "short": "Elektronischer Gehörschutz Sordin Supreme Pro-X mit Kopfbügel in Schwarz: verstärkt Umgebungsgeräusche, begrenzt Schussknall auf 82 dB(A) und bietet vier Klangprofile für Schiessstand und Jagd.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sordin-supreme-pro-x-headband-pvc-schwarz/"
 },
 "14333": {
@@ -3964,7 +3964,7 @@
 "price": "3591",
 "regular": "3990",
 "short": "Der 3M Peltor Gehörschutz X3A bietet erstklassigen Schutz bis zu 33 dB in einem leichten, komfortablen Design. Perfekt für den Einsatz in lauten Umgebungen.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-x3a-hoher-laermschutz-in-rot-grau/"
 },
 "15569": {
@@ -4048,7 +4048,7 @@
 "price": "1495",
 "regular": "1495",
 "short": "Das Wiley X Brillenetui schwarz schützt Ihre Brille zuverlässig mit robustem Material und weicher Innenpolsterung. Ideal für unterwegs und Reisen.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-brillenetui-schwarz-schuetzt-ihre-brille-zuverlaessig/"
 },
 "15638": {
@@ -4160,7 +4160,7 @@
 "price": "14900",
 "regular": "14900",
 "short": "Die Wiley X Schutzbrille ROGUE COMM Tan überzeugt mit robusten Gläsern, ergonomischem Design und Headset-kompatiblem Rahmen. Perfekt für Einsätze und Outdoor-Aktivitäten.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-rogue-comm-tan-robuster-schutz-und-komfortable-passform/"
 },
 "15672": {
@@ -4286,7 +4286,7 @@
 "price": "12900",
 "regular": "12900",
 "short": "Die Wiley X Schutzbrille NERVE Tan bietet ballistischen Schutz, Anti-Beschlag-Gläser und sandfarbenes Design. Ideal für taktische Anwendungen und Outdoor-Aktivitäten.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-nerve-tan-ballistischer-schutz-in-sandfarbenem-design/"
 },
 "15683": {
@@ -4734,7 +4734,7 @@
 "price": "7900",
 "regular": "7900",
 "short": "Das G-Code RTI Accessory Kit (SERPA Holsters) ermöglicht die Integration von SERPA-Holstern in G-Code RTI-Systeme. Robust, leicht und vielseitig einsetzbar.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-accessory-kit-adapter-fuer-serpa-holster-gca98/"
 },
 "15911": {
@@ -9619,7 +9619,7 @@
 "price": "14990",
 "regular": "14990",
 "short": "B&T Blast Deflektor PRINT-X – kompakter, hitzeresistenter Mündungsdeflektor zur Reduktion von Blast und Druckwellen. Wiederholgenau montierbar, feldtauglich.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-blast-deflektor-print-x-muendungsreflektor/"
 },
 "18968": {
@@ -9633,7 +9633,7 @@
 "price": "5990",
 "regular": "5990",
 "short": "G-Code RTI Duty Kydex Holster (GCA30) – langlebiges, modulares Holster mit einstellbarer Retention und RTI-Adapter für schnellen Systemwechsel.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-duty-kydex-holster-gca30-gurtsteg/"
 },
 "18976": {
@@ -38864,7 +38864,7 @@
 "price": "11900",
 "regular": "11900",
 "short": "Robuste RTI Pistolenplattform mit abgesenkter Waffenposition und modularem Holstersystem für taktische Anwendungen und Training. Mit Oberschenkelgurt und Cobra Schnalle",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-platform-optimal-drop-schwarz/"
 },
 "25068": {
@@ -53731,7 +53731,7 @@
 "price": "7250",
 "regular": "7250",
 "short": "Direct Action Magnetic Shotgun Holder in Coyote Brown. Kompakte magnetische Flintenhalterung zur Integration in kompatible taktische Tragesysteme.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/direct-action-magnetic-shotgun-holder-coyote-brown/"
 },
 "30104": {
@@ -53744,7 +53744,7 @@
 "price": "7250",
 "regular": "7250",
 "short": "Direct Action Magnetic Shotgun Holder in Schwarz. Kompakte magnetische Flintenhalterung zur Integration in kompatible taktische Tragesysteme.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/direct-action-magnetic-shotgun-holder-schwarz/"
 },
 "30105": {
@@ -60061,7 +60061,7 @@
 "price": "10990",
 "regular": "10990",
 "short": "Das EXFIL SAR Visor von Team Wendy ist ein Visier für Rettungshelme.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/team-wendy-exfil-sar-visor/"
 },
 "31908": {
@@ -82378,7 +82378,7 @@
 "Springfield Armory"
 ],
 "images": 1,
-"name": "Springfield Armory Kuna 5.5″ .40 S&W",
+"name": "Springfield Armory Kuna 6″ .40 S&W",
 "on_sale": false,
 "price": "138900",
 "regular": "138900",
@@ -82686,7 +82686,7 @@
 "Sturmgewehre"
 ],
 "images": 1,
-"name": "CMMG Dissent Mk4 Kal. 5.56x45mm, schwarz, 37.35 cm Länge, 6,5″ Lauf",
+"name": "CMMG Dissent Mk4 Kal. 5.56x45mm, schwarz, 39.9 cm Länge, 6,5″ Lauf",
 "on_sale": false,
 "price": "278900",
 "regular": "278900",
