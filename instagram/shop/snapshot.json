@@ -115331,5 +115331,117 @@
 "short": "Das Burris RT-6 1-6×24 Kit kombiniert das kompakte LPVO mit beleuchtetem Ballistic-AR-Absehen, einer P.E.P.R.-Montage und dem Rotpunktvisier FastFire E. So hast du für kurze Distanzen den Rotpunkt und für Schüsse auf mittlere Distanz die 6-fache Vergrösserung, alles in einem Paket.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/burris-rt-6-1-6x24-kit-mit-fastfire-e-rotpunkt-und-p-e-p-r-montage/"
+},
+"43970": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Long Range Match 2.59g/40gr",
+"on_sale": false,
+"price": "990",
+"regular": "990",
+"short": "SK .22 LR Long Range Match: Kleinkaliber-Matchmunition für Distanzen auf 100 m und weiter, etwa für PRS Rimfire, Tactical Rimfire und Long Range Silhouette. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-long-range-match-2-59g-40gr/"
+},
+"43985": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Standard Plus 2.59g/40gr",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "SK .22 LR Standard Plus: Kleinkalibermunition für Training und Vereinsschiessen. Bleigeschoss LRN 2.59 g / 40 gr, V0 327 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-standard-plus-2-59g-40gr/"
+},
+"43986": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Magazine 2.59g/40gr (500 Stück)",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "SK .22 LR Magazine: Kleinkalibermunition in der Grosspackung. Bleigeschoss LRN 2.59 g / 40 gr, V0 327 m/s. Packung mit 500 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-magazine-2-59g-40gr-500-stueck/"
+},
+"43987": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Pistol Match 2.59g/40gr",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "SK .22 LR Pistol Match: Kleinkaliber-Matchmunition für die Sportpistole. Bleigeschoss LRN 2.59 g / 40 gr, V0 286 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-pistol-match-2-59g-40gr/"
+},
+"43988": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Pistol Match Special 2.59g/40gr",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "SK .22 LR Pistol Match Special: Kleinkaliber-Matchmunition für die Sportpistole. Bleigeschoss LRN 2.59 g / 40 gr, V0 291 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-pistol-match-special-2-59g-40gr/"
+},
+"43989": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Biathlon Sport 2.59g/40gr",
+"on_sale": false,
+"price": "890",
+"regular": "890",
+"short": "SK .22 LR Biathlon Sport: Kleinkalibermunition für Biathlon und Training. Bleigeschoss LRN 2.59 g / 40 gr, V0 337 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-biathlon-sport-2-59g-40gr/"
+},
+"43990": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Semi-Auto Rifle 2.59g/40gr",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "SK .22 LR Semi-Auto Rifle: Kleinkalibermunition für halbautomatische Gewehre. Bleigeschoss LRN 2.59 g / 40 gr, V0 345 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-semi-auto-rifle-2-59g-40gr/"
+},
+"43991": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR High Velocity Match 2.59g/40gr",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "SK .22 LR High Velocity Match: Kleinkalibermunition mit hoher Geschwindigkeit. Bleigeschoss LRN 2.59 g / 40 gr, V0 385 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-high-velocity-match-2-59g-40gr/"
 }
 }
