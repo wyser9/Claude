@@ -385,8 +385,13 @@ class BWS_Stock_Import {
 	 */
 	public static function serial_stock( array $articles, $field ) {
 		$main_codes = array();
+		$by_digits  = array(); // Ohne führende Nullen => echte Artikelnummer (Excel schneidet "086099" zu "86099").
 		foreach ( $articles as $article ) {
-			$main_codes[ trim( (string) ( $article['intern_code'] ?? '' ) ) ] = true;
+			$main = trim( (string) ( $article['intern_code'] ?? '' ) );
+			$main_codes[ $main ] = true;
+			if ( ctype_digit( $main ) && '0' === substr( $main, 0, 1 ) ) {
+				$by_digits[ ltrim( $main, '0' ) ] = $main;
+			}
 		}
 		$sums = array();
 		foreach ( $articles as $article ) {
@@ -398,7 +403,11 @@ class BWS_Stock_Import {
 			}
 			// Nur zählen, wenn der Hauptartikel in bexio existiert oder es ein Shop-Produkt mit dieser SKU gibt.
 			if ( ! isset( $main_codes[ $parent ] ) && ! wc_get_product_id_by_sku( $parent ) ) {
-				continue;
+				$fixed = self::leading_zero_match( $parent, $by_digits );
+				if ( null === $fixed ) {
+					continue;
+				}
+				$parent = $fixed;
 			}
 			if ( ! isset( $sums[ $parent ] ) ) {
 				$sums[ $parent ] = array( 'stock' => 0.0, 'codes' => array() );
@@ -419,6 +428,30 @@ class BWS_Stock_Import {
 		}
 		update_option( BWS_Order_Sync::OPTION_SERIAL_COPIES, $copies, false );
 		return $sums;
+	}
+
+	/**
+	 * Lieferantencode ohne führende Null(en) dem Hauptartikel zuordnen: zuerst bexio-Artikelnummer, dann Shop-SKU.
+	 *
+	 * @param string $parent    Lieferantencode der Kopie.
+	 * @param array  $by_digits Artikelnummer ohne führende Nullen => Artikelnummer.
+	 * @return string|null Echte Artikelnummer oder null.
+	 */
+	private static function leading_zero_match( $parent, array $by_digits ) {
+		if ( ! ctype_digit( $parent ) ) {
+			return null;
+		}
+		$bare = ltrim( $parent, '0' );
+		if ( isset( $by_digits[ $bare ] ) ) {
+			return $by_digits[ $bare ];
+		}
+		for ( $zeros = 1; $zeros <= 3; $zeros++ ) {
+			$candidate = str_repeat( '0', $zeros ) . $bare;
+			if ( wc_get_product_id_by_sku( $candidate ) ) {
+				return $candidate;
+			}
+		}
+		return null;
 	}
 
 	/**

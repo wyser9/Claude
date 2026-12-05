@@ -1065,4 +1065,19 @@ BWS_Settings::save( array( 'special_order_note' => '' ) );
 t( 'Kundenbestellung: leerer Text -> kein Hinweis', ! $has_note( $mko( $gun_b, true ) ) );
 remove_filter( 'bws_weapon_term_ids', $wf ); remove_filter( 'bws_ammo_term_ids', $af );
 
+// --- Seriennummer-Kopie: Lieferantencode ohne führende 0 ---
+$sums = BWS_Stock_Import::serial_stock( array(
+	array( 'id' => 4377, 'intern_code' => '086099', 'deliverer_code' => '', 'is_stock' => true, 'stock_nr' => 0 ),
+	array( 'id' => 4231, 'intern_code' => 'BL920071', 'deliverer_code' => '86099', 'is_stock' => true, 'stock_nr' => 1 ),
+), 'stock_nr' );
+t( 'Seriennummer: Lieferantencode 86099 zählt für Hauptartikel 086099', isset( $sums['086099'] ) && 1.0 === (float) $sums['086099']['stock'], wp_json_encode( $sums ) );
+$copies = get_option( BWS_Order_Sync::OPTION_SERIAL_COPIES );
+t( 'Seriennummer: Kopie unter 086099 für Bestellungen gemerkt', isset( $copies['086099'][4231] ) );
+$pz = new WC_Product_Simple(); $pz->set_name( 'Nur im Shop' ); $pz->set_sku( '0012345' ); $pz->set_regular_price( '1' ); $pz->save();
+$sums = BWS_Stock_Import::serial_stock( array( array( 'id' => 9, 'intern_code' => 'SN1', 'deliverer_code' => '12345', 'is_stock' => true, 'stock_nr' => 2 ) ), 'stock_nr' );
+t( 'Seriennummer: Shop-SKU mit zwei führenden Nullen gefunden', isset( $sums['0012345'] ) );
+$sums = BWS_Stock_Import::serial_stock( array( array( 'id' => 9, 'intern_code' => 'SN1', 'deliverer_code' => '99999', 'is_stock' => true, 'stock_nr' => 2 ) ), 'stock_nr' );
+t( 'Seriennummer: unbekannter Code bleibt unzugeordnet', ! $sums );
+$pz->delete( true );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

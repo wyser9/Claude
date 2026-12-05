@@ -155,6 +155,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.5:** Waffe auf Kundenbestellung: Ist eine Waffe (Erwerbsbedingung WES 617, Ausnahmebewilligung 649/10794/658, Vertrag/Strafregister 11242/271) beim Bestellen im Lieferrückstand, kommt der Hinweis zu den Umtriebskosten als Textposition unter die Positionen des bexio-Auftrags. Nicht bei Lagerwaffen, Munition (11629), nur Ausweiskopie (272) oder Occasionen. Text unter *Hinweis Waffe auf Kundenbestellung* änderbar, leer = aus. Der Fusstext der bexio-Vorlage bleibt unverändert.
 
+**Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
+
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)
