@@ -66179,20 +66179,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/acheron-hexalug-hub-adapter/"
 },
-"35061": {
-"cats": [
-"Gebrauchtwaffen / Occasionen",
-"W+F Bern"
-],
-"images": 6,
-"name": "W+F Karabiner 31 (K31) 7.5×55, Jg. 1942, mit Centra Irisblende und Ringkorn, gebraucht",
-"on_sale": false,
-"price": "39900",
-"regular": "39900",
-"short": "W+F Karabiner 31 in 7.5×55, Jahrgang 1942, mit nummerngleichem Magazin, Centra Irisblende mit Farbfilter und Ringkorn von Grünig & Elmiger. Einzelstück, Erwerb mit Strafregisterauszug und Ausweiskopie.",
-"stock": "in-stock",
-"url": "https://armatum.ch/produkt/wf-karabiner-31-k31-7-5x55-jg-1942-mit-centra-irisblende-und-ringkorn-gebraucht/"
-},
 "35062": {
 "cats": [
 "Acheron",
@@ -115584,5 +115570,19 @@
 "short": "Das Burris RT-6 1-6×24 mit beleuchtetem 3P#4-Absehen ist kurz, leicht und startet bei echter 1-facher Vergrösserung. Ideal für Drückjagd, sportliches Schiessen und schnelle Schüsse auf kurze bis mittlere Distanz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/burris-rt-6-1-6x24-zielfernrohr-30-mm-3p4-beleuchtet/"
+},
+"44042": {
+"cats": [
+"Chiappa",
+"Flinten"
+],
+"images": 2,
+"name": "Chiappa Double Badger Dark .22 LR / .410 Bockbüchsflinte klappbar 19″",
+"on_sale": false,
+"price": "55890",
+"regular": "55890",
+"short": "Klappbare Bockbüchsflinte mit zwei Läufen: oben .22 LR, unten .410 für 3″-Patronen. 19″ Lauf, zwei Abzüge, Williams Fiberoptik-Ghost-Ring-Visierung und 3/8″-Prismenschiene, Finish Dark.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/chiappa-double-badger-dark-22-lr-410-bockbuechsflinte-klappbar-19/"
 }
 }
