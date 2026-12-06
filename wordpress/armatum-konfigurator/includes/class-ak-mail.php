@@ -19,11 +19,34 @@ class AK_Mail {
 	const DELAY    = 259200; // 3 Tage.
 	const MAX_IDS  = 30;
 	const MAX_OPEN = 500;    // Schutz gegen Fluten der Warteschlange.
+	const KEEP     = 604800; // Julia 06.12.: spätestens nach 7 Tagen alles löschen, auch wenn der Cron ausfällt.
 
 	public static function init() {
 		add_action( 'wc_ajax_ak_mail', array( __CLASS__, 'ajax' ) );
 		add_action( self::HOOK, array( __CLASS__, 'reminder' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'stop' ) );
+		add_action( 'ak_mail_cleanup', array( __CLASS__, 'cleanup' ) );
+		if ( ! wp_next_scheduled( 'ak_mail_cleanup' ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'ak_mail_cleanup' );
+		}
+	}
+
+	/** Einträge älter als 7 Tage entfernen (rein, ohne WordPress testbar). */
+	public static function prune( $queue, $now ) {
+		foreach ( $queue as $token => $e ) {
+			if ( ! is_array( $e ) || empty( $e['time'] ) || (int) $e['time'] < $now - self::KEEP ) {
+				unset( $queue[ $token ] );
+			}
+		}
+		return $queue;
+	}
+
+	public static function cleanup() {
+		$q = self::queue();
+		$p = self::prune( $q, time() );
+		if ( count( $p ) !== count( $q ) ) {
+			update_option( self::OPTION, $p, false );
+		}
 	}
 
 	/* ---------- Reine Hilfsfunktionen (ohne WordPress testbar) ---------- */
@@ -120,11 +143,11 @@ class AK_Mail {
 		if ( empty( $p['consent'] ) ) {
 			wp_send_json_error( array( 'message' => 'Bitte bestätige, dass wir dir die Mail schicken dürfen.' ), 400 );
 		}
-		// Höchstens 3 Mails pro Stunde je IP und 3 pro Tag je Adresse.
+		// Höchstens 3 Mails pro Stunde je IP und 1 pro Tag je Adresse (Julia 06.12.: kein Zumüllen fremder Adressen).
 		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		$kip = 'ak_mail_ip_' . md5( $ip );
 		$kem = 'ak_mail_em_' . md5( strtolower( $email ) );
-		if ( (int) get_transient( $kip ) >= 3 || (int) get_transient( $kem ) >= 3 ) {
+		if ( (int) get_transient( $kip ) >= 3 || (int) get_transient( $kem ) >= 1 ) {
 			wp_send_json_error( array( 'message' => 'Zu viele Mails. Bitte später nochmals versuchen.' ), 429 );
 		}
 		$weapon = absint( $p['weapon'] ?? 0 );
@@ -134,7 +157,7 @@ class AK_Mail {
 		if ( ! $lines || ! $url || AK_Data::parent_of( $weapon ) ) {
 			wp_send_json_error( array( 'message' => 'Die Zusammenstellung konnte nicht gelesen werden.' ), 400 );
 		}
-		$queue = self::queue();
+		$queue = self::prune( self::queue(), time() );
 		if ( count( $queue ) >= self::MAX_OPEN ) {
 			wp_send_json_error( array( 'message' => 'Im Moment nicht möglich. Bitte später nochmals versuchen.' ), 503 );
 		}
@@ -229,11 +252,12 @@ class AK_Mail {
 		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Die Waffe versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
 		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#4e5743;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
 		$html .= '<p>Fragen? Antworte einfach auf diese Mail.</p>';
+		$html .= '<p style="color:#777777;font-size:12px">Armatum GmbH, Färchstrasse 6b, 4629 Fulenbach</p>';
 		if ( $reminder ) {
 			$html .= '<p style="color:#777;font-size:12px">Das war die einzige Erinnerung. Deine Adresse haben wir jetzt gelöscht.</p>';
 		} else {
 			$stop  = add_query_arg( 'ak_mail_stop', rawurlencode( $token ), home_url( '/' ) );
-			$html .= '<p style="color:#777;font-size:12px">Du erhältst in 3 Tagen genau eine Erinnerung, danach löschen wir deine Adresse. <a href="' . esc_url( $stop ) . '">Keine Erinnerung, Adresse jetzt löschen</a>.</p>';
+			$html .= '<p style="color:#777;font-size:12px">Du erhältst in 3 Tagen genau eine Erinnerung, danach (spätestens nach 7 Tagen) löschen wir deine Adresse. <a href="' . esc_url( $stop ) . '">Keine Erinnerung, Adresse jetzt löschen</a>.</p>';
 		}
 		return $html;
 	}

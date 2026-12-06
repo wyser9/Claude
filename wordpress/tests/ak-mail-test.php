@@ -4,6 +4,7 @@
  * Aufruf: php wordpress/tests/ak-mail-test.php
  */
 define( 'ABSPATH', __DIR__ . '/' );
+function wp_next_scheduled(){return 1;} function add_action(){}
 function wp_parse_url( $u ) { return parse_url( $u ); }
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-mail.php';
 
@@ -30,5 +31,10 @@ check( 'IDs max 30', count( AK_Mail::ids( implode( ',', range( 1, 50 ) ) ) ), 30
 check( 'günstiger', AK_Mail::price_note( 3000, 2899 ) !== '' && strpos( AK_Mail::price_note( 3000, 2899 ), 'günstiger' ) !== false, true );
 check( 'teurer', strpos( AK_Mail::price_note( 3000, 3100 ), 'geändert' ) !== false, true );
 check( 'gleich', AK_Mail::price_note( 3000, 3000.4 ), '' );
+$now = 2000000000;
+$q   = array( 'a' => array( 'time' => $now - 86400 ), 'b' => array( 'time' => $now - 8 * 86400 ), 'c' => 'kaputt', 'd' => array() );
+check( 'prune 7 Tage', array_keys( AK_Mail::prune( $q, $now ) ), array( 'a' ) );
+check( 'genau 7 Tage bleibt', array_keys( AK_Mail::prune( array( 'x' => array( 'time' => $now - 604800 ) ), $now ) ), array( 'x' ) );
+check( 'knapp tiefer kein Hinweis', AK_Mail::price_note( 3000, 2999.5 ), '' );
 echo ( $fail ? "$fail von $n Prüfungen fehlgeschlagen\n" : "Alle $n Prüfungen ok\n" );
 exit( $fail ? 1 : 0 );
