@@ -246,3 +246,11 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 |---|---|---|
 | Sa 29.11.2026 | 2514 | Basis |
 | Mi 02.12.2026 | 2513 | −1 (Zwischenstand) |
+
+## Woche 30.11.–6.12.2026 (Stand 06.12.)
+| Beitrag | Reichweite | Aufrufe | Likes | Komm. | Gespeichert | Geteilt |
+|---|---|---|---|---|---|---|
+| #32 SIG P225 ex Kapo Bern (Schweizer Klassiker) | 724 | 1687 | 54 | 4 | 5 | 1 |
+| #33 Geschenke bis 150.– | 215 | 549 | 5 | 0 | 0 | 0 |
+| Story Leofoto GSP-80 (06.12.) | 95 | 112 | – | 0 Antworten | – | – |
+Follower 05.12.: 2512. Erkenntnis bestätigt: Schweizer Klassiker erreichen gut 3× mehr als Produkt-/Geschenkkarussells.
