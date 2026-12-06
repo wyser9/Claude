@@ -1,0 +1,25 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "mo-vorneigung",
+   "kicker": "Gratis auf armatum.ch",
+   "title": "Reicht dein Zielfernrohr\nfür 1000 m?",
+   "phone": "rechner-handy.jpg",
+   "body": "Zielfernrohr und Kaliber wählen.\nDer Rechner zeigt, ob du **20 bis 60 MOA**\n**Vorneigung** brauchst. Richtwert – ersetzt kein Einschiessen.",
+   "pill": "armatum.ch/vorneigungs-rechner"
+  },
+  {
+   "name": "do-werkbank-abend",
+   "kicker": "Do 10.12. · 17–21 Uhr",
+   "title": "Werkbank-Abend\nim Laden",
+   "images": [
+    {
+     "src": "p-werkbank.jpg",
+     "caption": "**Wiederlade-Werkzeug** zum Anschauen\nWerkstatt-Reinigung als Gutschein verschenken"
+    }
+   ],
+   "pill": "Armatum GmbH · Fulenbach SO"
+  }
+ ]
+}
