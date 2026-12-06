@@ -201,3 +201,13 @@
 .ak-merk-all { margin: .5em 0 0; font-size: .9em; display: flex; flex-wrap: wrap; align-items: center; gap: .3em .4em; }
 .ak-merk-msg { color: #2e7d32; }
 .ak-merk-msg.ak-error { color: #b00020; }
+/* Ab 1.0.16: Zusammenstellung per Mail */
+.ak-mailme { margin-top: .6em; font-size: .9em; }
+.ak-mailme > summary { cursor: pointer; color: #555; text-decoration: underline; padding: calc((44px - 1.4em) / 2) 0; line-height: 1.4; }
+.ak-mailme[open] { padding: .6em; border: 1px solid #e2e2e2; border-radius: 4px; }
+.ak-mailme .ak-mail-email { display: block; width: 100%; max-width: 100%; margin: .4em 0; }
+.ak-mailme .ak-mail-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ak-mail-consent { display: flex; gap: .5em; align-items: flex-start; margin: .3em 0 .6em; line-height: 1.4; }
+.ak-mail-consent input { margin-top: .2em; flex: none; width: 20px; height: 20px; }
+.ak-mail-msg { display: block; margin-top: .4em; color: #2e7d32; }
+.ak-mail-msg.ak-error { color: #b32d2e; }

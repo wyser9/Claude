@@ -447,7 +447,27 @@
 		this.$root.find('.ak-report-send').on('click', function () { self.report(); });
 		this.$root.find('.ak-share-copy').on('click', function () { self.copyLink(); });
 		this.$root.find('.ak-lines').on('click', '.ak-merk', function () { self.remember([parseInt($(this).data('id'), 10)], $(this)); });
-		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });
+		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });		this.$root.find('.ak-mail-send').on('click', function () { self.mailMe($(this)); });
+	};
+
+	/** Ab 1.0.16: Zusammenstellung per Mail, mit Einwilligung und einer Erinnerung nach 3 Tagen. */
+	Konfigurator.prototype.mailMe = function ($btn) {
+		var self = this;
+		var $box = this.$root.find('.ak-mailme');
+		var $msg = $box.find('.ak-mail-msg').removeClass('ak-error').text('');
+		var email = $.trim($box.find('.ak-mail-email').val());
+		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $msg.addClass('ak-error').text('Bitte eine gültige E-Mail-Adresse eingeben.'); return; }
+		if (!$box.find('.ak-mail-ok').is(':checked')) { $msg.addClass('ak-error').text('Bitte bestätige, dass wir dir die Mail schicken dürfen.'); return; }
+		$btn.prop('disabled', true);
+		$.post(this.cfg.mailUrl, {
+			email: email, consent: 1, website: $box.find('.ak-mail-hp').val(),
+			weapon: this.cfg.weapon.id, ids: this.selectedIds().join(','), url: this.shareUrl(false)
+		}).done(function (res) {
+			$msg.text(res.data.message);
+			track('konfigurator_mail', { waffe_id: self.cfg.weapon.id, anzahl_teile: self.selectedIds().length });
+		}).fail(function (xhr) {
+			$msg.addClass('ak-error').text(xhr.responseJSON && xhr.responseJSON.data ? xhr.responseJSON.data.message : 'Senden fehlgeschlagen.');
+		}).always(function () { $btn.prop('disabled', false); });
 	};
 
 	/** Ab 1.0.15: Artikel auf die Merkliste legen (Server schreibt in Blocksys Liste: Benutzer-Meta bzw. Cookie). */

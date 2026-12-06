@@ -550,6 +550,7 @@ class AK_Frontend {
 			'cartUrl'   => wc_get_cart_url(),
 			'merkUrl'   => WC_AJAX::get_endpoint( 'ak_merkliste' ),
 			'merkPage'  => AK_Merkliste::page_url(),
+			'mailUrl'   => WC_AJAX::get_endpoint( 'ak_mail' ),
 			'cartCount' => self::cart_count(),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
@@ -595,6 +596,15 @@ class AK_Frontend {
 						<?php if ( AK_Merkliste::page_url() ) : ?>
 						<p class="ak-merk-all"><button type="button" class="button ak-merk-alle">Alles auf die Merkliste</button> <span class="ak-merk-msg" role="status"></span></p>
 						<?php endif; ?>
+						<details class="ak-mailme">
+							<summary>Zusammenstellung per Mail schicken</summary>
+							<label class="screen-reader-text" for="ak-mail-email">E-Mail-Adresse</label>
+							<input type="email" id="ak-mail-email" class="ak-mail-email" placeholder="deine@email.ch" autocomplete="email" inputmode="email">
+							<input type="text" class="ak-mail-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+							<label class="ak-mail-consent"><input type="checkbox" class="ak-mail-ok"> <span>Schickt mir diese Zusammenstellung und erinnert mich einmal nach 3 Tagen daran. Danach wird meine Adresse gelöscht.<?php echo get_privacy_policy_url() ? ' <a href="' . esc_url( get_privacy_policy_url() ) . '" target="_blank" rel="noopener">Datenschutz</a>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></label>
+							<button type="button" class="button ak-mail-send">Mail senden</button>
+							<span class="ak-mail-msg" role="status"></span>
+						</details>
 						<p class="ak-legal">Die Waffe wird erst nach Prüfung der Erwerbsdokumente ausgeliefert. Im Paket montieren wir Optik und Zubehör kostenlos.</p>
 					</div>
 				</div>
