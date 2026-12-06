@@ -157,6 +157,12 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.14.0: Verkaufsdaten und Lager-Tagesstand.** Jede Nacht um 02:30 holt das Plugin nur lesend aus bexio:
+- alle Lagerartikel als Tagesstand (Tabelle `wp_bws_stock_daily`: Bestand, verfügbarer Bestand, EK, VK, Hauptartikel). Die letzten 90 Tage bleiben vollständig, ältere Stände nur montags und am Monatsende.
+- Rechnungen und Aufträge (optional Angebote) mit allen Positionen (Tabelle `wp_bws_sales`), beim ersten Lauf ab «ab Belegdatum» (Standard 01.01.2024), danach jede Nacht die letzten 62 Tage. Nur geänderte Belege werden neu geholt, in bexio gelöschte entfernt und stornierte markiert (`cancelled`). Rabattpositionen tragen die Dokumentnummer. Pro Position gibt es den Hauptartikel (`main_code`, Seriennummer-Kopien auf den Hauptartikel normalisiert) und den EK zum Zeitpunkt des ersten Imports. Kanal Shop/Laden ergibt sich aus der Shop-Referenz bzw. dem Auftragstitel. Von Kunden wird nur die Kontaktnummer gespeichert.
+- REST nur für Administratoren, nicht cachebar: `GET bws/v1/sales?from=&to=&type=invoice|order|offer&channel=Shop|Laden&main_code=&page=&per_page=` (Standard 200), `GET bws/v1/stock?date=&main_code=&in_stock=1`, `GET bws/v1/sales/status`, `POST bws/v1/sales/status` (Lauf starten, `rebuild=1` = alles neu).
+- Token-Berechtigungen: kb_invoice_show, kb_order_show, contact_show, article_show (Angebote: kb_offer_show). Fehlt eine, zeigt das die Einstellungsseite und die tägliche Prüfung.
+
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)

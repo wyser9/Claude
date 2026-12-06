@@ -52,6 +52,9 @@ class BWS_Settings {
 			'order_title_prefix' => 'WooCommerce Bestellung',
 			'special_order_note' => 'Diese Waffe bestellen wir extra für dich. Trittst du vom Kauf zurück oder wird die Bewilligung abgelehnt, behalten wir 10 % des Kaufpreises, höchstens CHF 300 für unsere Umtriebe und zahlen dir den Rest der Anzahlung zurück (AGB, «Reservation bei Bewilligungspflicht»).',
 			'update_contacts'    => 'no',
+			'sales_import'       => 'yes', // Verkaufsdaten + Lager-Tagesstand jede Nacht aus bexio (REST bws/v1/sales, bws/v1/stock).
+			'sales_since'        => '2024-01-01', // Belege ab diesem Datum.
+			'sales_offers'       => 'no', // Angebote mitnehmen.
 		);
 	}
 

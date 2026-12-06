@@ -1080,4 +1080,106 @@ $sums = BWS_Stock_Import::serial_stock( array( array( 'id' => 9, 'intern_code' =
 t( 'Seriennummer: unbekannter Code bleibt unzugeordnet', ! $sums );
 $pz->delete( true );
 
+// --- Verkaufsdaten und Lager-Tagesstand (1.14.0) ---
+$GLOBALS['sales_articles'] = array(
+	array( 'id' => 4377, 'intern_code' => '086099', 'intern_name' => 'Echelon', 'deliverer_code' => '', 'is_stock' => true, 'stock_nr' => 0, 'stock_available_nr' => 0, 'purchase_price' => '800.00', 'sale_price' => '1290.00' ),
+	array( 'id' => 4231, 'intern_code' => 'BL920071', 'intern_name' => 'Echelon SN', 'deliverer_code' => '86099', 'is_stock' => true, 'stock_nr' => 1, 'stock_available_nr' => 0, 'purchase_price' => '750.00', 'sale_price' => '1290.00' ),
+	array( 'id' => 238, 'intern_code' => 'M3-1', 'intern_name' => '3M Gehörschutz', 'deliverer_code' => '7100101182', 'is_stock' => true, 'stock_nr' => 4, 'stock_available_nr' => 3, 'purchase_price' => '20.00', 'sale_price' => '39.00' ),
+	array( 'id' => 9, 'intern_code' => 'DL-1', 'intern_name' => 'Montage', 'deliverer_code' => '', 'is_stock' => false, 'stock_nr' => 0, 'stock_available_nr' => 0, 'purchase_price' => '', 'sale_price' => '50.00' ),
+);
+$GLOBALS['sales_docs'] = array(
+	'kb_invoice' => array(
+		1 => array( 'id' => 1, 'document_nr' => 'RE-00001', 'title' => 'Laden', 'contact_id' => 70, 'user_id' => 7, 'kb_item_status_id' => 9, 'api_reference' => null, 'is_valid_from' => '2026-12-01', 'mwst_type' => 0, 'mwst_is_net' => false, 'currency_id' => 1, 'updated_at' => '2026-12-01 10:00:00',
+			'positions' => array(
+				array( 'id' => 11, 'type' => 'KbPositionArticle', 'pos' => '1', 'article_id' => 4231, 'amount' => '1.000000', 'unit_name' => 'Stk', 'unit_price' => '1200.000000', 'discount_in_percent' => '0.000000', 'position_total' => '1200.000000', 'tax_value' => '8.10', 'text' => '<p>Echelon <b>SN</b></p>' ),
+				array( 'id' => 12, 'type' => 'KbPositionText', 'text' => 'Danke' ),
+				array( 'id' => 13, 'type' => 'KbPositionDiscount', 'text' => 'Rabatt', 'is_percentual' => true, 'value' => '10.000000', 'discount_total' => '120.000000' ),
+			) ),
+		2 => array( 'id' => 2, 'document_nr' => 'RE-00002', 'title' => 'WooCommerce Bestellung #55', 'contact_id' => 71, 'user_id' => 7, 'kb_item_status_id' => 19, 'api_reference' => 'woocommerce-55', 'is_valid_from' => '2026-12-02', 'mwst_type' => 0, 'mwst_is_net' => true, 'currency_id' => 1, 'updated_at' => '2026-12-02 10:00:00',
+			'positions' => array( array( 'id' => 21, 'type' => 'KbPositionArticle', 'pos' => '1', 'article_id' => 238, 'amount' => '2.000000', 'unit_name' => 'Stk', 'unit_price' => '36.000000', 'discount_in_percent' => '0', 'position_total' => '72.000000', 'tax_value' => '8.10', 'text' => '3M' ) ) ),
+		3 => array( 'id' => 3, 'document_nr' => 'RE-00003', 'title' => 'Alt', 'contact_id' => 70, 'kb_item_status_id' => 9, 'is_valid_from' => '2023-06-01', 'updated_at' => '2023-06-01 10:00:00', 'positions' => array() ),
+	),
+	'kb_order' => array(
+		5 => array( 'id' => 5, 'document_nr' => 'AU-00005', 'title' => 'Laden Auftrag', 'contact_id' => 70, 'user_id' => 99, 'kb_item_status_id' => 5, 'is_valid_from' => '2026-12-03', 'mwst_type' => 0, 'mwst_is_net' => false, 'currency_id' => 1, 'updated_at' => '2026-12-03 10:00:00',
+			'positions' => array( array( 'id' => 51, 'type' => 'KbPositionCustom', 'pos' => '1', 'amount' => '1', 'unit_price' => '50', 'position_total' => '50', 'tax_value' => '8.10', 'text' => 'Reparatur' ) ) ),
+	),
+);
+$sales_mock = function ( $pre, $args, $url ) {
+	if ( 0 !== strpos( $url, 'https://api.bexio.com/' ) ) { return $pre; }
+	$path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) );
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $qa );
+	$body = isset( $args['body'] ) ? json_decode( $args['body'], true ) : null;
+	if ( 'GET' === $args['method'] && '2.0/article' === $path ) return resp( array_slice( $GLOBALS['sales_articles'], (int) ( $qa['offset'] ?? 0 ), (int) ( $qa['limit'] ?? 500 ) ) );
+	if ( 'GET' === $args['method'] && '2.0/contact' === $path ) return resp( (int) ( $qa['offset'] ?? 0 ) ? array() : array( array( 'id' => 70, 'nr' => 'K-70', 'contact_type_id' => 2 ), array( 'id' => 71, 'nr' => 'K-71', 'contact_type_id' => 1 ) ) );
+	if ( 'GET' === $args['method'] && '3.0/users' === $path ) return resp( array( array( 'id' => 7, 'firstname' => 'Pascal', 'lastname' => 'Test' ) ) );
+	if ( 'POST' === $args['method'] && preg_match( '#^2\.0/(kb_invoice|kb_order|kb_offer)/search$#', $path, $mm ) && 'is_valid_from' === ( $body[0]['field'] ?? '' ) ) {
+		if ( 'kb_offer' === $mm[1] ) return resp( array( 'message' => 'Forbidden' ), 403 );
+		$GLOBALS['sales_search_from'] = $body[0]['value'];
+		$out = array();
+		foreach ( $GLOBALS['sales_docs'][ $mm[1] ] as $d ) { if ( $d['is_valid_from'] >= $body[0]['value'] ) { $l = $d; unset( $l['positions'] ); $out[] = $l; } }
+		return resp( array_slice( $out, (int) ( $qa['offset'] ?? 0 ), (int) ( $qa['limit'] ?? 500 ) ) );
+	}
+	if ( 'GET' === $args['method'] && preg_match( '#^2\.0/(kb_invoice|kb_order)/(\d+)$#', $path, $mm ) && isset( $GLOBALS['sales_docs'][ $mm[1] ][ (int) $mm[2] ] ) ) {
+		$GLOBALS['sales_fetched'][] = $mm[1] . '/' . $mm[2];
+		return resp( $GLOBALS['sales_docs'][ $mm[1] ][ (int) $mm[2] ] );
+	}
+	return $pre;
+};
+add_filter( 'pre_http_request', $sales_mock, 30, 3 );
+BWS_Settings::save( array( 'sales_import' => 'yes', 'sales_since' => '2024-01-01', 'sales_offers' => 'yes', 'stock_mode' => 'off' ) );
+$run_sales = function () { $GLOBALS['sales_fetched'] = array(); BWS_Sales::start(); $n = 0; while ( BWS_Sales::step( PHP_INT_MAX ) && $n++ < 50 ) {} };
+$run_sales();
+global $wpdb;
+$st   = BWS_Sales::stock_table();
+$sl   = BWS_Sales::sales_table();
+$snap = $wpdb->get_results( "SELECT article_id, code FROM {$st}", OBJECT_K );
+t( 'Tagesstand: nur Lagerartikel', 3 === count( $snap ) && ! isset( $snap['9'] ), wp_json_encode( array_keys( $snap ) ) );
+$snap = $wpdb->get_results( "SELECT article_id, main_code, purchase_price, stock_available_nr FROM {$st}", OBJECT_K );
+t( 'Tagesstand: Kopie zeigt auf Hauptartikel 086099', '086099' === $snap[4231]->main_code );
+t( 'Tagesstand: echter Lieferantencode bleibt eigener Hauptartikel', 'M3-1' === $snap[238]->main_code && 3.0 === (float) $snap[238]->stock_available_nr && 20.0 === (float) $snap[238]->purchase_price );
+t( 'Verkauf: erster Lauf ab Startdatum', '2024-01-01' === $GLOBALS['sales_search_from'] );
+$rows = $wpdb->get_results( "SELECT * FROM {$sl} ORDER BY doc_id, id" );
+t( 'Verkauf: 4 Positionen (ohne Text, ohne Beleg vor Startdatum)', 4 === count( $rows ), count( $rows ) );
+$r = $rows[0];
+t( 'Verkauf: Seriennummer-Position mit Hauptartikel und EK', 'BL920071' === $r->product_code && '086099' === $r->main_code && 750.0 === (float) $r->purchase_price, wp_json_encode( $r ) );
+t( 'Verkauf: Brutto-Beleg -> Netto gerechnet', 1200.0 === (float) $r->total_gross && 1110.08 === (float) $r->total_net, $r->total_net );
+t( 'Verkauf: Laden, Kontaktnr, Verkäufer, Text ohne HTML', 'Laden' === $r->channel && 'K-70' === $r->contact_nr && 'Person' === $r->contact_type && 'Pascal Test' === $r->seller && 'Echelon SN' === $r->description, wp_json_encode( $r ) );
+t( 'Verkauf: Rabattposition mit Dokumentnummer, negativ', 'Rabatt' === $rows[1]->pos_type && 'RE-00001' === $rows[1]->doc_nr && -120.0 === (float) $rows[1]->total_gross && 10.0 === (float) $rows[1]->discount_pct, wp_json_encode( $rows[1] ) );
+t( 'Verkauf: Shop-Rechnung storniert markiert', 'Shop' === $rows[2]->channel && 55 === (int) $rows[2]->wc_order_id && 1 === (int) $rows[2]->cancelled && 'Storniert' === $rows[2]->status && 'Firma' === $rows[2]->contact_type );
+t( 'Verkauf: Netto-Beleg -> Brutto gerechnet', 72.0 === (float) $rows[2]->total_net && 77.83 === (float) $rows[2]->total_gross );
+t( 'Verkauf: Auftrag mit freier Position', 'order' === $rows[3]->doc_type && 'Frei' === $rows[3]->pos_type && '' === $rows[3]->seller );
+$last = get_option( BWS_Sales::OPTION_LAST );
+t( 'Verkauf: fehlende Berechtigung Angebote gemeldet', array( 'kb_offer_show' ) === $last['missing_scopes'], wp_json_encode( $last ) );
+t( 'Verkauf: Befund in täglicher Prüfung', false !== strpos( (string) BWS_Sales::finding(), 'kb_offer_show' ) );
+
+// Zweiter Lauf: nur geänderte Belege holen, EK bleibt, gelöschte entfernt.
+$GLOBALS['sales_articles'][1]['purchase_price'] = '999.00';
+$GLOBALS['sales_docs']['kb_invoice'][1]['updated_at'] = '2026-12-05 09:00:00';
+unset( $GLOBALS['sales_docs']['kb_order'][5] );
+BWS_Settings::save( array( 'sales_offers' => 'no' ) );
+$run_sales();
+t( 'Verkauf: danach nur letzte 62 Tage geprüft', $GLOBALS['sales_search_from'] > '2024-01-01' );
+t( 'Verkauf: nur geänderter Beleg neu geholt', array( 'kb_invoice/1' ) === $GLOBALS['sales_fetched'], wp_json_encode( $GLOBALS['sales_fetched'] ) );
+t( 'Verkauf: EK zum Verkaufszeitpunkt bleibt', 750.0 === (float) $wpdb->get_var( "SELECT purchase_price FROM {$sl} WHERE pos_id = 11" ) );
+t( 'Verkauf: in bexio gelöschter Auftrag entfernt', 0 === (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$sl} WHERE doc_type = 'order'" ) );
+t( 'Verkauf: ohne fehlende Berechtigung kein Befund', null === BWS_Sales::finding() );
+
+// REST: nur Administratoren, nicht cachebar.
+wp_set_current_user( 0 );
+t( 'REST sales: anonym verboten', 401 === rest_do_request( new WP_REST_Request( 'GET', '/bws/v1/sales' ) )->get_status() );
+$admin_id = (int) get_users( array( 'role' => 'administrator', 'fields' => 'ID', 'number' => 1 ) )[0];
+wp_set_current_user( $admin_id );
+$req = new WP_REST_Request( 'GET', '/bws/v1/sales' ); $req->set_query_params( array( 'from' => '2026-12-01', 'channel' => 'Laden' ) );
+$res = rest_do_request( $req ); $d = $res->get_data();
+t( 'REST sales: Filter Laden', 200 === $res->get_status() && 2 === $d['total'] && '086099' === $d['rows'][0][ array_search( 'main_code', $d['columns'], true ) ], wp_json_encode( $d ) );
+t( 'REST sales: no-store', false !== strpos( (string) ( $res->get_headers()['Cache-Control'] ?? '' ), 'no-store' ) );
+$req = new WP_REST_Request( 'GET', '/bws/v1/stock' ); $req->set_query_params( array( 'main_code' => '086099' ) );
+$d = rest_do_request( $req )->get_data();
+t( 'REST stock: Tagesstand nach Hauptartikel', 2 === $d['total'] && wp_date( 'Y-m-d' ) === $d['date'], wp_json_encode( $d ) );
+$d = rest_do_request( new WP_REST_Request( 'GET', '/bws/v1/sales/status' ) )->get_data();
+t( 'REST status', true === $d['initial_done'] && 3 === $d['rows'], wp_json_encode( $d ) );
+wp_set_current_user( 0 );
+remove_filter( 'pre_http_request', $sales_mock, 30 );
+BWS_Settings::save( array( 'sales_import' => 'no' ) );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

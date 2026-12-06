@@ -229,6 +229,22 @@ class BWS_Admin {
 						<td><textarea id="bws_special_order_note" name="special_order_note" rows="3" class="large-text"><?php echo esc_textarea( $s['special_order_note'] ); ?></textarea>
 							<p class="description">Erscheint als Textposition unter den Positionen des bexio-Auftrags, wenn eine Waffe (Erwerbsbedingung WES, Ausnahmebewilligung, Vertrag/Strafregister) beim Bestellen nicht an Lager war. Nicht bei Lagerwaffen, Munition und Occasionen. Der Fusstext der bexio-Vorlage bleibt unverändert. Leer = kein Hinweis.</p></td>
 					</tr>
+					<tr>
+						<th>Verkaufsdaten</th>
+						<td><label><input type="checkbox" name="sales_import" value="yes" <?php checked( $s['sales_import'], 'yes' ); ?>> Jede Nacht (02:30) Rechnungen und Aufträge mit Positionen sowie den Lager-Tagesstand aus bexio holen</label>
+							<br><label>ab Belegdatum <input type="date" name="sales_since" value="<?php echo esc_attr( $s['sales_since'] ); ?>"></label>
+							<label style="margin-left:1em"><input type="checkbox" name="sales_offers" value="yes" <?php checked( $s['sales_offers'], 'yes' ); ?>> Angebote mitnehmen</label>
+							<?php
+							$bws_sales_last = get_option( BWS_Sales::OPTION_LAST );
+							if ( is_array( $bws_sales_last ) && ! empty( $bws_sales_last['time'] ) ) {
+								echo '<br><span class="description">' . esc_html( sprintf( 'Letzter Lauf: %s%s', wp_date( 'd.m.Y H:i', $bws_sales_last['time'] ), ! empty( $bws_sales_last['error'] ) ? ' – Fehler: ' . $bws_sales_last['error'] : sprintf( ' – %d Dokumente aktualisiert', $bws_sales_last['updated'] ?? 0 ) ) ) . '</span>';
+							}
+							if ( is_array( $bws_sales_last ) && ! empty( $bws_sales_last['missing_scopes'] ) ) {
+								echo '<br><strong style="color:#b32d2e">' . esc_html( 'Dem bexio-Token fehlt die Berechtigung: ' . implode( ', ', $bws_sales_last['missing_scopes'] ) ) . '</strong>';
+							}
+							?>
+							<p class="description">Nur lesend, in bexio wird nichts verändert. Kundenadressen werden nicht gespeichert, nur die Kontaktnummer. Abruf für Administratoren über REST <code>bws/v1/sales</code>, <code>bws/v1/stock</code> und <code>bws/v1/sales/status</code>. Benötigte Token-Berechtigungen: kb_invoice_show, kb_order_show, contact_show, article_show (für Angebote kb_offer_show).</p></td>
+					</tr>
 				</table>
 
 				<h2>bexio-Zuordnungen</h2>
@@ -306,6 +322,7 @@ class BWS_Admin {
 					<?php if ( BWS_Status_Import::active() ) : ?>
 						<button class="button" name="tool" value="import_status">Bestellstatus jetzt aus bexio holen</button>
 					<?php endif; ?>
+					<button class="button" name="tool" value="import_sales">Verkaufsdaten jetzt aus bexio holen</button>
 					<button class="button" name="tool" value="health">Jetzt prüfen (Warn-Mail)</button>
 					<button class="button" name="tool" value="backfill">Bestehende Artikel nachrüsten (Lager, Aufwandkonto, Vorsteuer)</button>
 					<button class="button" name="tool" value="flush_cache">bexio-Stammdaten neu laden</button>
@@ -396,7 +413,7 @@ class BWS_Admin {
 		check_admin_referer( 'bws_save' );
 
 		$values = array();
-		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets' ) as $key ) {
+		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets', 'sales_import', 'sales_offers' ) as $key ) {
 			$values[ $key ] = isset( $_POST[ $key ] ) ? 'yes' : 'no';
 		}
 		$token        = isset( $_POST['api_token'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['api_token'] ) ) ) : '';
@@ -418,6 +435,8 @@ class BWS_Admin {
 		$values['notify_email']          = isset( $_POST['notify_email'] ) ? sanitize_email( wp_unslash( $_POST['notify_email'] ) ) : '';
 		$values['order_title_prefix'] = isset( $_POST['order_title_prefix'] ) ? sanitize_text_field( wp_unslash( $_POST['order_title_prefix'] ) ) : '';
 		$values['special_order_note'] = isset( $_POST['special_order_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['special_order_note'] ) ) : '';
+		$since                        = isset( $_POST['sales_since'] ) ? sanitize_text_field( wp_unslash( $_POST['sales_since'] ) ) : '';
+		$values['sales_since']        = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ? $since : '2024-01-01';
 
 		$values['serial_categories'] = isset( $_POST['serial_categories'] ) ? array_values( array_filter( array_map( 'absint', (array) wp_unslash( $_POST['serial_categories'] ) ) ) ) : array();
 		$values['category_groups'] = array();
@@ -438,6 +457,7 @@ class BWS_Admin {
 
 		BWS_Settings::save( $values );
 		BWS_Stock_Import::ensure_schedule();
+		BWS_Sales::ensure_schedule();
 		BWS_Status_Import::ensure_schedule();
 		BWS_Order_Events::ensure_schedule();
 		BWS_Health::ensure_schedule();
@@ -494,6 +514,10 @@ class BWS_Admin {
 		if ( 'health' === $tool ) {
 			$found = BWS_Health::run();
 			self::redirect( $found ? sprintf( 'Prüfung: %d Hinweis(e) gefunden, E-Mail an %s gesendet.', count( $found ), BWS_Order_Events::notify_email() ) : 'Prüfung: alles in Ordnung.' );
+		}
+		if ( 'import_sales' === $tool ) {
+			BWS_Sales::start();
+			self::redirect( BWS_Sales::active() ? 'Verkaufsdaten und Lager-Tagesstand werden im Hintergrund aus bexio geholt.' : 'Verkaufsdaten sind ausgeschaltet.' );
 		}
 		if ( 'flush_cache' === $tool ) {
 			BWS_Lookup::flush();

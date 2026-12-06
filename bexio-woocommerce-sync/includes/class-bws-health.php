@@ -170,6 +170,12 @@ class BWS_Health {
 			}
 		}
 
+		// 3b. Verkaufsdaten.
+		$sales = BWS_Sales::finding();
+		if ( $sales ) {
+			$findings[] = $sales;
+		}
+
 		// 4. Bestellungen ohne bexio-Auftrag.
 		if ( BWS_Settings::enabled( 'sync_orders' ) ) {
 			$missing = self::orders_without_bexio();
