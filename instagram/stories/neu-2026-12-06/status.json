@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "leofoto-gsp-80-story",
+   "kicker": "Neu im Sortiment",
+   "title": "Leofoto GSP-80\nArca-Schiene",
+   "images": [
+    {
+     "src": "gsp.jpg",
+     "caption": "**M-LOK auf Arca-Swiss** · 80 mm · 45 g\nGewehr schnell aufs Stativ oder den Arca-Kopf"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
