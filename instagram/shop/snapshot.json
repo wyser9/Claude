@@ -36,8 +36,8 @@
 "images": 4,
 "name": "Mechanix The Original Covert Handschuhe",
 "on_sale": false,
-"price": "2990",
-"regular": "2990",
+"price": "3690",
+"regular": "3690",
 "short": "Atmungsaktives TrekDry® auf dem Handrücken hält die Hände angenehm kühl 0.8 mm dickes, touchscreenfähiges Kunstleder für Fingerfertigkeit und Haltbarkeit Verstellbarer TPR-Verschluss am Handgelenk für sicheren Sitz Verstärkter Daumen und Zeigefinger Nylon-Tragschlaufen, maschinenwaschbar",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-the-original-covert/"
@@ -266,8 +266,8 @@
 "images": 5,
 "name": "wiederaufladbare Batterie SL-B26 LI-ION",
 "on_sale": false,
-"price": "2550",
-"regular": "2550",
+"price": "2590",
+"regular": "2590",
 "short": "SL-B26 ® geschützter Li-Ion-Batteriepack mit integriertem Micro-USB-Ladeport Aufladen in 5 Stunden Die integrierte Sicherheitsschaltung schützt den Batteriepack vor Überladung/Überentladung 7,0 cm; 48 g Der SL-B26 USB-Batteriepack versorgt die folgende Geräte mit Strom: PolyTac ® X USB , PolyTac 90 ",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/wiederaufladbare-batterie-sl-b26-li-ion/"
@@ -427,7 +427,7 @@
 "on_sale": false,
 "price": "1450",
 "regular": "1450",
-"short": "MOTOREX Gun Care Spray 300 ml reinigt, schmiert und konserviert die Metallteile aller gängigen Waffen. Es löst Pulverrückstände, verdrängt Feuchtigkeit und schützt vor Korrosion.",
+"short": "MOTOREX Gun Care Spray 300 ml reinigt, schmiert und konserviert die Metallteile aller gängigen Waffen. Es löst Pulverrückstände, verdrängt Feuchtigkeit und schützt vor Korrosion. Nur Abholung: Diesen Artikel verschicken wir vorläufig nicht, weil Spraydosen bei der Post als Gefahrgut gelten. Du kanns",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/gun-care-spray-waffenpflege/"
 },
@@ -1181,9 +1181,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Hygienesatz Gel Ring zu SportTac",
-"on_sale": true,
-"price": "8010",
-"regular": "8900",
+"on_sale": false,
+"price": "8290",
+"regular": "8290",
 "short": "Peltor Hygienesatz Gel Ring zu SportTac Der Peltor Hygienesatz Gel Ring zu SportTac ist das ideale Zubehör, um den Komfort und die Hygiene Ihrer Peltor SportTac Gehörschützer zu maximieren. Diese Gel-Ohrpolster bieten eine hervorragende Abdichtung und sind besonders bequem, selbst bei längerem Trage",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/peltor-hygienesatz-gel-ring-zu-sporttac/"
@@ -2202,8 +2202,8 @@
 "images": 6,
 "name": "Mechanix Precision Pro Covert",
 "on_sale": false,
-"price": "3490",
-"regular": "3490",
+"price": "4690",
+"regular": "4690",
 "short": "Die Mechanix Precision Pro Covert Handschuhe bieten robusten Schutz und präzisen Griff für taktische Einsätze und anspruchsvolle Arbeiten. Ideal für Profis, die höchste Qualität suchen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-precision-pro-covert/"
@@ -2303,7 +2303,7 @@
 "price": "115000",
 "regular": "115000",
 "short": "Die Springfield Armory SA-35 ist eine moderne Neuauflage der Hi-Power-Pistole in 9 mm, die durch ein verbessertes Design, erhöhte Feuerkraft und zuverlässige Leistung besticht.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-sa-35/"
 },
 "14462": {
@@ -3442,8 +3442,8 @@
 "images": 3,
 "name": "Blackhawk Omnivore Multifit Holster",
 "on_sale": false,
-"price": "8000",
-"regular": "8000",
+"price": "10900",
+"regular": "10900",
 "short": "Das Blackhawk Omnivore Multifit Holster ist ein universelles Holster für über 150 Pistolenmodelle. Es bietet sicheren Halt durch ein Level-2-Retention-System und ermöglicht schnellen Zugriff. Perfekt für Dienst- und Outdoor-Einsätze.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/blackhawk-omnivore-multifit-holster-universelles-holster-fuer-ueber-150-pistolenmodelle/"
@@ -3806,9 +3806,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Gehörschutz Bull’s Eye I Grün",
-"on_sale": true,
-"price": "2349",
-"regular": "2900",
+"on_sale": false,
+"price": "2690",
+"regular": "2690",
 "short": "Der 3M Peltor Gehörschutz Bull’s Eye I in Grün bietet hervorragenden Lärmschutz für Schützen und Jäger. Ergonomische Passform, verstellbarer Kopfbügel und erstklassige Dämpfung für optimalen Gehörschutz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-bulls-eye-i-gruen-effektiver-schutz-fuer-schuetzen/"
@@ -3904,9 +3904,9 @@
 ],
 "images": 6,
 "name": "3M Peltor Gehörschutz SportTac – grün/orange",
-"on_sale": true,
-"price": "19300",
-"regular": "23900",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
 "short": "Der 3M Peltor Gehörschutz SportTac – grün/orange bietet optimalen Schutz mit aktiver Lärmunterdrückung. Komfortabel, ergonomisch und perfekt für Schiesssport geeignet.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-gruen-orange-fuer-optimalen-schutz/"
@@ -3932,9 +3932,9 @@
 ],
 "images": 3,
 "name": "3M Peltor Gehörschutz SportTac – pink/grün",
-"on_sale": true,
-"price": "18810",
-"regular": "20900",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
 "short": "Der 3M Peltor Gehörschutz SportTac – Pink/Grün kombiniert effektiven Lärmschutz mit stilvollem Design, ideal für Schiesssportler und Outdoor-Fans.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-pink-gruen-fuer-schiesssport-und-outdoor/"
@@ -4787,8 +4787,8 @@
 "images": 4,
 "name": "G-Code RTI Hanger (Accessories) – GCA35",
 "on_sale": false,
-"price": "1690",
-"regular": "1690",
+"price": "2190",
+"regular": "2190",
 "short": "Der G-Code RTI Hanger Accessories bietet Flexibilität und Stabilität für RTI-kompatible Ausrüstung. Perfekt für taktische Einsätze und professionellen Gebrauch.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-hanger-accessories-vielseitiges-zubehoer-fuer-rti-systeme/"
@@ -4801,8 +4801,8 @@
 "images": 2,
 "name": "G-Code RTI Hanger zu Blackhawk SERPA Holstern – GCA41",
 "on_sale": false,
-"price": "1790",
-"regular": "1790",
+"price": "2190",
+"regular": "2190",
 "short": "Der G-Code RTI Hanger ermöglicht eine sichere Verbindung von Blackhawk SERPA Holstern mit dem G-Code RTI-System. Robust, flexibel und ideal für vielseitige Einsätze.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-hanger-fuer-blackhawk-serpa-holster-flexibel-und-robust/"
@@ -5039,8 +5039,8 @@
 "images": 11,
 "name": "Springfield Armory Echelon 4″ Compact OSP U-Notch",
 "on_sale": false,
-"price": "74900",
-"regular": "74900",
+"price": "75900",
+"regular": "75900",
 "short": "Die Springfield Armory Echelon 4″ Compact OSP mit U-Notch bietet modulare Optikaufnahme, Präzision und Ergonomie im Kaliber 9×19 – kompakt und vielseitig.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-4-compact-osp-kaliber-9x19/"
@@ -5544,8 +5544,8 @@
 "images": 4,
 "name": "HK Hook Gewehrriemen Haken",
 "on_sale": false,
-"price": "900",
-"regular": "900",
+"price": "990",
+"regular": "990",
 "short": "Der HK Hook Gewehrriemen Haken ist die ideale Lösung für stabile und flexible Befestigung von Gewehrriemen – robust, sicher und leicht zu bedienen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hk-hook-gewehrriemen-haken-robust-und-vielseitig/"
@@ -6604,8 +6604,8 @@
 "images": 2,
 "name": "SureFire M640 Scout Light Pro",
 "on_sale": false,
-"price": "38900",
-"regular": "38900",
+"price": "39900",
+"regular": "39900",
 "short": "Das SureFire M640 Dual Fuel Scout Light Pro ist die perfekte Wahl für anspruchsvolle Schützen , die auf höchste Qualität, Flexibilität und Leistung setzen!",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-m640-dual-fuel-scout-light-pro-1-500-lumen-fuer-hoechste-praezision/"
@@ -6859,8 +6859,8 @@
 "images": 6,
 "name": "Burris FastFire E 3 MOA",
 "on_sale": false,
-"price": "41900",
-"regular": "41900",
+"price": "39900",
+"regular": "39900",
 "short": "Das Burris FastFire E überzeugt mit einem präzisen 3-MOA-Leuchtpunkt, automatischer Helligkeitsregelung und einer extrem leichten, robusten Bauweise – perfekt für vielseitige Anwendungen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/burris-fastfire-e-kompaktes-reflexvisier-fuer-maximale-praezision/"
@@ -8252,8 +8252,8 @@
 "images": 1,
 "name": "Endstück Gewehrkolben Stgw90",
 "on_sale": false,
-"price": "7900",
-"regular": "7900",
+"price": "8190",
+"regular": "8190",
 "short": "Hochwertiges Ersatz-Endstück für den Gewehrkolben des Stgw90. Rutschfest, langlebig und einfach zu montieren – ideal für Reparatur & Aufwertung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/endstueck-gewehrkolben-stgw90-robuster-ersatz-fuer-perfekten-halt/"
@@ -9687,8 +9687,8 @@
 "images": 4,
 "name": "Strike Industries MLOK Link Handstop Cable Management",
 "on_sale": false,
-"price": "2190",
-"regular": "2190",
+"price": "2290",
+"regular": "2290",
 "short": "Strike Industries M-LOK Handstop mit Kabelmanagement – ergonomischer Anschlagpunkt für mehr Kontrolle und integrierte Kabelführung. Robust, leicht und funktional.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-m-lok-handstop-kabelmanagement-kontrolle/"
@@ -9774,8 +9774,8 @@
 "images": 11,
 "name": "Mechanix Wear Precision Pro Coyote",
 "on_sale": false,
-"price": "3490",
-"regular": "3490",
+"price": "4690",
+"regular": "4690",
 "short": "Mechanix Wear Precision Pro High Dex, Coyote – taktische Handschuhe für präzises Schiessen. Bieten Schutz, Kontrolle und Komfort in robuster, atmungsaktiver Ausführung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-wear-precision-pro-coyote/"
@@ -10195,8 +10195,8 @@
 "images": 1,
 "name": "S&B 7.62×39 FMJ 123gr",
 "on_sale": false,
-"price": "2790",
-"regular": "2790",
+"price": "2990",
+"regular": "2990",
 "short": "S&B 7.62×39 FMJ 123gr – Vollmantel-Munition für Training und Stand-Schiessen. Kosteneffizient, zuverlässige Zuführung und konstante Ballistik.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sb-7-62x39-fmj-123gr-trainingsmunition/"
@@ -11720,8 +11720,8 @@
 "images": 2,
 "name": "C.A.T Tourniquet Gen7 schwarz",
 "on_sale": false,
-"price": "3990",
-"regular": "3990",
+"price": "5190",
+"regular": "5190",
 "short": "Bewährtes Tourniquet zur effektiven Blutungskontrolle mit einhändiger Bedienung, robuster Konstruktion und kompaktem Design für den Ernstfall.3",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/c-a-t-tourniquet-gen7-schwarzes-tourniquet-fuer-notfaelle/"
@@ -14240,8 +14240,8 @@
 "images": 4,
 "name": "B&T Industries Accu-Shot Precision Rail Monopod BT12 schwarz",
 "on_sale": false,
-"price": "10690",
-"regular": "10690",
+"price": "12900",
+"regular": "12900",
 "short": "Kompaktes Präzisions-Monopod von B&T für Picatinny-Schienen. Leicht, robust und ideal für feine Höhenkorrekturen bei Long-Range-Schüssen",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-industries-accu-shot-precision-rail-monopod-bt12-qk-schwarz/"
@@ -14433,8 +14433,8 @@
 "images": 2,
 "name": "S&B 7.5×55 FMJ 174gr",
 "on_sale": false,
-"price": "3990",
-"regular": "3990",
+"price": "4190",
+"regular": "4190",
 "short": "Vollmantelmunition mit 174gr Geschossgewicht für präzises und wirtschaftliches Training im Kaliber 7.5×55 Swiss.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sb-7-5x55-fmj-174gr-trainingsmunition-kaliber-7-5x55-swiss/"
@@ -14532,8 +14532,8 @@
 "images": 1,
 "name": "Swiss P .223 REM DS-1 FMJ 55gr/3.6g",
 "on_sale": false,
-"price": "2890",
-"regular": "2890",
+"price": "2990",
+"regular": "2990",
 "short": ".223 Rem FMJ Patrone mit 55gr Geschossgewicht für präzises Training, hohe Funktionssicherheit und konstante Leistung. 10 Schuss auf Ladestreifen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/swiss-p-223-rem-ds-1-fmj-55gr-trainingsmunition/"
@@ -23627,8 +23627,8 @@
 "images": 6,
 "name": "Direct Action Tasche Dump Pouch Cordura",
 "on_sale": false,
-"price": "4900",
-"regular": "4900",
+"price": "5290",
+"regular": "5290",
 "short": "Direct Action Dump Pouch aus 500D Cordura: faltbare Abwurftasche (offen ca. 18 x 27.5 x 8 cm, rund 82 g) für MOLLE/PALS oder Gürtel bis 45 mm, mit zwei MALICE-Clips.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/direct-action-dump-pouch-cordura/"
@@ -37342,7 +37342,7 @@
 "Schalldämpfer"
 ],
 "images": 2,
-"name": "B&T Tiger Schalldämpfer .22LR",
+"name": "B&T Tiger Schalldämpfer .243",
 "on_sale": true,
 "price": "4900",
 "regular": "7900",
@@ -44510,8 +44510,8 @@
 "images": 4,
 "name": "SureFire Fast-Attach HUB 5.56 mm – Mündungsadapter für HUB-Schalldämpfer",
 "on_sale": false,
-"price": "30990",
-"regular": "30990",
+"price": "36900",
+"regular": "36900",
 "short": "Original SureFire Fast-Attach HUB 5.56 mm zur Umrüstung von HUB-Schalldämpfern mit 1 3/8-24 Gewinde auf das bewährte SureFire SOCOM Fast-Attach Schnellwechselsystem.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fast-attach-hub-5-56-mm-surefire-muendungsadapter/"
@@ -46451,8 +46451,8 @@
 "images": 4,
 "name": "Streamlight TLR-7 X USB Waffenlampe Schwarz",
 "on_sale": false,
-"price": "23990",
-"regular": "23990",
+"price": "25900",
+"regular": "25900",
 "short": "Die Streamlight TLR-7 X USB 69455 in Schwarz bietet 500 Lumen, 5’000 Candela und bis zu 140 m Leuchtweite. Inklusive wiederaufladbarem SL-B9 USB-C Akku, Multi-Fuel-Betrieb mit CR123A und beidseitiger Bedienung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7-x-500-lumen-usb-69455/"
@@ -63254,7 +63254,7 @@
 "price": "5930",
 "regular": "6590",
 "short": "Klappmesser mit satinierter D2-Klinge, schwarzem G10-Griff und Clip aus poliertem Edelstahl.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/black-fox-spectrum-bf-782-or-klappmesser-d2-g10/"
 },
 "32938": {
@@ -63388,8 +63388,8 @@
 "images": 5,
 "name": "Aero Precision M4E1 Stripped Lower Receiver AR15 Schwarz",
 "on_sale": false,
-"price": "23985",
-"regular": "23985",
+"price": "24900",
+"regular": "24900",
 "short": "Stripped Lower Receiver für AR15 aus geschmiedetem 7075-T6 Aluminium. Gewindebolzen für den Bolt Catch, integrierter Abzugsbügel und Upper Tension Screw erleichtern den Aufbau. Mil-Spec-kompatibel, 237g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/aero-precision-m4e1-stripped-lower-receiver-ar15-schwarz/"
@@ -115443,5 +115443,146 @@
 "short": "SK .22 LR High Velocity Match: Kleinkalibermunition mit hoher Geschwindigkeit. Bleigeschoss LRN 2.59 g / 40 gr, V0 385 m/s. Packung mit 50 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sk-22-lr-high-velocity-match-2-59g-40gr/"
+},
+"43995": {
+"cats": [
+"Heckler & Koch",
+"Magazine"
+],
+"images": 1,
+"name": "Heckler & Koch HK417 / MR308 Magazin 20 Schuss",
+"on_sale": false,
+"price": "9890",
+"regular": "9890",
+"short": "Magazin von Heckler & Koch für HK417 und MR308, Kaliber 7.62×51 / .308 Win, 20 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/heckler-koch-hk417-mr308-magazin-20-schuss/"
+},
+"43997": {
+"cats": [
+"Blackhawk",
+"Holster"
+],
+"images": 1,
+"name": "Blackhawk SERPA Sportster Holster schwarz links – Glock 19/23/32/44/45",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "Level-2-Holster mit SERPA Auto-Lock für Linkshänder, passend für Glock 19/23/32/44/45 und CZ P-10C. Mit Paddle-Plattform.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/blackhawk-serpa-sportster-holster-schwarz-links-glock-19-23-32-44-45/"
+},
+"43998": {
+"cats": [
+"Brügger & Thomet",
+"Werkzeuge"
+],
+"images": 1,
+"name": "B&T 3-Lug Wrench Montageschlüssel",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Schlüssel von B&T für 3-Lug-Teile.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bt-3-lug-wrench-montageschluessel/"
+},
+"43999": {
+"cats": [
+"Grünig + Elmiger",
+"Ordonanz"
+],
+"images": 2,
+"name": "G+E Stgw 90 Diopterschutzdeckel",
+"on_sale": false,
+"price": "4290",
+"regular": "4290",
+"short": "Schutzdeckel von Grünig + Elmiger für den Diopter des Stgw 90 mit Farbfilter und Irisblende.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/ge-stgw-90-diopterschutzdeckel/"
+},
+"44002": {
+"cats": [
+"Adapter",
+"Leofoto"
+],
+"images": 1,
+"name": "Leofoto GSP-80 Arca-Swiss Schiene M-LOK 80 mm",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "80 mm lange Arca-Swiss-Schiene für M-LOK, aus CNC-gefrästem 6061-T6 Aluminium, mit Sicherheitsstopps.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/leofoto-gsp-80-arca-swiss-schiene-m-lok-80-mm/"
+},
+"44004": {
+"cats": [
+"Brügger & Thomet",
+"Mündungsfeuerdämpfer"
+],
+"images": 1,
+"name": "B&T Distanzscheiben-Set 1/2″-28 UNEF",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Distanzscheiben-Set von B&T für das Mündungsgewinde 1/2″-28 UNEF.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bt-distanzscheiben-set-1-2-28-unef/"
+},
+"44005": {
+"cats": [
+"Brügger & Thomet",
+"Mündungsfeuerdämpfer"
+],
+"images": 1,
+"name": "B&T Distanzscheiben-Set 5/8″-24 UNEF",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Distanzscheiben-Set von B&T für das Mündungsgewinde 5/8″-24 UNEF.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bt-distanzscheiben-set-5-8-24-unef/"
+},
+"44006": {
+"cats": [
+"Glock",
+"Montagen"
+],
+"images": 1,
+"name": "Glock MOS Adapterplatte 04",
+"on_sale": false,
+"price": "1380",
+"regular": "1380",
+"short": "Original Glock MOS Adapterplatte 04 für Leuchtpunktvisiere von Leupold und EOTech, für MOS-Pistolen mit 25.5 mm Schlittenbreite.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/glock-mos-adapterplatte-04/"
+},
+"44017": {
+"cats": [
+".22lr",
+"SK"
+],
+"images": 1,
+"name": "SK .22 LR Rifle Match 2.59g/40gr",
+"on_sale": false,
+"price": "890",
+"regular": "890",
+"short": "SK .22 LR Rifle Match: Kleinkaliber-Matchmunition für das Gewehr, für Training und Wettkampf auf 50 m. Bleigeschoss LRN 2.59 g / 40 gr, V0 327 m/s. Packung mit 50 Patronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sk-22-lr-rifle-match-2-59g-40gr/"
+},
+"44025": {
+"cats": [
+"Burris",
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
+],
+"images": 1,
+"name": "Burris RT-6 1-6×24 Zielfernrohr, 30 mm, 3P#4 beleuchtet",
+"on_sale": false,
+"price": "50900",
+"regular": "50900",
+"short": "Das Burris RT-6 1-6×24 mit beleuchtetem 3P#4-Absehen ist kurz, leicht und startet bei echter 1-facher Vergrösserung. Ideal für Drückjagd, sportliches Schiessen und schnelle Schüsse auf kurze bis mittlere Distanz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-rt-6-1-6x24-zielfernrohr-30-mm-3p4-beleuchtet/"
 }
 }
