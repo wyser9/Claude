@@ -252,7 +252,6 @@ class AK_Mail {
 		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Die Waffe versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
 		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#4e5743;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
 		$html .= '<p>Fragen? Antworte einfach auf diese Mail.</p>';
-		$html .= '<p style="color:#777777;font-size:12px">Armatum GmbH, Färchstrasse 6b, 4629 Fulenbach</p>';
 		if ( $reminder ) {
 			$html .= '<p style="color:#777;font-size:12px">Das war die einzige Erinnerung. Deine Adresse haben wir jetzt gelöscht.</p>';
 		} else {
@@ -267,6 +266,9 @@ class AK_Mail {
 		if ( function_exists( 'WC' ) && WC()->mailer() ) {
 			$html = WC()->mailer()->wrap_message( $heading, $html );
 			$html = ( new WC_Email() )->style_inline( $html );
+		} else {
+			// Ohne WooCommerce-Rahmen fehlt dessen Fusszeile: Firmenadresse selbst anhängen (Julia/Carla 06.12.).
+			$html .= '<p style="color:#777777;font-size:12px">Armatum GmbH · Färchstrasse 6b · 4629 Fulenbach</p>';
 		}
 		$reply   = get_option( 'woocommerce_email_from_address' );
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
