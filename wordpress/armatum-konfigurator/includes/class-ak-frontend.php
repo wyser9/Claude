@@ -601,7 +601,7 @@ class AK_Frontend {
 							<label class="screen-reader-text" for="ak-mail-email">E-Mail-Adresse</label>
 							<input type="email" id="ak-mail-email" class="ak-mail-email" placeholder="deine@email.ch" autocomplete="email" inputmode="email">
 							<input type="text" class="ak-mail-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-							<label class="ak-mail-consent"><input type="checkbox" class="ak-mail-ok"> <span>Schickt mir diese Zusammenstellung und erinnert mich einmal nach 3 Tagen daran. Danach wird meine Adresse gelöscht.<?php echo get_privacy_policy_url() ? ' <a href="' . esc_url( get_privacy_policy_url() ) . '" target="_blank" rel="noopener">Datenschutz</a>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></label>
+							<label class="ak-mail-consent"><input type="checkbox" class="ak-mail-ok"> <span>Zusammenstellung per Mail erhalten und einmal nach 3 Tagen erinnern. Danach löschen wir deine Adresse.<?php echo get_privacy_policy_url() ? ' <a href="' . esc_url( get_privacy_policy_url() ) . '" target="_blank" rel="noopener">Datenschutz</a>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></label>
 							<button type="button" class="button ak-mail-send">Mail senden</button>
 							<span class="ak-mail-msg" role="status"></span>
 						</details>

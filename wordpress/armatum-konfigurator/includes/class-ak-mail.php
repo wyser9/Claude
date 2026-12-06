@@ -218,7 +218,7 @@ class AK_Mail {
 	private static function body( $lines, $url, $token, $reminder, $note ) {
 		$rows = '';
 		foreach ( $lines as $l ) {
-			$rows .= '<tr><td style="padding:6px 0;border-bottom:1px solid #e5e5e5">' . esc_html( $l['name'] ) . ( $l['sku'] ? '<br><small style="color:#777">Art.-Nr. ' . esc_html( $l['sku'] ) . '</small>' : '' ) . '</td><td style="padding:6px 0 6px 12px;border-bottom:1px solid #e5e5e5;text-align:right;white-space:nowrap">' . wp_kses_post( wc_price( $l['price'] ) ) . '</td></tr>';
+			$rows .= '<tr><td style="padding:6px 0;border-bottom:1px solid #dcdcd6">' . esc_html( $l['name'] ) . ( $l['sku'] ? '<br><small style="color:#777">Art.-Nr. ' . esc_html( $l['sku'] ) . '</small>' : '' ) . '</td><td style="padding:6px 0 6px 12px;border-bottom:1px solid #dcdcd6;text-align:right;white-space:nowrap">' . wp_kses_post( wc_price( $l['price'] ) ) . '</td></tr>';
 		}
 		$rows .= '<tr><td style="padding:8px 0"><strong>Total</strong></td><td style="padding:8px 0 8px 12px;text-align:right"><strong>' . wp_kses_post( wc_price( self::total( $lines ) ) ) . '</strong></td></tr>';
 		$intro = $reminder
@@ -226,8 +226,8 @@ class AK_Mail {
 			: '<p>Hier ist deine Zusammenstellung aus dem Armatum Konfigurator. Mit dem Knopf kommst du jederzeit zurück und kannst weiter anpassen oder bestellen.</p>';
 		$html  = $intro . ( $note ? '<p><strong>' . esc_html( $note ) . '</strong></p>' : '' );
 		$html .= '<table style="width:100%;border-collapse:collapse;margin:12px 0">' . $rows . '</table>';
-		$html .= '<p>Optik und Zubehör montieren wir im Paket kostenlos in unserer Werkstatt in Fulenbach. Die Waffe liefern wir erst nach Prüfung der Erwerbsdokumente aus.</p>';
-		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#5b6b2f;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
+		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Die Waffe versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
+		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#4e5743;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
 		$html .= '<p>Fragen? Antworte einfach auf diese Mail.</p>';
 		if ( $reminder ) {
 			$html .= '<p style="color:#777;font-size:12px">Das war die einzige Erinnerung. Deine Adresse haben wir jetzt gelöscht.</p>';
