@@ -1,0 +1,17 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "trijicon-rmr-kit-story",
+   "kicker": "Neu im Sortiment",
+   "title": "Trijicon RMR\nMontage-Kit",
+   "images": [
+    {
+     "src": "rmr.jpg",
+     "caption": "Für **Glock MOS · Springfield OSP**\n**Walther PDP · HK VP9 Optics Ready**"
+    }
+   ],
+   "pill": "armatum.ch/insta"
+  }
+ ]
+}
