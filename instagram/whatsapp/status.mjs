@@ -18,7 +18,7 @@ const css = `
 body{width:1080px;height:1920px;background:#202020;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .s{width:1080px;height:1920px;padding:150px 80px 170px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .logo{width:420px}
-.kicker{color:#b89b5e;font-size:34px;letter-spacing:.18em;text-transform:uppercase;margin-top:70px}
+.kicker{color:#a7a7a7;font-size:34px;letter-spacing:.18em;text-transform:uppercase;margin-top:70px}
 h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:92px;line-height:1.1;margin-top:20px}
 .band{height:10px;width:180px;background:#4e5743;margin:44px auto}
 .card{background:#fff;border-radius:26px;padding:24px 30px;width:100%}
