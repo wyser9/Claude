@@ -264,7 +264,8 @@ class AK_Frontend {
 		$part_id = isset( $_GET['teil'] ) ? absint( $_GET['teil'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
 		$restore = isset( $_GET['teile'] ) ? self::parse_ids( sanitize_text_field( wp_unslash( $_GET['teile'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
 
-		if ( $weapon_id && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id ) ) {
+		// Nur veröffentlichte Waffen (alte Teilen-Links auf Artikel im Papierkorb, 07.12.).
+		if ( $weapon_id && 'publish' === get_post_status( $weapon_id ) && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id ) ) {
 			return self::render( $weapon_id, $part_id, $restore );
 		}
 		return self::render_picker( $part_id );
