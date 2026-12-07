@@ -90,8 +90,8 @@ class AK_Mail {
 	public static function price_note( $old_total, $new_total, $missing = 0 ) {
 		if ( $missing > 0 ) {
 			return 1 === (int) $missing
-				? 'Hinweis: Ein Teil deiner Zusammenstellung ist nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.'
-				: 'Hinweis: Einige Teile deiner Zusammenstellung sind nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.';
+				? 'Hinweis: Ein Teil deiner Zusammenstellung ist leider nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.'
+				: 'Hinweis: Einige Teile deiner Zusammenstellung sind leider nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.';
 		}
 		$d = round( (float) $new_total - (float) $old_total, 2 );
 		if ( $d <= -1 ) {
@@ -209,7 +209,7 @@ class AK_Mail {
 			wp_send_json_error( array( 'message' => 'Wir haben dir heute schon eine Mail mit deiner Zusammenstellung geschickt. Schau bitte auch im Spam-Ordner nach.' ), 429 );
 		}
 		if ( (int) get_transient( $kip ) >= 3 ) {
-			wp_send_json_error( array( 'message' => 'Im Moment können wir keine weitere Mail senden. Bitte versuch es in einer Stunde nochmals.' ), 429 );
+			wp_send_json_error( array( 'message' => 'Im Moment können wir dir keine weitere Mail senden. Bitte versuch es in einer Stunde nochmals.' ), 429 );
 		}
 		$weapon = absint( $p['weapon'] ?? 0 );
 		$ids    = self::ids( $weapon . ',' . (string) ( $p['ids'] ?? '' ) );

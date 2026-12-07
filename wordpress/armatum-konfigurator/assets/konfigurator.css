@@ -209,8 +209,8 @@
 .ak-mailme .ak-mail-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .ak-mail-consent { display: flex; gap: .5em; align-items: flex-start; margin: .3em 0 .6em; line-height: 1.4; }
 .ak-mail-consent input { margin-top: .2em; flex: none; width: 20px; height: 20px; }
-.ak-mail-msg { display: block; margin-top: .4em; color: #2e7d32; }
-.ak-mail-msg.ak-error { color: #b32d2e; }
+.ak-mail-msg { display: block; margin-top: .4em; color: #202020; }
+.ak-mail-msg.ak-error { color: #555555; font-weight: 600; } /* Carla 07.12.: nicht rot */
 .ak-mail-consent a { color: #4e5743; }
 .ak-mailme .ak-mail-send { background: #4e5743; border-color: #4e5743; color: #fff; }
 .ak-mailme .ak-mail-send:hover, .ak-mailme .ak-mail-send:focus-visible { background: #3e4535; border-color: #3e4535; color: #fff; }
