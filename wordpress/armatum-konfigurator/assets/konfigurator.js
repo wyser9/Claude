@@ -456,7 +456,7 @@
 		var $box = this.$root.find('.ak-mailme');
 		var $msg = $box.find('.ak-mail-msg').removeClass('ak-error').text('');
 		var email = $.trim($box.find('.ak-mail-email').val());
-		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $msg.addClass('ak-error').text('Bitte eine gültige E-Mail-Adresse eingeben.'); return; }
+		if (!/^[^@\s<>,;"()]+@[^@\s<>,;"()]+\.[^@\s<>,;"()]+$/.test(email)) { $msg.addClass('ak-error').text('Bitte eine gültige E-Mail-Adresse eingeben.'); return; }
 		if (!$box.find('.ak-mail-ok').is(':checked')) { $msg.addClass('ak-error').text('Bitte bestätige, dass wir dir die Mail schicken dürfen.'); return; }
 		$btn.prop('disabled', true);
 		$.post(this.cfg.mailUrl, {

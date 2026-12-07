@@ -83,8 +83,16 @@ class AK_Mail {
 		return array_slice( $out, 0, self::MAX_IDS );
 	}
 
-	/** Satz zur Preisänderung für die Erinnerung, oder ''. */
-	public static function price_note( $old_total, $new_total ) {
+	/**
+	 * Satz zur Preisänderung für die Erinnerung, oder ''. Fehlen Teile (Ivo F2, 07.12.), gibt es keinen
+	 * Preisvergleich, sonst wäre das tiefere Total eine falsche «günstiger»-Aussage.
+	 */
+	public static function price_note( $old_total, $new_total, $missing = 0 ) {
+		if ( $missing > 0 ) {
+			return 1 === (int) $missing
+				? 'Hinweis: Ein Teil deiner Zusammenstellung ist nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.'
+				: 'Hinweis: Einige Teile deiner Zusammenstellung sind nicht mehr erhältlich. Im Konfigurator findest du passende Alternativen.';
+		}
 		$d = round( (float) $new_total - (float) $old_total, 2 );
 		if ( $d <= -1 ) {
 			return 'Gute Nachricht: Deine Zusammenstellung ist seit deiner Anfrage günstiger geworden.';
@@ -93,6 +101,50 @@ class AK_Mail {
 			return 'Hinweis: Einzelne Preise haben sich seit deiner Anfrage geändert. Aktuelle Preise siehst du im Konfigurator.';
 		}
 		return '';
+	}
+
+	/** Cloudflare-Netze (cloudflare.com/ips, Stand 12.2026). */
+	const CF_NETS = array(
+		'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18',
+		'190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+		'104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+		'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+	);
+
+	/**
+	 * Besucher-IP für die Grenze «3 pro Stunde» (Ivo R1, 07.12.). Kommt die Anfrage von Cloudflare, gilt
+	 * CF-Connecting-IP, sonst REMOTE_ADDR. Der Kopf allein wird nie geglaubt (fälschbar).
+	 */
+	public static function client_ip( $remote, $cf ) {
+		if ( '' !== $cf && filter_var( $cf, FILTER_VALIDATE_IP ) && self::in_nets( $remote, self::CF_NETS ) ) {
+			return $cf;
+		}
+		return $remote;
+	}
+
+	public static function in_nets( $ip, $nets ) {
+		$bin = @inet_pton( (string) $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		if ( false === $bin ) {
+			return false;
+		}
+		foreach ( $nets as $net ) {
+			list( $base, $bits ) = explode( '/', $net );
+			$b = inet_pton( $base );
+			if ( strlen( $b ) !== strlen( $bin ) ) {
+				continue;
+			}
+			$bits  = (int) $bits;
+			$bytes = intdiv( $bits, 8 );
+			if ( substr( $bin, 0, $bytes ) !== substr( $b, 0, $bytes ) ) {
+				continue;
+			}
+			$rest = $bits % 8;
+			if ( $rest && ( ( ord( $bin[ $bytes ] ) ^ ord( $b[ $bytes ] ) ) & ( 0xFF << ( 8 - $rest ) ) & 0xFF ) ) {
+				continue;
+			}
+			return true;
+		}
+		return false;
 	}
 
 	/* ---------- WordPress ---------- */
@@ -136,19 +188,28 @@ class AK_Mail {
 		if ( ! empty( $p['website'] ) ) { // Honeypot.
 			wp_send_json_success( array( 'message' => 'Mail ist unterwegs.' ) );
 		}
-		$email = sanitize_email( (string) ( $p['email'] ?? '' ) );
-		if ( ! $email || ! is_email( $email ) ) {
+		$raw   = trim( (string) ( $p['email'] ?? '' ) );
+		$email = sanitize_email( $raw );
+		// Ivo F3 (07.12.): Adresse nicht still umbauen («a@b.ch<x>» wird sonst «a@b.chx»), sondern ablehnen.
+		if ( ! $email || $email !== $raw || ! is_email( $email ) ) {
 			wp_send_json_error( array( 'message' => 'Bitte eine gültige E-Mail-Adresse eingeben.' ), 400 );
 		}
 		if ( empty( $p['consent'] ) ) {
 			wp_send_json_error( array( 'message' => 'Bitte bestätige, dass wir dir die Mail schicken dürfen.' ), 400 );
 		}
 		// Höchstens 3 Mails pro Stunde je IP und 1 pro Tag je Adresse (Julia 06.12.: kein Zumüllen fremder Adressen).
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip  = self::client_ip(
+			isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : ''
+		);
 		$kip = 'ak_mail_ip_' . md5( $ip );
 		$kem = 'ak_mail_em_' . md5( strtolower( $email ) );
-		if ( (int) get_transient( $kip ) >= 3 || (int) get_transient( $kem ) >= 1 ) {
-			wp_send_json_error( array( 'message' => 'Zu viele Mails. Bitte später nochmals versuchen.' ), 429 );
+		// Ivo F5 (07.12.): getrennte Meldungen für Adresse und IP.
+		if ( (int) get_transient( $kem ) >= 1 ) {
+			wp_send_json_error( array( 'message' => 'Wir haben dir heute schon eine Mail mit deiner Zusammenstellung geschickt. Schau bitte auch im Spam-Ordner nach.' ), 429 );
+		}
+		if ( (int) get_transient( $kip ) >= 3 ) {
+			wp_send_json_error( array( 'message' => 'Im Moment können wir keine weitere Mail senden. Bitte versuch es in einer Stunde nochmals.' ), 429 );
 		}
 		$weapon = absint( $p['weapon'] ?? 0 );
 		$ids    = self::ids( $weapon . ',' . (string) ( $p['ids'] ?? '' ) );
@@ -202,7 +263,7 @@ class AK_Mail {
 		if ( ! $lines || (int) $lines[0]['id'] !== (int) $e['weapon'] ) {
 			return; // Waffe nicht mehr im Shop: keine Erinnerung.
 		}
-		$note = self::price_note( (float) $e['total'], self::total( $lines ) );
+		$note = self::price_note( (float) $e['total'], self::total( $lines ), count( (array) $e['ids'] ) - count( $lines ) );
 		self::send( $e['email'], 'Noch interessiert? ' . $lines[0]['name'], self::body( $lines, $e['url'], '', true, $note ) );
 	}
 
@@ -264,17 +325,34 @@ class AK_Mail {
 	private static function send( $to, $subject, $html ) {
 		$heading = $subject;
 		if ( function_exists( 'WC' ) && WC()->mailer() ) {
-			$html = WC()->mailer()->wrap_message( $heading, $html );
+			// Ivo F4 (07.12.): Rahmen selbst zusammensetzen statt wrap_message(), denn dessen wptexturize()
+			// macht aus «1-8x24» «1-8×24» und aus «2'490» «2’490» (Art.-Nr. dann nicht mehr auffindbar).
+			$head = wc_get_template_html( 'emails/email-header.php', array( 'email_heading' => $heading ) );
+			$foot = wc_get_template_html( 'emails/email-footer.php', array( 'email' => null ) );
+			$html = ( '' !== $head && '' !== $foot ) ? $head . $html . $foot : WC()->mailer()->wrap_message( $heading, $html );
 			$html = ( new WC_Email() )->style_inline( $html );
 		} else {
 			// Ohne WooCommerce-Rahmen fehlt dessen Fusszeile: Firmenadresse selbst anhängen (Julia/Carla 06.12.).
 			$html .= '<p style="color:#777777;font-size:12px">Armatum GmbH · Färchstrasse 6b · 4629 Fulenbach</p>';
 		}
-		$reply   = get_option( 'woocommerce_email_from_address' );
+		$from    = sanitize_email( (string) get_option( 'woocommerce_email_from_address' ) );
+		$name    = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( (string) get_option( 'woocommerce_email_from_name' ), ENT_QUOTES ) );
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-		if ( $reply ) {
-			$headers[] = 'Reply-To: ' . $reply;
+		if ( $from ) {
+			$headers[] = 'Reply-To: ' . $from;
 		}
-		return wp_mail( $to, $subject, $html, $headers );
+		// Ivo F1 (07.12.): Absender wie die Shop-Mails statt «WordPress <wordpress@…>», nur für diesen Aufruf.
+		$f_from = function ( $v ) use ( $from ) {
+			return $from ? $from : $v;
+		};
+		$f_name = function ( $v ) use ( $name ) {
+			return '' !== trim( $name ) ? $name : $v;
+		};
+		add_filter( 'wp_mail_from', $f_from );
+		add_filter( 'wp_mail_from_name', $f_name );
+		$ok = wp_mail( $to, $subject, $html, $headers );
+		remove_filter( 'wp_mail_from', $f_from );
+		remove_filter( 'wp_mail_from_name', $f_name );
+		return $ok;
 	}
 }

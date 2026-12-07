@@ -36,5 +36,14 @@ $q   = array( 'a' => array( 'time' => $now - 86400 ), 'b' => array( 'time' => $n
 check( 'prune 7 Tage', array_keys( AK_Mail::prune( $q, $now ) ), array( 'a' ) );
 check( 'genau 7 Tage bleibt', array_keys( AK_Mail::prune( array( 'x' => array( 'time' => $now - 604800 ) ), $now ) ), array( 'x' ) );
 check( 'knapp tiefer kein Hinweis', AK_Mail::price_note( 3000, 2999.5 ), '' );
+check( 'F2 Teil fehlt: kein günstiger', strpos( AK_Mail::price_note( 4448, 3358, 1 ), 'günstiger' ), false );
+check( 'F2 Teil fehlt: Hinweis', strpos( AK_Mail::price_note( 4448, 3358, 1 ), 'Ein Teil' ) !== false, true );
+check( 'F2 zwei Teile fehlen', strpos( AK_Mail::price_note( 4448, 3358, 2 ), 'Einige Teile' ) !== false, true );
+check( 'R1 Cloudflare v4', AK_Mail::client_ip( '162.158.1.2', '85.1.2.3' ), '85.1.2.3' );
+check( 'R1 Cloudflare 172.64', AK_Mail::client_ip( '172.71.255.1', '85.1.2.3' ), '85.1.2.3' );
+check( 'R1 Cloudflare v6', AK_Mail::client_ip( '2a06:98c1::5', '2001:db8::1' ), '2001:db8::1' );
+check( 'R1 gefälschter Kopf', AK_Mail::client_ip( '85.9.9.9', '1.1.1.1' ), '85.9.9.9' );
+check( 'R1 knapp ausserhalb', AK_Mail::client_ip( '172.72.0.1', '85.1.2.3' ), '172.72.0.1' );
+check( 'R1 Kopf ungültig', AK_Mail::client_ip( '162.158.1.2', 'abc' ), '162.158.1.2' );
 echo ( $fail ? "$fail von $n Prüfungen fehlgeschlagen\n" : "Alle $n Prüfungen ok\n" );
 exit( $fail ? 1 : 0 );
