@@ -1900,6 +1900,7 @@ class AK_Data {
 			'anchor'     => $anchor,
 			'tubeAnchor' => $tube_a,
 			'flip'       => 'yes' === self::meta( $product_id, 'flip', 'no' ),
+			'vflip'      => 'yes' === self::meta( $product_id, 'vflip', 'no' ),
 			'direct'     => self::is_direct( $product_id ),
 			'tube'       => self::tube( $product_id ),
 			'group'      => self::group( $product_id ),

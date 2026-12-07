@@ -9,6 +9,8 @@
 .ak-stage { position: relative; isolation: isolate; width: 100%; min-height: 120px; background: #fff; overflow: hidden; }
 .ak-layer { position: absolute; max-width: none; height: auto; mix-blend-mode: multiply; transition: opacity .2s; }
 .ak-layer.ak-flip { transform: scaleX(-1); }
+.ak-layer.ak-vflip { transform: scaleY(-1); }
+.ak-layer.ak-flip.ak-vflip { transform: scale(-1, -1); }
 .ak-layer.ak-cutout { mix-blend-mode: normal; }
 .ak-layer.ak-autocut { opacity: 0; }
 .ak-mask { position: absolute; background: #fff; }

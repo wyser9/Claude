@@ -20,7 +20,7 @@
 	/** Ankerpunkt in Bildpixeln, bei gespiegeltem Bild x gespiegelt. */
 	function pt(item, p) {
 		if (!p) { return [0, 0]; }
-		return [item.flip ? item.imgW - p[0] : p[0], p[1]];
+		return [item.flip ? item.imgW - p[0] : p[0], item.vflip ? item.imgH - p[1] : p[1]]; // 1.0.17: senkrecht spiegeln (Lampen mit Klemme unten)
 	}
 
 	/** Länge des Platzhalters in mm: Länge des Teils (Messpunkte bzw. Feld Länge), sonst Bildbreite im Massstab. */
@@ -934,7 +934,10 @@
 				: ends.filter(function (e) { return meets(it.ifs, e.ifs); })[0];
 			if (!base) { placed[g] = null; continue; }
 			placed[g] = base.at;
-			if (g !== 'blastregulator' && it.outs && it.outs.length && it.tubeAnchor) {
+			if (g !== 'blastregulator' && it.outs && it.outs.length && it.ph) {
+				// 1.0.17: grauer Platzhalter liegt waagrecht auf der Laufachse, Kette am Ende fortsetzen.
+				ends = [{ ifs: it.outs, at: [base.at[0] + phLength(it), base.at[1]] }];
+			} else if (g !== 'blastregulator' && it.outs && it.outs.length && it.tubeAnchor) {
 				var a = pt(it, it.anchor), t = pt(it, it.tubeAnchor);
 				ends = [{ ifs: it.outs, at: [base.at[0] + (t[0] - a[0]) * it.mmPerPx, base.at[1] + (t[1] - a[1]) * it.mmPerPx] }];
 			} else {
@@ -1018,7 +1021,7 @@
 			var a = pt(mount, mount.anchor);
 			var t = pt(mount, mount.tubeAnchor);
 			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, (t[1] - a[1]) * mount.mmPerPx), { z: z }));
-			list.push($.extend(place(mount, mount.anchor, x, 0), { z: z + 1 }));
+			list.push($.extend(place(mount, mount.anchor, x, 0), { z: z - 1 })); // 1.0.17: Montage unter der Optik (Pascal 07.12.: schwarze Blöcke)
 		};
 		if (this.optic && (this.optic.direct || this.mount)) {
 			mounted(this.optic, this.mount, dx, 4);
@@ -1065,7 +1068,7 @@
 			}
 			var src = l.autocut && CUT_CACHE[l.item.img] ? CUT_CACHE[l.item.img] : l.item.img;
 			var cut = l.item.cutout || (l.autocut && CUT_CACHE[l.item.img]);
-			html += '<img class="ak-layer' + (l.item.flip ? ' ak-flip' : '') + (cut ? ' ak-cutout' : '') + (l.autocut && !cut ? ' ak-autocut' : '') +
+			html += '<img class="ak-layer' + (l.item.flip ? ' ak-flip' : '') + (l.item.vflip ? ' ak-vflip' : '') + (cut ? ' ak-cutout' : '') + (l.autocut && !cut ? ' ak-autocut' : '') +
 				'" alt="' + esc(l.item.name) + '" src="' + esc(src) + '" data-src="' + esc(l.item.img) + '" style="' + box + 'z-index:' + (l.z || (i + 1)) + '">';
 		});
 		$stage.css('height', ((maxY - minY) * k).toFixed(0) + 'px').html(html);

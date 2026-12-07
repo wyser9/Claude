@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class AK_Rest {
 
 	/** Felder, die über /setup gesetzt werden dürfen. */
-	const SETTABLE = array( 'role', 'gruppe', 'direkt', 'schnittstelle', 'ausgang', 'laenge', 'mittelrohr', 'hinweis', 'freigestellt', 'flip', 'image_id', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear',
+	const SETTABLE = array( 'role', 'gruppe', 'direkt', 'schnittstelle', 'ausgang', 'laenge', 'mittelrohr', 'hinweis', 'freigestellt', 'flip', 'vflip', 'image_id', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear',
 		'anchor', 'p1', 'p2', 'ref_mm', 'tube_anchor', 'bottom', 'muzzle_device_if', 'muzzle_device_anchor', 'gesperrt', 'waffenart', 'plattform', 'kaliber',
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus' );
 
@@ -228,7 +228,7 @@ class AK_Rest {
 				continue;
 			}
 			$v = is_bool( $v ) ? ( $v ? 'yes' : 'no' ) : sanitize_text_field( (string) $v );
-			if ( in_array( $k, array( 'direkt', 'freigestellt', 'flip' ), true ) ) {
+			if ( in_array( $k, array( 'direkt', 'freigestellt', 'flip', 'vflip' ), true ) ) {
 				$v = 'yes' === $v || '1' === $v ? 'yes' : 'no';
 			}
 			if ( 'role' === $k && ! in_array( $v, AK_Data::ROLES, true ) ) {

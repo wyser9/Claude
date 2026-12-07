@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class AK_Admin {
 
-	const FIELDS = array( 'role', 'image_id', 'flip', 'p1', 'p2', 'ref_mm', 'anchor', 'tube_anchor', 'schnittstelle', 'mittelrohr', 'direkt', 'gesperrt', 'gruppe', 'hinweis', 'freigestellt', 'ausgang', 'muzzle_device_if', 'muzzle_device_anchor', 'laenge', 'bottom', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear', 'waffenart', 'plattform', 'kaliber',
+	const FIELDS = array( 'role', 'image_id', 'flip', 'vflip', 'p1', 'p2', 'ref_mm', 'anchor', 'tube_anchor', 'schnittstelle', 'mittelrohr', 'direkt', 'gesperrt', 'gruppe', 'hinweis', 'freigestellt', 'ausgang', 'muzzle_device_if', 'muzzle_device_anchor', 'laenge', 'bottom', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear', 'waffenart', 'plattform', 'kaliber',
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
 		'tiefe', 'kaliber_frei' ); // 1.0.13
 
@@ -299,6 +299,7 @@ class AK_Admin {
 				<button type="button" class="button-link ak-pick-image ak-pick-all">andere Bilder (Mediathek)</button>
 				<span class="description">Seitenansicht von rechts. Leer = Produktbild.</span>
 				<label><input type="checkbox" name="ak[flip]" value="yes" <?php checked( $v['flip'], 'yes' ); ?>> Bild spiegeln (wenn es die linke Seite zeigt)</label>
+				<label><input type="checkbox" name="ak[vflip]" value="yes" <?php checked( $v['vflip'] ?? '', 'yes' ); ?>> Senkrecht spiegeln (z. B. Lampe mit Klemme unten im Bild; Punkte im Originalbild setzen)</label>
 			</p>
 
 			<div class="ak-auto-row">
@@ -361,7 +362,7 @@ class AK_Admin {
 		$in = isset( $_POST['ak'] ) && is_array( $_POST['ak'] ) ? wp_unslash( $_POST['ak'] ) : array();
 		foreach ( self::fields() as $f ) {
 			$val = isset( $in[ $f ] ) ? sanitize_text_field( $in[ $f ] ) : '';
-			if ( in_array( $f, array( 'flip', 'direkt', 'freigestellt' ), true ) ) {
+			if ( in_array( $f, array( 'flip', 'vflip', 'direkt', 'freigestellt' ), true ) ) {
 				$val = 'yes' === $val ? 'yes' : 'no';
 			}
 			if ( 'role' === $f && ! in_array( $val, AK_Data::ROLES, true ) ) {
