@@ -246,6 +246,7 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 |---|---|---|
 | Sa 29.11.2026 | 2514 | Basis |
 | Mi 02.12.2026 | 2513 | −1 (Zwischenstand) |
+| Mo 07.12.2026 | 2511 | −3 gegenüber Basis 29.11. (−2 seit 02.12.) |
 
 ## Woche 30.11.–6.12.2026 (Stand 06.12.)
 | Beitrag | Reichweite | Aufrufe | Likes | Komm. | Gespeichert | Geteilt |
