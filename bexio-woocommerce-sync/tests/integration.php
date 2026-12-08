@@ -1182,4 +1182,25 @@ wp_set_current_user( 0 );
 remove_filter( 'pre_http_request', $sales_mock, 30 );
 BWS_Settings::save( array( 'sales_import' => 'no' ) );
 
+// --- 1.14.1: Lagerimport-Ausnahmen pro Produkt, Bündel aus Basisartikel ---
+$GLOBALS['bws_bexio_articles'] = array(
+	array( 'id' => 801, 'intern_code' => 'FR100', 'is_stock' => true, 'stock_nr' => 760, 'stock_available_nr' => 760 ),
+	array( 'id' => 802, 'intern_code' => 'FR100-1000', 'is_stock' => true, 'stock_nr' => 0, 'stock_available_nr' => 0 ),
+	array( 'id' => 803, 'intern_code' => 'SKIP-1', 'is_stock' => true, 'stock_nr' => 0, 'stock_available_nr' => 0 ),
+);
+$mkb = function ( $sku, $qty ) { $p = new WC_Product_Simple(); $p->set_props( array( 'name' => $sku, 'sku' => $sku, 'regular_price' => '10', 'manage_stock' => true, 'stock_quantity' => $qty ) ); $p->save(); return $p; };
+$base = $mkb( 'FR100', 1 );
+$bund = $mkb( 'FR100-1000', 15 ); $bund->update_meta_data( '_bws_stock_from', 'FR100' ); $bund->update_meta_data( '_bws_stock_factor', '50' ); $bund->save();
+$skip = $mkb( 'SKIP-1', 7 ); $skip->update_meta_data( '_bws_skip_stock_import', 'yes' ); $skip->save();
+BWS_Settings::save( array( 'stock_field' => 'stock_nr' ) );
+BWS_Stock_Import::run();
+t( 'Lager: Basisartikel aus bexio', 760 === wc_get_product( $base->get_id() )->get_stock_quantity() );
+t( 'Lager: Bündel = Basis / 50 (abgerundet)', 15 === wc_get_product( $bund->get_id() )->get_stock_quantity(), wc_get_product( $bund->get_id() )->get_stock_quantity() );
+t( 'Lager: Ausnahme bleibt unverändert', 7 === wc_get_product( $skip->get_id() )->get_stock_quantity() );
+$GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 49;
+BWS_Stock_Import::run();
+t( 'Lager: Bündel bei Basis 49 -> 0', 0 === wc_get_product( $bund->get_id() )->get_stock_quantity() );
+t( 'Verkauf: Text ohne HTML-Entities, Zeilen erhalten', "SA-35\nProduktcode: HP57054 gültig & gut" === BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ), BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ) );
+foreach ( array( $base, $bund, $skip ) as $pp ) { $pp->delete( true ); }
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

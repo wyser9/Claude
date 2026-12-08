@@ -205,6 +205,7 @@ class BWS_Stock_Import {
 				}
 			}
 			self::process_leftover_serials( $ctx, $state['stats'], $state['handled'] );
+			self::process_bundles( $state['articles'], $ctx, $state['stats'] );
 		} finally {
 			BWS_Product_Sync::$suspended = false;
 		}
@@ -238,6 +239,7 @@ class BWS_Stock_Import {
 				self::process_article( $article, $ctx, $stats, $handled );
 			}
 			self::process_leftover_serials( $ctx, $stats, $handled );
+			self::process_bundles( $articles, $ctx, $stats );
 		} finally {
 			BWS_Product_Sync::$suspended = false;
 		}
@@ -303,6 +305,11 @@ class BWS_Stock_Import {
 			$stats['not_found']++;
 			return;
 		}
+		// Ausnahmen pro Produkt: Lagerimport aus (z. B. Bündel) oder Bestand aus einem Basisartikel (process_bundles).
+		if ( self::excluded( $product ) || '' !== self::bundle_base( $product ) ) {
+			$stats['skipped']++;
+			return;
+		}
 		$own = empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 );
 		if ( $serial && ! BWS_Product_Sync::in_category_tree( $product, $serial_cat ) ) {
 			bws_log( 'notice', sprintf( 'Lagerimport: Artikel %s hat Kopien mit Produktcode Lieferant (%s), ist aber nicht in der Seriennummer-Kategorie – ignoriert.', $code, implode( ', ', $serials[ $code ]['codes'] ) ) );
@@ -352,6 +359,72 @@ class BWS_Stock_Import {
 			$result = self::apply( $product, $info['stock'] );
 			$stats[ $result ]++;
 			$stats['serial']++;
+		}
+	}
+
+	/** Produkt-Meta: «yes» = Bestand nie aus bexio übernehmen. */
+	const META_SKIP = '_bws_skip_stock_import';
+	/** Produkt-Meta: Artikelnummer des Basisartikels; Bestand = Basisbestand / Faktor (abgerundet). */
+	const META_FROM   = '_bws_stock_from';
+	const META_FACTOR = '_bws_stock_factor';
+
+	public static function excluded( WC_Product $product ) {
+		return 'yes' === $product->get_meta( self::META_SKIP );
+	}
+
+	public static function bundle_base( WC_Product $product ) {
+		return trim( (string) $product->get_meta( self::META_FROM ) );
+	}
+
+	/**
+	 * Bündel: Bestand aus dem Basisartikel ableiten (z. B. 1000er = 50 × 20er: Basisbestand / 50).
+	 *
+	 * @param array $articles bexio-Artikel (kompakt).
+	 * @param array $ctx      Kontext.
+	 * @param array $stats    Zusammenfassung.
+	 */
+	public static function process_bundles( array $articles, array $ctx, array &$stats ) {
+		$ids = get_posts(
+			array(
+				'post_type'      => array( 'product', 'product_variation' ),
+				'post_status'    => 'any',
+				'posts_per_page' => 500,
+				'fields'         => 'ids',
+				'meta_key'       => self::META_FROM, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_compare'   => '!=',
+				'meta_value'     => '', // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		if ( ! $ids ) {
+			return;
+		}
+		$field = $ctx['field'];
+		$stock = array();
+		foreach ( $articles as $article ) {
+			$code = trim( (string) ( $article['intern_code'] ?? '' ) );
+			if ( '' !== $code ) {
+				$stock[ $code ] = ( empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 ) ) + (float) ( $ctx['serials'][ $code ]['stock'] ?? 0 );
+			}
+		}
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( $id );
+			if ( ! $product || self::excluded( $product ) ) {
+				continue;
+			}
+			$base   = self::bundle_base( $product );
+			$factor = max( 1.0, (float) str_replace( ',', '.', (string) $product->get_meta( self::META_FACTOR ) ) );
+			if ( ! isset( $stock[ $base ] ) ) {
+				bws_log( 'warning', sprintf( 'Lagerimport: Bündel %s – Basisartikel %s nicht in bexio gefunden, Bestand unverändert.', $product->get_sku(), $base ) );
+				$stats['errors']++;
+				continue;
+			}
+			try {
+				$result = self::apply( $product, floor( $stock[ $base ] / $factor ) );
+				$stats[ $result ]++;
+			} catch ( Exception $e ) {
+				$stats['errors']++;
+				bws_log( 'error', sprintf( 'Lagerimport: Bündel %s: %s', $product->get_sku(), $e->getMessage() ) );
+			}
 		}
 	}
 

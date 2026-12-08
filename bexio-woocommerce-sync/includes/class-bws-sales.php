@@ -570,7 +570,7 @@ CREATE TABLE {$stock} (
 		$date     = substr( (string) ( $doc['is_valid_from'] ?? '' ), 0, 10 );
 		$is_net   = ! empty( $doc['mwst_is_net'] );
 		$no_tax   = 2 === (int) ( $doc['mwst_type'] ?? 0 );
-		$contact  = $contacts[ (int) ( $doc['contact_id'] ?? 0 ) ] ?? array( '', '' );
+		$contact  = self::contact( (int) ( $doc['contact_id'] ?? 0 ), $contacts );
 		$base     = array(
 			'doc_type'     => $type,
 			'doc_id'       => $doc_id,
@@ -603,7 +603,7 @@ CREATE TABLE {$stock} (
 				'pos_id'       => $pos_id,
 				'pos_nr'       => (string) ( $pos['pos'] ?? ( $pos['internal_pos'] ?? '' ) ),
 				'pos_type'     => array( 'KbPositionArticle' => 'Artikel', 'KbPositionCustom' => 'Frei', 'KbPositionDiscount' => 'Rabatt' )[ $kind ],
-				'description'  => BWS_Util::truncate( trim( wp_strip_all_tags( (string) ( $pos['text'] ?? '' ) ) ), 500 ),
+				'description'  => BWS_Util::truncate( self::plain( $pos['text'] ?? '' ), 500 ),
 			);
 			if ( 'KbPositionDiscount' === $kind ) {
 				$amount = -abs( (float) ( $pos['discount_total'] ?? $pos['value'] ?? 0 ) );
@@ -626,7 +626,7 @@ CREATE TABLE {$stock} (
 					'article_id'   => (int) ( $pos['article_id'] ?? 0 ),
 					'product_code' => $art ? (string) $art[0] : '',
 					'main_code'    => $art ? (string) ( '' !== $art[1] ? $art[1] : $art[0] ) : '',
-					'product_name' => $art ? BWS_Util::truncate( (string) $art[2], 255 ) : '',
+					'product_name' => $art ? BWS_Util::truncate( self::plain( $art[2] ), 255 ) : '',
 				);
 				$ek = isset( $old_ek[ $pos_id ] ) && null !== $old_ek[ $pos_id ]->purchase_price ? (float) $old_ek[ $pos_id ]->purchase_price : ( $art ? $art[3] : null );
 				if ( null !== $ek ) {
@@ -644,6 +644,47 @@ CREATE TABLE {$stock} (
 			$count++;
 		}
 		return $count;
+	}
+
+	/**
+	 * Text ohne HTML und Entities, Zeilenumbrüche aus <br>/<p> bleiben erhalten.
+	 */
+	public static function plain( $text ) {
+		$text = preg_replace( '#<br\s*/?>|</p>|</li>|</div>#i', "\n", (string) $text );
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return trim( preg_replace( "/[ \t]*\n[\s]*/", "\n", $text ) );
+	}
+
+	/**
+	 * Kontaktnummer und -art; fehlt der Kontakt in der Nachtliste, wird er einzeln geholt und gemerkt.
+	 *
+	 * @param int   $id       bexio-Kontakt.
+	 * @param array $contacts Liste aus der Nachtphase.
+	 * @return array{0:string,1:string}
+	 */
+	private static function contact( $id, array $contacts ) {
+		static $extra = array();
+		if ( isset( $contacts[ $id ] ) && '' !== $contacts[ $id ][0] ) {
+			return $contacts[ $id ];
+		}
+		if ( ! $id ) {
+			return array( '', '' );
+		}
+		if ( ! isset( $extra[ $id ] ) ) {
+			$extra[ $id ] = array( '', '' );
+			try {
+				$c = BWS_Client::instance()->get( '2.0/contact/' . $id );
+				if ( is_array( $c ) && ! empty( $c['id'] ) ) {
+					$extra[ $id ] = array( (string) ( $c['nr'] ?? '' ), 1 === (int) ( $c['contact_type_id'] ?? 0 ) ? 'Firma' : 'Person' );
+					$all          = get_option( 'bws_sales_contacts', array() );
+					$all[ $id ]   = $extra[ $id ];
+					update_option( 'bws_sales_contacts', $all, false );
+				}
+			} catch ( BWS_Exception $e ) {
+				unset( $e );
+			}
+		}
+		return $extra[ $id ];
 	}
 
 	/**

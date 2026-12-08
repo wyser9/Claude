@@ -157,6 +157,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.14.1:** Ausnahmen im Lagerimport pro Produkt (Benutzerdefinierte Felder bzw. Produkt-Meta): `_bws_skip_stock_import` = `yes` übernimmt den bexio-Bestand nie. Bündel: `_bws_stock_from` = Artikelnummer des Basisartikels und `_bws_stock_factor` = Stück pro Bündel, Bestand = Basisbestand / Faktor (abgerundet). Verkaufsdaten: Kontaktnummer/-art werden bei Bedarf einzeln geholt, Beschriebe ohne HTML-Entities.
+
 **Ab 1.14.0: Verkaufsdaten und Lager-Tagesstand.** Jede Nacht um 02:30 holt das Plugin nur lesend aus bexio:
 - alle Lagerartikel als Tagesstand (Tabelle `wp_bws_stock_daily`: Bestand, verfügbarer Bestand, EK, VK, Hauptartikel). Die letzten 90 Tage bleiben vollständig, ältere Stände nur montags und am Monatsende.
 - Rechnungen und Aufträge (optional Angebote) mit allen Positionen (Tabelle `wp_bws_sales`), beim ersten Lauf ab «ab Belegdatum» (Standard 01.01.2024), danach jede Nacht die letzten 62 Tage. Nur geänderte Belege werden neu geholt, in bexio gelöschte entfernt und stornierte markiert (`cancelled`). Rabattpositionen tragen die Dokumentnummer. Pro Position gibt es den Hauptartikel (`main_code`, Seriennummer-Kopien auf den Hauptartikel normalisiert) und den EK zum Zeitpunkt des ersten Imports. Kanal Shop/Laden ergibt sich aus der Shop-Referenz bzw. dem Auftragstitel. Von Kunden wird nur die Kontaktnummer gespeichert.
