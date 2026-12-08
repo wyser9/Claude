@@ -235,6 +235,15 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
 - **Feld «Freigegebene Kaliber»** (`_ak_kaliber_frei`, Mündungsteile, v.a. Schalldämpfer): Liste mit Komma, Semikolon oder `|`; Einträge sind Kaliber genau wie im Attribut «Kaliber» der Waffe (Vergleich ohne Leerzeichen, «mm», Gross/klein, Komma = Punkt, z.B. «.300 AAC Blackout, 7.62x35 mm») und/oder die Klassen `kk`, `pistole`, `gewehr`. Gesetzt passt das Teil nur noch an Waffen mit einem dieser Kaliber bzw. dieser Klasse, zusätzlich zur Bohrungsregel; Waffe ohne Kaliberangabe passt dann nicht. Leer = nur Bohrungsregel wie bisher. Fall: Acheron ACS E1 .300 BLK (110-006-060) nicht mehr an .308 / .300 WM.
 - **Prüfung** `wordpress/tests/ak-mobile/check.js` erweitert (Pixel 7, 360 px, Desktop): Blast Regulator wählbar, blendet Dämpfer aus und nach Abwahl wieder ein; Meldung mit Warenkorb-Link und ohne Lieferfrist, Erwerbshinweis antippbar ≥ 44 px und springt sichtbar zur Zusammenfassung, Art-Chips filtern richtig, Montage-Reihenfolge, Achshöhe auf der Karte, Montage-Suche filtert nur die Montagen. Die Testseite (`gen.php`) enthält dazu Zielfernrohre und acht Montagen mit verschiedenen Achshöhen. Screenshots: `/mnt/project-files/konfigurator/screenshots/1.0.13-*`.
 
+## Neu in 1.0.18
+
+Nachbesserung nach Ivos Test von 1.0.17 (08.12.2026):
+- Optik mit Montage wird im Browser freigestellt (wie Schaft und Griff). Damit verdeckt sie die Montage auch bei normalen Fotos auf weissem Grund (vorher wirkte «Montage unter der Optik» nur bei freigestellten Bildern).
+- Admins können Waffen im Entwurf oder privat wieder im Konfigurator öffnen. Waffen im Papierkorb bleiben für alle gesperrt.
+- Einmessung kennt «Senkrecht spiegeln»: Zubehör ohne eigene Regel (Lampe, Laser) bekommt dann den Anker unten im Originalbild. Der Knopf im Editor gibt vflip mit.
+- `vflip` in der REST-Antwort (`ak/v1/products`, `setup`) und in der Prüfliste (Bild und Marker gespiegelt).
+- Platzhalter in der Mündungskette liegen immer ab dem Anker nach vorne und mittig auf der Laufachse, ohne Lücke zum nächsten Teil.
+
 ## Neu in 1.0.17
 
 - **Nach Pascals Screenshots (07.12.):** ZF-Montagen liegen unter der Optik (die generierten schwarzen Silhouetten verdeckten das Zielfernrohr). Neues Feld `_ak_vflip` (senkrecht spiegeln, auch im Admin und per REST setzbar) für Lampen, deren Foto die Klemme unten zeigt; Punkte bleiben im Originalbild. Mündungskette: Nach einem grauen Platzhalter geht die Kette waagrecht am Ende des Platzhalters weiter (kein Höhenversatz bei schrägen Bildern).

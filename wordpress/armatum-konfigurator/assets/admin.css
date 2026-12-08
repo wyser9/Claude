@@ -44,6 +44,8 @@
 .ak-review-img { position: relative; background: #f6f7f7; }
 .ak-review-img img { display: block; width: 100%; height: auto; }
 .ak-review-img img.ak-flip { transform: scaleX(-1); }
+.ak-review-img img.ak-vflip { transform: scaleY(-1); }
+.ak-review-img img.ak-flip.ak-vflip { transform: scale(-1, -1); }
 .ak-review-img .ak-marker { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; color: #fff; font: bold 11px/18px sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; }
 .ak-review-info { font-size: 12px; color: #50575e; }
 .ak-review-legend { font-size: 11px; color: #8c8f94; }

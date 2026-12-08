@@ -265,7 +265,9 @@ class AK_Frontend {
 		$restore = isset( $_GET['teile'] ) ? self::parse_ids( sanitize_text_field( wp_unslash( $_GET['teile'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
 
 		// Nur veröffentlichte Waffen (alte Teilen-Links auf Artikel im Papierkorb, 07.12.).
-		if ( $weapon_id && 'publish' === get_post_status( $weapon_id ) && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id ) ) {
+		$wst = $weapon_id ? get_post_status( $weapon_id ) : '';
+		// 1.0.18 (Ivo F2): Papierkorb für alle zu, Entwurf/privat für Admins weiter prüfbar.
+		if ( $weapon_id && 'trash' !== $wst && ( 'publish' === $wst || current_user_can( 'edit_post', $weapon_id ) ) && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id ) ) {
 			return self::render( $weapon_id, $part_id, $restore );
 		}
 		return self::render_picker( $part_id );

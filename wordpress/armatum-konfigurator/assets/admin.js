@@ -175,7 +175,7 @@
 			var on = function (n) { return $box.find('[name="ak[' + n + ']"]').is(':checked') ? 1 : 0; };
 			$.post(window.ajaxurl, {
 				action: 'ak_auto_preview', nonce: $btn.data('nonce'), id: $btn.data('id'),
-				role: val('role'), gruppe: val('gruppe'), direkt: on('direkt'), flip: on('flip'),
+				role: val('role'), gruppe: val('gruppe'), direkt: on('direkt'), flip: on('flip'), vflip: on('vflip'),
 				mittelrohr: val('mittelrohr'), laenge: val('laenge'), image_id: val('image_id'), montage_art: val('montage_art')
 			}).done(function (res) {
 				if (!res.success) { $msg.addClass('ak-error').text(res.data.message); return; }

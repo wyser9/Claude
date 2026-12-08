@@ -1000,7 +1000,14 @@
 					list.push({ mask: true, left: wl.left, top: wl.top, w: at[0] - wl.left, h: wl.h, z: 1 });
 				}
 			}
-			list.push($.extend(place(x.item, x.item.anchor, at[0], at[1]), { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph }));
+			var pl = place(x.item, x.item.anchor, at[0], at[1]);
+			if (pl.ph && CHAIN.indexOf(x.g.key) >= 0) {
+				// 1.0.18 (Ivo F5): Platzhalter in der Mündungskette immer ab dem Anker nach vorne und mittig auf der Laufachse,
+				// deckungsgleich mit muzzle() (Kette geht bei Anker + Länge weiter).
+				pl.left = at[0];
+				pl.top = at[1] - pl.h / 2;
+			}
+			list.push($.extend(pl, { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph }));
 		});
 		// Ab 1.0.15 (Pascal 03.12.): Sitzt ein Mündungsteil direkt auf dem Laufgewinde (Punkt M), den Original-Aufsatz der Waffe
 		// abdecken: alles vor M (Mündung zeigt nach rechts). Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.
@@ -1020,7 +1027,9 @@
 			}
 			var a = pt(mount, mount.anchor);
 			var t = pt(mount, mount.tubeAnchor);
-			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, (t[1] - a[1]) * mount.mmPerPx), { z: z }));
+			// 1.0.18 (Ivo F1): Fotos auf Weiss werden multipliziert, dann wirkt die Reihenfolge nicht. Optik deshalb
+			// im Browser freistellen (wie Schaft und Griff), damit sie die Montage darunter wirklich verdeckt.
+			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, (t[1] - a[1]) * mount.mmPerPx), { z: z, autocut: !item.cutout && !item.ph }));
 			list.push($.extend(place(mount, mount.anchor, x, 0), { z: z - 1 })); // 1.0.17: Montage unter der Optik (Pascal 07.12.: schwarze Blöcke)
 		};
 		if (this.optic && (this.optic.direct || this.mount)) {

@@ -107,6 +107,7 @@ class AK_Rest {
 			'laenge'   => AK_Auto::length( $id ),
 			'image_id' => AK_Data::image_id( $id ),
 			'flip'     => 'yes' === get_post_meta( $id, '_ak_flip', true ),
+			'vflip'    => 'yes' === get_post_meta( $id, '_ak_vflip', true ), // 1.0.18 (Ivo F4)
 			'lager'    => $p ? $p->get_stock_status() : '',
 			'mmPerPx'  => round( AK_Data::scale( $id ), 4 ),
 			'ready'    => AK_Data::is_ready( $id ),

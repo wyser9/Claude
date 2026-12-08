@@ -283,7 +283,8 @@ class AK_Auto {
 					}
 					$anchor = array( null === $found ? $gx : $found, $a['miny'] );
 				} else {
-					$anchor = array( $cx, $a['miny'] );
+					// 1.0.18 (Ivo F3): senkrecht gespiegelt (Lampe mit Klemme unten im Originalbild) = Anker unten.
+					$anchor = array( $cx, ! empty( $o['vflip'] ) ? $a['maxy'] : $a['miny'] );
 				}
 				break;
 		}
@@ -343,6 +344,7 @@ class AK_Auto {
 			'gruppe' => AK_Data::group( $product_id ),
 			'direkt' => AK_Data::is_direct( $product_id ),
 			'flip'   => 'yes' === AK_Data::meta( $product_id, 'flip', 'no' ),
+			'vflip'  => 'yes' === AK_Data::meta( $product_id, 'vflip', 'no' ),
 			'tube'   => AK_Data::tube( $product_id ),
 			'length' => self::length( $product_id ),
 			'montage_art' => AK_Data::mount_type( $product_id ),
@@ -560,6 +562,7 @@ class AK_Auto {
 			'gruppe' => sanitize_key( $p['gruppe'] ?? '' ),
 			'direkt' => ! empty( $p['direkt'] ),
 			'flip'   => ! empty( $p['flip'] ),
+			'vflip'  => ! empty( $p['vflip'] ),
 			'tube'   => $tube > 0 ? $tube : AK_Data::tube( $id ),
 			'length' => $len > 0 ? $len : self::length( $id ),
 			'montage_art' => sanitize_key( $p['montage_art'] ?? '' ),

@@ -170,7 +170,7 @@ class AK_Review {
 					<div class="ak-review-card<?php echo $check ? ' is-checked' : ''; ?>" data-id="<?php echo (int) $id; ?>">
 						<div class="ak-review-img">
 							<?php if ( $show && $full ) : ?>
-								<img src="<?php echo esc_url( $show[0] ); ?>" alt="" loading="lazy" class="<?php echo 'yes' === AK_Data::meta( $id, 'flip', 'no' ) ? 'ak-flip' : ''; ?>">
+								<img src="<?php echo esc_url( $show[0] ); ?>" alt="" loading="lazy" class="<?php echo esc_attr( trim( ( 'yes' === AK_Data::meta( $id, 'flip', 'no' ) ? 'ak-flip ' : '' ) . ( 'yes' === AK_Data::meta( $id, 'vflip', 'no' ) ? 'ak-vflip' : '' ) ) ); ?>">
 								<?php
 								foreach ( $pts as $k => $d ) :
 									$p = AK_Data::point( $id, $k );
@@ -181,8 +181,12 @@ class AK_Review {
 									if ( 'yes' === AK_Data::meta( $id, 'flip', 'no' ) ) {
 										$x = 100 - $x;
 									}
+									$y = $p[1] / max( 1, $full[2] ) * 100;
+									if ( 'yes' === AK_Data::meta( $id, 'vflip', 'no' ) ) {
+										$y = 100 - $y;
+									}
 									?>
-									<span class="ak-marker" style="left:<?php echo esc_attr( round( $x, 2 ) ); ?>%;top:<?php echo esc_attr( round( $p[1] / max( 1, $full[2] ) * 100, 2 ) ); ?>%;background:<?php echo esc_attr( $d[1] ); ?>"><?php echo esc_html( $d[0] ); ?></span>
+									<span class="ak-marker" style="left:<?php echo esc_attr( round( $x, 2 ) ); ?>%;top:<?php echo esc_attr( round( $y, 2 ) ); ?>%;background:<?php echo esc_attr( $d[1] ); ?>"><?php echo esc_html( $d[0] ); ?></span>
 								<?php endforeach; ?>
 							<?php else : ?>
 								<p>Kein Bild</p>
