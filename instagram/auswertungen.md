@@ -254,4 +254,6 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 | #32 SIG P225 ex Kapo Bern (Schweizer Klassiker) | 724 | 1687 | 54 | 4 | 5 | 1 |
 | #33 Geschenke bis 150.– | 215 | 549 | 5 | 0 | 0 | 0 |
 | Story Leofoto GSP-80 (06.12.) | 95 | 112 | – | 0 Antworten | – | – |
+| Story Vorneigungs-Rechner (07.12.) | 151 | 183 | – | – | – | – |
+| Story Trijicon RMR Kit (07.12.) | 218 | 247 | – | – | – | – |
 Follower 05.12.: 2512. Erkenntnis bestätigt: Schweizer Klassiker erreichen gut 3× mehr als Produkt-/Geschenkkarussells.
