@@ -1322,3 +1322,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 07.12.2026 18:30 | Story Vorneigungs-Rechner gepostet (Media 18107135162398575). Insights beim Shop-Check 08.12. 11:52 sichern (verfallen nach 24 h). |
 | 2026-12-08 | Opinel D-Day sand/khaki seit 08.12. auf Bestellung und von der Geschenkseite genommen: in #34/#35 und Storys nicht mehr verwenden, nur Artikel, die noch auf /weihnachtsgeschenke/ stehen (Geschenkseiten-Thread). #34/#35 enthalten keine Opinel. |
 | 2026-12-08 18:45 | Opinel D-Day sand/khaki verkauft (Pascal). Von armatum.ch/insta entfernt, keine Werbung mehr. Ältere Beiträge #31/#33 bleiben stehen (Captions per API nicht änderbar). |
+| 2026-12-08 19:00 | Kleinkaliber SK .22 LR (geplant Mi 09.12. 18:30) verschoben: kein Titelfoto von Pascal. Neuer Termin am nächsten freien Abend nach Eingang des Fotos (nicht Fr 11.12. #34 / Mi 16.12. #35). Pascal und Viktor informiert. |
