@@ -37,6 +37,8 @@ class BWS_Product_Sync {
 		add_action( 'woocommerce_product_set_stock', array( __CLASS__, 'on_stock_change' ), 20, 1 );
 		add_action( 'woocommerce_variation_set_stock', array( __CLASS__, 'on_stock_change' ), 20, 1 );
 
+		add_action( 'woocommerce_before_product_object_save', array( 'BWS_Util', 'remember_old_sku' ), 5, 1 );
+
 		add_action( 'bws_sync_product', array( __CLASS__, 'run_job' ), 10, 1 );
 		add_action( 'bws_bulk_sync_products', array( __CLASS__, 'run_bulk_job' ), 10, 1 );
 	}

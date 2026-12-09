@@ -475,6 +475,10 @@ class BWS_Stock_Import {
 				continue;
 			}
 			// Nur zählen, wenn der Hauptartikel in bexio existiert oder es ein Shop-Produkt mit dieser SKU gibt.
+			$aliases = BWS_Util::sku_aliases();
+			if ( ! isset( $main_codes[ $parent ] ) && isset( $aliases[ $parent ] ) ) {
+				$parent = $aliases[ $parent ]; // Frühere Artikelnummer (SKU-Umstellung).
+			}
 			if ( ! isset( $main_codes[ $parent ] ) && ! wc_get_product_id_by_sku( $parent ) ) {
 				$fixed = self::leading_zero_match( $parent, $by_digits );
 				if ( null === $fixed ) {

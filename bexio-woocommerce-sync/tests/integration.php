@@ -1216,4 +1216,17 @@ t( 'Lager: Bündel bei Basis 49 -> 0', 0 === wc_get_product( $bund->get_id() )->
 t( 'Verkauf: Text ohne HTML-Entities, Zeilen erhalten', "SA-35\nProduktcode: HP57054 gültig & gut" === BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ), BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ) );
 foreach ( array( $base, $bund, $skip ) as $pp ) { $pp->delete( true ); }
 
+// --- 1.14.3: SKU-Umstellung, Seriennummer-Kopien mit alter Nummer ---
+$gl = new WC_Product_Simple(); $gl->set_props( array( 'name' => 'Glock 17', 'sku' => 'GL-39952', 'regular_price' => '1' ) ); $gl->save();
+$gl = wc_get_product( $gl->get_id() ); $gl->set_sku( '39952' ); $gl->save();
+t( 'SKU-Umstellung: alte Nummer gemerkt', 'GL-39952' === wc_get_product( $gl->get_id() )->get_meta( '_bws_sku_aliases' ) );
+BWS_Util::sku_aliases( true );
+$sums = BWS_Stock_Import::serial_stock( array(
+	array( 'id' => 148, 'intern_code' => '39952', 'deliverer_code' => '', 'is_stock' => true, 'stock_nr' => 0 ),
+	array( 'id' => 370, 'intern_code' => 'CECM477', 'deliverer_code' => 'GL-39952', 'is_stock' => true, 'stock_nr' => 1 ),
+), 'stock_nr' );
+t( 'SKU-Umstellung: Kopie mit alter Nummer zählt', isset( $sums['39952'] ) && 1.0 === (float) $sums['39952']['stock'], wp_json_encode( $sums ) );
+t( 'SKU-Umstellung: Hauptartikel in Verkaufsdaten', '39952' === BWS_Sales::main_code( 'CECM477', 'GL-39952', array( '39952' => true ) ) );
+$gl->delete( true );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

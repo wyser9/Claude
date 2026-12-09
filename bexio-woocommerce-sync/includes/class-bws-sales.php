@@ -24,7 +24,7 @@ class BWS_Sales {
 	const OPTION_DB    = 'bws_sales_db';
 	const DB_VERSION   = '1';
 	/** Erhöhen, wenn sich die Aufbereitung der Positionen ändert: der nächste Lauf holt dann alle Belege neu. */
-	const DATA_VERSION = '2';
+	const DATA_VERSION = '3';
 	const OPTION_DATA  = 'bws_sales_data_version';
 	const LOCK         = 'bws_sales_lock';
 	const STEP_SECONDS = 50;
@@ -406,6 +406,10 @@ CREATE TABLE {$stock} (
 		$parent = trim( (string) $parent );
 		if ( '' === $parent || $parent === $code ) {
 			return $code;
+		}
+		$aliases = BWS_Util::sku_aliases();
+		if ( ! isset( $codes[ $parent ] ) && isset( $aliases[ $parent ] ) ) {
+			return $aliases[ $parent ];
 		}
 		if ( isset( $codes[ $parent ] ) || wc_get_product_id_by_sku( $parent ) ) {
 			return $parent;

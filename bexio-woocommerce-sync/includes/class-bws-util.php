@@ -286,4 +286,54 @@ class BWS_Util {
 	public static function is_mobile_phone( $phone ) {
 		return (bool) preg_match( '/^7[5-9]/', self::normalize_phone( $phone ) );
 	}
+
+	/** Produkt-Meta mit früheren Artikelnummern (kommagetrennt), z. B. «GL-39952». */
+	const META_SKU_ALIASES = '_bws_sku_aliases';
+
+	/**
+	 * Frühere Artikelnummer => aktuelle SKU (Seriennummer-Kopien in bexio tragen oft noch die alte Nummer
+	 * als Produktcode Lieferant).
+	 *
+	 * @param bool $refresh Neu laden.
+	 * @return array<string,string>
+	 */
+	public static function sku_aliases( $refresh = false ) {
+		static $map = null;
+		if ( null !== $map && ! $refresh ) {
+			return $map;
+		}
+		global $wpdb;
+		$map  = array();
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT m.meta_value AS aliases, s.meta_value AS sku FROM {$wpdb->postmeta} m JOIN {$wpdb->postmeta} s ON s.post_id = m.post_id AND s.meta_key = '_sku' WHERE m.meta_key = %s AND m.meta_value <> ''", self::META_SKU_ALIASES ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $rows as $row ) {
+			foreach ( array_filter( array_map( 'trim', explode( ',', (string) $row->aliases ) ) ) as $alias ) {
+				if ( '' !== (string) $row->sku && $alias !== $row->sku ) {
+					$map[ $alias ] = (string) $row->sku;
+				}
+			}
+		}
+		return $map;
+	}
+
+	/**
+	 * Merkt beim Ändern der SKU die bisherige Nummer als Alias.
+	 *
+	 * @param WC_Product $product Produkt vor dem Speichern.
+	 */
+	public static function remember_old_sku( $product ) {
+		$changes = $product->get_changes();
+		if ( ! array_key_exists( 'sku', $changes ) || ! $product->get_id() ) {
+			return;
+		}
+		$data = $product->get_data();
+		$old  = trim( (string) ( $data['sku'] ?? '' ) );
+		$new  = trim( (string) $changes['sku'] );
+		if ( '' === $old || $old === $new ) {
+			return;
+		}
+		$aliases   = array_filter( array_map( 'trim', explode( ',', (string) $product->get_meta( self::META_SKU_ALIASES ) ) ) );
+		$aliases[] = $old;
+		$aliases   = array_values( array_unique( array_diff( $aliases, array( $new ) ) ) );
+		$product->update_meta_data( self::META_SKU_ALIASES, implode( ',', $aliases ) );
+	}
 }
