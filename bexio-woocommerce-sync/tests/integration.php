@@ -918,7 +918,7 @@ $rev = array_values( array_filter( $ledger, function ( $t ) { return $t['refund'
 t( 'TWINT-Protokoll: 11 Transaktionen, Duplikat ignoriert', 11 === count( $ledger ), (string) count( $ledger ) );
 t( 'TWINT-Protokoll: Rückerstattung mit zurückerstatteter Kommission', 1 === count( $rev ) && -169.5 === $rev[0]['amount'] && -2.29 === $rev[0]['fee'] && -167.21 === $rev[0]['net'] );
 t( 'TWINT: Gutschrift am nächsten Werktag', '2026-11-02' === BWS_Twint::payout_date( '2026-11-01' ) && '2026-11-04' === BWS_Twint::payout_date( '2026-11-03' ) && '2026-11-09' === BWS_Twint::payout_date( '2026-11-06' ) && '2026-11-09' === BWS_Twint::payout_date( '2026-11-08' ) );
-$exp = BWS_Twint::expected( 35 );
+$exp = BWS_Twint::expected( max( 35, (int) ceil( ( time() - strtotime( '2026-11-01' ) ) / DAY_IN_SECONDS ) + 2 ) ); // Fixe Testdaten vom November: Fenster mitwachsen lassen.
 t( 'TWINT: Gutschrift 09.11. = 1948.42 wie Abrechnung', isset( $exp['2026-11-09'] ) && 9 === count( $exp['2026-11-09']['lines'] ) && abs( $exp['2026-11-09']['net'] - 1948.42 ) < 0.005 && abs( $exp['2026-11-09']['fee'] - 26.68 ) < 0.005, isset( $exp['2026-11-09'] ) ? wp_json_encode( array( $exp['2026-11-09']['net'], $exp['2026-11-09']['fee'] ) ) : '' );
 t( 'TWINT: Gutschrift 04.11. = 294.96', abs( $exp['2026-11-04']['net'] - 294.96 ) < 0.005 );
 $m = BWS_Twint::match_credit( 1948.42 );
@@ -1179,6 +1179,19 @@ t( 'REST stock: Tagesstand nach Hauptartikel', 2 === $d['total'] && wp_date( 'Y-
 $d = rest_do_request( new WP_REST_Request( 'GET', '/bws/v1/sales/status' ) )->get_data();
 t( 'REST status', true === $d['initial_done'] && 3 === $d['rows'], wp_json_encode( $d ) );
 wp_set_current_user( 0 );
+remove_filter( 'pre_http_request', $sales_mock, 30 );
+BWS_Settings::save( array( 'sales_import' => 'no' ) );
+
+// Rebuild holt auch unveränderte Belege neu.
+add_filter( 'pre_http_request', $sales_mock, 30, 3 );
+BWS_Settings::save( array( 'sales_import' => 'yes' ) );
+$GLOBALS['sales_fetched'] = array(); BWS_Sales::start( true ); $n = 0; while ( BWS_Sales::step( PHP_INT_MAX ) && $n++ < 50 ) {}
+t( 'Verkauf: Rebuild holt alle Belege neu', in_array( 'kb_invoice/2', $GLOBALS['sales_fetched'], true ), wp_json_encode( $GLOBALS['sales_fetched'] ) );
+delete_option( BWS_Sales::OPTION_DATA );
+$run_sales();
+t( 'Verkauf: neue Datenversion -> alles neu geholt', in_array( 'kb_invoice/2', $GLOBALS['sales_fetched'], true ) );
+$run_sales();
+t( 'Verkauf: danach wieder nur Änderungen', ! in_array( 'kb_invoice/2', $GLOBALS['sales_fetched'], true ) );
 remove_filter( 'pre_http_request', $sales_mock, 30 );
 BWS_Settings::save( array( 'sales_import' => 'no' ) );
 

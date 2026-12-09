@@ -23,6 +23,9 @@ class BWS_Sales {
 	const OPTION_DONE  = 'bws_sales_initial_done'; // Startdatum des abgeschlossenen ersten Laufs.
 	const OPTION_DB    = 'bws_sales_db';
 	const DB_VERSION   = '1';
+	/** Erhöhen, wenn sich die Aufbereitung der Positionen ändert: der nächste Lauf holt dann alle Belege neu. */
+	const DATA_VERSION = '2';
+	const OPTION_DATA  = 'bws_sales_data_version';
 	const LOCK         = 'bws_sales_lock';
 	const STEP_SECONDS = 50;
 	const PAGE         = 500;
@@ -209,6 +212,7 @@ CREATE TABLE {$stock} (
 					'errors'   => 0,
 				),
 				'missing_scopes' => array(),
+				'force'          => true === $rebuild || self::DATA_VERSION !== get_option( self::OPTION_DATA ),
 			),
 			false
 		);
@@ -499,7 +503,7 @@ CREATE TABLE {$stock} (
 				}
 				$state['seen'][ $type ][] = $id;
 				$updated                  = self::datetime( $doc['updated_at'] ?? '' );
-				if ( isset( $known[ $id ] ) && $updated && $known[ $id ]->u === $updated ) {
+				if ( empty( $state['force'] ) && isset( $known[ $id ] ) && $updated && $known[ $id ]->u === $updated ) {
 					continue; // Unverändert.
 				}
 				$state['queue'][] = array( $type, $id );
@@ -754,6 +758,7 @@ CREATE TABLE {$stock} (
 		$stats['missing_scopes'] = array_keys( $state['missing_scopes'] );
 		if ( empty( $state['missing_scopes']['kb_invoice_show'] ) && empty( $state['missing_scopes']['kb_order_show'] ) ) {
 			update_option( self::OPTION_DONE, self::since(), false );
+			update_option( self::OPTION_DATA, self::DATA_VERSION, false );
 		}
 		update_option( self::OPTION_LAST, $stats, false );
 		bws_log(

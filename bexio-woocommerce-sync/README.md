@@ -157,6 +157,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.14.2:** «Verkaufsdaten neu aufbauen» (POST `bws/v1/sales/status` mit `rebuild=1`) holt wirklich alle Belege neu. Ändert eine Version die Aufbereitung, holt der nächste Nachtlauf alle Belege automatisch neu.
+
 **Ab 1.14.1:** Ausnahmen im Lagerimport pro Produkt (Benutzerdefinierte Felder bzw. Produkt-Meta): `_bws_skip_stock_import` = `yes` übernimmt den bexio-Bestand nie. Bündel: `_bws_stock_from` = Artikelnummer des Basisartikels und `_bws_stock_factor` = Stück pro Bündel, Bestand = Basisbestand / Faktor (abgerundet). Verkaufsdaten: Kontaktnummer/-art werden bei Bedarf einzeln geholt, Beschriebe ohne HTML-Entities.
 
 **Ab 1.14.0: Verkaufsdaten und Lager-Tagesstand.** Jede Nacht um 02:30 holt das Plugin nur lesend aus bexio:
