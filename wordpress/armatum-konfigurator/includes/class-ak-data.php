@@ -224,6 +224,7 @@ class AK_Data {
 				return;
 			}
 			self::options_for_weapon( $w );
+			self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
 		}
 	}
 
@@ -1428,7 +1429,25 @@ class AK_Data {
 			return true;
 		}
 		$hit = get_transient( 'ak_opt_' . (int) $weapon_id );
-		return is_array( $hit ) && isset( $hit['v'] ) && self::cache_version() === (int) $hit['v'];
+		$ok  = is_array( $hit ) && isset( $hit['v'] ) && self::cache_version() === (int) $hit['v'];
+		unset( $hit );
+		self::release( $weapon_id );
+		return $ok;
+	}
+
+	/**
+	 * Ab 1.0.19: Optionen einer Waffe wieder aus dem Speicher nehmen. Schleifen über alle Waffen (Waffenauswahl,
+	 * Knopf auf Zubehörseiten) hielten sonst jede Auswahl im Speicher (eigener Merker und WordPress-Optionscache)
+	 * und brachen am 10.12. mit über 256 MB ab («kritischer Fehler»). Nur ohne externen Objektcache, sonst würde
+	 * das Löschen den Eintrag selbst entfernen.
+	 */
+	public static function release( $weapon_id ) {
+		$weapon_id = (int) $weapon_id;
+		unset( self::$options_memo[ $weapon_id ] );
+		if ( function_exists( 'wp_using_ext_object_cache' ) && ! wp_using_ext_object_cache() && function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( '_transient_ak_opt_' . $weapon_id, 'options' );
+			wp_cache_delete( '_transient_timeout_ak_opt_' . $weapon_id, 'options' );
+		}
 	}
 
 	/** Cache-Version: eine Änderung an einem Teil (oder neue Plugin-Version) macht alle Einträge ungültig. */

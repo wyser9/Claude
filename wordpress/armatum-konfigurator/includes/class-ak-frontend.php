@@ -124,8 +124,11 @@ class AK_Frontend {
 		if ( ! AK_Data::options_cached( $weapon_id ) ) {
 			return false;
 		}
-		$o = AK_Data::options_for_weapon( $weapon_id );
-		return empty( $o['optics'] ) && empty( $o['parts'] );
+		$o     = AK_Data::options_for_weapon( $weapon_id );
+		$empty = empty( $o['optics'] ) && empty( $o['parts'] );
+		unset( $o );
+		AK_Data::release( $weapon_id ); // 1.0.19: Speicher in der Waffenauswahl freigeben.
+		return $empty;
 	}
 
 	/** Ab 1.0.13: Kontakt aus den Shop-Einstellungen (Adresse des Ladens, Absender-Mail), nichts erfunden. */
@@ -216,6 +219,7 @@ class AK_Frontend {
 				if ( self::part_fits_weapon( $w, $id ) ) {
 					$fits[] = $w;
 				}
+				AK_Data::release( $w ); // 1.0.19
 			}
 			if ( $all && ! $fits ) {
 				return;
@@ -248,6 +252,7 @@ class AK_Frontend {
 			if ( self::part_fits_weapon( $w, $part_id ) ) {
 				$out[] = $w;
 			}
+			AK_Data::release( $w ); // 1.0.19
 		}
 		return $out;
 	}

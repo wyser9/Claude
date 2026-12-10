@@ -235,7 +235,9 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
 - **Feld «Freigegebene Kaliber»** (`_ak_kaliber_frei`, Mündungsteile, v.a. Schalldämpfer): Liste mit Komma, Semikolon oder `|`; Einträge sind Kaliber genau wie im Attribut «Kaliber» der Waffe (Vergleich ohne Leerzeichen, «mm», Gross/klein, Komma = Punkt, z.B. «.300 AAC Blackout, 7.62x35 mm») und/oder die Klassen `kk`, `pistole`, `gewehr`. Gesetzt passt das Teil nur noch an Waffen mit einem dieser Kaliber bzw. dieser Klasse, zusätzlich zur Bohrungsregel; Waffe ohne Kaliberangabe passt dann nicht. Leer = nur Bohrungsregel wie bisher. Fall: Acheron ACS E1 .300 BLK (110-006-060) nicht mehr an .308 / .300 WM.
 - **Prüfung** `wordpress/tests/ak-mobile/check.js` erweitert (Pixel 7, 360 px, Desktop): Blast Regulator wählbar, blendet Dämpfer aus und nach Abwahl wieder ein; Meldung mit Warenkorb-Link und ohne Lieferfrist, Erwerbshinweis antippbar ≥ 44 px und springt sichtbar zur Zusammenfassung, Art-Chips filtern richtig, Montage-Reihenfolge, Achshöhe auf der Karte, Montage-Suche filtert nur die Montagen. Die Testseite (`gen.php`) enthält dazu Zielfernrohre und acht Montagen mit verschiedenen Achshöhen. Screenshots: `/mnt/project-files/konfigurator/screenshots/1.0.13-*`.
 
-## Vorgemerkt für die nächste Version (Code auf dem Branch, noch kein ZIP)
+## Neu in 1.0.19
+
+- Notfall 10.12.: Waffenauswahl (/konfigurator/ ohne Waffe) und Produktseiten von Zubehör brachen mit «kritischer Fehler» ab (Speicher über 256 MB). Ursache: Schleifen über alle Waffen hielten jede zwischengespeicherte Auswahl im Speicher. Neu gibt AK_Data::release() die Auswahl nach jeder Waffe frei (Waffenauswahl, Knopf auf Zubehörseiten, Vorrechnen per Cron).
 
 - H3: Kann ein Bild nicht freigestellt werden (fremde Domain, Canvas gesperrt, Ladefehler), wird es trotzdem sichtbar (Klasse ak-autocut entfernt).
 - LH1 (Ivo 09.12.): «Alles auf die Merkliste» meldet die angefragten IDs zurück, so wird das Herz auch bei Varianten gefüllt (z. B. HUB QDM). Die Meldung nennt die Gesamtzahl und die neuen («7 Artikel auf der Merkliste (6 neu).»).
