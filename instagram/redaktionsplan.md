@@ -1328,3 +1328,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 2026-12-10 09:50 | Mark: Konfigurator-Werbung wieder freigegeben (Seiten laufen seit 09:49, Notlösung). Reel 17.12. 18:30 bleibt, sobald Pascals Handyvideo da und Stufe 3 geprüft. |
 | 2026-12-10 11:45 | Mark/Pascal: 6 Lagerwaffen (BREN 2 MS 11", PDP SF Compact, Tikka T3x Ace Target 6.5 CM, PDP PRO FS 5.1, MiniJack Tactical 5.56, SuperNova 3 Tactical) nur 14.–31.12.2026 reduziert. Post ab 14.12.: «bis Ende Jahr», ohne Preis, Stufe 3. Nicht in Januar-Posts «Inventur in Fulenbach». Entwurf noch nicht angelegt. |
 | 2026-12-10 12:01 | Story «Werkbank-Abend im Laden 17–21 Uhr» gepostet (Media 18149829274585471). Geschenkseiten-Thread informiert. |
+| 2026-12-10 12:06 | Story Hornady Frontier .223 1000 Schuss (FR100-1000) gepostet (Media 18663763882054290, Stufe 3 freigegeben), Produkt vorne auf /insta. Insights an Viktor Fr 11.12. 11:30. |
