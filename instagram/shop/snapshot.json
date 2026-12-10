@@ -512,7 +512,7 @@
 "price": "5500",
 "regular": "5500",
 "short": "Das Real Avid Gun Boss Pro AR15 Cleaning Kit bietet professionelle Reinigungswerkzeuge für eine gründliche Wartung deiner AR15-Waffe. Mit hochwertigen Materialien und einem praktischen Tragekoffer ist es die ideale Lösung für Waffenliebhaber.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/real-avid-gun-boss-multi-kit-223-5-56-mm/"
 },
 "12946": {
@@ -804,7 +804,7 @@
 "price": "74900",
 "regular": "88900",
 "short": "Zuverlässige Glock 17 Gen5 / MOS / FS im Kaliber 9x19mm: Leistungsfähigkeit trifft auf Vielseitigkeit Die Glock 17 Gen5 / MOS / FS im Kaliber 9x19mm ist die ideale Wahl für Schützen, die höchste Zuverlässigkeit, Präzision und Anpassungsfähigkeit suchen. Mit ihrer bewährten Konstruktion, hochwertigen",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/glock-17-gen5-mos-fs/"
 },
 "13526": {
@@ -2782,7 +2782,7 @@
 "on_sale": false,
 "price": "19520",
 "regular": "19520",
-"short": "Das Strike Industries OPPRESSOR Muzzle Device ist ein vielseitiges Mündungsgerät, das Rückstoss und Mündungssprung reduziert. Hergestellt aus robustem Stahl, ideal für AR-15 und taktische Anwendungen.",
+"short": "Der Strike Industries Oppressor ist ein Mündungsaufsatz für .223 Rem / 5.56x45mm und .308 Win / 7.62x51mm. Er leitet Druck und Mündungsfeuer nach vorn. Kein Schalldämpfer: Die Lautstärke ändert sich kaum.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-oppressor-muzzle-device-rueckstossreduzierendes-muendungsgeraet/"
 },
@@ -3918,9 +3918,9 @@
 ],
 "images": 4,
 "name": "3M Peltor Gehörschutz SportTac – orange/grün-camo",
-"on_sale": true,
-"price": "21510",
-"regular": "23900",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
 "short": "Der 3M Peltor Gehörschutz SportTac in Orange/Grün-Camo bietet erstklassigen Lärmschutz und klare Geräuschwahrnehmung für Jäger und Sportschützen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-orange-gruen-camo-fuer-jagd-sportschiessen/"
@@ -3946,9 +3946,9 @@
 ],
 "images": 6,
 "name": "3M Peltor Gehörschutz SportTac – rot/schwarz",
-"on_sale": true,
-"price": "21510",
-"regular": "23900",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
 "short": "Der 3M Peltor™ Gehörschutz SportTac – rot/schwarz bietet intelligenten, elektronischen Lärmschutz mit automatischer Pegelregelung. Ideal für Schützen und Outdoor-Aktivitäten, sorgt er für hohen Tragekomfort und eine klare Wahrnehmung der Umgebung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-rot-schwarz-optimaler-schutz-komfort/"
@@ -10928,7 +10928,7 @@
 "price": "84900",
 "regular": "92600",
 "short": "Die Glock 45 Gen 6 kombiniert Full-Size-Griff und kompakten Schlitten mit verbessertem Abzug, optimierter Ergonomie und Optics-Ready-Funktion.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/glock-45-gen6-moderne-hybridpistole-der-gen-6-mit-verbessertem-abzug/"
 },
 "19605": {
@@ -19715,7 +19715,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7.92X33 Kurz (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 7.92×33 Kurz: Series III 2-Die Rifle Set für die 7.92×33 Kurz mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7-92x33-kurz-323/"
 },
@@ -19729,7 +19729,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7mm Rem Sa Ultra Mag (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz 7mm SAUM: Series III 2-Die Rifle Set für die 7mm Remington Short Action Ultra Magnum mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7mm-rem-sa-ultra-mag-284/"
 },
@@ -19743,7 +19743,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7mm Rem Ultra Mag (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 7mm RUM: Series III 2-Die Rifle Set für die 7mm Remington Ultra Magnum mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7mm-rem-ultra-mag-284/"
 },
@@ -19757,7 +19757,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7mm Wby Mag (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7mm Weatherby: Series III 2-Die Rifle Set für die 7mm Weatherby Magnum mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7mm-wby-mag-284/"
 },
@@ -19771,7 +19771,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7X57 (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 7×57: Series III 2-Die Rifle Set für die 7×57 mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7x57-284/"
 },
@@ -19785,7 +19785,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 7X57R (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 7x57R: Series III 2-Die Rifle Set für die 7x57R mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #13.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-7x57r-284/"
 },
@@ -19799,7 +19799,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 8.5X55 Blaser (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 8.5×55 Blaser: Series III 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-8-5x55-blaser-338/"
 },
@@ -19813,7 +19813,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 8.6 Blackout (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 8.6 Blackout: Series III 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-8-6-blackout-338/"
 },
@@ -19827,7 +19827,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 8X57 (8X57 Jrs/8X57 Js) (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 8×57: Series III 2-Die Rifle Set für die 8×57 JS und 8×57 JRS mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1 (8×57 JS) beziehungsweise #13 (8×57 JRS).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-8x57-8x57-jrs-8x57-js-323/"
 },
@@ -19841,7 +19841,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 8X60S (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 8x60S: Series III 2-Die Rifle Set für die 8x60S mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-8x60s-323/"
 },
@@ -19855,7 +19855,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 9.3X57 (.366) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 9.3×57: Series III 2-Die Rifle Set für die 9.3×57 mit .366″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-9-3x57-366/"
 },
@@ -19869,7 +19869,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 9.3X62 (.366) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 9.3×62: Series III 2-Die Rifle Set für die 9.3×62 mit .366″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-9-3x62-366/"
 },
@@ -19883,7 +19883,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Der Hornady Series III 2-Die Rifle Set 9.3X74R (.366) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady Set.",
+"short": "Hornady Matrizensatz 9.3x74R: Series III 2-Die Rifle Set für die 9.3x74R mit .366″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #13.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-9-3x74r-366/"
 },
@@ -20079,7 +20079,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 3-Die Rifle Set 375 Win (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .375 Win: Series IV 3-Die Rifle Set für die .375 Winchester mit .375″ Geschossdurchmesser. Mit drei Matrizen, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-3-die-rifle-set-375-win-375/"
 },
@@ -20093,7 +20093,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 3-Die Rifle Set 38-55 Win (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .38-55 Win: Series IV 3-Die Rifle Set für die .38-55 Winchester mit .375″ Geschossdurchmesser. Mit drei Matrizen, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-3-die-rifle-set-38-55-win-375/"
 },
@@ -20107,7 +20107,7 @@
 "on_sale": false,
 "price": "19600",
 "regular": "19600",
-"short": "Der Hornady Series IV Specialty 3-Die Rifle Set 450 Nitro Exp 3¼” (.458) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz .450 Nitro: Series IV 3-Die Rifle Set für die .450 Nitro Express mit .458″ Geschossdurchmesser. Mit drei Matrizen, passend zu Hornady Shellholder #54.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-3-die-rifle-set-450-nitro-exp-3%c2%bc-458/"
 },
@@ -20121,7 +20121,7 @@
 "on_sale": false,
 "price": "19600",
 "regular": "19600",
-"short": "Der Hornady Series IV Specialty 3-Die Rifle Set 500 Nitro Exp 3” (.510) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz .500 Nitro: Series IV 3-Die Rifle Set für die .500 Nitro Express 3″ mit .510″ Geschossdurchmesser. Mit drei Matrizen, passend zu Hornady Shellholder #55.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-3-die-rifle-set-500-nitro-exp-3-510/"
 },
@@ -20135,7 +20135,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 3-Die Rifle Set 50-70 Govt (.510) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .50-70 Govt: Series IV 3-Die Rifle Set für die .50-70 Government mit .510″ Geschossdurchmesser. Mit drei Matrizen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-3-die-rifle-set-50-70-govt-510/"
 },
@@ -20191,7 +20191,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 10.3X60R Swiss (.415) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 10.3x60R: Series IV 2-Die Rifle Set für die 10.3x60R Swiss mit .415″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #25.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-10-3x60r-swiss-415/"
 },
@@ -20205,7 +20205,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 17-222 (.172) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz .17-222: Series IV 2-Die Rifle Set für die .17-222 mit .172″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-17-222-172/"
 },
@@ -20219,7 +20219,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 17-223 (.172) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz .17-223: Series IV 2-Die Rifle Set für die .17-223 mit .172″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-17-223-172/"
 },
@@ -20233,7 +20233,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 218 Bee (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .218 Bee: Series IV 2-Die Rifle Set für die .218 Bee mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #7.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-218-bee-224/"
 },
@@ -20247,7 +20247,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 219 Zipper (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .219 Zipper: Series IV 2-Die Rifle Set für die .219 Zipper mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-219-zipper-224/"
 },
@@ -20261,7 +20261,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 22 K-Hornet (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .22 K-Hornet: Series IV 2-Die Rifle Set für die .22 K-Hornet mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #3.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-22-k-hornet-224/"
 },
@@ -20275,7 +20275,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 22 Ppc (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .22 PPC: Series IV 2-Die Rifle Set für die .22 PPC mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-22-ppc-224/"
 },
@@ -20289,7 +20289,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 22 Savage Hp (.227) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .22 Savage: Series IV 2-Die Rifle Set für die .22 Savage High-Power mit .227″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-22-savage-hp-227/"
 },
@@ -20303,7 +20303,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 22-250 Ackley Imp (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .22-250 Ackley: Series IV 2-Die Rifle Set für die .22-250 Ackley Improved mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-22-250-ackley-imp-224/"
 },
@@ -20317,7 +20317,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 224 Wby Mag (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .224 Weatherby: Series IV 2-Die Rifle Set für die .224 Weatherby Magnum mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #17.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-224-wby-mag-224/"
 },
@@ -20331,7 +20331,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 240 Wby Mag (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .240 Weatherby: Series IV 2-Die Rifle Set für die .240 Weatherby Magnum mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-240-wby-mag-243/"
 },
@@ -20345,7 +20345,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 25 Wssm (.257) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .25 WSSM: Series IV 2-Die Rifle Set für die .25 WSSM mit .257″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-25-wssm-257/"
 },
@@ -20359,7 +20359,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 250 Savage (.257) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .250 Savage: Series IV 2-Die Rifle Set für die .250 Savage mit .257″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-250-savage-257/"
 },
@@ -20373,7 +20373,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 25-20 Win (.257) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .25-20 Winchester: Series IV 2-Die Rifle Set für die .25-20 Winchester mit .257″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #7.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-25-20-win-257/"
 },
@@ -20387,7 +20387,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 25-35 Win (.257) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .25-35 Winchester: Series IV 2-Die Rifle Set für die .25-35 Winchester mit .257″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-25-35-win-257/"
 },
@@ -20401,7 +20401,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 256 Win (.257) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .256 Winchester: Series IV 2-Die Rifle Set für die .256 Winchester mit .257″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-256-win-257/"
 },
@@ -20415,7 +20415,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30 Herrett (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .30 Herrett: Series IV 2-Die Rifle Set für die .30 Herrett mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-herrett-308/"
 },
@@ -20429,7 +20429,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30 Merrill (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .30 Merrill: Series IV 2-Die Rifle Set für die .30 Merrill mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #4.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-merrill-308/"
 },
@@ -20443,7 +20443,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30 Nosler (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .30 Nosler: Series IV 2-Die Rifle Set für die .30 Nosler mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-nosler-308/"
 },
@@ -20457,7 +20457,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 300 H&H Mag (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .300 H&H: Series IV 2-Die Rifle Set für die .300 H&H Magnum mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-300-hh-mag-308/"
 },
@@ -20471,7 +20471,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 300 Hamr (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .300 HAMR: Series IV 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-300-hamr-308/"
 },
@@ -20485,7 +20485,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 300 Olympic (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .300 Olympic: Series IV 2-Die Rifle Set für die .300 Olympic mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-300-olympic-308/"
 },
@@ -20499,7 +20499,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30-06 Ackley Imp (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .30-06 Ackley: Series IV 2-Die Rifle Set für die .30-06 Ackley Improved mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-06-ackley-imp-308/"
 },
@@ -20513,7 +20513,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 303 Savage (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .303 Savage: Series IV 2-Die Rifle Set für die .303 Savage mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #33.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-303-savage-308/"
 },
@@ -20527,7 +20527,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30-30 Ackley Imp (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .30-30 Ackley: Series IV 2-Die Rifle Set für die .30-30 Ackley Improved mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-30-ackley-imp-308/"
 },
@@ -20541,7 +20541,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30-378 Wby Mag (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .30-378 Weatherby: Series IV 2-Die Rifle Set für die .30-378 Weatherby Magnum mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-378-wby-mag-308/"
 },
@@ -20555,7 +20555,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 30-40 Krag (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .30-40 Krag: Series IV 2-Die Rifle Set für die .30-40 Krag mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #11.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-30-40-krag-308/"
 },
@@ -20569,7 +20569,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 308 Norma Mag (.308) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .308 Norma: Series IV 2-Die Rifle Set für die .308 Norma Magnum mit .308″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-308-norma-mag-308/"
 },
@@ -20583,7 +20583,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 32 Win Spl (.321) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .32 Special: Series IV 2-Die Rifle Set für die .32 Winchester Special mit .321″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-32-win-spl-321/"
 },
@@ -20597,7 +20597,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 32-40 Win (.321) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .32-40 Winchester: Series IV 2-Die Rifle Set für die .32-40 Winchester mit .321″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-32-40-win-321/"
 },
@@ -20611,7 +20611,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 325 Wsm (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .325 WSM: Series IV 2-Die Rifle Set für die .325 WSM mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-325-wsm-323/"
 },
@@ -20625,7 +20625,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 33 Nosler (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .33 Nosler: Series IV 2-Die Rifle Set für die .33 Nosler mit .338″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-33-nosler-338/"
 },
@@ -20639,7 +20639,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 338 Wby Rpm (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .338 RPM: Series IV 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-338-wby-rpm-338/"
 },
@@ -20653,7 +20653,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 338-378 Wby Mag (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .338-378 Weatherby: Series IV 2-Die Rifle Set für die .338-378 Weatherby Magnum mit .338″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-338-378-wby-mag-338/"
 },
@@ -20667,7 +20667,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 340 Wby Mag (.338) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .340 Weatherby: Series IV 2-Die Rifle Set für die .340 Weatherby Magnum mit .338″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-340-wby-mag-338/"
 },
@@ -20681,7 +20681,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 348 Win (.348) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .348 Winchester: Series IV 2-Die Rifle Set für die .348 Winchester mit .348″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #25.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-348-win-348/"
 },
@@ -20695,7 +20695,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 350 Rem Mag (.358) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .350 Remington: Series IV 2-Die Rifle Set für die .350 Remington Magnum mit .358″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-350-rem-mag-358/"
 },
@@ -20709,7 +20709,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 358 Norma Mag (.358) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .358 Norma: Series IV 2-Die Rifle Set für die .358 Norma Magnum mit .358″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-358-norma-mag-358/"
 },
@@ -20723,7 +20723,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 358 Win (.358) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .358 Winchester: Series IV 2-Die Rifle Set für die .358 Winchester mit .358″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-358-win-358/"
 },
@@ -20737,7 +20737,7 @@
 "on_sale": false,
 "price": "19600",
 "regular": "19600",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 375 Fl Mag Nitro Exp (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare.",
+"short": "Hornady Matrizensatz .375 Flanged: Series IV 2-Die Rifle Set für die .375 Flanged Magnum Nitro Express mit .375″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #43.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-375-fl-mag-nitro-exp-375/"
 },
@@ -20751,7 +20751,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 375 Rem Ultra Mag (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz .375 RUM: Series IV 2-Die Rifle Set für die .375 Remington Ultra Magnum mit .375″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-375-rem-ultra-mag-375/"
 },
@@ -20765,7 +20765,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 376 Steyr (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .376 Steyr: Series IV 2-Die Rifle Set für die .376 Steyr mit .375″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #15.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-376-steyr-375/"
 },
@@ -20779,7 +20779,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 378 Wby Mag (.375) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .378 Weatherby: Series IV 2-Die Rifle Set für die .378 Weatherby Magnum mit .375″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-378-wby-mag-375/"
 },
@@ -20793,7 +20793,7 @@
 "on_sale": false,
 "price": "19600",
 "regular": "19600",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 404 Jeffery (.423) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .404 Jeffery: Series IV 2-Die Rifle Set für die .404 Jeffery mit .423″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #53.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-404-jeffery-423/"
 },
@@ -20807,7 +20807,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 416 Rem Mag (.416) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .416 Remington: Series IV 2-Die Rifle Set für die .416 Remington Magnum mit .416″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-416-rem-mag-416/"
 },
@@ -20821,7 +20821,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 416 Rigby (.416) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .416 Rigby: Series IV 2-Die Rifle Set für die .416 Rigby mit .416″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #38.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-416-rigby-416/"
 },
@@ -20835,7 +20835,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 416 Ruger (.416) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .416 Ruger: Series IV 2-Die Rifle Set für die .416 Ruger mit .416″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-416-ruger-416/"
 },
@@ -20849,7 +20849,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 416 Wby Mag (.416) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .416 Weatherby: Series IV 2-Die Rifle Set für die .416 Weatherby Magnum mit .416″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-416-wby-mag-416/"
 },
@@ -20863,7 +20863,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 450-400 Nitro Exp 3” (.410) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz .450-400 Nitro: Series IV 2-Die Rifle Set für die .450/400 Nitro Express 3″ mit .410″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #25.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-450-400-nitro-exp-3-410/"
 },
@@ -20877,7 +20877,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 460 Wby Mag (.458) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz .460 Weatherby: Series IV 2-Die Rifle Set für die .460 Weatherby Magnum mit .458″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-460-wby-mag-458/"
 },
@@ -20891,7 +20891,7 @@
 "on_sale": false,
 "price": "19600",
 "regular": "19600",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 470 Nitro Exp 3¼” (.474) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung.",
+"short": "Hornady Matrizensatz .470 Nitro: Series IV 2-Die Rifle Set für die .470 Nitro Express mit .474″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #55.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-470-nitro-exp-3%c2%bc-474/"
 },
@@ -20905,7 +20905,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 5.6X50 Mag (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 5.6×50 Magnum: Series IV 2-Die Rifle Set für die 5.6×50 Magnum mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-5-6x50-mag-224/"
 },
@@ -20919,7 +20919,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 5.6X52R (.227) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 5.6x52R: Series IV 2-Die Rifle Set für die 5.6x52R mit .227″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-5-6x52r-227/"
 },
@@ -20933,7 +20933,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 5.6X57 (.224) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 5.6×57: Series IV 2-Die Rifle Set für die 5.6×57 mit .224″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-5-6x57-224/"
 },
@@ -20947,7 +20947,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 50 Alaskan (.510) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz .50 Alaskan: Series IV 2-Die Rifle Set für die .50 Alaskan mit .510″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #25.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-50-alaskan-510/"
 },
@@ -20961,7 +20961,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6.5 Rem Mag (.264) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 6.5 Remington: Series IV 2-Die Rifle Set für die 6.5 Remington Magnum mit .264″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6-5-rem-mag-264/"
 },
@@ -20975,7 +20975,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6.5 Tcu (.264) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6.5 TCU: Series IV 2-Die Rifle Set für die 6.5 TCU mit .264″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6-5-tcu-264/"
 },
@@ -20989,7 +20989,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6.5 Wby Rpm (.264) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 6.5 RPM: Series IV 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6-5-wby-rpm-264/"
 },
@@ -21003,7 +21003,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6.5-300 Wby Mag (.264) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 6.5-300 Weatherby: Series IV 2-Die Rifle Set für die 6.5-300 Weatherby Magnum mit .264″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6-5-300-wby-mag-264/"
 },
@@ -21017,7 +21017,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6.5X54 M-Sch (.264) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6.5×54: Series IV 2-Die Rifle Set für die 6.5×54 Mannlicher-Schönauer mit .264″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #20.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6-5x54-m-sch-264/"
 },
@@ -21031,7 +21031,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm Br Rem (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 6mm BR: Series IV 2-Die Rifle Set für die 6mm BR Remington mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-br-rem-243/"
 },
@@ -21045,7 +21045,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm Hagar (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6mm Hagar: Series IV 2-Die Rifle Set für die 6mm Hagar mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #12.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-hagar-243/"
 },
@@ -21059,7 +21059,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm Ppc (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6mm PPC: Series IV 2-Die Rifle Set für die 6mm PPC mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-ppc-243/"
 },
@@ -21073,7 +21073,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm Tcu (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6mm TCU: Series IV 2-Die Rifle Set für die 6mm TCU mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-tcu-243/"
 },
@@ -21087,7 +21087,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm-223 (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 6mm-223: Series IV 2-Die Rifle Set für die 6mm-223 mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-223-243/"
 },
@@ -21101,7 +21101,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mm-284 (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 6mm-284: Series IV 2-Die Rifle Set für die 6mm-284 mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mm-284-243/"
 },
@@ -21115,7 +21115,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 6mmx47 Rem (.243) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 6mmx47 Rem: Series IV 2-Die Rifle Set für die 6mmx47 Remington mit .243″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-6mmx47-rem-243/"
 },
@@ -21129,7 +21129,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7.35 Carcano (.300) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7.35 Carcano: Series IV 2-Die Rifle Set für die 7.35 Carcano mit .300″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #21.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7-35-carcano-300/"
 },
@@ -21143,7 +21143,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7-30 Waters (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7-30 Waters: Series IV 2-Die Rifle Set für die 7-30 Waters mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7-30-waters-284/"
 },
@@ -21157,7 +21157,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7mm Br Rem (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 7mm BR: Series IV 2-Die Rifle Set für die 7mm BR Remington mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7mm-br-rem-284/"
 },
@@ -21171,7 +21171,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7mm Stw (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7mm STW: Series IV 2-Die Rifle Set für die 7mm STW mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7mm-stw-284/"
 },
@@ -21185,7 +21185,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7mm Tcu (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7mm TCU: Series IV 2-Die Rifle Set für die 7mm TCU mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7mm-tcu-284/"
 },
@@ -21199,7 +21199,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7mm-223 Ingram (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7mm-223 Ingram: Series IV 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7mm-223-ingram-284/"
 },
@@ -21213,7 +21213,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7X61 S&H (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 7×61 S&H: Series IV 2-Die Rifle Set für die 7×61 Sharpe & Hart mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7x61-sh-284/"
 },
@@ -21227,7 +21227,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7X64 (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 7×64: Series IV 2-Die Rifle Set für die 7×64 mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7x64-284/"
 },
@@ -21241,7 +21241,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 7X65R (.284) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 7x65R: Series IV 2-Die Rifle Set für die 7x65R mit .284″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #13.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-7x65r-284/"
 },
@@ -21255,7 +21255,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 8.15X46R (.321) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 8.15x46R: Series IV 2-Die Rifle Set für die 8.15x46R mit .321″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-8-15x46r-321/"
 },
@@ -21269,7 +21269,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 8mm Rem Mag (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 8mm Remington: Series IV 2-Die Rifle Set für die 8mm Remington Magnum mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-8mm-rem-mag-323/"
 },
@@ -21283,7 +21283,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 8X56 Hungarian-Mann (.329) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der.",
+"short": "Hornady Matrizensatz 8×56 Hungarian: Series IV 2-Die Rifle Set für die 8×56 Hungarian Mannlicher mit .329″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #47.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-8x56-hungarian-mann-329/"
 },
@@ -21297,7 +21297,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set 8X68S (.323) ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen. Der Hornady.",
+"short": "Hornady Matrizensatz 8x68S: Series IV 2-Die Rifle Set für die 8x68S mit .323″ Geschossdurchmesser. Mit Kalibriermatrize und Setzmatrize, passend zu Hornady Shellholder #30.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-8x68s-323/"
 },
@@ -21311,7 +21311,7 @@
 "on_sale": false,
 "price": "21490",
 "regular": "21490",
-"short": "Der Hornady Series IV Specialty 2-Die Rifle Set Blank Cart 22-45 Cal ist eine auf den angegebenen Einsatzzweck abgestimmte Lösung für Wiederlader, die Wert auf kontrollierte Arbeitsschritte, saubere Ergebnisse und eine nachvollziehbare Prozessführung legen.",
+"short": "Hornady Matrizensatz 22-45 Cal: Series IV 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, im Shop dem Lock-N-Load-System zugeordnet.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iv-specialty-2-die-rifle-set-blank-cart-22-45-cal/"
 },
@@ -22179,7 +22179,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Kompakter Präzisions-Matrizensatz für 17 Hornet mit exakter Vollkalibrierung und kontrollierter Geschosssetzung für hohe Geschwindigkeiten und feine Streukreise.",
+"short": "Hornady Matrizensatz .17 Hornet: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .17 Hornet mit .172″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #3.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-17-hornet-172/"
 },
@@ -22193,7 +22193,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger 2-Die Matrizensatz für 204 Ruger zur präzisen Hülsenrückformung und reproduzierbaren Setztiefe bei schnellen Varmint-Ladungen.",
+"short": "Hornady Matrizensatz .204 Ruger: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .204 Ruger mit .204″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-204-ruger-204/"
 },
@@ -22207,7 +22207,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Moderner Matrizensatz für 22 ARC mit sauberer Schulterkalibrierung und konstanter Geschossführung für sportliche und jagdliche Anwendungen.",
+"short": "Hornady Matrizensatz .22 ARC: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .22 ARC. Mit Vollkalibriermatrize und Setzmatrize, passend für das Lock-N-Load-System.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-22-arc-224/"
 },
@@ -22221,7 +22221,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Präziser Matrizensatz für 22 Hornet zur schonenden Hülsenkalibrierung und gleichmaessigen Laborierung bei leichten Hochgeschwindigkeitsgeschossen.",
+"short": "Hornady Matrizensatz .22 Hornet: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .22 Hornet mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #3.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-22-hornet-224/"
 },
@@ -22235,7 +22235,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Robustes 2-Die Set für 220 Swift mit exakter Kalibrierung und stabiler Setztiefenkontrolle fuer maximale Praezision auf weite Distanzen.",
+"short": "Hornady Matrizensatz .220 Swift: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .220 Swift mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #4.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-220-swift-224/"
 },
@@ -22249,7 +22249,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Bewaehrter Matrizensatz fuer 222 Rem mit SAAMI-konformer Rueckformung und reproduzierbarer Geschosssetzung fuer konstante Ergebnisse.",
+"short": "Hornady Matrizensatz .222 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .222 Remington mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-222-rem-224/"
 },
@@ -22263,7 +22263,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Leistungsstarker Matrizensatz fuer 22-250 Rem zur praezisen Kalibrierung und optimalen Vorbereitung schneller Varmint-Ladungen.",
+"short": "Hornady Matrizensatz .22-250 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .22-250 Remington mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-22-250-rem-224/"
 },
@@ -22277,7 +22277,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Praezisionsmatrizen fuer 223 Rem mit exakter Schulterpositionierung und gleichmaessiger Geschosssetzung fuer sportliches Schiessen.",
+"short": "Hornady Matrizensatz .223 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .223 Remington mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-223-rem-224/"
 },
@@ -22291,7 +22291,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Zweimatrizensatz für Büchsenkaliber mit Full-Length Kalibrierung und präziser Geschosssetzung. Ideal für präzisionsorientierte Wiederlader.",
+"short": "Hornady Matrizensatz .224 Valkyrie: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .224 Valkyrie mit .224″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #12.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-224-valkyrie-224/"
 },
@@ -22305,7 +22305,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Praeziser Matrizensatz fuer 243 Winchester mit sauberer Vollkalibrierung und reproduzierbarer Geschossausrichtung fuer Jagd und Sport.",
+"short": "Hornady Matrizensatz .243 Win: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .243 Winchester mit .243″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-243-win-243/"
 },
@@ -22319,7 +22319,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Präziser 2-Die Matrizensatz für 25-06 Rem mit exakter Vollkalibrierung und reproduzierbarer Geschosssetzung für schnelle, flach fliegende Jagdlaborierungen.",
+"short": "Hornady Matrizensatz .25-06 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .25-06 Remington mit .257″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-25-06-rem-257/"
 },
@@ -22333,7 +22333,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger Matrizensatz für 270 Win zur zuverlässigen Hülsenkalibrierung und konstanten Setztiefe für jagdliche Präzision und stabile Streukreise.",
+"short": "Hornady Matrizensatz .270 Win: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .270 Winchester mit .277″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-270-win-277/"
 },
@@ -22347,7 +22347,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Präziser 2-Matrizensatz für 270 WSM mit Vollkalibrier- und Setzmatrize. Ideal für konstante Magnumlaborierungen und maximale Wiederholgenauigkeit.",
+"short": "Hornady Matrizensatz .270 WSM: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .270 Winchester Short Magnum mit .277″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-270-wsm-277/"
 },
@@ -22361,7 +22361,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger Matrizensatz für 280 Rem mit exakter Hülsenkalibrierung und reproduzierbarer Geschosssetzung für jagdliche und sportliche Anwendungen.",
+"short": "Hornady Matrizensatz .280 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .280 Remington mit .284″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-280-rem-284/"
 },
@@ -22375,7 +22375,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Optimierter 2-Die Matrizensatz für 300 Blackout, geeignet für Sub- und Supersonic-Ladungen mit präziser Setztiefenkontrolle.",
+"short": "Hornady Matrizensatz .300 Blackout: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .300 Blackout mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #16.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-300-blackout-308/"
 },
@@ -22389,7 +22389,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Präzisionsmatrizen für 300 PRC zur exakten Schulterpositionierung und konstanten Setztiefe im Long-Range-Bereich.",
+"short": "Hornady Matrizensatz .300 PRC: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .300 PRC mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-300-prc-308/"
 },
@@ -22403,7 +22403,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Robuster Magnum-Matrizensatz für 300 Weatherby Magnum mit zuverlässiger Vollkalibrierung und langlebiger Stahlkonstruktion.",
+"short": "Hornady Matrizensatz .300 Weatherby: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .300 Weatherby Magnum mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-300-wby-mag-308/"
 },
@@ -22417,7 +22417,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Bewährter Matrizensatz für 300 Win Mag mit SAAMI-konformer Kalibrierung und präziser Geschossführung für konstante Laborierungen.",
+"short": "Hornady Matrizensatz .300 Winchester: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .300 Winchester Magnum mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-300-win-mag-308/"
 },
@@ -22431,7 +22431,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Präzise gefertigte Matrizen für 300 WSM zur exakten Kalibrierung und zuverlässigen Funktion in Short-Action-Systemen.",
+"short": "Hornady Matrizensatz .300 WSM: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .300 Winchester Short Magnum mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-300-wsm-308/"
 },
@@ -22445,7 +22445,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Vielseitiger 2-Die Matrizensatz für 30-06 Springfield mit gleichmässiger Hülsenkalibrierung und reproduzierbarer Setztiefe.",
+"short": "Hornady Matrizensatz .30-06 Springfield: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .30-06 Springfield mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-30-06-sprg-308/"
 },
@@ -22459,7 +22459,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Zuverlässiger Matrizensatz für 30-30 Winchester, ideal für präzise Laborierungen in Repetier- und Unterhebelwaffen.",
+"short": "Hornady Matrizensatz .30-30 Win: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .30-30 Winchester mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-30-30-win-matrizensatz-series-i-2-die-rifle-set-308/"
 },
@@ -22473,7 +22473,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger Hornady Matrizensatz für 308 Win (.308). Präzise Kalibrierung und Setztiefe für Sportschützen und Jäger.",
+"short": "Hornady Matrizensatz .308 Win: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .308 Winchester mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-308-win-308/"
 },
@@ -22487,7 +22487,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger Hornady Matrizensatz für 338 Win Mag (.338). Präzise Kalibrierung und Setztiefe für zuverlässige Ergebnisse.",
+"short": "Hornady Matrizensatz .338 Winchester: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .338 Winchester Magnum mit .338″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-338-win-mag-338/"
 },
@@ -22501,7 +22501,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Hochwertiger Hornady Matrizensatz für 375 Ruger (.375). Präzise Kalibrierung und Setztiefe für höchste Ansprüche.",
+"short": "Hornady Matrizensatz .375 Ruger: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .375 Ruger mit .375″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-375-ruger-375/"
 },
@@ -22515,7 +22515,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "2-Die Rifle Set für 6.5 Creedmoor mit präziser Kalibrier- und Setzmatrize für konstante Wiederladeergebnisse.",
+"short": "Hornady Matrizensatz 6.5mm Creedmoor: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 6.5mm Creedmoor mit .264″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-6-5-creedmoor-matrizensatz-series-i/"
 },
@@ -22529,7 +22529,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Set für 6.5 Grendel mit präziser Kalibrier- und Setzmatrize.",
+"short": "Hornady Matrizensatz 6.5 Grendel: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 6.5 Grendel mit .264″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-6-5-grendel-matrizensatz-series-i/"
 },
@@ -22543,7 +22543,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "2-Die Rifle Set für 6.5 PRC mit präziser Vollkalibrier- und Setzmatrize.",
+"short": "Hornady Matrizensatz 6.5 PRC: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 6.5 PRC mit .264″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-6-5-prc-matrizensatz-series-i/"
 },
@@ -22557,7 +22557,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Set für 6.5×55 mit präziser Vollkalibrierung und Geschosssetzung.",
+"short": "Hornady Matrizensatz 6.5×55: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 6.5×55 mit .264″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #19.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-6-5x55-matrizensatz-series-i/"
 },
@@ -22571,7 +22571,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "2-Die Rifle Set für 6mm Creedmoor mit präziser Vollkalibrier- und Setzmatrize für sportliche Präzision.",
+"short": "Hornady Matrizensatz 6mm Creedmoor: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 6mm Creedmoor mit .243″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-6mm-creedmoor-matrizensatz-series-i/"
 },
@@ -22585,7 +22585,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Rifle Set von Hornady für 7.62×39 (.308) mit präziser Vollkalibrier- und Setzmatrize für konstante und zuverlässige Laborierungen.",
+"short": "Hornady Matrizensatz 7.62×39: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 7.62×39 mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-7-62x39-matrizensatz-series-i-2-die/"
 },
@@ -22599,7 +22599,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Rifle Set von Hornady für 7mm PRC (.284) mit präziser Vollkalibrierung und exakter Geschosssetzung für konstante Long-Range-Laborierungen.",
+"short": "Hornady Matrizensatz 7mm PRC: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 7mm PRC. Mit Vollkalibriermatrize und Setzmatrize, passend für das Lock-N-Load-System.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-7mm-prc-matrizensatz-series-i-2-die/"
 },
@@ -22613,7 +22613,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Rifle Set von Hornady für 7mm Rem Mag (.284) mit präziser Vollkalibrierung und exakter Geschosssetzung für konstante Jagd- und Long-Range-Laborierungen.",
+"short": "Hornady Matrizensatz 7mm Rem Mag: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 7mm Remington Magnum mit .284″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-7mm-rem-mag-matrizensatz-series-i-2-die/"
 },
@@ -22627,7 +22627,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Rifle Set von Hornady für 7mm WSM (.284) mit präziser Vollkalibrierung und exakter Geschosssetzung für konstante Jagd- und Long-Range-Laborierungen.",
+"short": "Hornady Matrizensatz 7mm WSM: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 7mm Winchester Short Magnum mit .284″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #35.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-7mm-wsm-matrizensatz-series-i-2-die/"
 },
@@ -22641,7 +22641,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Series I 2-Die Rifle Set von Hornady für 7mm-08 Rem (.284) mit präziser Vollkalibrierung und exakter Geschosssetzung für konstante Jagd- und Sportlaborierungen.",
+"short": "Hornady Matrizensatz 7mm-08 Rem: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die 7mm-08 Remington mit .284″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-7mm-08-rem-matrizensatz-series-i-2-die/"
 },
@@ -22655,7 +22655,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady für .30 Carbine (.308) mit exakter Kalibrierung und Taper Crimp für konstante und sichere Laborierungen.",
+"short": "Hornady Matrizensatz .30 Carbine: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .30 Carbine mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Taper Crimp, passend zu Hornady Shellholder #22.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-30-carbine-matrizensatz-series-ii-3-die/"
 },
@@ -22669,7 +22669,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady für .405 Win (.411) mit präziser Kalibrierung und Roll Crimp für sichere, konstante Jagd- und Trainingsmunition.",
+"short": "Hornady Matrizensatz .405 Win: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .405 Winchester mit .411″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #42.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-405-win-matrizensatz-series-ii-3-die/"
 },
@@ -22683,7 +22683,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady fuer .444 Marlin (.430) mit Roll Crimp fuer sichere, kraftvolle und reproduzierbare Jagd- und Trainingsmunition.",
+"short": "Hornady Matrizensatz .444 Marlin: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .444 Marlin mit .430″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #27.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-444-marlin-matrizensatz-series-ii-3-die/"
 },
@@ -22697,7 +22697,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady fuer .450 Marlin (.458) mit praeziser Kalibrierung und Roll Crimp fuer leistungsstarke Jagdmunition.",
+"short": "Hornady Matrizensatz .450 Marlin: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .450 Marlin mit .458″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-450-marlin-matrizensatz-series-ii-3-die/"
 },
@@ -22711,7 +22711,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady fuer .45-70 Govt (.458) mit praeziser Kalibrierung und Roll Crimp fuer leistungsstarke Jagd- und Trainingsmunition.",
+"short": "Hornady Matrizensatz .45-70 Govt: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .45-70 Government mit .458″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-45-70-govt-matrizensatz-series-ii-3-die/"
 },
@@ -22725,7 +22725,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady fuer .458 Lott (.458) mit Roll Crimp fuer sichere, kraftvolle und reproduzierbare Jagdmunition.",
+"short": "Hornady Matrizensatz .458 Lott: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .458 Lott mit .458″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-458-lott-matrizensatz-series-ii-3-die/"
 },
@@ -22739,7 +22739,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Series II 3-Die Rifle Set von Hornady fuer .458 Win Mag (.458) mit Roll Crimp fuer sichere, praezise und reproduzierbare Jagd- und Trainingsmunition.",
+"short": "Hornady Matrizensatz .458 Winchester: Series II 3-Die Rifle Set aus der Custom-Grade-Reihe für die .458 Winchester Magnum mit .458″ Geschossdurchmesser. Mit Vollkalibriermatrize, Expandermatrize und Setzmatrize mit Roll Crimp, passend zu Hornady Shellholder #5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-458-win-mag-matrizensatz-series-ii-3-die/"
 },
@@ -24045,9 +24045,9 @@
 ],
 "images": 2,
 "name": "3M Peltor Gel Hygieneset zu ComTac",
-"on_sale": true,
-"price": "7350",
-"regular": "8900",
+"on_sale": false,
+"price": "7390",
+"regular": "7390",
 "short": "Gel Hygieneset für 3M Peltor ComTac Headsets mit hohem Tragekomfort, ideal für Brillenträger und lange Einsätze.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gel-hygieneset-comtac-maximaler-komfort-fuer-headsets/"
@@ -24119,7 +24119,7 @@
 "price": "2790",
 "regular": "2790",
 "short": "Hochwirksamer Schalldämpfer Reiniger von SchleTek für alle Materialien und Bauarten, selbstaktiv und materialschonend.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/schalldaempfer-reiniger-evolution-kaufen-schletek-profi-reinigung/"
 },
 "22413": {
@@ -24133,7 +24133,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Hochwirksamer Schalldämpfer Reiniger von SchleTek für alle Materialien und Bauarten, selbstaktiv und materialschonend.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/schletek-schalldaempfer-reiniger-evolution-1000ml/"
 },
 "22414": {
@@ -31763,7 +31763,7 @@
 "price": "5390",
 "regular": "5390",
 "short": "Leichte und robuste Schiesshandschuhe mit hoher Fingerfertigkeit, Touchscreen-Funktion und hervorragendem Tragekomfort.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-patrol-glove-2-0-4/"
 },
 "23099": {
@@ -34509,7 +34509,7 @@
 "price": "179900",
 "regular": "179900",
 "short": "Präzises AR10 Gewehr in .308 Win mit M-LOK Handschutz und hoher Reichweite.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/diamondback-db10-sniper-kaufen-308-win-ar10-fde/"
 },
 "23701": {
@@ -46704,7 +46704,7 @@
 "on_sale": false,
 "price": "6790",
 "regular": "6790",
-"short": "Hornady Sub-X Geschosse in .30 Cal / .308″ mit 190 gr / ca. 12.3 g, speziell für Subsonic-Laborierungen wie .300 AAC Blackout entwickelt. Mit Flex Tip für Expansion bei niedrigen Geschwindigkeiten. Packungsinhalt: 100 Geschosse.",
+"short": "Hornady Sub-X .308 190gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .308″ und 190gr für die .300 Blackout. Bleikern, Cannelure für festen Crimp, 100 Stück pro Packung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-sub-x-308-190gr-300-blackout-100-stk/"
 },
@@ -47838,7 +47838,7 @@
 "on_sale": false,
 "price": "5300",
 "regular": "5300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .224 mit 50gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss .224 (22 Cal), 50gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-50gr-ecx/"
 },
@@ -47852,7 +47852,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .224 mit 50gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:12 Zoll oder schneller.",
+"short": "Hornady CX Geschoss .224 (22 Cal), 50gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-50gr-cx-1-12/"
 },
@@ -47866,7 +47866,7 @@
 "on_sale": false,
 "price": "5100",
 "regular": "5100",
-"short": "Hornady FP Geschoss in 25 Cal / .257 mit 60gr und charakteristischer Flat-Point-Spitze. Leichte Geschossausführung für passende .257-Anwendungen.",
+"short": "Hornady Geschoss FP (Flat Point) im Kaliber 25 Cal (.257″) mit 60gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-25-cal-257-60gr-fp/"
 },
@@ -47880,7 +47880,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .224 mit 70gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:7 Zoll oder schneller.",
+"short": "Hornady CX Geschoss .224 (22 Cal), 70gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-70gr-cx-1-7/"
 },
@@ -47894,7 +47894,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .243 mit 80gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss 6mm (.243), 80gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6mm-243-80gr-cx/"
 },
@@ -47908,7 +47908,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .243 mit 90gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:8 Zoll oder schneller.",
+"short": "Hornady CX Geschoss 6mm (.243), 90gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6mm-243-90gr-cx-1-8/"
 },
@@ -47922,7 +47922,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .257 mit 90gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .257 (25 Cal), 90gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-25-cal-257-90gr-cx/"
 },
@@ -47936,7 +47936,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .264 mit 90gr, monolithischer Kupferlegierung und Heat Shield Spitze, unter anderem für 6.5 Grendel.",
+"short": "Hornady CX Geschoss 6.5mm (.264), 90gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-90gr-cx-6-5-grendel/"
 },
@@ -47964,7 +47964,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .277 mit 100gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss 6.8mm (.277), 100gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-8mm-270-cal-277-100gr-cx/"
 },
@@ -47978,7 +47978,7 @@
 "on_sale": false,
 "price": "4900",
 "regular": "4900",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 6mm / .243 mit 100gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 6mm (.243″) mit 100gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6mm-243-100gr-btsp-interlock/"
 },
@@ -48006,7 +48006,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .308 mit 110gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .308 (30 Cal), 110gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-110gr-cx/"
 },
@@ -48034,7 +48034,7 @@
 "on_sale": false,
 "price": "5800",
 "regular": "5800",
-"short": "Hornady RN InterLock Jagdgeschoss in 25 Cal / .257 mit 117gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Wirkung.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 25 Cal (.257″) mit 117gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-25-cal-257-117gr-rn-interlock/"
 },
@@ -48048,7 +48048,7 @@
 "on_sale": false,
 "price": "5600",
 "regular": "5600",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 25 Cal / .257 mit 117gr, Boattail-Heck, Teilmantel-Spitze und InterLock Technologie für kontrollierte Expansion und flache Flugbahn.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 25 Cal (.257″) mit 117gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-25-cal-257-117gr-rn-interlock-2/"
 },
@@ -48062,7 +48062,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .264 mit 120gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss 6.5mm (.264), 120gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-120gr-cx/"
 },
@@ -48118,7 +48118,7 @@
 "on_sale": false,
 "price": "5600",
 "regular": "5600",
-"short": "Hornady SP InterLock Jagdgeschoss in .310 mit 123gr für 7.62x39mm, mit Spire-Point-Bleispitze und bewährter InterLock Technologie.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 7.62×39 (.310″) für die 7.62x39mm mit 123gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7-62x39mm-310-123gr-sp-interlock/"
 },
@@ -48132,7 +48132,7 @@
 "on_sale": false,
 "price": "7300",
 "regular": "7300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .308 mit 125gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss .308 (30 Cal), 125gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-125gr-ecx/"
 },
@@ -48160,7 +48160,7 @@
 "on_sale": false,
 "price": "6400",
 "regular": "6400",
-"short": "Hornady HP Geschoss in 30 Cal / .308 mit 125gr und Hohlspitzkonstruktion. Leichtes, präzise gefertigtes Geschoss für passende .30-Cal-Anwendungen.",
+"short": "Hornady Geschoss HP (Hollow Point) im Kaliber 30 Cal (.308″) mit 125gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-125gr-hp/"
 },
@@ -48188,7 +48188,7 @@
 "on_sale": false,
 "price": "5800",
 "regular": "5800",
-"short": "Hornady SP InterLock Jagdgeschoss in 6.5mm / .264 mit 129gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 6.5mm (.264″) mit 129gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-129gr-sp-interlock/"
 },
@@ -48202,7 +48202,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .264 mit 130gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:8 Zoll oder schneller.",
+"short": "Hornady CX Geschoss 6.5mm (.264), 130gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-130gr-cx-1-8/"
 },
@@ -48216,7 +48216,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .277 mit 130gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .277 (270 Cal), 130gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-270-cal-277-130gr-cx/"
 },
@@ -48244,7 +48244,7 @@
 "on_sale": false,
 "price": "5600",
 "regular": "5600",
-"short": "Hornady SP InterLock Jagdgeschoss in 270 Cal / .277 mit 130gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 270 Cal (.277″) mit 130gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-270-cal-277-130gr-sp-interlock/"
 },
@@ -48258,7 +48258,7 @@
 "on_sale": false,
 "price": "6700",
 "regular": "6700",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .284 mit 139gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss 7mm (.284), 139gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-139gr-cx/"
 },
@@ -48286,7 +48286,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady SP InterLock Jagdgeschoss in 7mm / .284 mit 139gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 7mm (.284″) mit 139gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-139gr-sp-interlock/"
 },
@@ -48300,7 +48300,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 7mm / .284 mit 139gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 7mm (.284″) mit 139gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-139gr-btsp-interlock/"
 },
@@ -48314,7 +48314,7 @@
 "on_sale": false,
 "price": "7300",
 "regular": "7300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .264 mit 140gr, monolithischer Kupferlegierung und Polymerspitze. Empfohlener Drall 1:8 Zoll oder schneller.",
+"short": "Hornady ECX Geschoss 6.5mm (.264), 140gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-140gr-ecx-1-8/"
 },
@@ -48328,7 +48328,7 @@
 "on_sale": false,
 "price": "7400",
 "regular": "7400",
-"short": "Bleifreies Hornady MonoFlex Jagdgeschoss in .308 mit 140gr und flexibler Spitze, speziell für .30-30 Winchester und Unterhebelrepetierer.",
+"short": "Hornady MonoFlex .308 140gr: MonoFlex-Monolithgeschoss aus Kupferlegierung ohne Bleikern mit Flex Tip Spitze, .308″ und 140gr für die .30-30 Winchester. Sicher im Röhrenmagazin, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-140gr-monoflex-30-30-win/"
 },
@@ -48370,7 +48370,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Hornady SP InterLock Jagdgeschoss in 6.5mm / .264 mit 140gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 6.5mm (.264″) mit 140gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-140gr-sp-interlock/"
 },
@@ -48384,7 +48384,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 270 Cal / .277 mit 140gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 270 Cal (.277″) mit 140gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-270-cal-277-140gr-btsp-interlock/"
 },
@@ -48440,7 +48440,7 @@
 "on_sale": false,
 "price": "7300",
 "regular": "7300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .284 mit 150gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss 7mm (.284), 150gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-150gr-ecx/"
 },
@@ -48454,7 +48454,7 @@
 "on_sale": false,
 "price": "7300",
 "regular": "7300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .308 mit 150gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss .308 (30 Cal), 150gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-ecx/"
 },
@@ -48468,7 +48468,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .284 mit 150gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss 7mm (.284), 150gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-150gr-cx/"
 },
@@ -48482,7 +48482,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .308 mit 150gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .308 (30 Cal), 150gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-cx/"
 },
@@ -48538,7 +48538,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady SP InterLock Jagdgeschoss in 270 Cal / .277 mit 150gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 270 Cal (.277″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-270-cal-277-150gr-sp-interlock/"
 },
@@ -48552,7 +48552,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady RN InterLock Jagdgeschoss in 30 Cal / .308 mit 150gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Wirkung.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 30 Cal (.308″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-rn-interlock/"
 },
@@ -48566,7 +48566,7 @@
 "on_sale": false,
 "price": "5300",
 "regular": "5300",
-"short": "Hornady SP InterLock Jagdgeschoss in 30 Cal / .308 mit 150gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 30 Cal (.308″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-sp-interlock/"
 },
@@ -48580,7 +48580,7 @@
 "on_sale": false,
 "price": "5600",
 "regular": "5600",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 30 Cal / .308 mit 150gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 30 Cal (.308″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-btsp-interlock/"
 },
@@ -48594,7 +48594,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady SP InterLock Jagdgeschoss in 303 Cal / .312 mit 150gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 303 Cal (.312″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-303-cal-312-150gr-sp-interlock/"
 },
@@ -48608,7 +48608,7 @@
 "on_sale": false,
 "price": "6300",
 "regular": "6300",
-"short": "Hornady SP InterLock Jagdgeschoss in 8mm / .323 mit 150gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 8mm (.323″) mit 150gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-8mm-323-150gr-sp-interlock/"
 },
@@ -48636,7 +48636,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady SP InterLock Jagdgeschoss in 7mm / .284 mit 154gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 7mm (.284″) mit 154gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-154gr-sp-interlock/"
 },
@@ -48650,7 +48650,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .284 mit 160gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:8 Zoll oder schneller.",
+"short": "Hornady CX Geschoss 7mm (.284), 160gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-160gr-cx-1-8/"
 },
@@ -48664,7 +48664,7 @@
 "on_sale": false,
 "price": "7800",
 "regular": "7800",
-"short": "Hornady RN InterLock Jagdgeschoss in 6.5mm / .264 mit 160gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Wirkung.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 6.5mm (.264″) mit 160gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6-5mm-264-160gr-rn-interlock/"
 },
@@ -48706,7 +48706,7 @@
 "on_sale": false,
 "price": "6200",
 "regular": "6200",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 7mm / .284 mit 162gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 7mm (.284″) mit 162gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-162gr-btsp-interlock/"
 },
@@ -48720,7 +48720,7 @@
 "on_sale": false,
 "price": "7300",
 "regular": "7300",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .308 mit 165gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss .308 (30 Cal), 165gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-165gr-ecx/"
 },
@@ -48734,7 +48734,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .308 mit 165gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .308 (30 Cal), 165gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-165gr-cx/"
 },
@@ -48762,7 +48762,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Hornady SP InterLock Jagdgeschoss in 30 Cal / .308 mit 165gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 30 Cal (.308″) mit 165gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-165gr-sp-interlock/"
 },
@@ -48776,7 +48776,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 30 Cal / .308 mit 165gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 30 Cal (.308″) mit 165gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-165gr-btsp-interlock/"
 },
@@ -48804,7 +48804,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Hornady FP InterLock Jagdgeschoss in 30 Cal / .308 mit 170gr, Flat-Point-Spitze und InterLock Technologie für zuverlässige jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss FP (Flat Point) im Kaliber 30 Cal (.308″) mit 170gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-170gr-fp-interlock/"
 },
@@ -48818,7 +48818,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Hornady FP InterLock Jagdgeschoss in 32 Cal / .321 mit 170gr, Flat-Point-Spitze und InterLock Technologie für kontrollierte Expansion und Penetration.",
+"short": "Hornady InterLock Jagdgeschoss FP (Flat Point) im Kaliber 32 Cal (.321″) mit 170gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-32-cal-321-170gr-fp-interlock/"
 },
@@ -48832,7 +48832,7 @@
 "on_sale": false,
 "price": "7100",
 "regular": "7100",
-"short": "Hornady RN InterLock Jagdgeschoss in 8mm / .323 mit 170gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 8mm (.323″) mit 170gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-8mm-323-170gr-rn-interlock/"
 },
@@ -48846,7 +48846,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Hornady SP InterLock Jagdgeschoss in 35 Cal / .355 mit 170gr für 350 Legend, mit Spire-Point-Bleispitze und bewährter InterLock Technologie.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 35 Cal (.355″) für die .350 Legend mit 170gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-35-cal-355-170gr-sp-interlock-350-legend/"
 },
@@ -48860,7 +48860,7 @@
 "on_sale": false,
 "price": "6500",
 "regular": "6500",
-"short": "Hornady RN InterLock Jagdgeschoss in 303 Cal / .312 mit 174gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 303 Cal (.312″) mit 174gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-303-cal-312-174gr-rn-interlock/"
 },
@@ -48888,7 +48888,7 @@
 "on_sale": false,
 "price": "7100",
 "regular": "7100",
-"short": "Hornady SP InterLock Jagdgeschoss in 7mm / .284 mit 175gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 7mm (.284″) mit 175gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7mm-284-175gr-sp-interlock/"
 },
@@ -48916,7 +48916,7 @@
 "on_sale": false,
 "price": "8100",
 "regular": "8100",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .323 mit 180gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss 8mm (.323), 180gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-8mm-323-180gr-ecx/"
 },
@@ -48930,7 +48930,7 @@
 "on_sale": false,
 "price": "7400",
 "regular": "7400",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .308 mit 180gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .308 (30 Cal), 180gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-180gr-cx/"
 },
@@ -48958,7 +48958,7 @@
 "on_sale": false,
 "price": "6400",
 "regular": "6400",
-"short": "Hornady RN InterLock Jagdgeschoss in 30 Cal / .308 mit 180gr, Rundkopfprofil und InterLock Technologie für kontrollierte Expansion und zuverlässige Wirkung.",
+"short": "Hornady InterLock Jagdgeschoss RN (Round Nose) im Kaliber 30 Cal (.308″) mit 180gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-180gr-rn-interlock/"
 },
@@ -48972,7 +48972,7 @@
 "on_sale": false,
 "price": "6000",
 "regular": "6000",
-"short": "Hornady SP InterLock Jagdgeschoss in 30 Cal / .308 mit 180gr, Spire-Point-Bleispitze und InterLock Technologie für präzise jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 30 Cal (.308″) mit 180gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-180gr-sp-interlock/"
 },
@@ -48986,7 +48986,7 @@
 "on_sale": false,
 "price": "6400",
 "regular": "6400",
-"short": "Hornady BTSP InterLock Jagdgeschoss in 30 Cal / .308 mit 180gr, Soft-Point-Spitze, Boat-Tail-Heck und InterLock Technologie für jagdliche Anwendungen.",
+"short": "Hornady InterLock Jagdgeschoss BTSP (Boat Tail Soft Point) im Kaliber 30 Cal (.308″) mit 180gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-180gr-btsp-interlock/"
 },
@@ -49000,7 +49000,7 @@
 "on_sale": false,
 "price": "7800",
 "regular": "7800",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .338 mit 185gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .338 (338 Cal), 185gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-338-cal-338-185gr-cx/"
 },
@@ -49014,7 +49014,7 @@
 "on_sale": false,
 "price": "7400",
 "regular": "7400",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .308 mit 190gr, monolithischer Kupferlegierung und Heat Shield Spitze. Empfohlener Drall 1:10 Zoll oder schneller.",
+"short": "Hornady CX Geschoss .308 (30 Cal), 190gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-190gr-cx-1-10/"
 },
@@ -49140,7 +49140,7 @@
 "on_sale": false,
 "price": "8300",
 "regular": "8300",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .338 mit 225gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .338 (338 Cal), 225gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-338-cal-338-225gr-cx/"
 },
@@ -49196,7 +49196,7 @@
 "on_sale": false,
 "price": "8600",
 "regular": "8600",
-"short": "Bleifreies Hornady ECX Jagdgeschoss in .366 mit 250gr, monolithischer Kupferlegierung und Polymerspitze für präzise jagdliche Anwendungen.",
+"short": "Hornady ECX Geschoss 9.3mm (.366), 250gr, 50 Stk: monolithisch aus Kupferlegierung mit flacher Polymerspitze, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-9-3-cal-366-250gr-ecx/"
 },
@@ -49210,7 +49210,7 @@
 "on_sale": false,
 "price": "8900",
 "regular": "8900",
-"short": "Bleifreies Hornady CX Jagdgeschoss in .375 mit 250gr, monolithischer Kupferlegierung und Heat Shield Spitze für präzise jagdliche Anwendungen.",
+"short": "Hornady CX Geschoss .375 (375 Cal), 250gr, 50 Stk: monolithisch aus Kupferlegierung mit Heat Shield Tip, laut Hornady 95% Restgewicht. Zum Wiederladen von Jagdpatronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-375-cal-375-250gr-cx/"
 },
@@ -49224,7 +49224,7 @@
 "on_sale": false,
 "price": "9000",
 "regular": "9000",
-"short": "Bleifreies Hornady MonoFlex Jagdgeschoss in .458 mit 250gr und flexibler Spitze, speziell für .45-70 Government und geeignete Unterhebelrepetierer.",
+"short": "Hornady MonoFlex .458 250gr: MonoFlex-Monolithgeschoss aus Kupferlegierung ohne Bleikern mit Flex Tip Spitze, .458″ und 250gr für die .45-70 Government. Sicher im Röhrenmagazin, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-250gr-monoflex-45-70-govt/"
 },
@@ -49420,7 +49420,7 @@
 "on_sale": false,
 "price": "3700",
 "regular": "3700",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 45gr und Spire-Point-Profil mit freiliegender Bleispitze für 22 Hornet.",
+"short": "Hornady Geschoss SP (Spire Point) im Kaliber 22 Cal (.224″) für die .22 Hornet mit 45gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-45gr-sp-22-hornet/"
 },
@@ -49434,7 +49434,7 @@
 "on_sale": false,
 "price": "3700",
 "regular": "3700",
-"short": "Hornady HP Geschoss in 22 Cal / .224 mit 45gr und Hohlspitzkonstruktion für 218 BEE.",
+"short": "Hornady Geschoss HP (Hollow Point) im Kaliber 22 Cal (.224″) für die .218 Bee mit 45gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-45gr-hp-218-bee/"
 },
@@ -49476,7 +49476,7 @@
 "on_sale": false,
 "price": "2900",
 "regular": "2900",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 50gr und Spire-Point-Profil mit freiliegender Bleispitze.",
+"short": "Hornady Geschoss SP (Spire Point) im Kaliber 22 Cal (.224″) mit 50gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-50gr-sp/"
 },
@@ -49490,7 +49490,7 @@
 "on_sale": false,
 "price": "3000",
 "regular": "3000",
-"short": "Hornady SP SX Geschoss in 22 Cal / .224 mit 50gr und Spire-Point-Bleispitze und dünnwandige SX-Konstruktion.",
+"short": "Hornady Geschoss SP SX (Spire Point SX) im Kaliber 22 Cal (.224″) mit 50gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-50gr-sp-sx/"
 },
@@ -49574,7 +49574,7 @@
 "on_sale": false,
 "price": "2900",
 "regular": "2900",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 55gr und Spire-Point-Profil mit freiliegender Bleispitze.",
+"short": "Hornady Geschoss SP (Spire Point) im Kaliber 22 Cal (.224″) mit 55gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-55gr-sp/"
 },
@@ -49588,7 +49588,7 @@
 "on_sale": false,
 "price": "2900",
 "regular": "2900",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 55gr und Spire-Point-Profil mit freiliegender Bleispitze, mit Cannelure.",
+"short": "Hornady Geschoss SP W/C (Spire Point with cannelure) im Kaliber 22 Cal (.224″) mit 55gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-55gr-sp-w-c-2/"
 },
@@ -49602,7 +49602,7 @@
 "on_sale": false,
 "price": "3000",
 "regular": "3000",
-"short": "Hornady SP SX Geschoss in 22 Cal / .224 mit 55gr und Spire-Point-Bleispitze und dünnwandige SX-Konstruktion.",
+"short": "Hornady Varmint-Geschoss SP SX (Spire Point SX) im Kaliber 22 Cal (.224″) mit 55gr. Bleikern, Kupfermantel in Match-Qualität, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-55gr-sp-sx/"
 },
@@ -49672,7 +49672,7 @@
 "on_sale": false,
 "price": "121200",
 "regular": "121200",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 55gr, Spire-Point-Bleispitze und Cannelure.",
+"short": "Hornady Varmint-Geschoss SP W/C (Spire Point with cannelure) im Kaliber 22 Cal (.224″) mit 55gr. Bleikern, Kupfermantel in Match-Qualität, 6000 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-55gr-sp-w-c-3/"
 },
@@ -49714,7 +49714,7 @@
 "on_sale": false,
 "price": "3100",
 "regular": "3100",
-"short": "Hornady SP Geschoss in 22 Cal / .224 mit 60gr und Spire-Point-Profil mit freiliegender Bleispitze.",
+"short": "Hornady Geschoss SP (Spire Point) im Kaliber 22 Cal (.224″) mit 60gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-22-cal-224-60gr-sp/"
 },
@@ -49826,7 +49826,7 @@
 "on_sale": false,
 "price": "4700",
 "regular": "4700",
-"short": "Hornady SP Geschoss in 6mm / .243 mit 87gr und Spire-Point-Profil mit freiliegender Bleispitze.",
+"short": "Hornady Varmint-Geschoss BTHP (Boat Tail Hollow Point) im Kaliber 6mm (.243″) mit 87gr. Bleikern, Kupfermantel in Match-Qualität, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-6mm-243-87gr-bthp/"
 },
@@ -49910,7 +49910,7 @@
 "on_sale": false,
 "price": "4700",
 "regular": "4700",
-"short": "Hornady SP Geschoss in 30 Cal / .308 mit 110gr und Spire-Point-Profil mit freiliegender Bleispitze.",
+"short": "Hornady Varmint-Geschoss SP (Spire Point) im Kaliber 30 Cal (.308″) mit 110gr. Bleikern, Kupfermantel in Match-Qualität, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-110gr-sp/"
 },
@@ -49980,7 +49980,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Hornady DGS (Dangerous Game Solid) Geschoss im Kaliber 9.3mm (.366) mit 300gr, Flachnase aus Hartbleikern mit Stahlmantel in Kupferbeschichtung. Packung mit 50 Geschossen (Hornady 3565), nur zum Wiederladen.",
+"short": "Hornady DGS (Dangerous Game Solid) im Kaliber .366 mit 300gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-9-3mm-366-300gr-dgs-50/"
 },
@@ -50050,7 +50050,7 @@
 "on_sale": false,
 "price": "6900",
 "regular": "6900",
-"short": "Hornady FTX Jagdgeschoss in 30 Cal / .308 mit 135gr und flexibler Elastomerspitze.",
+"short": "Hornady FTX .308 135gr: FTX-Geschoss mit Flex Tip Spitze, .308″ und 135gr. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-135gr-ftx/"
 },
@@ -50092,7 +50092,7 @@
 "on_sale": false,
 "price": "4600",
 "regular": "4600",
-"short": "Hornady FMJ-BT Vollmantelgeschoss in 30 Cal / .308 mit 150gr, Boat-Tail-Heck.",
+"short": "Hornady FMJ-BT Vollmantelgeschoss mit Boattail-Heck im Kaliber 30 Cal (.308″) mit 150gr. AMP-Mantel mit sehr gleichmässiger Wandstärke, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-fmj-bt/"
 },
@@ -50106,7 +50106,7 @@
 "on_sale": false,
 "price": "21800",
 "regular": "21800",
-"short": "Hornady FMJ-BT Vollmantelgeschoss in 30 Cal / .308 mit 150gr, Boat-Tail-Heck. Packung mit 500 Geschossen.",
+"short": "Hornady FMJ-BT Vollmantelgeschoss mit Boattail-Heck im Kaliber 30 Cal (.308″) mit 150gr. AMP-Mantel mit sehr gleichmässiger Wandstärke, 500 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-fmj-bt-500/"
 },
@@ -50120,7 +50120,7 @@
 "on_sale": false,
 "price": "80100",
 "regular": "80100",
-"short": "Hornady FMJ-BT Vollmantelgeschoss in 30 Cal / .308 mit 150gr, Boat-Tail-Heck.",
+"short": "Hornady FMJ-BT Vollmantelgeschoss mit Boattail-Heck im Kaliber 30 Cal (.308″) mit 150gr. AMP-Mantel mit sehr gleichmässiger Wandstärke, 2100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-150gr-fmj-bt-2100/"
 },
@@ -50176,7 +50176,7 @@
 "on_sale": false,
 "price": "6800",
 "regular": "6800",
-"short": "Hornady FTX Jagdgeschoss in 30 Cal / .308 mit 160gr und flexibler Elastomerspitze für 30-30 WIN.",
+"short": "Hornady FTX 30-30 160gr: FTX-Geschoss mit Flex Tip Spitze, .308″ und 160gr für die .30-30 Winchester. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-160gr-ftx-30-30-win/"
 },
@@ -50190,7 +50190,7 @@
 "on_sale": false,
 "price": "6900",
 "regular": "6900",
-"short": "Hornady FTX Jagdgeschoss in 30 Cal / .308 mit 160gr und flexibler Elastomerspitze für 308 Marlin Exp.",
+"short": "Hornady FTX 308 Marlin 160gr: FTX-Geschoss mit Flex Tip Spitze, .308″ und 160gr für die .308 Marlin Express. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-160gr-ftx-308-marlin-exp/"
 },
@@ -50204,7 +50204,7 @@
 "on_sale": false,
 "price": "7500",
 "regular": "7500",
-"short": "Hornady FTX Jagdgeschoss in 32 Cal / .321 mit 165gr und flexibler Elastomerspitze für 32 WIN SPL.",
+"short": "Hornady FTX .321 165gr: FTX-Geschoss mit Flex Tip Spitze, .321″ und 165gr für die .32 Winchester Special. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-32-cal-321-165gr-ftx-32-win-spl/"
 },
@@ -50218,7 +50218,7 @@
 "on_sale": false,
 "price": "7100",
 "regular": "7100",
-"short": "Hornady FTX Jagdgeschoss in 35 Cal / .355 mit 165gr und flexibler Elastomerspitze für 350 Legend.",
+"short": "Hornady FTX .355 165gr: FTX-Geschoss mit Flex Tip Spitze, .355″ und 165gr für die .350 Legend. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-35-cal-355-165gr-ftx-350-legend/"
 },
@@ -50246,7 +50246,7 @@
 "on_sale": false,
 "price": "6900",
 "regular": "6900",
-"short": "Hornady FMJ-BT Vollmantelgeschoss in 303 Cal / .3105 mit 174gr, Boat-Tail-Heck.",
+"short": "Hornady FMJ-BT Vollmantelgeschoss im Kaliber 303 Cal (.3105″) mit 174gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-303-cal-3105-174gr-fmj-bt/"
 },
@@ -50260,7 +50260,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Hornady SUB-X Geschoss in 30 Cal / .308 mit 175gr für 30-30 Win, entwickelt für kontrollierte Expansion bei reduzierten Geschwindigkeiten.",
+"short": "Hornady Sub-X .308 175gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .308″ und 175gr für die .30-30 Winchester. Bleikern, Cannelure für festen Crimp, 100 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-30-cal-308-175gr-sub-x-30-30-win/"
 },
@@ -50274,7 +50274,7 @@
 "on_sale": false,
 "price": "3800",
 "regular": "3800",
-"short": "Hornady FMJ-FP Vollmantelgeschoss in 10mm / .400 mit 180gr und abgeflachter Flat-Point-Spitze.",
+"short": "Hornady FMJ-FP Vollmantelgeschoss im Kaliber 10mm (.400″) mit 180gr, 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-10mm-400-180gr-fmj-fp/"
 },
@@ -50288,7 +50288,7 @@
 "on_sale": false,
 "price": "18000",
 "regular": "18000",
-"short": "Hornady FMJ-FP Vollmantelgeschoss in 10mm / .400 mit 180gr und abgeflachter Flat-Point-Spitze. Packung mit 500 Geschossen.",
+"short": "Hornady FMJ-FP Vollmantelgeschoss im Kaliber 10mm (.400″) mit 180gr, 500 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-10mm-400-180gr-fmj-fp-500/"
 },
@@ -50302,7 +50302,7 @@
 "on_sale": false,
 "price": "62800",
 "regular": "62800",
-"short": "Hornady FMJ-FP Vollmantelgeschoss in 10mm / .400 mit 180gr und abgeflachter Flat-Point-Spitze. Packung mit 2000 Geschossen.",
+"short": "Hornady FMJ-FP Vollmantelgeschoss im Kaliber 10mm (.400″) mit 180gr, 2000 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-10mm-400-180gr-fmj-fp-bulk-2000/"
 },
@@ -50316,7 +50316,7 @@
 "on_sale": false,
 "price": "9000",
 "regular": "9000",
-"short": "Hornady FTX Jagdgeschoss in 338 Cal / .338 mit 200gr und flexibler Elastomerspitze für 338 Marlin Exp.",
+"short": "Hornady FTX .338 200gr: FTX-Geschoss mit Flex Tip Spitze, .338″ und 200gr für die .338 Marlin Express. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-338-cal-338-200gr-ftx-338-marlin-exp/"
 },
@@ -50330,7 +50330,7 @@
 "on_sale": false,
 "price": "8500",
 "regular": "8500",
-"short": "Hornady FTX Jagdgeschoss in 35 Cal / .358 mit 200gr und flexibler Elastomerspitze für 35 REM.",
+"short": "Hornady FTX .358 200gr: FTX-Geschoss mit Flex Tip Spitze, .358″ und 200gr für die .35 Remington. InterLock-Bleikern, sicher im Röhrenmagazin, 100 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-35-cal-358-200gr-ftx-35-rem/"
 },
@@ -50344,7 +50344,7 @@
 "on_sale": false,
 "price": "4700",
 "regular": "4700",
-"short": "Hornady FMJ-RN Vollmantelgeschoss in 45 Cal / .451 mit 230gr und klassischem Rundkopfprofil.",
+"short": "Hornady FMJ-RN Vollmantelgeschoss im Kaliber 45 Cal (.451″) mit 230gr. Kern aus reinem Blei, Spitze vom Mantel geschlossen, für halbautomatische Pistolen ausgelegt. 100 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-451-230gr-fmj-rn/"
 },
@@ -50358,7 +50358,7 @@
 "on_sale": false,
 "price": "22200",
 "regular": "22200",
-"short": "Hornady FMJ-RN Vollmantelgeschoss in 45 Cal / .451 mit 230gr und klassischem Rundkopfprofil. Packung mit 500 Geschossen.",
+"short": "Hornady FMJ-RN Vollmantelgeschoss im Kaliber 45 Cal (.451″) mit 230gr. Kern aus reinem Blei, Spitze vom Mantel geschlossen, für halbautomatische Pistolen ausgelegt. 500 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-451-230gr-fmj-rn-500/"
 },
@@ -50372,7 +50372,7 @@
 "on_sale": false,
 "price": "60600",
 "regular": "60600",
-"short": "Hornady FMJ-RN Vollmantelgeschoss in 45 Cal / .451 mit 230gr und klassischem Rundkopfprofil. Packung mit 1500 Geschossen.",
+"short": "Hornady FMJ-RN Vollmantelgeschoss im Kaliber 45 Cal (.451″) mit 230gr. Kern aus reinem Blei, Spitze vom Mantel geschlossen, für halbautomatische Pistolen ausgelegt. 1500 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-451-230gr-fmj-rn-bulk-1500/"
 },
@@ -50396,11 +50396,11 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Geschoss .358 250 gr SP-RP InterLock, 50 Stk",
+"name": "Hornady Geschoss .358 250 gr SP-RP InterLock, 100 Stk",
 "on_sale": false,
 "price": "6200",
 "regular": "6200",
-"short": "Hornady InterLock Jagdgeschoss SP-RP (Spire Point Recoil Proof) im Kaliber 35 Cal (.358″) mit 250gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 50 Stk zum Wiederladen.",
+"short": "Hornady InterLock Jagdgeschoss SP-RP (Spire Point Recoil Proof) im Kaliber 35 Cal (.358″) mit 250gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-geschoss-35-cal-358-250gr-sp-rp-interlock/"
 },
@@ -50414,7 +50414,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Hornady SUB-X Geschoss in 35 Cal / .357 mit 250gr für 350 Legend, entwickelt für kontrollierte Expansion bei reduzierten Geschwindigkeiten.",
+"short": "Hornady Sub-X .357 250gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .357″ und 250gr für die .350 Legend. Bleikern, Cannelure für festen Crimp, 100 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-35-cal-357-250gr-sub-x-350-legend/"
 },
@@ -50428,7 +50428,7 @@
 "on_sale": false,
 "price": "6300",
 "regular": "6300",
-"short": "Hornady FTX Jagdgeschoss in 45 Cal / .452 mit 250gr und flexibler Elastomerspitze für 450 Bushmaster.",
+"short": "Hornady FTX .452 250gr: FTX-Geschoss mit Flex Tip Spitze, .452″ und 250gr für die .450 Bushmaster. InterLock-Bleikern, sicher im Röhrenmagazin, 50 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-452-250gr-ftx-450-bushmaster/"
 },
@@ -50442,7 +50442,7 @@
 "on_sale": false,
 "price": "7200",
 "regular": "7200",
-"short": "Hornady SUB-X Geschoss in 7.62x39mm / .3115 mit 255gr für 7.62X39, entwickelt für kontrollierte Expansion bei reduzierten Geschwindigkeiten.",
+"short": "Hornady Sub-X 7.62×39 255gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .3115″ und 255gr für die 7.62x39mm. Bleikern, Cannelure für festen Crimp, 100 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-7-62x39mm-3115-255gr-sub-x-7-62x39/"
 },
@@ -50470,7 +50470,7 @@
 "on_sale": false,
 "price": "6400",
 "regular": "6400",
-"short": "Hornady FTX Jagdgeschoss in 44 Cal / .430 mit 265gr und flexibler Elastomerspitze für 444 Marlin.",
+"short": "Hornady FTX .430 265gr: FTX-Geschoss mit Flex Tip Spitze, .430″ und 265gr für die .444 Marlin. InterLock-Bleikern, sicher im Röhrenmagazin, 50 Stück pro Packung zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-44-cal-430-265gr-ftx-444-marlin/"
 },
@@ -50540,7 +50540,7 @@
 "on_sale": false,
 "price": "10900",
 "regular": "10900",
-"short": "Hornady DGX Bonded Geschoss in .375 Cal mit 300gr. Verbundenes Kern-Mantel-Geschoss für hohe Gewichtserhaltung und tiefe Penetration. Packungsinhalt: 50 Stück.",
+"short": "Hornady DGX Bonded im Kaliber .375 mit 300gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher, eingekerbter Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-375-cal-300gr-dgx-bonded-50/"
 },
@@ -50550,11 +50550,11 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Geschoss 375 Cal .375 300gr DGX Bonded (50)",
+"name": "Hornady Geschoss .375 300 gr DGS, 50 Stk",
 "on_sale": false,
 "price": "10300",
 "regular": "10300",
-"short": "Hornady DGX Bonded Geschoss in 375 Cal / .375 mit 300gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGS .375 300gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .375″ und 300gr. Gleiches Profil wie DGX Bonded, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-375-cal-375-300gr-dgx-bonded/"
 },
@@ -50568,7 +50568,7 @@
 "on_sale": false,
 "price": "13500",
 "regular": "13500",
-"short": "Hornady DGS Geschoss in 375 Cal / .375 mit 300gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS (Dangerous Game Solid) im Kaliber .375 mit 300gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-375-cal-375-300gr-dgs/"
 },
@@ -50582,7 +50582,7 @@
 "on_sale": false,
 "price": "6600",
 "regular": "6600",
-"short": "Hornady FTX Jagdgeschoss in 45 Cal / .458 mit 325gr und flexibler Elastomerspitze für 45-70 GOVT.",
+"short": "Hornady FTX Geschoss .458 (45 Cal), 325gr, 50 Stk: Flex Tip Spitze für Röhrenmagazine, InterLock-Bleikern. Zum Wiederladen der .45-70 Government.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-325gr-ftx-45-70-govt/"
 },
@@ -50610,7 +50610,7 @@
 "on_sale": false,
 "price": "6600",
 "regular": "6600",
-"short": "Hornady SUB-X Geschoss in 45 Cal / .452 mit 395gr für 450 Bushmaster, entwickelt für kontrollierte Expansion bei reduzierten Geschwindigkeiten.",
+"short": "Hornady Sub-X .452 395gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .452″ und 395gr für die .450 Bushmaster. Bleikern, Cannelure für festen Crimp, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-452-395gr-sub-x-450-bushmaster/"
 },
@@ -50624,7 +50624,7 @@
 "on_sale": false,
 "price": "12800",
 "regular": "12800",
-"short": "Hornady DGX Bonded Geschoss in 400 Cal / .410 mit 400gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded im Kaliber .410 mit 400gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher, eingekerbter Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-400-cal-410-400gr-dgx-bonded/"
 },
@@ -50638,7 +50638,7 @@
 "on_sale": false,
 "price": "13100",
 "regular": "13100",
-"short": "Hornady DGS Geschoss in 400 Cal / .410 mit 400gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS (Dangerous Game Solid) im Kaliber .410 mit 400gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-400-cal-410-400gr-dgs/"
 },
@@ -50652,7 +50652,7 @@
 "on_sale": false,
 "price": "12400",
 "regular": "12400",
-"short": "Hornady DGX Bonded Geschoss in 416 Cal / .416 mit 400gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded im Kaliber .416 mit 400gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher, eingekerbter Nase. 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-416-cal-416-400gr-dgx-bonded/"
 },
@@ -50666,7 +50666,7 @@
 "on_sale": false,
 "price": "15400",
 "regular": "15400",
-"short": "Hornady DGS Geschoss in 416 Cal / .416 mit 400gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS .416 400gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .416″ und 400gr. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-416-cal-416-400gr-dgs/"
 },
@@ -50680,7 +50680,7 @@
 "on_sale": false,
 "price": "14400",
 "regular": "14400",
-"short": "Hornady DGX Bonded Geschoss in 423 Cal / .423 mit 400gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded .423 400gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher Nase, .423″ und 400gr. Expansion laut Hornady auf das 1.5- bis 2-fache, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-423-cal-423-400gr-dgx-bonded/"
 },
@@ -50694,7 +50694,7 @@
 "on_sale": false,
 "price": "17000",
 "regular": "17000",
-"short": "Hornady DGS Geschoss in 423 Cal / .423 mit 400gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS .423 400gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .423″ und 400gr. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-423-cal-423-400gr-dgs/"
 },
@@ -50708,7 +50708,7 @@
 "on_sale": false,
 "price": "6900",
 "regular": "6900",
-"short": "Hornady SUB-X Geschoss in 45 Cal / .458 mit 410gr für 45-70 GOVT, entwickelt für kontrollierte Expansion bei reduzierten Geschwindigkeiten.",
+"short": "Hornady Sub-X .458 410gr: Sub-X Unterschallgeschoss mit Flex Tip Hohlspitze, .458″ und 410gr für die .45-70 Government. Bleikern, Cannelure für festen Crimp, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-410gr-sub-x-45-70-govt/"
 },
@@ -50722,7 +50722,7 @@
 "on_sale": false,
 "price": "15200",
 "regular": "15200",
-"short": "Hornady DGX Bonded Geschoss in 45 Cal / .458 mit 480gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded .458 480gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher Nase, .458″ und 480gr für die .450 Nitro Express 3 1/4″. Expansion laut Hornady auf das 1.5- bis 2-fache, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-480gr-dgx-bonded-450-nitro-exp-3-1-4/"
 },
@@ -50736,7 +50736,7 @@
 "on_sale": false,
 "price": "15400",
 "regular": "15400",
-"short": "Hornady DGS Geschoss in 45 Cal / .458 mit 480gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS .458 480gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .458″ und 480gr für die .450 Nitro Express 3 1/4″. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-480gr-dgs-450-nitro-exp-3-1-4/"
 },
@@ -50764,7 +50764,7 @@
 "on_sale": false,
 "price": "13400",
 "regular": "13400",
-"short": "Hornady DGX Bonded Geschoss in 45 Cal / .458 mit 500gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded .458 500gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher Nase, .458″ und 500gr. Expansion laut Hornady auf das 1.5- bis 2-fache, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-500gr-dgx-bonded/"
 },
@@ -50778,7 +50778,7 @@
 "on_sale": false,
 "price": "18500",
 "regular": "18500",
-"short": "Hornady DGS Geschoss in 45 Cal / .458 mit 500gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS .458 500gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .458″ und 500gr. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-458-500gr-dgs/"
 },
@@ -50792,7 +50792,7 @@
 "on_sale": false,
 "price": "16900",
 "regular": "16900",
-"short": "Hornady DGX Bonded Geschoss in 470 Cal / .474 mit 500gr, gebondeter Konstruktion und Auslegung auf kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded .474 500gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher Nase, .474″ und 500gr. Expansion laut Hornady auf das 1.5- bis 2-fache, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-470-cal-474-500gr-dgx-bonded/"
 },
@@ -50806,7 +50806,7 @@
 "on_sale": false,
 "price": "19300",
 "regular": "19300",
-"short": "Hornady DGS Geschoss in 470 Cal / .474 mit 500gr. Robuste Dangerous Game Solid Konstruktion für hohe Formstabilität und tiefe Penetration.",
+"short": "Hornady DGS .474 500gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .474″ und 500gr. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-470-cal-474-500gr-dgs/"
 },
@@ -50820,7 +50820,7 @@
 "on_sale": false,
 "price": "19300",
 "regular": "19300",
-"short": "Hornady DGX Geschoss in 50 Cal / .505 mit 525gr für kontrollierte Expansion und zuverlässige Penetration in 505 Gibbs.",
+"short": "Hornady DGX .505 525gr: Geschoss der Linie DGX mit .505″ und 525gr für die .505 Gibbs. Laut Hornady gleiches Profil wie das Vollgeschoss DGS, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-50-cal-505-525gr-dgx-505-gibbs/"
 },
@@ -50834,7 +50834,7 @@
 "on_sale": false,
 "price": "18400",
 "regular": "18400",
-"short": "Hornady DGS Solid-Geschoss in 50 Cal / .505 mit 525gr für hohe Formstabilität und tiefe Penetration in 505 Gibbs.",
+"short": "Hornady DGS .505 525gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .505″ und 525gr für die .505 Gibbs. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-50-cal-505-525gr-dgs-505-gibbs/"
 },
@@ -50848,7 +50848,7 @@
 "on_sale": false,
 "price": "17600",
 "regular": "17600",
-"short": "Hornady DGX Bonded Geschoss in 50 Cal / .510 mit 570gr für kontrollierte Expansion und zuverlässige Penetration.",
+"short": "Hornady DGX Bonded .510 570gr: Expansionsgeschoss mit gebondetem, kupferplattiertem Stahlmantel und flacher Nase, .510″ und 570gr. Expansion laut Hornady auf das 1.5- bis 2-fache, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-50-cal-510-570gr-dgx-bonded/"
 },
@@ -50858,11 +50858,11 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Geschoss .510 570 gr DGS, 100 Stk",
+"name": "Hornady Geschoss .510 570 gr DGS, 50 Stk",
 "on_sale": false,
-"price": "4800",
-"regular": "4800",
-"short": "Hornady DGS Solid-Geschoss in 50 Cal / .510 mit 570gr für hohe Formstabilität und tiefe Penetration.",
+"price": "17600",
+"regular": "17600",
+"short": "Hornady DGS .510 570gr: Vollgeschoss mit kupferplattiertem Stahlmantel, hartem Bleikern und flacher Nase, .510″ und 570gr. Gleiches Profil wie DGX, 50 Stück pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-50-cal-510-570gr-dgs/"
 },
@@ -54861,8 +54861,8 @@
 "images": 1,
 "name": "Agilite Pincer PLACARD Multi-Caliber Triple Mag Pouch Ranger Green – Placard für 3 Gewehrmagazine",
 "on_sale": false,
-"price": "11900",
-"regular": "11900",
+"price": "8390",
+"regular": "8390",
 "short": "Elastisches Placard von Agilite mit drei Magazinschächten für 5.56-, 7.62×39- oder PCC-Magazine oder sechs verlängerte 9mm-Glock-Magazine. Trichterförmige Polymer-Schächte für einhändiges Greifen, G-Haken und MOLLE-Placard-Schnallen inklusive. Ausführung: Ranger Green.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/agilite-pincer-placard-multi-caliber-triple-mag-pouch-ranger-green/"
@@ -63529,7 +63529,7 @@
 "on_sale": false,
 "price": "5000",
 "regular": "5000",
-"short": "Der Gutschein, der immer passt: einlösbar für das ganze Sortiment, Kurse und Werkstatt – online auf armatum.ch und im Laden in Fulenbach. Sie erhalten den Gutschein mit persönlichem Code sofort nach Zahlungseingang per E-Mail, zum Ausdrucken oder Weiterleiten.",
+"short": "Der Gutschein, der immer passt: einlösbar für das ganze Sortiment, Kurse und Werkstatt – online auf armatum.ch und im Laden in Fulenbach. Du erhältst den Gutschein mit persönlichem Code sofort nach Zahlungseingang per E-Mail, zum Ausdrucken oder Weiterleiten.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-geschenkgutschein/"
 },
@@ -71174,7 +71174,7 @@
 "36891": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T Adapter zu Impuls-IIA Schalldämpfer für Pistole mit feststehendem Lauf",
@@ -71188,7 +71188,7 @@
 "36892": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T Impuls-IIA & Impuls-OLS Konversions-Kit für APC9 / MP5 Three-Lug",
@@ -71245,7 +71245,7 @@
 "37314": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM Stgw 90 / SIG PE90",
@@ -71259,7 +71259,7 @@
 "37319": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM Stgw 57",
@@ -71273,7 +71273,7 @@
 "37324": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM SIG 550",
@@ -71287,7 +71287,7 @@
 "37329": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM SIG 551 SB",
@@ -71301,7 +71301,7 @@
 "37334": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM NATO",
@@ -71315,7 +71315,7 @@
 "37339": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM NATO, Titan",
@@ -71329,7 +71329,7 @@
 "37344": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – Acheron HexaLug",
@@ -71343,7 +71343,7 @@
 "37349": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – MP9/TP9 3-Lug",
@@ -71819,7 +71819,7 @@
 "37511": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 1,
 "name": "B&T Gewindeadapter 11/16″-24 UNEF für B&T Jagd-Schalldämpfer",
@@ -71833,7 +71833,7 @@
 "37514": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M20x1.5 für B&T Jagd-Schalldämpfer",
@@ -71847,7 +71847,7 @@
 "37517": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M16x1 für B&T Jagd-Schalldämpfer",
@@ -71861,7 +71861,7 @@
 "37520": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M14x1 für B&T Jagd-Schalldämpfer",
@@ -71875,7 +71875,7 @@
 "37523": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter 1/2″-28 UNEF für B&T Jagd-Schalldämpfer",
@@ -71889,7 +71889,7 @@
 "37526": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M18x1 für B&T Jagd-Schalldämpfer",
@@ -71903,7 +71903,7 @@
 "37529": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M15x1 für B&T Jagd-Schalldämpfer",
@@ -71917,7 +71917,7 @@
 "37532": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter 1/2″-20 UNF für B&T Jagd-Schalldämpfer",
@@ -71931,7 +71931,7 @@
 "37535": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter 5/8″-24 UNEF für B&T Jagd-Schalldämpfer",
@@ -71945,7 +71945,7 @@
 "37538": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Gewindeadapter M17x1 für B&T Jagd-Schalldämpfer",
@@ -72491,7 +72491,7 @@
 "37688": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer"
+"Schalldämpfer-Zubehör"
 ],
 "images": 2,
 "name": "B&T Konversions-Kit Impuls-IIA™ und Impuls-OLS – SIG Sauer MPX",
@@ -90855,7 +90855,7 @@
 "on_sale": false,
 "price": "54890",
 "regular": "54890",
-"short": "Schlanke Striker-Pistole Stoeger STR-9 Thinline in 9mm Para, Optic Ready (Shield-RMSc-Footprint laut Preisliste), mit 14- und 16-Schuss-Magazin und Picatinny-Schiene.",
+"short": "Schlanke Striker-Pistole Stoeger STR-9 Thinline in 9mm Para, Optic Ready für Shield-RMSc-Footprint, mit 14- und 16-Schuss-Magazin und Picatinny-Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-str-9-thinline-optic-ready-pistole-9mm-para/"
 },
@@ -115669,6 +115669,20 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-frontier-223-rem-55-gr-fmj-1000-stk-50-x-20/"
 },
+"44243": {
+"cats": [
+"BUL Armory",
+"Pistolen"
+],
+"images": 1,
+"name": "BUL Armory SAS II TAC Comp Pistole 9mm Para 5″ Silber",
+"on_sale": false,
+"price": "388900",
+"regular": "388900",
+"short": "Doppelreihige 1911 auf der Plattform SAS II im Kaliber 9mm Para, mit 5″-Hybridlauf mit V6-Ports, Rahmen aus rostfreiem Stahl und Link Trigger System bis 3.2 lbs. Das B.A.O-System nimmt dein Rotpunktvisier auf, 4 Magazine à 20 Schuss sind dabei.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bul-armory-sas-ii-tac-comp-pistole-9mm-para-5-silber/"
+},
 "44245": {
 "cats": [
 "BUL Armory",
@@ -115851,6 +115865,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bul-armory-1911-sof-pistole-9mm-para-4-25-schwarz/"
 },
+"44268": {
+"cats": [
+"BUL Armory",
+"Pistolen"
+],
+"images": 1,
+"name": "BUL Armory 1911 SOF Pro Pistole 9mm Para 4.25″ Silber",
+"on_sale": false,
+"price": "268900",
+"regular": "268900",
+"short": "Einreihige 1911 in 9mm Para mit 4.25″-Bull-Barrel mit V8-Ports, Rahmen aus rostfreiem Stahl, Oberfläche naturbelassen silber und G10-Griffschalen. Das B.A.O-System nimmt dein Rotpunktvisier auf, 3 Magazine à 10 Schuss sind dabei.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bul-armory-1911-sof-pro-pistole-9mm-para-4-25-silber/"
+},
 "44270": {
 "cats": [
 "BUL Armory",
@@ -115864,6 +115892,48 @@
 "short": "Kompakte doppelreihige 1911 im Kaliber 9mm Para mit Aluminiumrahmen, 3.25″-Bull-Barrel, 16+1 Schuss und B.A.O-Micro-Aufnahme für dein Rotpunktvisier. Mit 3 Magazinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bul-armory-sas-ii-ultralight-g2-pistole-9mm-para-3-25-schwarz/"
+},
+"44279": {
+"cats": [
+"BUL Armory",
+"Pistolen"
+],
+"images": 1,
+"name": "BUL Armory 1911 SOF Pro Pistole 9mm Para 4.25″ Schwarz",
+"on_sale": false,
+"price": "268900",
+"regular": "268900",
+"short": "Einreihige 1911 in 9mm Para mit 4.25″-Bull-Barrel mit V8-Ports, Rahmen aus rostfreiem Stahl, Oberfläche schwarz mit PVD-Beschichtung und G10-Griffschalen. Das B.A.O-System nimmt dein Rotpunktvisier auf, 3 Magazine à 10 Schuss sind dabei.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bul-armory-1911-sof-pro-pistole-9mm-para-4-25-schwarz/"
+},
+"44280": {
+"cats": [
+"BUL Armory",
+"Pistolen"
+],
+"images": 1,
+"name": "BUL Armory 1911 Trophy Pistole 9mm Para 5″ Silber",
+"on_sale": false,
+"price": "247900",
+"regular": "247900",
+"short": "Einreihige Wettkampf-1911 in 9mm Para mit 5″-Bull-Barrel, Rahmen aus rostfreiem Stahl, verstellbarer Kimme und Abzug bis 2.8 lbs. Erfüllt die Vorgaben der Division Classic bei IPSC und USPSA, mit 3 Magazinen à 10 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bul-armory-1911-trophy-pistole-9mm-para-5-silber/"
+},
+"44283": {
+"cats": [
+"BUL Armory",
+"Pistolen"
+],
+"images": 1,
+"name": "BUL Armory 1911 Trophy Pistole .45 ACP 5″ Silber",
+"on_sale": false,
+"price": "247900",
+"regular": "247900",
+"short": "Einreihige Wettkampf-1911 in .45 ACP mit 5″-Lauf, Rahmen aus rostfreiem Stahl, verstellbarer Kimme und Abzug bis 2.8 lbs. Erfüllt die Vorgaben der Division Classic bei IPSC und USPSA, mit 3 Magazinen à 8 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bul-armory-1911-trophy-pistole-45-acp-5-silber/"
 },
 "44287": {
 "cats": [
