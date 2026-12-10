@@ -76,8 +76,10 @@ class AK_Merkliste {
 			wp_send_json_error( array( 'message' => 'Die Merkliste ist nicht verfügbar.' ), 404 );
 		}
 		$raw = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$ids = array();
+		$ids  = array();
+		$seen = array(); // Angefragte IDs (auch Varianten), damit das Herz in der Zeile gefüllt wird (LH1 Ivo 09.12.).
 		foreach ( array_slice( array_map( 'absint', explode( ',', is_array( $raw ) ? implode( ',', $raw ) : (string) $raw ) ), 0, self::MAX ) as $id ) {
+			$asked   = $id;
 			$product = $id ? wc_get_product( $id ) : null;
 			// Variationen gehören über das Elternprodukt auf die Merkliste.
 			if ( $product && $product->is_type( 'variation' ) ) {
@@ -85,7 +87,8 @@ class AK_Merkliste {
 				$product = wc_get_product( $id );
 			}
 			if ( $product && 'publish' === $product->get_status() && $product->is_visible() ) {
-				$ids[] = $id;
+				$ids[]  = $id;
+				$seen[] = $asked;
 			}
 		}
 		$ids = array_values( array_unique( $ids ) );
@@ -121,7 +124,10 @@ class AK_Merkliste {
 			);
 		}
 
-		if ( $added ) {
+		$total = count( $ids );
+		if ( $added && $added < $total ) {
+			$message = $total . ' Artikel auf der Merkliste (' . $added . ' neu).';
+		} elseif ( $added ) {
 			$message = 1 === $added ? '1 Artikel auf der Merkliste.' : $added . ' Artikel auf der Merkliste.';
 		} else {
 			$message = 'Schon auf der Merkliste.';
@@ -132,7 +138,7 @@ class AK_Merkliste {
 				'added'   => $added,
 				'count'   => count( $items ),
 				'url'     => $url,
-				'ids'     => $ids,
+				'ids'     => array_values( array_unique( $seen ) ),
 			)
 		);
 	}

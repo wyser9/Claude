@@ -128,10 +128,14 @@
 				img.src = CUT_CACHE[url];
 				$(img).removeClass('ak-autocut').addClass('ak-cutout');
 			} catch (e) {
-				// Fremdes Bild (Canvas gesperrt): Bild bleibt wie es ist.
+				// Fremdes Bild (Canvas gesperrt): Bild bleibt wie es ist, muss aber sichtbar werden (H3).
+				$(img).removeClass('ak-autocut');
 			}
 		};
-		if (img.complete && img.naturalWidth) { run(); } else { img.addEventListener('load', run, { once: true }); }
+		if (img.complete && img.naturalWidth) { run(); } else {
+			img.addEventListener('load', run, { once: true });
+			img.addEventListener('error', function () { $(img).removeClass('ak-autocut'); }, { once: true });
+		}
 	}
 
 	var NONE = {
