@@ -1229,4 +1229,37 @@ t( 'SKU-Umstellung: Kopie mit alter Nummer zählt', isset( $sums['39952'] ) && 1
 t( 'SKU-Umstellung: Hauptartikel in Verkaufsdaten', '39952' === BWS_Sales::main_code( 'CECM477', 'GL-39952', array( '39952' => true ) ) );
 $gl->delete( true );
 
+// --- 1.15.0: EK in bexio korrigieren ---
+$GLOBALS['ek_articles'] = array( 22762 => array( 'id' => 5001, 'intern_code' => '22762', 'intern_name' => 'Hornady .510 570 gr DGS', 'purchase_price' => '32.00', 'sale_price' => '89.00' ), 'DUP' => array( 'id' => 5002, 'intern_code' => 'DUP' ) );
+$ek_mock = function ( $pre, $args, $url ) {
+	if ( 0 !== strpos( $url, 'https://api.bexio.com/' ) ) { return $pre; }
+	$path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) );
+	$body = isset( $args['body'] ) ? json_decode( $args['body'], true ) : null;
+	if ( 'POST' === $args['method'] && '2.0/article/search' === $path ) {
+		$v = (string) $body[0]['value'];
+		if ( 'DUP' === $v ) return resp( array( array( 'id' => 5002, 'intern_code' => 'DUP' ), array( 'id' => 5003, 'intern_code' => 'DUP' ) ) );
+		return resp( isset( $GLOBALS['ek_articles'][ $v ] ) ? array( $GLOBALS['ek_articles'][ $v ] ) : array() );
+	}
+	if ( 'GET' === $args['method'] && '2.0/article/5001' === $path ) return resp( $GLOBALS['ek_articles'][22762] );
+	if ( 'POST' === $args['method'] && '2.0/article/5001' === $path ) { $GLOBALS['ek_posted'] = $body; $GLOBALS['ek_articles'][22762]['purchase_price'] = $body['purchase_price']; return resp( $GLOBALS['ek_articles'][22762] ); }
+	return $pre;
+};
+add_filter( 'pre_http_request', $ek_mock, 30, 3 );
+wp_set_current_user( 0 );
+$req = new WP_REST_Request( 'POST', '/bws/v1/article-price' ); $req->set_body_params( array( 'items' => array( array( 'code' => '22762', 'purchase_price' => '41.5' ) ) ) );
+t( 'EK: anonym verboten', 401 === rest_do_request( $req )->get_status() );
+wp_set_current_user( $admin_id );
+$req = new WP_REST_Request( 'POST', '/bws/v1/article-price' ); $req->set_body_params( array( 'dry_run' => true, 'items' => array( array( 'code' => '22762', 'purchase_price' => '41,50' ) ) ) );
+$r = rest_do_request( $req )->get_data()['results'][0];
+t( 'EK: Probelauf ändert nichts', 'would_change' === $r['status'] && 32.0 === $r['old'] && 41.5 === $r['new'] && empty( $GLOBALS['ek_posted'] ), wp_json_encode( $r ) );
+$req = new WP_REST_Request( 'POST', '/bws/v1/article-price' ); $req->set_body_params( array( 'items' => array( array( 'code' => '22762', 'purchase_price' => 41.5, 'reason' => 'Preisliste' ), array( 'code' => 'DUP', 'purchase_price' => 5 ), array( 'code' => 'NIX', 'purchase_price' => 5 ), array( 'code' => '22762', 'purchase_price' => 0 ) ) ) );
+$rs = rest_do_request( $req )->get_data()['results'];
+t( 'EK: gesetzt', 'changed' === $rs[0]['status'] && '41.50' === $GLOBALS['ek_posted']['purchase_price'] && array( 'purchase_price' ) === array_keys( $GLOBALS['ek_posted'] ), wp_json_encode( $rs[0] ) );
+t( 'EK: Doublette und Unbekannt nicht geändert, 0 abgelehnt', 'error' === $rs[1]['status'] && 'error' === $rs[2]['status'] && 'error' === $rs[3]['status'] );
+$req = new WP_REST_Request( 'GET', '/bws/v1/article-price' ); $req->set_query_params( array( 'code' => '22762' ) );
+$log = rest_do_request( $req )->get_data()['log'];
+t( 'EK: Protokoll alt/neu/Grund', 1 === count( $log ) && 32.0 === $log[0]['old'] && 41.5 === $log[0]['new'] && 'Preisliste' === $log[0]['reason'], wp_json_encode( $log ) );
+wp_set_current_user( 0 );
+remove_filter( 'pre_http_request', $ek_mock, 30 );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       bexio WooCommerce Sync
  * Description:       Überträgt Artikel und Bestellungen inkl. Besteller (Kontakt) von WooCommerce nach bexio übernimmt täglich den Lagerstatus und stündlich den Zahlungs-/Erledigt-Status aus bexio.
- * Version:           1.14.3
+ * Version:           1.15.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BWS_VERSION', '1.14.3' );
+define( 'BWS_VERSION', '1.15.0' );
 define( 'BWS_FILE', __FILE__ );
 define( 'BWS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BWS_LOG_SOURCE', 'bexio-sync' );
@@ -36,6 +36,7 @@ require_once BWS_DIR . 'includes/class-bws-health.php';
 require_once BWS_DIR . 'includes/class-bws-twint.php';
 require_once BWS_DIR . 'includes/class-bws-invoice.php';
 require_once BWS_DIR . 'includes/class-bws-sales.php';
+require_once BWS_DIR . 'includes/class-bws-article-price.php';
 require_once BWS_DIR . 'includes/class-bws-admin.php';
 
 // High-Performance Order Storage (HPOS) kompatibel.
@@ -100,6 +101,7 @@ add_action(
 		BWS_Health::init();
 		BWS_Invoice::init();
 		BWS_Sales::init();
+		BWS_Article_Price::init();
 		BWS_Twint::init_cron();
 
 		if ( is_admin() ) {
