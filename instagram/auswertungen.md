@@ -256,4 +256,6 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 | Story Leofoto GSP-80 (06.12.) | 95 | 112 | – | 0 Antworten | – | – |
 | Story Vorneigungs-Rechner (07.12.) | 151 | 183 | – | – | – | – |
 | Story Trijicon RMR Kit (07.12.) | 218 | 247 | – | – | – | – |
+| Story Werkbank-Abend (10.12.) | 229 | 273 | – | – | – | – |
+| Story FR100-1000 Hornady (10.12.) | 202 | 262 | – | – | – | – |
 Follower 05.12.: 2512. Erkenntnis bestätigt: Schweizer Klassiker erreichen gut 3× mehr als Produkt-/Geschenkkarussells.
