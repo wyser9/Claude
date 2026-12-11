@@ -1331,3 +1331,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 2026-12-10 12:06 | Story Hornady Frontier .223 1000 Schuss (FR100-1000) gepostet (Media 18663763882054290, Stufe 3 freigegeben), Produkt vorne auf /insta. Insights an Viktor Fr 11.12. 11:30. |
 | 2026-12-11 09:15 | Kleinkaliber SK: Pascal hat nur eine leere SK-Packung → Titelbild = diese Schachtel mit Scheibe oder .22-Gewehr; Rest unverändert. |
 | 2026-12-11 09:30 | Konfigurator-Reel 17.12.: Waffe jetzt DD4 MK18 RIII (Pascal), Teile DD-Set FDE + Holosun HS510C. Caption-Entwurf /mnt/project-files/instagram/konfigurator-reel-entwurf.md. Pascal filmt 4 Clips aus fester Position. |
+| 2026-12-11 09:30 | Konfigurator-Reel Teile final (Pascal): DD4 MK18 RIII + Magpul DT MAG1377-BLK + DD-Griffe + SIG ROMEO MSR SORMSR102 + Strike AR15-Magazin 32 Schuss SI-AR-MAG. Julia freigegeben (ohne Gratis-Montage), Carla CI ok, Viktor offen. |
