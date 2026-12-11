@@ -1334,3 +1334,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 2026-12-11 09:30 | Konfigurator-Reel Teile final (Pascal): DD4 MK18 RIII + Magpul DT MAG1377-BLK + DD-Griffe + SIG ROMEO MSR SORMSR102 + Strike AR15-Magazin 32 Schuss SI-AR-MAG. Julia freigegeben (ohne Gratis-Montage), Carla CI ok, Viktor offen. |
 | 2026-12-11 10:15 | Konfigurator-Reel komplett freigegeben (Julia, Carla, Viktor; Seriennummer geprüft). Video /mnt/project-files/konfigurator/video-2026-12/reel-mk18-konfigurator-gegen-echt-9x16.mp4, Caption konfigurator-reel-entwurf.md. Posten Do 17.12. 18:30; 09:00 Erinnerung zweiter Bio-Link an Pascal (trig_01BAFw4vSnyBT7pqiQaoWkn4). |
 | 2026-12-11 11:40 | Pascal gibt Konfigurator-Reel frei. Post Do 17.12. 18:25/18:30 geplant, Bio-Link-Erinnerung 09:00. |
+| 2026-12-11 17:12 | Konfigurator-Reel auf Pascals Wunsch vorgezogen: Sa 12.12. 18:30 (statt Do 17.12.; heute 18:30 Feed #34). |
