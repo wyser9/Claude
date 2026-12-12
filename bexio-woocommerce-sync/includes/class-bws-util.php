@@ -336,4 +336,26 @@ class BWS_Util {
 		$aliases   = array_values( array_unique( array_diff( $aliases, array( $new ) ) ) );
 		$product->update_meta_data( self::META_SKU_ALIASES, implode( ',', $aliases ) );
 	}
+
+	/**
+	 * Laufzeit-Cache leeren (lange Schleifen über tausende Produkte füllen den Objekt-Cache bis zum Speicherlimit).
+	 */
+	public static function free_memory() {
+		if ( function_exists( 'wp_cache_flush_runtime' ) ) {
+			wp_cache_flush_runtime();
+		}
+		if ( function_exists( 'gc_collect_cycles' ) ) {
+			gc_collect_cycles();
+		}
+	}
+
+	/**
+	 * Mehr als 75 % des PHP-Speicherlimits belegt? Dann Etappe beenden und in der nächsten weitermachen.
+	 *
+	 * @return bool
+	 */
+	public static function memory_tight() {
+		$limit = function_exists( 'wp_convert_hr_to_bytes' ) ? wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) ) : 0;
+		return $limit > 0 && memory_get_usage( true ) > 0.75 * $limit;
+	}
 }

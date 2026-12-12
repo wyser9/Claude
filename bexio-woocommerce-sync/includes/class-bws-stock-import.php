@@ -199,7 +199,10 @@ class BWS_Stock_Import {
 			while ( $state['cursor'] < $total ) {
 				self::process_article( $state['articles'][ $state['cursor'] ], $ctx, $state['stats'], $state['handled'] );
 				$state['cursor']++;
-				if ( time() >= $until && $state['cursor'] < $total ) {
+				if ( 0 === $state['cursor'] % 100 ) {
+					BWS_Util::free_memory();
+				}
+				if ( ( time() >= $until || BWS_Util::memory_tight() ) && $state['cursor'] < $total ) {
 					update_option( self::OPTION_STATE, $state, false );
 					return true;
 				}
