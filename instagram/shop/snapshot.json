@@ -783,7 +783,7 @@
 "Glock",
 "Pistolen"
 ],
-"images": 7,
+"images": 8,
 "name": "Glock 19 Gen5/MOS/FS",
 "on_sale": true,
 "price": "84900",
@@ -798,7 +798,7 @@
 "Pistolen",
 "Sale %"
 ],
-"images": 7,
+"images": 8,
 "name": "Glock 17 Gen5/MOS/FS",
 "on_sale": true,
 "price": "74900",
@@ -1762,7 +1762,7 @@
 "Beretta",
 "Flinten"
 ],
-"images": 7,
+"images": 8,
 "name": "Beretta 1301 Tactical MY18 (GEN2)",
 "on_sale": false,
 "price": "152400",
@@ -2396,7 +2396,7 @@
 "SIG Sauer",
 "Sturmgewehre"
 ],
-"images": 2,
+"images": 3,
 "name": "SIG MCX Rattler",
 "on_sale": false,
 "price": "459900",
@@ -5092,7 +5092,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 1,
+"images": 2,
 "name": "Springfield Armory Echelon 4″ Compact Threaded Barrel",
 "on_sale": false,
 "price": "81900",
@@ -8306,7 +8306,7 @@
 "Sale %",
 "SIG Sauer"
 ],
-"images": 18,
+"images": 19,
 "name": "Sig Sauer P211 GTO",
 "on_sale": true,
 "price": "379905",
@@ -8797,7 +8797,7 @@
 "Shellholder / Hülsenhalter"
 ],
 "images": 1,
-"name": "Hornady Hülsenhalter #35 für 7mm WSM, .300 WSM, .223 WSM, .243 WSSM, .25 WSSM",
+"name": "Hornady Hülsenhalter #35 für 7mm WSM, .300 WSM, .223 WSSM, .243 WSSM, .25 WSSM",
 "on_sale": false,
 "price": "800",
 "regular": "800",
@@ -8965,7 +8965,7 @@
 "Shellholder / Hülsenhalter"
 ],
 "images": 1,
-"name": "Hornady Hülsenhalter #48 für 7.5 Swiss",
+"name": "Hornady Hülsenhalter #48 für 7.5 Swiss Ordnance (Revolver) und 8mm Lebel Revolver",
 "on_sale": false,
 "price": "800",
 "regular": "800",
@@ -9417,7 +9417,7 @@
 "Flinten",
 "Stoeger"
 ],
-"images": 1,
+"images": 2,
 "name": "Stoeger P3000 Tactical 12/76",
 "on_sale": false,
 "price": "46900",
@@ -10221,7 +10221,7 @@
 "Sale %",
 "SIG Sauer"
 ],
-"images": 5,
+"images": 6,
 "name": "Sig Sauer P211 GTO Combat",
 "on_sale": true,
 "price": "379905",
@@ -10613,7 +10613,7 @@
 "Präzisionsgewehre",
 "Ruger"
 ],
-"images": 1,
+"images": 2,
 "name": "Ruger American Rifle Predator 6.5 Creedmoor Moss Green",
 "on_sale": true,
 "price": "84900",
@@ -10753,7 +10753,7 @@
 "Präzisionsgewehre",
 "Ruger"
 ],
-"images": 1,
+"images": 2,
 "name": "Ruger Mini-14 Ranch Tactical 300 BLK blued",
 "on_sale": false,
 "price": "171890",
@@ -10809,7 +10809,7 @@
 "Ruger",
 "Sturmgewehre"
 ],
-"images": 3,
+"images": 4,
 "name": "Ruger SFAR 6.5 Creedmoor 20″",
 "on_sale": false,
 "price": "174900",
@@ -10823,7 +10823,7 @@
 "Ruger",
 "Sturmgewehre"
 ],
-"images": 3,
+"images": 4,
 "name": "Ruger SFAR 6.5 Creedmoor 20″ Magpul PRS-Lite",
 "on_sale": false,
 "price": "180900",
@@ -11108,7 +11108,7 @@
 "SIG Sauer",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Sig Sauer SG563 SB 9″ 5.56×45 FDE",
 "on_sale": true,
 "price": "441655",
@@ -11123,7 +11123,7 @@
 "SIG Sauer",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Sig Sauer SG561 14.5 Zoll 5.56×45 in FDE",
 "on_sale": true,
 "price": "441655",
@@ -18815,7 +18815,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set .32 Auto (.311)",
+"name": "Hornady Aufweitmatrize .32 Auto (.311)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18829,7 +18829,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set .32 S&W Long",
+"name": "Hornady Aufweitmatrize .32 S&W Long",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18843,7 +18843,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set .41 AE/.41 Rem Mag (.410)",
+"name": "Hornady Aufweitmatrize .41 AE/.41 Rem Mag (.410)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18857,7 +18857,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set Cowboy .38/.357/.357 Max (.357)",
+"name": "Hornady Aufweitmatrize Cowboy .38/.357/.357 Max (.357)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18871,7 +18871,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set Cowboy .44 Spl (.430)",
+"name": "Hornady Aufweitmatrize Cowboy .44 Spl (.430)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18885,7 +18885,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set Cowboy .44-40 Win (.429)",
+"name": "Hornady Aufweitmatrize Cowboy .44-40 Win (.429)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -18899,7 +18899,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Matrizensatz Series III 3-Die Handgun Expander Set Cowboy .45 Colt (.452)",
+"name": "Hornady Aufweitmatrize Cowboy .45 Colt (.452)",
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
@@ -21839,7 +21839,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Neck Size Die 6.5mm Short (.264)",
+"name": "Hornady Neck Size Die 6.5 TCU (.264)",
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
@@ -21909,7 +21909,7 @@
 "Hornady"
 ],
 "images": 1,
-"name": "Hornady Neck Size Die 7mm Mag (.284)",
+"name": "Hornady Neck Size Die 7mm WSM / 7mm SAUM / 7mm RUM / .28 Nosler (.284)",
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
@@ -23987,7 +23987,7 @@
 "Beretta",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Beretta M9A4 Overlanding Series Lunar",
 "on_sale": false,
 "price": "158900",
@@ -24001,7 +24001,7 @@
 "Beretta",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Beretta M9A4 Overlanding Series Terra",
 "on_sale": false,
 "price": "158900",
@@ -39115,7 +39115,7 @@
 "Chiappa",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Chiappa Rhino 60DS .44 Magnum Revolver Black",
 "on_sale": false,
 "price": "155900",
@@ -39129,7 +39129,7 @@
 "Chiappa",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Chiappa Rhino 60DS .44 Magnum Revolver Nickel",
 "on_sale": false,
 "price": "169900",
@@ -39143,7 +39143,7 @@
 "Chiappa",
 "Pistolen"
 ],
-"images": 2,
+"images": 3,
 "name": "Chiappa Rhino 60DS .44 Magnum Revolver Gold",
 "on_sale": false,
 "price": "189500",
@@ -41976,7 +41976,7 @@
 "Sale %",
 "SIG Sauer"
 ],
-"images": 1,
+"images": 2,
 "name": "SIG Sauer P320 X-Series 3.9″ 9mm Pistole Optics Ready",
 "on_sale": true,
 "price": "112900",
@@ -42004,7 +42004,7 @@
 "Präzisionsgewehre",
 "Tikka"
 ],
-"images": 1,
+"images": 2,
 "name": "Tikka T3x CTR Bifrost 6.5 Creedmoor 24″ GRS Schaft",
 "on_sale": true,
 "price": "199900",
@@ -42018,7 +42018,7 @@
 "Präzisionsgewehre",
 "Tikka"
 ],
-"images": 1,
+"images": 2,
 "name": "Tikka T3x CTR Bifrost .308 Win 24″ GRS Schaft",
 "on_sale": true,
 "price": "199900",
@@ -42631,7 +42631,7 @@
 "Beretta",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Beretta 92G Elite LTT Full Size RDO Ready",
 "on_sale": false,
 "price": "330900",
@@ -56485,7 +56485,7 @@
 "Chiappa",
 "Unterhebelrepetierer"
 ],
-"images": 1,
+"images": 2,
 "name": "Chiappa 1886 Wildlands MHR Takedown .45-70 Govt 16.5 Zoll",
 "on_sale": false,
 "price": "199900",
@@ -56499,7 +56499,7 @@
 "Chiappa",
 "Unterhebelrepetierer"
 ],
-"images": 1,
+"images": 2,
 "name": "Chiappa 1892 Wildlands MHR Takedown .44 Magnum 16.5 Zoll",
 "on_sale": false,
 "price": "157900",
@@ -56527,7 +56527,7 @@
 "Chiappa",
 "Unterhebelrepetierer"
 ],
-"images": 3,
+"images": 4,
 "name": "Chiappa 1886 Wildlands Takedown .45-70 Govt 18.5 Zoll Dark Gray",
 "on_sale": false,
 "price": "184900",
@@ -56541,7 +56541,7 @@
 "Chiappa",
 "Unterhebelrepetierer"
 ],
-"images": 3,
+"images": 4,
 "name": "Chiappa 1892 Wildlands Takedown .44 Magnum 16.5 Zoll Dark Gray",
 "on_sale": false,
 "price": "149900",
@@ -56877,7 +56877,7 @@
 "Pistolen",
 "SIG Sauer"
 ],
-"images": 2,
+"images": 3,
 "name": "Sig Sauer P320 Nightshift Custom Works 9mm – Single Port Compensator",
 "on_sale": false,
 "price": "359900",
@@ -57031,7 +57031,7 @@
 "Pistolen",
 "SIG Sauer"
 ],
-"images": 3,
+"images": 4,
 "name": "Sig Sauer P211 Carry 9mm – SIG-LOC PRO Optic Ready, 4.2″ Bull Barrel",
 "on_sale": false,
 "price": "299900",
@@ -57059,7 +57059,7 @@
 "Pistolen",
 "SIG Sauer"
 ],
-"images": 3,
+"images": 4,
 "name": "Sig Sauer P211 Full-Size 9mm – SIG-LOC PRO Optic Ready, 5″ Bull Barrel",
 "on_sale": false,
 "price": "299900",
@@ -57255,7 +57255,7 @@
 "OPOS",
 "Pistolen"
 ],
-"images": 6,
+"images": 7,
 "name": "OPOS Venator Vision 9mm Para – IPSC-Pistole mit Vision-Modul",
 "on_sale": false,
 "price": "509900",
@@ -60437,7 +60437,7 @@
 "Chiappa",
 "Unterhebelrepetierer"
 ],
-"images": 1,
+"images": 2,
 "name": "Chiappa 1892 Lever Action TD Kal. .357 Mag, Wildlands MHR, 16.5″ Lauf, 5 Schuss",
 "on_sale": false,
 "price": "157900",
@@ -60774,7 +60774,7 @@
 "Carl Walther",
 "Pistolen"
 ],
-"images": 2,
+"images": 3,
 "name": "Walther PDP PRO Compact 4.6″ A-Cut mit Aimpoint COA 9mm Para, 18 Schuss",
 "on_sale": false,
 "price": "192900",
@@ -66268,7 +66268,7 @@
 "Flinten",
 "Stoeger"
 ],
-"images": 2,
+"images": 3,
 "name": "Stoeger P3000 Tactical Pumpflinte 12/76 Tungsten",
 "on_sale": false,
 "price": "47090",
@@ -76136,7 +76136,7 @@
 "Carl Walther",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Walther PDP Hunter PRO Full Size 4.5″ mit Aimpoint Acro",
 "on_sale": false,
 "price": "223900",
@@ -76290,7 +76290,7 @@
 "Carl Walther",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Walther P22Q .22 LR Nickel",
 "on_sale": false,
 "price": "49900",
@@ -76556,7 +76556,7 @@
 "Carl Walther",
 "Pistolen"
 ],
-"images": 1,
+"images": 2,
 "name": "Walther Q5 Match Steel Frame Expert 5″",
 "on_sale": false,
 "price": "262900",
@@ -76976,7 +76976,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 1,
+"images": 2,
 "name": "Springfield Armory Echelon 4.5F Pistole 9mm Para",
 "on_sale": false,
 "price": "74900",
@@ -77214,7 +77214,7 @@
 "Pistolen",
 "Tisas"
 ],
-"images": 1,
+"images": 2,
 "name": "Tisas 2011 Duty High End Double Stack Pistole Kal. 9mm Para, 17 Schuss, 5″ Bull Barrel Lauf, Optic Ready RMR, Fiberoptik Korn",
 "on_sale": false,
 "price": "173900",
@@ -77466,7 +77466,7 @@
 "Pistolen",
 "Tisas"
 ],
-"images": 1,
+"images": 2,
 "name": "Tisas ZIG M9 Bantam Pistole Kal. 9mm Para, schwarz, 8 Schuss, 4.25″ Lauf",
 "on_sale": false,
 "price": "148900",
@@ -77536,7 +77536,7 @@
 "Pistolen",
 "Tisas"
 ],
-"images": 1,
+"images": 2,
 "name": "Tisas ZIG M45 Bantam Pistole Kal. .45ACP, schwarz, 8 Schuss, 4.25″ Lauf",
 "on_sale": false,
 "price": "148900",
@@ -77676,7 +77676,7 @@
 "Pistolen",
 "Tisas"
 ],
-"images": 1,
+"images": 2,
 "name": "Tisas 2011 Carry High End Double Stack Pistole Kal. 9mm Para, 17 Schuss, 4,25″ Lauf, Optic Ready RMR Cut",
 "on_sale": false,
 "price": "173900",
@@ -81344,7 +81344,7 @@
 "Springfield Armory",
 "Sturmgewehre"
 ],
-"images": 2,
+"images": 3,
 "name": "Springfield Armory M1A Loaded Precision Carbon FDE Halbautomat .308 Win 22″",
 "on_sale": false,
 "price": "288900",
@@ -81372,7 +81372,7 @@
 "Springfield Armory",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Springfield Armory M1A SOCOM 16 Halbautomat .308 Win 16″",
 "on_sale": false,
 "price": "278900",
@@ -81610,7 +81610,7 @@
 "Daniel Defense",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Daniel Defense MK18 SBR MilSpec+ Halbautomat 5.56 NATO 10.3″",
 "on_sale": false,
 "price": "285900",
@@ -81694,7 +81694,7 @@
 "Daniel Defense",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Daniel Defense DDM4 MK18 SBR FDE Halbautomat 5.56 NATO 10.3″",
 "on_sale": false,
 "price": "263900",
@@ -88616,7 +88616,7 @@
 "Daniel Defense",
 "Sturmgewehre"
 ],
-"images": 1,
+"images": 2,
 "name": "Daniel Defense DDM4 V7 Mil Spec+ Halbautomat 5.56 NATO 16″",
 "on_sale": false,
 "price": "269900",
@@ -103272,7 +103272,7 @@
 "Pistolen",
 "SIG Sauer"
 ],
-"images": 1,
+"images": 2,
 "name": "Sig Sauer P320 Spectre Comp Blackout 9mm Para – XRAY3, Optic Ready, 21 Schuss",
 "on_sale": false,
 "price": "249890",
