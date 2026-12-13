@@ -113,7 +113,87 @@ class AK_Frontend {
 				'order'          => 'ASC',
 			)
 		);
+		// 1.0.20: Beiträge und Felder aller Waffen mit zwei Abfragen laden statt zwei je Waffe (is_ready, Bild).
+		if ( $ids && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $ids, false, true );
+		}
 		return array_values( array_filter( $ids, array( 'AK_Data', 'is_ready' ) ) );
+	}
+
+	/** Ab 1.0.20: Version des Filter-Speichers der Waffenauswahl (ak_weapons_cache). */
+	public static function weapons_cache_version() {
+		return (int) get_option( 'ak_weapons_cache_ver', 1 );
+	}
+
+	/**
+	 * Ab 1.0.20: ganzen Filter-Speicher der Waffenauswahl ungültig machen. Nur für Änderungen, die viele Waffen betreffen
+	 * und nicht im Fingerabdruck einer Waffe stecken (AK_Data::weapons_cache_hooks): Begriff umbenannt, verschoben,
+	 * gelöscht oder umsortiert, Attribut-Einstellung (Sortierung). Über eine Versionsnummer statt Löschen:
+	 * eine Anfrage, die vorher gelesen hat, schreibt sonst alte Werte zurück. Danach füllt WP-Cron den Speicher neu.
+	 */
+	public static function bump_weapons_cache() {
+		update_option( 'ak_weapons_cache_ver', self::weapons_cache_version() + 1, false );
+		AK_Data::schedule_warm();
+	}
+
+	/**
+	 * Ab 1.0.20: Fingerabdruck dessen, was weapon_facets() von einer Waffe liest: zugeordnete Kategorien, Marken und
+	 * Attributwerte (Begriffs-IDs) und die Attributliste des Produkts (_product_attributes, enthält auch Text-Attribute).
+	 * Ändert sich etwas an der Waffe, passt der Fingerabdruck nicht mehr und nur diese Waffe wird neu gerechnet.
+	 * Braucht keine eigene Abfrage, wenn Begriffe und Felder vorab geladen sind (render_picker, weapons).
+	 */
+	public static function facet_print( $weapon_id ) {
+		$tt = array();
+		foreach ( get_object_taxonomies( 'product' ) as $tax ) {
+			if ( ! AK_Data::facet_taxonomy( $tax ) ) {
+				continue;
+			}
+			$terms = get_the_terms( $weapon_id, $tax );
+			if ( $terms && ! is_wp_error( $terms ) ) {
+				foreach ( $terms as $t ) {
+					$tt[] = (int) $t->term_taxonomy_id;
+				}
+			}
+		}
+		sort( $tt );
+		return md5( wp_json_encode( array( $tt, get_post_meta( $weapon_id, '_product_attributes', true ), taxonomy_exists( 'product_brand' ) ) ) );
+	}
+
+	/**
+	 * Ab 1.0.20: Filterwerte (weapon_facets) aller Waffen aus dem Speicher ak_weapons_cache. Fehlende oder veraltete
+	 * (Fingerabdruck anders) werden gerechnet und ergänzt. Grund: weapon_facets() braucht je Waffe vier
+	 * Datenbankabfragen (Attribute, Marke), bei 730 Waffen der grösste Teil der Ladezeit der Waffenauswahl.
+	 *
+	 * @param int[] $weapons Waffen.
+	 * @return array<int,array> id => Filterwerte.
+	 */
+	public static function facets_for( $weapons ) {
+		$ver  = self::weapons_cache_version();
+		$code = defined( 'AK_VERSION' ) ? AK_VERSION : '';
+		$hit  = get_option( 'ak_weapons_cache' );
+		$have = ( is_array( $hit ) && isset( $hit['v'], $hit['c'], $hit['f'] ) && $ver === (int) $hit['v'] && $code === $hit['c'] && is_array( $hit['f'] ) ) ? $hit['f'] : array();
+		unset( $hit );
+		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $weapons, 'product' ); // Für den Fingerabdruck: alle Begriffe mit einer Abfrage.
+		}
+		$out = array();
+		$new = false;
+		foreach ( $weapons as $w ) {
+			$w     = (int) $w;
+			$print = self::facet_print( $w );
+			if ( ! isset( $have[ $w ]['p'], $have[ $w ]['f'] ) || $print !== $have[ $w ]['p'] || ! is_array( $have[ $w ]['f'] ) ) {
+				$have[ $w ] = array(
+					'p' => $print,
+					'f' => self::weapon_facets( $w ),
+				);
+				$new        = true;
+			}
+			$out[ $w ] = $have[ $w ]['f'];
+		}
+		if ( $new ) {
+			update_option( 'ak_weapons_cache', array( 'v' => $ver, 'c' => $code, 'f' => $have ), false );
+		}
+		return $out;
 	}
 
 	/**
@@ -321,14 +401,24 @@ class AK_Frontend {
 			$weapons = self::weapons_for_part( $weapons, $part_id );
 		}
 		// Ab 1.0.13: Waffen ohne jede Option nicht anbieten (gleiche Regel wie der Knopf auf der Produktseite).
+		// 1.0.20: für alle Waffen auf einmal (known_empty_map), ohne jede Auswahl zu laden.
+		$empty   = AK_Data::known_empty_map( $weapons );
 		$weapons = array_values(
 			array_filter(
 				$weapons,
-				function ( $w ) {
-					return ! self::known_empty( $w );
+				function ( $w ) use ( $empty ) {
+					return empty( $empty[ (int) $w ] );
 				}
 			)
 		);
+		unset( $empty );
+		// 1.0.20: Begriffe (Produkttyp, Kategorie) und Bilder aller Waffen gesammelt laden statt je Karte.
+		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $weapons, 'product' );
+		}
+		if ( $weapons && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_values( array_unique( array_filter( array_map( array( 'AK_Data', 'image_id' ), $weapons ) ) ) ), false, true );
+		}
 		ob_start();
 		?>
 		<section class="ak-konfigurator ak-picker" data-anzahl="<?php echo (int) count( $weapons ); ?>" data-teil="<?php echo (int) $part_id; ?>">
@@ -351,10 +441,9 @@ class AK_Frontend {
 					'lauf'   => 'Alle Lauflängen',
 				);
 				$facets = array_fill_keys( array_merge( array( 'cat' ), array_keys( $labels ) ), array() );
-				$meta   = array();
+				$meta   = self::facets_for( $weapons ); // 1.0.20: aus ak_weapons_cache.
 				foreach ( $weapons as $w ) {
-					$m = self::weapon_facets( $w );
-					$meta[ $w ] = $m;
+					$m = $meta[ $w ];
 					foreach ( array_keys( $facets ) as $f ) {
 						foreach ( $m[ $f ] as $v ) {
 							$facets[ $f ][ $v ] = isset( $facets[ $f ][ $v ] ) ? $facets[ $f ][ $v ] + 1 : 1;

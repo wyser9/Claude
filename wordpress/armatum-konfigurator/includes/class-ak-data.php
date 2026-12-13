@@ -115,6 +115,42 @@ class AK_Data {
 		add_action( 'woocommerce_product_set_stock_status', $stock );
 		add_action( 'woocommerce_variation_set_stock_status', $stock );
 		add_action( 'ak_warm_cache', array( __CLASS__, 'warm_cache' ) );
+		self::weapons_cache_hooks();
+	}
+
+	/** Ab 1.0.20: Ist die Taxonomie für die Filter der Waffenauswahl relevant (Kategorie, Marke, Attribute)? */
+	public static function facet_taxonomy( $taxonomy ) {
+		$taxonomy = (string) $taxonomy;
+		return 0 === strpos( $taxonomy, 'pa_' ) || in_array( $taxonomy, array( 'product_cat', 'product_brand' ), true );
+	}
+
+	/**
+	 * Ab 1.0.20: Filter-Speicher der Waffenauswahl (AK_Frontend::facets_for, Option ak_weapons_cache) ganz ungültig
+	 * machen, wenn sich etwas ändert, das viele Waffen betrifft: Name, Eltern oder Reihenfolge eines Begriffs
+	 * (Kategorie, Marke, Attributwert) und Attribut-Einstellungen. Änderungen an einer einzelnen Waffe (Kategorie,
+	 * Marke, Attribute) erkennt der Fingerabdruck je Waffe (AK_Frontend::facet_print) ohne Haken.
+	 * Welche Waffen erscheinen (Status, eingerichtet, Auswahl leer), wird weiterhin bei jedem Aufruf frisch geprüft.
+	 */
+	public static function weapons_cache_hooks() {
+		$bump = array( 'AK_Frontend', 'bump_weapons_cache' );
+		$term = function ( $term, $tt_id, $taxonomy ) use ( $bump ) {
+			if ( self::facet_taxonomy( $taxonomy ) ) {
+				call_user_func( $bump );
+			}
+		};
+		add_action( 'edited_term', $term, 10, 3 );
+		add_action( 'delete_term', $term, 10, 3 );
+		// Reihenfolge der Attributwerte (Ziehen in der Begriffsliste) bestimmt die Reihenfolge in get_attribute().
+		$order = function ( $meta_id, $object_id, $meta_key ) use ( $bump ) {
+			if ( 'order' === $meta_key || 0 === strpos( (string) $meta_key, 'order_' ) ) {
+				call_user_func( $bump );
+			}
+		};
+		add_action( 'added_term_meta', $order, 10, 3 );
+		add_action( 'updated_term_meta', $order, 10, 3 );
+		add_action( 'deleted_term_meta', $order, 10, 3 );
+		add_action( 'woocommerce_attribute_updated', $bump );
+		add_action( 'woocommerce_attribute_deleted', $bump );
 	}
 
 	/**
@@ -146,10 +182,11 @@ class AK_Data {
 		$weapon_id = (int) $weapon_id;
 		unset( self::$options_memo[ $weapon_id ] );
 		delete_transient( 'ak_opt_' . $weapon_id );
+		delete_transient( 'ak_emp_' . $weapon_id ); // 1.0.20: Merker «Auswahl leer» gehört zum Eintrag.
 		self::schedule_warm();
 	}
 
-	private static function schedule_warm() {
+	public static function schedule_warm() {
 		if ( function_exists( 'wp_next_scheduled' ) && ! wp_next_scheduled( 'ak_warm_cache' ) ) {
 			wp_schedule_single_event( time() + 60, 'ak_warm_cache' );
 		}
@@ -218,6 +255,10 @@ class AK_Data {
 	/** Hintergrund (WP-Cron): Optionen der meistbesuchten Waffen vorrechnen, in Etappen von höchstens 20 Sekunden. */
 	public static function warm_cache() {
 		$start = microtime( true );
+		// 1.0.20: Filter-Speicher der Waffenauswahl (fehlende Einträge) im Hintergrund füllen.
+		if ( class_exists( 'AK_Frontend' ) ) {
+			AK_Frontend::facets_for( AK_Frontend::weapons() );
+		}
 		foreach ( self::warm_list() as $w ) {
 			if ( ( microtime( true ) - $start ) > 20 ) {
 				wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
@@ -1387,6 +1428,8 @@ class AK_Data {
 			$o = self::compute_options_for_weapon( $weapon_id );
 			// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
 			set_transient( 'ak_opt_' . $weapon_id, array( 'v' => $ver, 'o' => $o ), self::CACHE_TTL );
+			// 1.0.20: kleiner Merker daneben, damit die Waffenauswahl nicht jede Auswahl laden muss (known_empty_map).
+			set_transient( 'ak_emp_' . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), self::CACHE_TTL );
 			if ( ! empty( $locked ) ) {
 				self::unlock( $weapon_id );
 			}
@@ -1421,6 +1464,73 @@ class AK_Data {
 		if ( function_exists( 'delete_option' ) ) {
 			delete_option( 'ak_lock_' . (int) $weapon_id );
 		}
+	}
+
+	/** Ab 1.0.20: Keine Optik und kein Zubehör in der Auswahl (gleiche Regel wie AK_Frontend::known_empty). */
+	public static function options_empty( $o ) {
+		return empty( $o['optics'] ) && empty( $o['parts'] );
+	}
+
+	/**
+	 * Ab 1.0.20: known_empty für viele Waffen auf einmal (Waffenauswahl). Gleiches Ergebnis wie
+	 * AK_Frontend::known_empty() je Waffe, aber ohne jede zwischengespeicherte Auswahl (je rund 50 KB) zu laden:
+	 * options_for_weapon() legt neben ak_opt_<id> den Merker ak_emp_<id> mit derselben Version ab,
+	 * drop_weapon() löscht beide, bump_cache() macht beide über die Version ungültig.
+	 * Ohne externen Objektcache: eine Datenbankabfrage für alle Merker statt zwei Abfragen je Waffe.
+	 *
+	 * @param int[] $ids Waffen.
+	 * @return array<int,bool> id => true, wenn die Auswahl sicher leer ist.
+	 */
+	public static function known_empty_map( $ids ) {
+		$ids   = array_map( 'intval', (array) $ids );
+		$ver   = self::cache_version();
+		$marks = self::empty_marks( $ids );
+		$out   = array();
+		foreach ( $ids as $id ) {
+			if ( isset( self::$options_memo[ $id ] ) ) {
+				$out[ $id ] = self::options_empty( self::$options_memo[ $id ] );
+				continue;
+			}
+			$m          = isset( $marks[ $id ] ) ? $marks[ $id ] : null;
+			$out[ $id ] = is_array( $m ) && isset( $m['v'], $m['e'] ) && $ver === (int) $m['v'] && (bool) $m['e'];
+		}
+		return $out;
+	}
+
+	/** Merker ak_emp_<id> lesen (abgelaufene wie get_transient() nicht berücksichtigen). */
+	private static function empty_marks( $ids ) {
+		global $wpdb;
+		$out = array();
+		if ( ! ( $wpdb instanceof wpdb ) || ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) ) {
+			foreach ( $ids as $id ) {
+				$out[ $id ] = get_transient( 'ak_emp_' . $id );
+			}
+			return $out;
+		}
+		$rows    = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$wpdb->esc_like( '_transient_ak_emp_' ) . '%',
+				$wpdb->esc_like( '_transient_timeout_ak_emp_' ) . '%'
+			)
+		);
+		$vals    = array();
+		$timeout = array();
+		foreach ( (array) $rows as $r ) {
+			if ( 0 === strpos( $r->option_name, '_transient_timeout_ak_emp_' ) ) {
+				$timeout[ (int) substr( $r->option_name, 26 ) ] = (int) $r->option_value;
+			} else {
+				$vals[ (int) substr( $r->option_name, 18 ) ] = $r->option_value;
+			}
+		}
+		$now = time();
+		foreach ( $vals as $id => $raw ) {
+			if ( isset( $timeout[ $id ] ) && $timeout[ $id ] < $now ) {
+				continue; // Abgelaufen (wie get_transient).
+			}
+			$out[ $id ] = maybe_unserialize( $raw );
+		}
+		return $out;
 	}
 
 	/** Liegen die Optionen dieser Waffe schon im Cache? */
