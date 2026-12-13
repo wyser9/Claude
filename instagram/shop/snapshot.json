@@ -3922,7 +3922,7 @@
 "price": "19890",
 "regular": "19890",
 "short": "Der 3M Peltor Gehörschutz SportTac in Orange/Grün-Camo bietet erstklassigen Lärmschutz und klare Geräuschwahrnehmung für Jäger und Sportschützen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-orange-gruen-camo-fuer-jagd-sportschiessen/"
 },
 "15563": {
@@ -7235,7 +7235,6 @@
 },
 "17583": {
 "cats": [
-"Handschutz",
 "Ladehebel / Charging Handle",
 "Ordonanz",
 "RAD Solutions"
