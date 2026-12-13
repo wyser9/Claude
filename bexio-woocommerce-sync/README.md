@@ -157,6 +157,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.15.2:** Bestellstatus «Beim Lieferanten bestellt» (`wc-lief-bestellt`, Snippet im Shop): wird nach bexio übertragen und stündlich abgeglichen wie «In Bearbeitung». Rechnung bezahlt = Zahldatum gesetzt, Status bleibt; Auftrag erledigt = Abgeschlossen. Weitere offene Status über Filter `bws_open_statuses`.
+
 **Ab 1.15.1:** Lagerimport leert alle 100 Artikel den Laufzeit-Cache und beendet die Etappe bei mehr als 75 % des PHP-Speicherlimits (vorher Abbruch «Allowed memory size exhausted»).
 
 **Ab 1.15.0:** Einkaufspreis in bexio korrigieren (nur Administratoren): `POST bws/v1/article-price` mit `items` = Liste aus `code` (Artikelnummer), `purchase_price`, optional `reason`; `dry_run=true` zeigt nur alt/neu. Bei fehlender oder doppelter Artikelnummer wird nichts geändert. Protokoll: `GET bws/v1/article-price?code=`.

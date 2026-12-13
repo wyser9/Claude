@@ -1262,4 +1262,26 @@ t( 'EK: Protokoll alt/neu/Grund', 1 === count( $log ) && 32.0 === $log[0]['old']
 wp_set_current_user( 0 );
 remove_filter( 'pre_http_request', $ek_mock, 30 );
 
+// --- 1.14.4: Status «Beim Lieferanten bestellt» (wc-lief-bestellt) ---
+register_post_status( 'wc-lief-bestellt', array( 'label' => 'Beim Lieferanten bestellt', 'public' => false, 'internal' => false ) );
+add_filter( 'wc_order_statuses', function ( $s ) { $s['wc-lief-bestellt'] = 'Beim Lieferanten bestellt'; return $s; } );
+$lp = new WC_Product_Simple(); $lp->set_name( 'Lieferantenware' ); $lp->set_regular_price( 80 ); $lp->save();
+$mkl = function ( $bexio_id ) use ( $lp ) { $o = wc_create_order(); $o->add_product( $lp, 1 ); $o->set_payment_method( 'bacs' ); $o->set_total( 80 ); $o->set_status( 'lief-bestellt' ); $o->update_meta_data( BWS_Order_Sync::META_ORDER_ID, $bexio_id ); $o->save(); return $o; };
+$ol1 = $mkl( 811 ); $ol2 = $mkl( 812 );
+$GLOBALS['bws_kb'][811] = array( 'id' => 811, 'document_nr' => 'AU-811', 'title' => 'WooCommerce Bestellung #' . $ol1->get_order_number(), 'kb_item_status_id' => 5, 'contact_id' => 71, 'total' => '80.00', 'is_valid_from' => '2026-12-01' );
+$GLOBALS['bws_kb'][812] = array( 'id' => 812, 'document_nr' => 'AU-812', 'title' => 'WooCommerce Bestellung #' . $ol2->get_order_number(), 'kb_item_status_id' => 6, 'contact_id' => 72, 'total' => '80.00', 'is_valid_from' => '2026-12-01' );
+$GLOBALS['bws_invoices'] = array(
+	array( 'id' => 31, 'document_nr' => 'RE-31', 'contact_id' => 71, 'title' => 'WooCommerce Bestellung #' . $ol1->get_order_number(), 'kb_item_status_id' => 9, 'total' => '80.00', 'is_valid_from' => '2026-12-02' ),
+	array( 'id' => 32, 'document_nr' => 'RE-32', 'contact_id' => 72, 'title' => 'WooCommerce Bestellung #' . $ol2->get_order_number(), 'kb_item_status_id' => 9, 'total' => '80.00', 'is_valid_from' => '2026-12-02' ),
+);
+BWS_Status_Import::run();
+$l1 = wc_get_order( $ol1->get_id() ); $l2 = wc_get_order( $ol2->get_id() );
+t( 'Beim Lieferanten bestellt: bezahlt, Status bleibt', 'lief-bestellt' === $l1->get_status() && $l1->get_date_paid(), $l1->get_status() );
+t( 'Beim Lieferanten bestellt: bexio erledigt -> Abgeschlossen', 'completed' === $l2->get_status(), $l2->get_status() );
+$GLOBALS['bws_requests'] = array();
+$ol3 = wc_create_order(); $ol3->add_product( $lp, 1 ); $ol3->set_status( 'on-hold' ); $ol3->save();
+as_unschedule_all_actions( 'bws_sync_order' );
+$ol3->update_status( 'lief-bestellt' );
+t( 'Beim Lieferanten bestellt: Bestellung wird nach bexio übertragen', (bool) as_next_scheduled_action( 'bws_sync_order', null, BWS_AS_GROUP ) );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

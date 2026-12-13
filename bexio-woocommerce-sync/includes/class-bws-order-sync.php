@@ -35,7 +35,7 @@ class BWS_Order_Sync {
 		if ( ! BWS_Settings::enabled( 'sync_orders' ) || ! BWS_Settings::get( 'api_token' ) ) {
 			return;
 		}
-		if ( ! in_array( $new_status, (array) BWS_Settings::get( 'order_statuses' ), true ) ) {
+		if ( ! in_array( $new_status, (array) BWS_Settings::get( 'order_statuses' ), true ) && BWS_Status_Import::SUPPLIER_STATUS !== $new_status ) {
 			return;
 		}
 		self::enqueue( (int) $order_id );

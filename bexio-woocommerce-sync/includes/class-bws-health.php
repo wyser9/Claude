@@ -272,6 +272,9 @@ class BWS_Health {
 	 */
 	public static function orders_without_bexio() {
 		$statuses = array_values( array_intersect( (array) BWS_Settings::get( 'order_statuses' ), array( 'processing', 'on-hold', 'completed' ) ) );
+		if ( $statuses ) {
+			$statuses[] = BWS_Status_Import::SUPPLIER_STATUS;
+		}
 		if ( ! $statuses ) {
 			return array();
 		}

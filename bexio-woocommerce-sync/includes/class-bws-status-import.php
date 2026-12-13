@@ -22,7 +22,19 @@ class BWS_Status_Import {
 	const INVOICE_CANCEL  = 19;
 
 	/** Bestellstatus, die noch weitergeschaltet werden können. */
-	const OPEN_STATUSES = array( 'on-hold', 'pending', 'processing' );
+	const OPEN_STATUSES = array( 'on-hold', 'pending', 'processing', 'lief-bestellt' );
+
+	/** «Beim Lieferanten bestellt» (Pascal 13.12.2026): wird abgeglichen wie «In Bearbeitung», der Status bleibt beim Bezahlen stehen. */
+	const SUPPLIER_STATUS = 'lief-bestellt';
+
+	/**
+	 * Offene Status, die stündlich geprüft werden.
+	 *
+	 * @return string[]
+	 */
+	public static function open_statuses() {
+		return (array) apply_filters( 'bws_open_statuses', self::OPEN_STATUSES );
+	}
 
 	public static function init() {
 		add_action( self::HOOK, array( __CLASS__, 'run_job' ) );
@@ -82,7 +94,7 @@ class BWS_Status_Import {
 
 		$orders = wc_get_orders(
 			array(
-				'status'       => self::OPEN_STATUSES,
+				'status'       => self::open_statuses(),
 				'limit'        => 200,
 				'orderby'      => 'date',
 				'order'        => 'DESC',
@@ -129,7 +141,7 @@ class BWS_Status_Import {
 	 */
 	public static function check( WC_Order $order ) {
 		$done = array();
-		if ( ! $order->has_status( self::OPEN_STATUSES ) ) {
+		if ( ! $order->has_status( self::open_statuses() ) ) {
 			return $done;
 		}
 
@@ -155,9 +167,17 @@ class BWS_Status_Import {
 		if ( ! $order->is_paid() ) {
 			$note = sprintf( 'bexio: Rechnung %s bezahlt.', $numbers );
 			$order->add_order_note( $note );
-			$order->payment_complete();
-			if ( ! $order->is_paid() ) {
-				$order->update_status( 'processing' );
+			if ( $order->has_status( self::SUPPLIER_STATUS ) ) {
+				// payment_complete() würde den Status nicht kennen; Zahldatum setzen, Status bleibt.
+				if ( ! $order->get_date_paid() ) {
+					$order->set_date_paid( time() );
+					$order->save();
+				}
+			} else {
+				$order->payment_complete();
+				if ( ! $order->is_paid() ) {
+					$order->update_status( 'processing' );
+				}
 			}
 			$done[] = 'paid';
 			bws_log( 'info', sprintf( 'Bestellung #%s: %s -> In Bearbeitung', $order->get_order_number(), $note ) );
