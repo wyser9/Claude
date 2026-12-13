@@ -33,7 +33,7 @@ class BWS_Status_Import {
 	 * @return string[]
 	 */
 	public static function open_statuses() {
-		return (array) apply_filters( 'bws_open_statuses', self::OPEN_STATUSES );
+		return array_values( array_unique( (array) apply_filters( 'bws_open_order_statuses', self::OPEN_STATUSES ) ) );
 	}
 
 	public static function init() {
