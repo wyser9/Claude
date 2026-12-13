@@ -150,7 +150,7 @@ class AKD_Bexio {
 		$orders = wc_get_orders(
 			array(
 				'limit'        => 10,
-				'status'       => array( 'wc-pending', 'wc-processing', 'wc-on-hold' ),
+				'status'       => AKD_Check::open_statuses(),
 				'date_created' => '>' . ( time() - 90 * DAY_IN_SECONDS ),
 				'meta_key'     => '_bws_contact_id', // phpcs:ignore WordPress.DB.SlowDBQuery
 				'meta_value'   => (int) $contact,    // phpcs:ignore WordPress.DB.SlowDBQuery

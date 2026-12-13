@@ -330,7 +330,7 @@ class AKD_Upload {
 		}
 		akd_log( 'info', sprintf( 'Kundenkonto %d: «%s» hochgeladen und an bexio gesendet.', $user_id, $res[2] ) );
 		// Offene Bestellungen dieses Kunden neu prüfen.
-		foreach ( wc_get_orders( array( 'customer_id' => (int) $user_id, 'status' => array( 'wc-pending', 'wc-processing', 'wc-on-hold' ), 'limit' => 10 ) ) as $o ) {
+		foreach ( wc_get_orders( array( 'customer_id' => (int) $user_id, 'status' => AKD_Check::open_statuses(), 'limit' => 10 ) ) as $o ) {
 			$o->add_order_note( 'Kunde hat im Kundenkonto «' . $res[2] . '» hochgeladen (an bexio-Posteingang gesendet).' );
 			AKD_Check::run( $o );
 		}

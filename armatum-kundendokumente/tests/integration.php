@@ -148,6 +148,18 @@ function akd_test() {
 	$t( 'Kontaktnummer aus Titel hat Vorrang vor Zahl in Adresse', 648 === $h[1]['contact'] && array( 'ab.pdf' ) === AKD_Index::contact_files( 648 )['f'] && ! AKD_Index::contact_files( 7 ) && false !== strpos( $h[1]['msg'], 'Kontakt 648' ), print_r( $h, true ) );
 	$t( 'Übertragung protokolliert', 648 === get_option( 'akd_bexio_log' )[0]['c'] && 7 === get_option( 'akd_bexio_log' )[0]['u'] );
 
+	// Status «Beim Lieferanten bestellt» (Pascal 13.12.): gilt als offen.
+	$t( 'lief-bestellt ist offener Status', in_array( 'wc-lief-bestellt', AKD_Check::open_statuses(), true ) && in_array( 'wc-on-hold', AKD_Check::open_statuses(), true ) );
+	register_post_status( 'wc-lief-bestellt', array( 'label' => 'Beim Lieferanten bestellt', 'public' => false, 'internal' => false ) );
+	add_filter( 'wc_order_statuses', function ( $st ) { $st['wc-lief-bestellt'] = 'Beim Lieferanten bestellt'; return $st; } );
+	$ol = $mk( array( $gun->get_id() ), 4711 );
+	$ol->set_status( 'lief-bestellt' ); $ol->save();
+	$h = AKD_Bexio::handle( array( 'key' => AKD_Bexio::key(), 'contact' => 4711, 'files' => array( 'Pass bis 31.12.2031.pdf', '01.12.2026 Waffenerwerbsschein.pdf' ) ) );
+	$t( 'Bestellung beim Lieferanten wird nach Übertragung neu geprüft', 'ok' === ( wc_get_order( $ol->get_id() )->get_meta( AKD_Check::META_RESULT )['status'] ?? '' ) && false !== strpos( $h[1]['msg'], '1 offene Bestellung' ), print_r( array( wc_get_order( $ol->get_id() )->get_status(), $h ), true ) );
+	add_filter( 'akd_open_order_statuses', function ( $s ) { return array_diff( $s, array( 'lief-bestellt' ) ); } );
+	$t( 'Filter akd_open_order_statuses wirkt', ! in_array( 'wc-lief-bestellt', AKD_Check::open_statuses(), true ) );
+	remove_all_filters( 'akd_open_order_statuses' );
+
 	// Upload durch Kunden (Kontakt 55, nichts vorhanden).
 	if ( ! defined( 'AKD_TESTING' ) ) define( 'AKD_TESTING', true );
 	$o6 = $mk( array( $gun->get_id() ), 55 );

@@ -64,6 +64,17 @@ class AKD_Check {
 		return $names;
 	}
 
+	/**
+	 * Offene Bestellstatus (mit wc-Präfix), deren Dokumente nach einer Übertragung oder einem Upload neu geprüft werden.
+	 * Filter akd_open_order_statuses (ohne Präfix), z. B. für «Beim Lieferanten bestellt» (lief-bestellt).
+	 *
+	 * @return string[]
+	 */
+	public static function open_statuses() {
+		$list = (array) apply_filters( 'akd_open_order_statuses', array( 'pending', 'processing', 'on-hold', 'lief-bestellt' ) );
+		return array_values( array_unique( array_map( function ( $s ) { return 'wc-' . preg_replace( '/^wc-/', '', (string) $s ); }, $list ) ) );
+	}
+
 	/** bexio-Kontakt der Bestellung (vom bexio-Sync gesetzt). */
 	public static function contact_id( WC_Order $order ) {
 		$id = (int) $order->get_meta( '_bws_contact_id' );
