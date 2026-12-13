@@ -247,6 +247,7 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 | Sa 29.11.2026 | 2514 | Basis |
 | Mi 02.12.2026 | 2513 | −1 (Zwischenstand) |
 | Mo 07.12.2026 | 2511 | −3 gegenüber Basis 29.11. (−2 seit 02.12.) |
+| So 13.12.2026 | 2509 | −2 (Zwischenstand Wochenplan) |
 
 ## Woche 30.11.–6.12.2026 (Stand 06.12.)
 | Beitrag | Reichweite | Aufrufe | Likes | Komm. | Gespeichert | Geteilt |
@@ -259,3 +260,10 @@ Schluss: Ohne Feed-Posts bleibt die Reichweite bei ~1000/Woche. Ab 30.11. wieder
 | Story Werkbank-Abend (10.12.) | 229 | 273 | – | – | – | – |
 | Story FR100-1000 Hornady (10.12.) | 202 | 262 | – | – | – | – |
 Follower 05.12.: 2512. Erkenntnis bestätigt: Schweizer Klassiker erreichen gut 3× mehr als Produkt-/Geschenkkarussells.
+
+## Woche 7.–13.12.2026 (Stand 13.12.)
+| Beitrag | Reichweite | Aufrufe | Likes | Komm. | Gespeichert | Geteilt |
+|---|---|---|---|---|---|---|
+| #34 Für Werkbank und Wiederlader (11.12.) | 333 | 727 | 4 | 0 | 1 | 0 |
+| Reel Konfigurator gegen echt (12.12.) | 24-h-Werte folgen 13.12. 18:35 | | | | | |
+Follower 13.12.: 2509. Das Werkbank-Karussell mit Pascals eigenem Foto erreicht rund 50 % mehr als #33 (215), bleibt aber weit unter dem Schweizer Klassiker #32 (724).
