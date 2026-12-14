@@ -356,6 +356,6 @@ class BWS_Util {
 	 */
 	public static function memory_tight() {
 		$limit = function_exists( 'wp_convert_hr_to_bytes' ) ? wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) ) : 0;
-		return $limit > 0 && memory_get_usage( true ) > 0.75 * $limit;
+		return (bool) apply_filters( 'bws_memory_tight', $limit > 0 && memory_get_usage( true ) > 0.75 * $limit );
 	}
 }

@@ -1213,6 +1213,17 @@ t( 'Lager: Ausnahme bleibt unverändert', 7 === wc_get_product( $skip->get_id() 
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 49;
 BWS_Stock_Import::run();
 t( 'Lager: Bündel bei Basis 49 -> 0', 0 === wc_get_product( $bund->get_id() )->get_stock_quantity() );
+// 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
+$GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 500;
+$tight = true; $tight_cb = function () use ( &$tight ) { return $tight; };
+add_filter( 'bws_memory_tight', $tight_cb );
+BWS_Stock_Import::start();
+$guard = 0; while ( BWS_Stock_Import::step( 0 ) && $guard < 50 ) { $guard++; $st = get_option( BWS_Stock_Import::OPTION_STATE ); if ( ! empty( $st['tail'] ) ) { break; } }
+$st = get_option( BWS_Stock_Import::OPTION_STATE );
+t( 'Lager: Speicher knapp -> Bündel in eigene Etappe verschoben', is_array( $st ) && ! empty( $st['tail'] ) && 0 === wc_get_product( $bund->get_id() )->get_stock_quantity(), wp_json_encode( $st ? array_diff_key( $st, array( 'articles' => 1 ) ) : $st ) );
+BWS_Stock_Import::step( 0 ); // Tail läuft auch bei knappem Speicher einmal durch (kein Endlos-Verschieben).
+t( 'Lager: Folge-Etappe schliesst Bündel ab', false === get_option( BWS_Stock_Import::OPTION_STATE ) && 10 === wc_get_product( $bund->get_id() )->get_stock_quantity(), wc_get_product( $bund->get_id() )->get_stock_quantity() );
+remove_filter( 'bws_memory_tight', $tight_cb );
 t( 'Verkauf: Text ohne HTML-Entities, Zeilen erhalten', "SA-35\nProduktcode: HP57054 gültig & gut" === BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ), BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ) );
 foreach ( array( $base, $bund, $skip ) as $pp ) { $pp->delete( true ); }
 

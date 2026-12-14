@@ -207,7 +207,15 @@ class BWS_Stock_Import {
 					return true;
 				}
 			}
+			// Restliche Seriennummer-Waffen und Bündel laden nochmals viele Produkte: bei knappem Speicher in frischer Etappe.
+			if ( empty( $state['tail'] ) && BWS_Util::memory_tight() ) {
+				$state['tail'] = true;
+				update_option( self::OPTION_STATE, $state, false );
+				return true;
+			}
+			BWS_Util::free_memory();
 			self::process_leftover_serials( $ctx, $state['stats'], $state['handled'] );
+			BWS_Util::free_memory();
 			self::process_bundles( $state['articles'], $ctx, $state['stats'] );
 		} finally {
 			BWS_Product_Sync::$suspended = false;
@@ -362,6 +370,9 @@ class BWS_Stock_Import {
 			$result = self::apply( $product, $info['stock'] );
 			$stats[ $result ]++;
 			$stats['serial']++;
+			if ( 0 === $stats['serial'] % 50 ) {
+				BWS_Util::free_memory();
+			}
 		}
 	}
 
@@ -409,7 +420,10 @@ class BWS_Stock_Import {
 				$stock[ $code ] = ( empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 ) ) + (float) ( $ctx['serials'][ $code ]['stock'] ?? 0 );
 			}
 		}
-		foreach ( $ids as $id ) {
+		foreach ( $ids as $n => $id ) {
+			if ( $n > 0 && 0 === $n % 50 ) {
+				BWS_Util::free_memory();
+			}
 			$product = wc_get_product( $id );
 			if ( ! $product || self::excluded( $product ) ) {
 				continue;
