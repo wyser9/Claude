@@ -11,7 +11,8 @@ class AK_Admin {
 
 	const FIELDS = array( 'role', 'image_id', 'flip', 'vflip', 'p1', 'p2', 'ref_mm', 'anchor', 'tube_anchor', 'schnittstelle', 'mittelrohr', 'direkt', 'gesperrt', 'gruppe', 'hinweis', 'freigestellt', 'ausgang', 'muzzle_device_if', 'muzzle_device_anchor', 'laenge', 'bottom', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear', 'waffenart', 'plattform', 'kaliber',
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
-		'tiefe', 'kaliber_frei' ); // 1.0.13
+		'tiefe', 'kaliber_frei', // 1.0.13
+		'werks_muendung' ); // 1.0.20
 
 	/** Alle gespeicherten Felder inkl. Steckplätze der Waffe. */
 	public static function fields() {
@@ -280,6 +281,18 @@ class AK_Admin {
 					<button type="button" class="button ak-tool" data-target="muzzle_device_anchor">Vorderes Ende setzen</button>
 					<input type="hidden" name="ak[muzzle_device_anchor]" class="ak-pt" data-pt="muzzle_device_anchor" value="<?php echo esc_attr( $v['muzzle_device_anchor'] ); ?>">
 				</p>
+				<p class="ak-row">
+					<?php // 1.0.20 (Pascal 14.12.): Werks-Mündungsteil im Bild abdecken, sobald ein Mündungsteil gewählt ist. ?>
+					<span>Werks-Mündungsteil im Bild (Bremse, Feuerdämpfer, Kompensator):</span>
+					<button type="button" class="button ak-tool ak-rect-tool" data-target="werks_muendung">Rechteck setzen (2 Ecken klicken)</button>
+					<button type="button" class="button-link ak-rect-clear" data-target="werks_muendung">entfernen</button>
+					<input type="hidden" name="ak[werks_muendung]" class="ak-rect" data-rect="werks_muendung" value="<?php echo esc_attr( $v['werks_muendung'] ); ?>">
+					<span class="description">Nur wenn das Bild die Waffe mit montiertem Werksteil zeigt. Ohne gewähltes Mündungsteil bleibt es sichtbar, mit Mündungsaufsatz, HUB oder Schalldämpfer auf dem Gewinde wird das Rechteck weiss abgedeckt. Punkt M an die Gewindeschulter (hinteres Ende des Werksteils) setzen.</span>
+					<?php $ak_wm_hint = 'waffe' === $v['role'] ? AK_Data::werks_muendung_hinweis( $post->ID ) : ''; ?>
+					<?php if ( '' !== $ak_wm_hint ) : ?>
+						<span class="ak-rect-warn"><?php echo esc_html( $ak_wm_hint ); ?></span>
+					<?php endif; ?>
+				</p>
 			</div>
 			<p class="ak-row ak-only-waffe">
 				<label>Gesperrte Produkt-IDs (Ausnahmen, kommagetrennt)
@@ -397,6 +410,9 @@ class AK_Admin {
 			}
 			if ( in_array( $f, array( 'schnittstelle', 'ausgang', 'muzzle_device_if' ), true ) || preg_match( '/^slot_.+_if$/', $f ) ) {
 				$val = implode( ', ', AK_Data::split( $val ) );
+			}
+			if ( 'werks_muendung' === $f ) {
+				$val = AK_Rest::rect_value( $val );
 			}
 			if ( '' === $val ) {
 				delete_post_meta( $post_id, '_ak_' . $f );

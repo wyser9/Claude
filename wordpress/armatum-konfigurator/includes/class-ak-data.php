@@ -34,7 +34,7 @@ class AK_Data {
 	const WARM_TOP = 30;
 
 	/** _ak_-Felder, die die Auswahl nicht beeinflussen (nur Anzeige oder Prüfliste): kein Leeren des Caches. */
-	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt' );
+	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung' ); // 1.0.20: Werks-Mündungsteil nur Bild
 
 	/** Shop-Felder (ausser _ak_), die bei Konfigurator-Produkten die Auswahl ändern: Preis (kaufbar), Lager, Bild, Attribute. */
 	const CACHE_SHOP_META = array( '_price', '_stock_status', '_thumbnail_id', '_product_attributes' );
@@ -1220,6 +1220,63 @@ class AK_Data {
 			'anchor'     => $anchor,
 			'interfaces' => self::matchable( $list ),
 		);
+	}
+
+	/**
+	 * Ab 1.0.20 (Pascal 14.12.): Bildrechteck des Werks-Mündungsteils (Mündungsbremse, Feuerdämpfer, Kompensator), das
+	 * im Waffenbild montiert ist. Feld «werks_muendung» = «x1,y1,x2,y2» in Bildpixeln des Vorschaubilds (_ak_image_id
+	 * bzw. Produktbild) vor dem Spiegeln, wie alle anderen Punkte. Die Vorschau deckt das Rechteck weiss ab, sobald ein
+	 * Mündungsaufsatz, Blast Regulator, HUB oder Schalldämpfer auf dem Laufgewinde (Punkt M) sitzt.
+	 * Nur bei Waffen mit Steckplatz Mündung (Punkt und Gewinde); ändert nichts an der Auswahl (kein Cache-Leeren).
+	 *
+	 * @return array|null array( x1, y1, x2, y2 ) mit x1 < x2, y1 < y2, sonst null.
+	 */
+	public static function werks_muendung( $weapon_id ) {
+		$r = self::parse_rect( self::meta( $weapon_id, 'werks_muendung' ) );
+		if ( ! $r || 'waffe' !== self::role( $weapon_id ) ) {
+			return null;
+		}
+		$thread = self::weapon_slot( $weapon_id, 'muendung' );
+		return $thread && $thread['interfaces'] ? $r : null;
+	}
+
+	/** «x1,y1,x2,y2» → array( links, oben, rechts, unten ) als float, sonst null (auch bei Fläche 0). */
+	public static function parse_rect( $raw ) {
+		if ( ! is_string( $raw ) || ! preg_match( '/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/', $raw, $m ) ) {
+			return null;
+		}
+		$r = array( min( (float) $m[1], (float) $m[3] ), min( (float) $m[2], (float) $m[4] ), max( (float) $m[1], (float) $m[3] ), max( (float) $m[2], (float) $m[4] ) );
+		return ( $r[2] - $r[0] >= 1 && $r[3] - $r[1] >= 1 ) ? $r : null;
+	}
+
+	/**
+	 * Ab 1.0.20: Plausibilität für Einmessung und REST. Der neue Teil sitzt an Punkt M (Gewindeschulter); M muss deshalb
+	 * am hinteren Ende des Werksteils liegen (Mündung zeigt nach rechts, bei «Bild spiegeln» nach links im Originalbild).
+	 * Liegt M am vorderen Ende, entstünde nach dem Abdecken eine Lücke. '' = in Ordnung.
+	 */
+	public static function werks_muendung_hinweis( $weapon_id ) {
+		$raw = (string) self::meta( $weapon_id, 'werks_muendung' );
+		if ( '' === $raw ) {
+			return '';
+		}
+		$r = self::parse_rect( $raw );
+		if ( ! $r ) {
+			return 'Werks-Mündungsteil: Rechteck ungültig (erwartet «x1,y1,x2,y2» in Bildpixeln).';
+		}
+		$thread = self::weapon_slot( $weapon_id, 'muendung' );
+		if ( ! $thread || ! $thread['interfaces'] ) {
+			return 'Werks-Mündungsteil wirkt erst mit Steckplatz Mündung (Gewinde und Punkt M).';
+		}
+		$m    = $thread['anchor'];
+		$w    = $r[2] - $r[0];
+		$h    = $r[3] - $r[1];
+		$flip = 'yes' === self::meta( $weapon_id, 'flip', 'no' );
+		$rear = $flip ? $r[2] : $r[0];
+		$tol  = max( 10, 0.25 * $w );
+		if ( abs( $m[0] - $rear ) > $tol || $m[1] < $r[1] - 0.25 * $h || $m[1] > $r[3] + 0.25 * $h ) {
+			return 'Werks-Mündungsteil: Punkt M (Gewindeschulter) sollte am hinteren Ende des Rechtecks auf der Laufachse liegen, sonst sitzt der neue Teil nicht an der Schulter.';
+		}
+		return '';
 	}
 
 	/**

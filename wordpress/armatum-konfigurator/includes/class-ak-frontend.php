@@ -523,11 +523,12 @@ class AK_Frontend {
 							<?php echo wp_get_attachment_image( AK_Data::image_id( $w ), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy' ) ); ?>
 							<span class="ak-card-name"><?php echo esc_html( $p->get_name() ); ?></span>
 							<span class="ak-card-price"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
-							<?php // 1.0.20: kurze Lagerzeile statt Bestelltext; der volle Text (Storno/Rückgabe) steht in der Zusammenfassung. ?>
+							<?php // 1.0.20: kurze Lagerzeile; bei «Auf Bestellung» direkt darunter der Storno-Satz (Julia 14.12., Pflicht). ?>
 							<?php if ( $stock ) : ?>
 								<span class="ak-card-lager">An Lager</span>
 							<?php else : ?>
 								<span class="ak-card-bestellung">Auf Bestellung</span>
+								<span class="ak-card-storno"><?php echo esc_html( self::STORNO ); ?></span>
 							<?php endif; ?>
 							<?php if ( 'publish' !== $p->get_status() ) : ?>
 								<span class="ak-card-hint">Entwurf (nur für Admins)</span>
@@ -542,23 +543,22 @@ class AK_Frontend {
 	}
 
 	/**
-	 * Ab 1.0.20: voller Lieferhinweis für Artikel auf Bestellung (Text des Shops, z.B. mit «Storno und Rückgabe nicht
-	 * mehr möglich»), einmal für die Zusammenfassung. Vom ersten Artikel der Auswahl, der nicht an Lager ist.
+	 * Ab 1.0.20 (Julia 14.12., verbindlich): Satz zu Artikeln auf Bestellung. Steht vor dem Warenkorb: auf jeder Karte
+	 * «Auf Bestellung» der Waffenauswahl und in Zusammenfassung und Handy-Leiste, sobald ein gewählter Artikel auf
+	 * Bestellung ist. Nur dieser eine Satz je Ansicht (nicht der lange Liefertext des Shops).
+	 */
+	const STORNO = 'Storno und Rückgabe ausgeschlossen, sobald wir beim Lieferanten bestellt haben.';
+
+	/**
+	 * Ab 1.0.20: Satz für die Zusammenfassung, wenn ein Artikel der Auswahl nicht an Lager ist, sonst ''.
 	 *
 	 * @param array $items Daten aus AK_Data::item_payload.
 	 */
 	public static function backorder_text( $items ) {
 		foreach ( $items as $it ) {
-			if ( empty( $it['id'] ) || 'An Lager' === ( $it['stock'] ?? '' ) ) {
-				continue;
+			if ( ! empty( $it['id'] ) && 'An Lager' !== ( $it['stock'] ?? '' ) ) {
+				return self::STORNO;
 			}
-			$p = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $it['id'] ) : null;
-			if ( ! $p ) {
-				return '';
-			}
-			$a = $p->get_availability();
-			$t = trim( wp_strip_all_tags( (string) ( $a['availability'] ?? '' ) ) );
-			return '' !== $t ? $t : 'Auf Bestellung.';
 		}
 		return '';
 	}
@@ -659,6 +659,7 @@ class AK_Frontend {
 		$weapon['threadIfs']    = $thread ? $thread['interfaces'] : array();
 		$weapon['deviceIfs']    = AK_Data::matchable( AK_Data::split( AK_Data::meta( $weapon_id, 'muzzle_device_if' ) ) );
 		$weapon['deviceAnchor'] = AK_Data::point( $weapon_id, 'muzzle_device_anchor' );
+		$weapon['werksMuendung'] = AK_Data::werks_muendung( $weapon_id ); // 1.0.20: Rechteck des Werks-Mündungsteils im Bild
 		$weapon['railFront']    = AK_Data::weapon_x( $weapon_id, 'rail_front' );
 		$weapon['railRear']     = AK_Data::weapon_x( $weapon_id, 'rail_rear' );
 		$weapon['magGap']       = AK_Data::MAG_GAP;

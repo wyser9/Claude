@@ -7,6 +7,8 @@
  * POST /ak/v1/setup     { ids:[], set:{feld:wert}, measure:true, overwrite:false, dry:false } → Felder setzen und einmessen
  *                      Punkte (anchor, p1, p2, tube_anchor, bottom, rail_*, slot_*_anchor) als «x,y» in Bildpixeln.
  *                      Für Waffen auch Steckplätze slot_{muendung|unten|seite|vorne|schaft|griff}_if und _anchor.
+ *                      Ab 1.0.20: werks_muendung = «x1,y1,x2,y2» (Bildrechteck des montierten Werks-Mündungsteils,
+ *                      Pixel des Vorschaubilds vor dem Spiegeln, leer = löschen). Antwort: state.werks_muendung(_hinweis).
  * POST /ak/v1/check     { ids:[], checked:true } → als geprüft markieren
  * GET  /ak/v1/stats     ?monat=JJJJ-MM (Standard: laufender Monat) → Pakete in den Warenkorb je Tag (ab 1.0.20)
  */
@@ -20,7 +22,8 @@ class AK_Rest {
 	/** Felder, die über /setup gesetzt werden dürfen. */
 	const SETTABLE = array( 'role', 'gruppe', 'direkt', 'schnittstelle', 'ausgang', 'laenge', 'mittelrohr', 'hinweis', 'freigestellt', 'flip', 'vflip', 'image_id', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear',
 		'anchor', 'p1', 'p2', 'ref_mm', 'tube_anchor', 'bottom', 'muzzle_device_if', 'muzzle_device_anchor', 'gesperrt', 'waffenart', 'plattform', 'kaliber',
-		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus' );
+		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
+		'werks_muendung' ); // 1.0.20
 
 	/** Erlaubte Felder inkl. Steckplätze der Waffe. */
 	public static function settable() {
@@ -143,6 +146,9 @@ class AK_Rest {
 			'plattform'   => AK_Data::platforms( $id ),
 			'kaliber_mm'  => AK_Data::caliber_mm( $id ),
 			'slots'       => 'waffe' === $role ? self::slots( $id ) : array(),
+			'werks_muendung'         => 'waffe' === $role ? (string) AK_Data::meta( $id, 'werks_muendung' ) : '', // 1.0.20
+			'werks_muendung_aktiv'   => 'waffe' === $role && null !== AK_Data::werks_muendung( $id ),
+			'werks_muendung_hinweis' => 'waffe' === $role ? AK_Data::werks_muendung_hinweis( $id ) : '',
 			'points'      => self::points( $id ),
 			'axis_height' => 'montage' === $role ? round( AK_Data::axis_height( $id ), 1 ) : 0,
 			'laenge'   => AK_Auto::length( $id ),
@@ -309,6 +315,9 @@ class AK_Rest {
 			if ( self::is_point_field( $k ) && ! preg_match( '/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/', $v ) ) {
 				$v = '';
 			}
+			if ( 'werks_muendung' === $k ) {
+				$v = self::rect_value( $v );
+			}
 			if ( in_array( $k, array( 'schnittstelle', 'ausgang', 'muzzle_device_if' ), true ) || preg_match( '/^slot_.+_if$/', $k ) ) {
 				$v = implode( ', ', AK_Data::split( $v ) );
 			}
@@ -318,6 +327,12 @@ class AK_Rest {
 				update_post_meta( $id, '_ak_' . $k, $v );
 			}
 		}
+	}
+
+	/** Ab 1.0.20: Rechteck «x1,y1,x2,y2» normalisiert (links, oben, rechts, unten; 1 Nachkommastelle), ungültig = ''. */
+	public static function rect_value( $v ) {
+		$r = AK_Data::parse_rect( (string) $v );
+		return $r ? implode( ',', array_map( function ( $n ) { return rtrim( rtrim( number_format( $n, 1, '.', '' ), '0' ), '.' ); }, $r ) ) : '';
 	}
 
 	public static function setup( WP_REST_Request $r ) {

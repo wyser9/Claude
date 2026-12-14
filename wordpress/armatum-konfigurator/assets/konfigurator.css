@@ -219,6 +219,7 @@
 /* 1.0.20 (Funnel 14.12.): Waffenauswahl mit Lagerstatus und Filter «Nur an Lager» */
 .ak-card-lager { align-self: flex-start; padding: .1em .55em; border-radius: 3px; background: #4e5743; color: #fff; font-size: .8em; font-weight: 600; line-height: 1.5; }
 .ak-card-bestellung { color: #666; font-size: .8em; }
+.ak-card-storno { color: #666; font-size: .75em; line-height: 1.3; } /* 1.0.20 (Julia 14.12.): Pflichtsatz bei «Auf Bestellung» */
 .ak-picker-filter .ak-pf-lager { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding: 0 .2em; font-size: .95em; cursor: pointer; }
 .ak-picker-filter .ak-pf-lager input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: #4e5743; }
 /* 1.0.20: Reihenfolge Total → Knopf → Grund → Erwerbshinweis. Hinweis bleibt sichtbar, aber dezent (normale Schrift, CI-Rahmen). */
@@ -234,6 +235,11 @@
 .ak-bestellung { margin: 0 0 .6em; color: #555; font-size: .8em; line-height: 1.4; overflow-wrap: anywhere; }
 .ak-bestellung[hidden] { display: none; }
 .ak-bestellung-teile { color: #777; }
+.ak-bar-storno { margin: 0 0 .25em; color: #555; font-size: .75em; line-height: 1.3; }
+.ak-bar-storno[hidden] { display: none; }
+@media (max-width: 860px) {
+	body.ak-has-bar .ak-bestellung-satz { display: none; } /* Ein Satz je Ansicht: auf dem Handy steht er fest in der Leiste */
+}
 @media (max-width: 860px) {
 	.ak-bar-hint { color: #555; font-weight: 400; }
 	.ak-bar-hint.ak-bar-why { color: #4e5743; font-weight: 600; white-space: normal; }

@@ -11,6 +11,7 @@
 		var $box = $('.ak-box');
 		if (!$box.length) { return; }
 		var active = null;
+		var corner = null; // 1.0.20: erste Ecke beim Rechteck
 
 		function img() { return $box.find('.ak-img'); }
 
@@ -40,6 +41,18 @@
 					.attr('title', key)
 					.appendTo($canvas);
 			});
+			// 1.0.20: Rechteck des Werks-Mündungsteils (x1,y1,x2,y2 im Originalbild).
+			$box.find('.ak-rect').each(function () {
+				var v = ($(this).val() || '').split(',').map(parseFloat);
+				if (v.length !== 4 || v.some(isNaN)) { return; }
+				$('<span class="ak-marker ak-rect-box"></span>')
+					.css({ left: Math.min(v[0], v[2]) * k, top: Math.min(v[1], v[3]) * k, width: Math.abs(v[2] - v[0]) * k, height: Math.abs(v[3] - v[1]) * k })
+					.attr('title', 'Werks-Mündungsteil')
+					.appendTo($canvas);
+			});
+			if (corner) {
+				$('<span class="ak-marker ak-rect-corner"></span>').css({ left: corner[0] * k, top: corner[1] * k }).appendTo($canvas);
+			}
 		}
 
 		function syncRole() {
@@ -127,8 +140,16 @@
 		$box.on('change', '.ak-role', syncRole);
 		syncRole();
 
+		$box.on('click', '.ak-rect-clear', function (e) {
+			e.preventDefault();
+			$box.find('.ak-rect[data-rect="' + $(this).data('target') + '"]').val('');
+			corner = null;
+			drawMarkers();
+		});
+
 		$box.on('click', '.ak-tool', function () {
 			active = $(this).data('target');
+			corner = null;
 			$box.find('.ak-tool').removeClass('button-primary');
 			$(this).addClass('button-primary');
 			$box.find('.ak-canvas').addClass('ak-picking');
@@ -141,7 +162,19 @@
 			var rect = this.getBoundingClientRect();
 			var x = (e.clientX - rect.left) * n.w / rect.width;
 			var y = (e.clientY - rect.top) * n.h / rect.height;
-			$box.find('.ak-pt[data-pt="' + active + '"]').val(x.toFixed(1) + ',' + y.toFixed(1));
+			var $rect = $box.find('.ak-rect[data-rect="' + active + '"]');
+			if ($rect.length) {
+				// 1.0.20: Rechteck mit zwei Klicks (gegenüberliegende Ecken).
+				if (!corner) {
+					corner = [x, y];
+					drawMarkers();
+					return;
+				}
+				$rect.val([Math.min(corner[0], x), Math.min(corner[1], y), Math.max(corner[0], x), Math.max(corner[1], y)].map(function (c) { return c.toFixed(1); }).join(','));
+				corner = null;
+			} else {
+				$box.find('.ak-pt[data-pt="' + active + '"]').val(x.toFixed(1) + ',' + y.toFixed(1));
+			}
 			active = null;
 			$box.find('.ak-tool').removeClass('button-primary');
 			$box.find('.ak-canvas').removeClass('ak-picking');
@@ -162,7 +195,7 @@
 				var a = frame.state().get('selection').first().toJSON();
 				$box.find('.ak-image-id').val(a.id);
 				$box.find('.ak-canvas').html('<img class="ak-img" alt="" src="' + a.url + '" data-w="' + a.width + '" data-h="' + a.height + '">');
-				$box.find('.ak-pt').val('');
+				$box.find('.ak-pt, .ak-rect').val('');
 				img().on('load', drawMarkers);
 			});
 			frame.open();

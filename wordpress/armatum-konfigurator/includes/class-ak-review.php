@@ -188,6 +188,17 @@ class AK_Review {
 									?>
 									<span class="ak-marker" style="left:<?php echo esc_attr( round( $x, 2 ) ); ?>%;top:<?php echo esc_attr( round( $y, 2 ) ); ?>%;background:<?php echo esc_attr( $d[1] ); ?>"><?php echo esc_html( $d[0] ); ?></span>
 								<?php endforeach; ?>
+								<?php
+								// 1.0.20: Rechteck des Werks-Mündungsteils (wird bei gewähltem Mündungsteil abgedeckt).
+								$wm = 'waffe' === $r ? AK_Data::parse_rect( (string) AK_Data::meta( $id, 'werks_muendung' ) ) : null;
+								if ( $wm ) :
+									$fw = max( 1, $full[1] );
+									$fh = max( 1, $full[2] );
+									$l  = 'yes' === AK_Data::meta( $id, 'flip', 'no' ) ? $fw - $wm[2] : $wm[0];
+									$t  = 'yes' === AK_Data::meta( $id, 'vflip', 'no' ) ? $fh - $wm[3] : $wm[1];
+									?>
+									<span class="ak-rect-box" title="Werks-Mündungsteil" style="left:<?php echo esc_attr( round( $l / $fw * 100, 2 ) ); ?>%;top:<?php echo esc_attr( round( $t / $fh * 100, 2 ) ); ?>%;width:<?php echo esc_attr( round( ( $wm[2] - $wm[0] ) / $fw * 100, 2 ) ); ?>%;height:<?php echo esc_attr( round( ( $wm[3] - $wm[1] ) / $fh * 100, 2 ) ); ?>%"></span>
+								<?php endif; ?>
 							<?php else : ?>
 								<p>Kein Bild</p>
 							<?php endif; ?>

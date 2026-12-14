@@ -46,7 +46,7 @@ const AK_TEST_TERMS = array(
 	272   => 'gültige Ausweiskopie (Pass/ID)',
 	11242 => 'schriftlicher Vertrag, ab 18 Jahren',
 	271   => 'Auszug aus dem zentralen Strafregister (nicht älter als 3 Monate)',
-	617   => 'WES (Waffenerwerbschein)',
+	617   => 'WES (Waffenerwerbschein)', // so heisst der Begriff im Shop (ohne Fugen-s); AK_Erwerb::schreibweise() korrigiert ihn
 	649   => 'Kleine Ausn.-Bewilligung Sportschütze',
 	10794 => 'Ausnahmebewilligung klein (Sammler)',
 	658   => 'kantonale Ausnahmebewilligung',
@@ -126,7 +126,7 @@ product( 202, 'Holosun 510C', array( 'role' => 'optik' ) );
 // 1. Einzelteil: nur Bedingung der Waffe.
 $r = run( 2, array( 202 ) );
 check( 'Glock + Rotpunkt: Stufe WES', $r['stufe'], AK_Erwerb::WES );
-check( 'Glock + Rotpunkt: Satz', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbschein) + gültige Ausweiskopie (Pass/ID).' );
+check( 'Glock + Rotpunkt: Satz', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).' );
 check( 'Glock + Rotpunkt: keine Abklärung', $r['abklaerung'], array() );
 
 // 2. Schalldämpfer = kantonale AB, auch ohne Attribut; HUB frei. Hero 1 (Walter): SIG516 + HUB + Dämpfer.
@@ -204,11 +204,12 @@ check( 'Fremdschaft ohne Wert an Waffe mit Originallänge: Abklärung', has( run
 $r = run( 4, array( 108 ) );
 check( 'AXSR + Teleskop: WES', $r['stufe'], AK_Erwerb::WES );
 check( 'AXSR + Teleskop: keine Abklärung', $r['abklaerung'], array() );
-check( 'AXSR + Teleskop: Satz', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbschein) + gültige Ausweiskopie (Pass/ID).' );
+check( 'AXSR + Teleskop: Satz', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).' );
 check( 'AXSR + Brace (fest): WES', run( 4, array( 112 ) )['stufe'], AK_Erwerb::WES );
 check( 'AXSR + PRS fest: bleibt Strafregister', run( 4, array( 110 ) )['stufe'], AK_Erwerb::STRAF );
 check( 'AXSR + Schaft unbekannt: Abklärung', has( run( 4, array( 111 ) )['abklaerung'], 'Bauart' ), true );
-check( 'AXSR ohne Schaft: Satz mit Vertrag + Strafregister', run( 4, array( 117 ) )['satz'], 'Für diese Zusammenstellung brauchst du mindestens: Auszug aus dem zentralen Strafregister (nicht älter als 3 Monate) + schriftlicher Vertrag, ab 18 Jahren + gültige Ausweiskopie (Pass/ID).' );
+// 1.0.20 (Julia 14.12.): Fall Vertrag/Strafregister = genau ein Satz, alle drei Dokumente zusammen.
+check( 'AXSR ohne Schaft: Satz Vertrag/Strafregister', run( 4, array( 117 ) )['satz'], 'Für diese Zusammenstellung brauchst du einen schriftlichen Vertrag, einen Strafregisterauszug (höchstens 3 Monate alt) und eine Ausweiskopie, ab 18 Jahren.' );
 product( 15, 'Accuracy AXSR (Originalschaft klappbar)', array( 'role' => 'waffe', 'plattform' => 'repetierer', 'schaft_art' => 'klapp' ), array( 'pa_kaliber' => '.338 Lapua Magnum' ), array( 'Repetierer' ), array( 11242, 271, 272 ) );
 check( 'AXSR Originalklappschaft: WES', run( 15, array( 117 ) )['stufe'], AK_Erwerb::WES );
 check( 'AXSR Originalklappschaft + fester Fremdschaft: Strafregister', run( 15, array( 110 ) )['stufe'], AK_Erwerb::STRAF );
@@ -286,7 +287,7 @@ check( 'Text Sportschütze oder Sammler', AK_Erwerb::terms_text( array( 649 => A
 check( 'Text Druckluft mit Dämpfer', AK_Erwerb::terms_text( array( 658 => AK_TEST_TERMS[658], 11242 => AK_TEST_TERMS[11242], 271 => AK_TEST_TERMS[271], 272 => AK_TEST_TERMS[272] ) ), 'kantonale Ausnahmebewilligung + Auszug aus dem zentralen Strafregister (nicht älter als 3 Monate) + schriftlicher Vertrag, ab 18 Jahren' );
 check( 'Karte Dämpfer ohne Attribut', AK_Erwerb::product_text( 102 ), 'kantonale Ausnahmebewilligung + Ausweiskopie' );
 check( 'Karte Lampe ohne Laser', AK_Erwerb::product_text( 106 ), '' );
-check( 'Karte Waffe', AK_Erwerb::product_text( 2 ), 'WES (Waffenerwerbschein) + Ausweiskopie' );
+check( 'Karte Waffe', AK_Erwerb::product_text( 2 ), 'WES (Waffenerwerbsschein) + Ausweiskopie' );
 check( 'Unbekannter Term aus Name', AK_Erwerb::term_stufe( 99999, 'Kantonale Ausnahmebewilligung (neu)' ), AK_Erwerb::KANTON );
 check( 'Bauart aus Name: Zhukov', AK_Erwerb::stock_type( 107 ), 'klapp' );
 check( 'Bauart aus Name: SL-K', AK_Erwerb::stock_type( 108 ), 'teleskop' );
@@ -296,9 +297,20 @@ check( 'Funktion Pistole', AK_Erwerb::function_type( 2 ), 'halbautomat' );
 check( 'Magazin «21/23 Schuss»', AK_Erwerb::magazine( 7 ), 23 );
 
 // Ab 1.0.20: Kurzfassung (sichtbar unter dem Paket-Knopf), voller Satz unter «Details».
-check( 'Kurz Glock + Rotpunkt', run( 2, array( 202 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Waffenerwerbschein (WES) und eine Ausweiskopie.' );
+check( 'Kurz Glock + Rotpunkt', run( 2, array( 202 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Waffenerwerbsschein (WES) und eine Ausweiskopie.' );
 check( 'Kurz SIG516 + Dämpfer: strengstes + weitere', run( 1, array( 103, 101 ) )['kurz'], 'Für diese Zusammenstellung brauchst du eine kantonale Ausnahmebewilligung und weitere Dokumente.' );
-check( 'Kurz AXSR ohne Schaft: Bedingung mit «+» = weitere', run( 4, array( 117 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Auszug aus dem Strafregister und weitere Dokumente.' );
+check( 'Kurz AXSR ohne Schaft: Vertrag/Strafregister = gleicher Satz', run( 4, array( 117 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen schriftlichen Vertrag, einen Strafregisterauszug (höchstens 3 Monate alt) und eine Ausweiskopie, ab 18 Jahren.' );
+check( 'Leiste AXSR ohne Schaft', AK_Erwerb::bar_sentence( run( 4, array( 117 ) ) ), 'Erwerb: Vertrag + Strafregisterauszug + Ausweiskopie' );
+check( 'Kurz AXSR + PRS fest (Strafregister)', run( 4, array( 110 ) )['kurz'], AK_Erwerb::SATZ_VERTRAG );
+check( 'HTML Vertrag/Strafregister: Satz nur einmal', substr_count( AK_Erwerb::html( run( 4, array( 117 ) ) ), 'brauchst du' ), 1 );
+product( 23, 'Luftgewehr (nur Vertrag)', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array( 'pa_kaliber' => '4.5 mm' ), array( 'Repetierer' ), array( 11242, 272 ) );
+check( 'Nur Vertrag: gleicher Satz (immer alle drei zusammen)', run( 23, array( 117 ) )['kurz'], AK_Erwerb::SATZ_VERTRAG );
+check( 'Nur Vertrag: Leiste', AK_Erwerb::bar_sentence( run( 23, array( 117 ) ) ), 'Erwerb: Vertrag + Strafregisterauszug + Ausweiskopie' );
+check( 'Strafregister + WES-Teil: WES gilt (strengster)', run( 4, array( 116 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Waffenerwerbsschein (WES) und weitere Dokumente.' );
+// 1.0.20 (Julia 14.12.): Schreibweise «Waffenerwerbsschein», auch wenn der Shop-Begriff noch ohne s ist.
+check( 'Schreibweise im Text je Teil', AK_Erwerb::terms_text( AK_Erwerb::terms( 2 ) ), 'WES (Waffenerwerbsschein)' );
+check( 'Schreibweise korrekt bleibt korrekt', AK_Erwerb::schreibweise( 'Waffenerwerbsschein' ), 'Waffenerwerbsschein' );
+check( 'Kein «Waffenerwerbschein» im HTML', false === stripos( AK_Erwerb::html( run( 2, array( 116 ) ) ), 'erwerbschein' ), true );
 check( 'Kurz gesperrt = voller Satz', run( 1, array( 113 ) )['kurz'], 'Diese Zusammenstellung können wir so nicht anbieten.' );
 check( 'HTML gesperrt: Grund sichtbar', false !== strpos( AK_Erwerb::html( run( 1, array( 113 ) ) ), '<p class="ak-erwerb-sperre">' ), true );
 check( 'Leiste Glock + Rotpunkt', AK_Erwerb::bar_sentence( run( 2, array( 202 ) ) ), 'Erwerb: WES + Ausweiskopie' );

@@ -344,7 +344,16 @@ const views = [
 			if (sdVis() !== before) { out.fails.push('Dämpfer nach Abwahl nicht zurück'); }
 			return out;
 		});
-		res.neu13 = { ...n13, ...o13, br: b13, fails: [...n13.fails, ...o13.fails, ...b13.fails] };
+		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, genau einmal sichtbar (Handy: Leiste, Desktop: Zusammenfassung).
+		const st20 = await page.evaluate(() => {
+			const S = 'Storno und Rückgabe ausgeschlossen, sobald wir beim Lieferanten bestellt haben.';
+			const vis = el => !!el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+			const bar = document.querySelector('.ak-bar-storno');
+			const sum = document.querySelector('.ak-bestellung-satz');
+			const n = [bar, sum].filter(el => vis(el) && el.textContent.trim() === S).length;
+			return { fails: n === 1 ? [] : ['Storno-Satz ' + n + '× sichtbar statt 1×'], bar: vis(bar), sum: vis(sum) };
+		});
+		res.neu13 = { ...n13, ...o13, br: b13, st20, fails: [...n13.fails, ...o13.fails, ...b13.fails, ...st20.fails] };
 		const barOk = mobile
 			? bar.bar && !bar.flycart && bar.coveredCount === 0 && bar.endFree && bar.btnH >= 44 && bar.cartH >= 44 && bar.barInside
 			: !bar.bar && bar.flycart;

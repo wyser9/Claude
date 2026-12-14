@@ -56,7 +56,7 @@ class AK_Erwerb {
 		11242 => self::VERTRAG, // schriftlicher Vertrag, ab 18 Jahren
 		271   => self::STRAF,   // Auszug aus dem zentralen Strafregister
 		11629 => self::STRAF,   // Munition: WES, Jagdschein, Strafregisterauszug oder Polizeiausweis
-		617   => self::WES,     // WES (Waffenerwerbschein)
+		617   => self::WES,     // WES (Waffenerwerbsschein; Begriff im Shop noch ohne Fugen-s, siehe schreibweise())
 		649   => self::AB,      // Kleine Ausn.-Bewilligung Sportschütze
 		10794 => self::AB,      // Ausnahmebewilligung klein (Sammler)
 		658   => self::KANTON,  // kantonale Ausnahmebewilligung
@@ -65,7 +65,7 @@ class AK_Erwerb {
 	const TEXT_AUSWEIS = 'gültige Ausweiskopie (Pass/ID)';
 	const TEXT_AB      = 'Ausnahmebewilligung (Sportschützen: Kleine Ausn.-Bewilligung Sportschütze, Sammler: Ausnahmebewilligung klein)';
 	const TEXT_KANTON  = 'kantonale Ausnahmebewilligung';
-	const TEXT_WES     = 'WES (Waffenerwerbschein)';
+	const TEXT_WES     = 'WES (Waffenerwerbsschein)';
 	const ABKLAERUNG   = 'Abklärung durch Armatum';
 
 	/** Art. 5 Abs. 1 Bst. d WG: 60 cm. */
@@ -106,9 +106,17 @@ class AK_Erwerb {
 		$terms = get_the_terms( $pid, self::TAX );
 		$out   = array();
 		foreach ( ( $terms && ! is_wp_error( $terms ) ) ? $terms : array() as $t ) {
-			$out[ (int) $t->term_id ] = trim( wp_specialchars_decode( (string) $t->name ) );
+			$out[ (int) $t->term_id ] = self::schreibweise( trim( wp_specialchars_decode( (string) $t->name ) ) );
 		}
 		return $out;
+	}
+
+	/**
+	 * Ab 1.0.20 (Julia 14.12.): Schreibweise «Waffenerwerbsschein» (mit s) überall, auch wenn der Begriff im Shop
+	 * (Attribut 12, Term 617) noch ohne Fugen-s geschrieben ist. Gilt für Konfigurator, Warenkorb, Mail, Merkliste.
+	 */
+	public static function schreibweise( $text ) {
+		return preg_replace( '/([Ww])affenerwerbs?schein/u', '$1affenerwerbsschein', (string) $text );
 	}
 
 	/** Stufe eines Terms: bekannte ID, sonst aus dem Namen. */
@@ -586,6 +594,9 @@ class AK_Erwerb {
 		if ( $r['sperre'] ) {
 			return 'Diese Zusammenstellung können wir so nicht anbieten.';
 		}
+		if ( self::vertrag_fall( $r ) ) {
+			return self::SATZ_VERTRAG;
+		}
 		$by_text = array();
 		foreach ( $r['zeilen'] as $z ) {
 			if ( '' === $z['text'] ) {
@@ -611,13 +622,23 @@ class AK_Erwerb {
 		return 'Für diese Zusammenstellung brauchst du mindestens: ' . implode( ' + ', $parts ) . '.';
 	}
 
-	/** Ab 1.0.20: strengstes Dokument in Kurzform (Kurzfassung unter dem Paket-Knopf). */
+	/**
+	 * Ab 1.0.20 (Julia 14.12., verbindlich): Fall Vertrag/Strafregister. Vertrag, Strafregisterauszug und Ausweiskopie
+	 * sind immer zusammen nötig, deshalb gilt hier nicht «strengstes Dokument»: genau dieser Satz, voll und kurz.
+	 */
+	const SATZ_VERTRAG   = 'Für diese Zusammenstellung brauchst du einen schriftlichen Vertrag, einen Strafregisterauszug (höchstens 3 Monate alt) und eine Ausweiskopie, ab 18 Jahren.';
+	const LEISTE_VERTRAG = 'Erwerb: Vertrag + Strafregisterauszug + Ausweiskopie';
+
+	/** Strengste Stufe ist schriftlicher Vertrag oder Strafregisterauszug (und nichts gesperrt). */
+	public static function vertrag_fall( $r ) {
+		return empty( $r['sperre'] ) && in_array( (int) $r['stufe'], array( self::VERTRAG, self::STRAF ), true );
+	}
+
+	/** Ab 1.0.20: strengstes Dokument in Kurzform (Kurzfassung unter dem Paket-Knopf). Vertrag/Strafregister: SATZ_VERTRAG. */
 	const KURZ = array(
 		self::KANTON  => 'eine kantonale Ausnahmebewilligung',
 		self::AB      => 'eine Ausnahmebewilligung',
-		self::WES     => 'einen Waffenerwerbschein (WES)',
-		self::STRAF   => 'einen Auszug aus dem Strafregister',
-		self::VERTRAG => 'einen schriftlichen Vertrag (ab 18 Jahren)',
+		self::WES     => 'einen Waffenerwerbsschein (WES)',
 	);
 
 	/**
@@ -626,7 +647,7 @@ class AK_Erwerb {
 	 * Der volle Satz bleibt unter «Details». Gesperrt, nichts nötig oder nur Abklärung: wie der volle Satz.
 	 */
 	public static function short_sentence( $r ) {
-		if ( $r['sperre'] || $r['stufe'] < self::AUSWEIS ) {
+		if ( $r['sperre'] || $r['stufe'] < self::AUSWEIS || self::vertrag_fall( $r ) ) {
 			return self::sentence( $r );
 		}
 		if ( ! isset( self::KURZ[ $r['stufe'] ] ) ) {
@@ -648,14 +669,15 @@ class AK_Erwerb {
 		self::KANTON  => 'kantonale Ausnahmebewilligung',
 		self::AB      => 'Ausnahmebewilligung',
 		self::WES     => 'WES',
-		self::STRAF   => 'Strafregisterauszug',
-		self::VERTRAG => 'schriftlicher Vertrag',
 	);
 
 	public static function bar_sentence( $r ) {
 		$kurz = self::short_sentence( $r );
 		if ( $r['sperre'] || $r['stufe'] < self::AUSWEIS ) {
 			return $kurz;
+		}
+		if ( self::vertrag_fall( $r ) ) {
+			return self::LEISTE_VERTRAG;
 		}
 		if ( ! isset( self::LEISTE[ $r['stufe'] ] ) ) {
 			return 'Erwerb: Ausweiskopie';

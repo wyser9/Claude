@@ -109,6 +109,7 @@ class AK_Data {
 	public static function split( $s ) { return array(); }
 	public static function meta( $id, $k, $d = '' ) { return ''; }
 	public static function point( $id, $k ) { return array( 1950, 235 ); }
+	public static function werks_muendung( $id ) { return null; } // 1.0.20
 	public static function weapon_x( $id, $k ) { return 'rail_front' === $k ? 1500 : 500; }
 	public static function weapon_type( $id ) { return 'langwaffe'; }
 	public static function platforms( $id ) { return array( 'ar15' ); }
@@ -118,7 +119,7 @@ class AK_Erwerb {
 	public static function for_selection() { return array(); }
 	public static function html( $r ) {
 		// Ab 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (wie AK_Erwerb::html).
-		return '<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES + Ausweiskopie">Für diese Zusammenstellung brauchst du einen Waffenerwerbschein (WES) und eine Ausweiskopie.</p><details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbschein) + gültige Ausweiskopie (Pass/ID).</p><ul><li><strong>Waffe</strong> Daniel Defense DDM4 V7 Pro: WES (Waffenerwerbschein)</li></ul></details>';
+		return '<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES + Ausweiskopie">Für diese Zusammenstellung brauchst du einen Waffenerwerbsschein (WES) und eine Ausweiskopie.</p><details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).</p><ul><li><strong>Waffe</strong> Daniel Defense DDM4 V7 Pro: WES (Waffenerwerbsschein)</li></ul></details>';
 	}
 }
 

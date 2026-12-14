@@ -509,6 +509,7 @@
 		var svg = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.6 2H21l-2.6 8.4a2 2 0 0 1-1.9 1.4H8.2a2 2 0 0 1-1.9-1.5L3.7 4H2V2h3a1 1 0 0 1 .9.7L6.3 4z"/></svg>';
 		this.$bar = $('<div class="ak-bar" role="region" aria-label="Paket">' +
 			'<p class="ak-bar-hint" role="status"></p>' +
+			'<p class="ak-bar-storno" hidden></p>' +
 			'<div class="ak-bar-row">' +
 			'<span class="ak-bar-total"></span>' +
 			'<button type="button" class="button alt ak-add ak-bar-add" disabled>Paket in den Warenkorb</button>' +
@@ -1020,13 +1021,9 @@
 			list.push($.extend(pl, { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph }));
 		});
 		// Ab 1.0.15 (Pascal 03.12.): Sitzt ein Mündungsteil direkt auf dem Laufgewinde (Punkt M), den Original-Aufsatz der Waffe
-		// abdecken: alles vor M (Mündung zeigt nach rechts). Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.
-		if (mz.thread && CHAIN.some(function (g) { return mz.placed[g] === mz.thread.at; })) {
-			var wm = list[0], mx = mz.thread.at[0], right = wm.left + wm.w;
-			if (mx > wm.left && mx < right) {
-				list.push({ mask: true, left: mx, top: wm.top, w: right - mx, h: wm.h, z: 1 });
-			}
-		}
+		// abdecken. Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.
+		var mask = this.werksMask(list[0], mz);
+		if (mask) { list.push(mask); }
 		// Mit Magnifier: Rotpunkt nach vorne, Magnifier dahinter.
 		var off = this.optic && this.mag ? this.pairOffsets(this.mag, this.magMount) : null;
 		var dx = off ? off[0] : 0;
@@ -1049,6 +1046,27 @@
 			mounted(this.mag, this.magMount, off[1], 4);
 		}
 		return list;
+	};
+
+	/**
+	 * Abdeckung des Werks-Mündungsteils, wenn ein Teil der Mündungskette auf dem Laufgewinde (Punkt M) sitzt, sonst null.
+	 * Ab 1.0.20 (Pascal 14.12.): mit Feld werksMuendung (x1,y1,x2,y2 im Originalbild) genau dieses Rechteck, über pt()
+	 * gespiegelt wie alle Punkte (flip, vflip). Ohne Feld wie seit 1.0.15: alles vor M über die ganze Bildhöhe.
+	 * Ohne gewähltes Mündungsteil (oder HUB auf dem Original-Aufsatz) bleibt das Werksteil sichtbar.
+	 */
+	Konfigurator.prototype.werksMask = function (wl, mz) {
+		var w = this.cfg.weapon;
+		if (!mz.thread || !CHAIN.some(function (g) { return mz.placed[g] === mz.thread.at; })) { return null; }
+		var r = w.werksMuendung;
+		if (r && r.length === 4 && !w.ph) {
+			var a = pt(w, [r[0], r[1]]), b = pt(w, [r[2], r[3]]), s = w.mmPerPx;
+			var x1 = Math.max(0, Math.min(a[0], b[0])), x2 = Math.min(w.imgW, Math.max(a[0], b[0]));
+			var y1 = Math.max(0, Math.min(a[1], b[1])), y2 = Math.min(w.imgH, Math.max(a[1], b[1]));
+			if (x2 <= x1 || y2 <= y1) { return null; }
+			return { mask: true, werks: true, left: wl.left + x1 * s, top: wl.top + y1 * s, w: (x2 - x1) * s, h: (y2 - y1) * s, z: 1 };
+		}
+		var mx = mz.thread.at[0], right = wl.left + wl.w;
+		return mx > wl.left && mx < right ? { mask: true, left: mx, top: wl.top, w: right - mx, h: wl.h, z: 1 } : null;
 	};
 
 	Konfigurator.prototype.draw = function () {
@@ -1074,7 +1092,7 @@
 			var box = 'left:' + (dx + (l.left - minX) * k).toFixed(1) + 'px;top:' + ((l.top - minY) * k).toFixed(1) + 'px;' +
 				'width:' + (l.w * k).toFixed(1) + 'px;';
 			if (l.mask) {
-				html += '<div class="ak-mask" style="' + box + 'height:' + (l.h * k).toFixed(1) + 'px;z-index:' + l.z + '"></div>';
+				html += '<div class="ak-mask' + (l.werks ? ' ak-mask-werks' : '') + '" style="' + box + 'height:' + (l.h * k).toFixed(1) + 'px;z-index:' + l.z + '"></div>';
 				return;
 			}
 			if (l.ph) {
@@ -1145,14 +1163,18 @@
 			why = 'Wähle eine Adapterschiene' + (g ? ' für: ' + g.item.name : '') + '.';
 		}
 		this.why = why;
-		// 1.0.20: voller Lieferhinweis des Shops (Storno/Rückgabe), sobald ein gewählter Artikel auf Bestellung ist.
+		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, sobald die Waffe oder ein gewählter Teil auf Bestellung
+		// ist. Ein Satz je Ansicht: in der Zusammenfassung (mit den betroffenen Artikeln) und in der Handy-Leiste.
 		var bestell = lines.filter(function (l) { return l.stock && l.stock !== 'An Lager'; });
 		var $best = this.$root.find('.ak-bestellung');
-		if (bestell.length && cfg.bestellText) {
-			$best.html(esc(cfg.bestellText) + ' <span class="ak-bestellung-teile">Betrifft: ' + esc(bestell.map(function (l) { return l.name; }).join(', ')) + '.</span>').prop('hidden', false);
+		var storno = bestell.length && cfg.bestellText ? cfg.bestellText : '';
+		if (storno) {
+			// Handy: der Satz steht fest in der Leiste, hier dann nur die betroffenen Artikel (CSS blendet .ak-bestellung-satz aus).
+			$best.html('<span class="ak-bestellung-satz">' + esc(storno) + ' </span><span class="ak-bestellung-teile">Auf Bestellung: ' + esc(bestell.map(function (l) { return l.name; }).join(', ')) + '.</span>').prop('hidden', false);
 		} else {
 			$best.empty().prop('hidden', true);
 		}
+		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(storno).prop('hidden', !storno); }
 		this.total = total;
 		this.lineCount = lines.length;
 		this.updateButton();
