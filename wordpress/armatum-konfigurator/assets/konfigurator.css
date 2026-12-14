@@ -216,3 +216,34 @@
 .ak-mail-consent a { color: #4e5743; }
 .ak-mailme .ak-mail-send { background: #4e5743; border-color: #4e5743; color: #fff; }
 .ak-mailme .ak-mail-send:hover, .ak-mailme .ak-mail-send:focus-visible { background: #3e4535; border-color: #3e4535; color: #fff; }
+/* 1.0.20 (Funnel 14.12.): Waffenauswahl mit Lagerstatus und Filter «Nur an Lager» */
+.ak-card-lager { align-self: flex-start; padding: .1em .55em; border-radius: 3px; background: #4e5743; color: #fff; font-size: .8em; font-weight: 600; line-height: 1.5; }
+.ak-card-bestellung { color: #666; font-size: .8em; }
+.ak-picker-filter .ak-pf-lager { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding: 0 .2em; font-size: .95em; cursor: pointer; }
+.ak-picker-filter .ak-pf-lager input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: #4e5743; }
+/* 1.0.20: Reihenfolge Total → Knopf → Grund → Erwerbshinweis. Hinweis bleibt sichtbar, aber dezent (normale Schrift, CI-Rahmen). */
+.ak-total { font-size: 1.2em; margin: .2em 0 .5em; }
+.ak-add-why { margin: .4em 0 0; color: #4e5743; font-size: .9em; font-weight: 600; }
+.ak-add-why[hidden] { display: none; }
+.ak-konfigurator .ak-erwerb { margin: .8em 0 .6em; padding: .55em .75em; border: 1px solid #d3d7cb; border-radius: 4px; background: #f7f8f4; font-size: .85em; color: #333; }
+.ak-erwerb-kurz { font-weight: 400; }
+.ak-erwerb-satz { font-weight: 400; }
+.ak-erwerb-abkl { color: #333; }
+.ak-erwerb-details > summary { color: #4e5743; text-decoration: underline; text-underline-offset: 2px; }
+.ak-erwerb-details[open] > summary { margin-bottom: .2em; }
+.ak-bestellung { margin: 0 0 .6em; color: #555; font-size: .8em; line-height: 1.4; overflow-wrap: anywhere; }
+.ak-bestellung[hidden] { display: none; }
+.ak-bestellung-teile { color: #777; }
+@media (max-width: 860px) {
+	.ak-bar-hint { color: #555; font-weight: 400; }
+	.ak-bar-hint.ak-bar-why { color: #4e5743; font-weight: 600; white-space: normal; }
+	.ak-bar-hint-more { color: #4e5743; }
+}
+/* 1.0.20: Handy-Einstieg kompakter (Titel, Einleitung), damit die Vorschau im ersten Bildschirm beginnt (iPhone 13: 390×664). */
+@media (max-width: 600px) {
+	.ak-konfigurator { margin-top: .75em; }
+	.ak-konfigurator .ak-head h2 { margin: 0 0 .25em; font-size: 1.2rem; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
+	.ak-konfigurator .ak-head p { margin: 0 0 .6em; font-size: .85rem; line-height: 1.4; }
+	.ak-konfigurator .ak-head .ak-testmode { margin-bottom: .3em; }
+	.ak-picker > h2 { font-size: 1.3rem; line-height: 1.25; }
+}

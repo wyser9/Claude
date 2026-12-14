@@ -383,6 +383,7 @@ class AK_Frontend {
 			array(
 				'html'   => AK_Erwerb::html( $r ),
 				'satz'   => $r['satz'],
+				'kurz'   => $r['kurz'],
 				'sperre' => (bool) $r['sperre'],
 			)
 		);
@@ -402,7 +403,8 @@ class AK_Frontend {
 		}
 		// Ab 1.0.13: Waffen ohne jede Option nicht anbieten (gleiche Regel wie der Knopf auf der Produktseite).
 		// 1.0.20: für alle Waffen auf einmal (known_empty_map), ohne jede Auswahl zu laden.
-		$empty   = AK_Data::known_empty_map( $weapons );
+		$missing = array();
+		$empty   = AK_Data::known_empty_map( $weapons, $missing );
 		$weapons = array_values(
 			array_filter(
 				$weapons,
@@ -412,6 +414,25 @@ class AK_Frontend {
 			)
 		);
 		unset( $empty );
+		// 1.0.20 (Funnel 14.12.): Waffen ohne gültigen Merker erscheinen noch (unbekannt ist nicht leer), WP-Cron rechnet
+		// sie im Hintergrund nach (AK_Data::warm_cache). Danach sind Sackgassen ohne Zubehör ausgeblendet.
+		if ( $missing ) {
+			AK_Data::schedule_warm();
+		}
+		unset( $missing );
+		// 1.0.20: Waffen an Lager zuerst, sonst Reihenfolge wie bisher (Felder sind über weapons() vorab geladen).
+		$lager   = array();
+		$bestell = array();
+		foreach ( $weapons as $w ) {
+			if ( self::in_stock( $w ) ) {
+				$lager[] = $w;
+			} else {
+				$bestell[] = $w;
+			}
+		}
+		$weapons = array_merge( $lager, $bestell );
+		$n_lager = count( $lager );
+		unset( $lager, $bestell );
 		// 1.0.20: Begriffe (Produkttyp, Kategorie) und Bilder aller Waffen gesammelt laden statt je Karte.
 		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
 			update_object_term_cache( $weapons, 'product' );
@@ -476,6 +497,9 @@ class AK_Frontend {
 							<?php endforeach; ?>
 						</select>
 					<?php endforeach; ?>
+					<?php if ( $n_lager && $n_lager < count( $weapons ) ) : ?>
+						<label class="ak-pf-lager"><input type="checkbox" class="ak-pf-lager-cb"> Nur an Lager (<?php echo (int) $n_lager; ?>)</label>
+					<?php endif; ?>
 					<span class="ak-pf-count"><?php echo (int) count( $weapons ); ?> Waffen</span>
 				</div>
 				<p class="ak-pf-none" hidden>Keine Waffe gefunden. Suche oder Filter anpassen.</p>
@@ -484,6 +508,7 @@ class AK_Frontend {
 					foreach ( $weapons as $w ) :
 						$p     = wc_get_product( $w );
 						$m     = $meta[ $w ];
+						$stock = self::in_stock( $w );
 						$args  = array( 'waffe' => $w );
 						if ( $part ) {
 							$args['teil'] = $part_id;
@@ -493,10 +518,17 @@ class AK_Frontend {
 							data-q="<?php echo esc_attr( strtolower( $p->get_name() . ' ' . $p->get_sku() . ' ' . implode( ' ', $m['brand'] ) . ' ' . implode( ' ', $m['kal'] ) ) ); ?>"
 							<?php foreach ( array( 'cat', 'brand', 'kal', 'schrot', 'lauf' ) as $f ) : ?>
 								data-<?php echo esc_attr( $f ); ?>="<?php echo esc_attr( implode( '|', $m[ $f ] ) ); ?>"
-							<?php endforeach; ?>>
+							<?php endforeach; ?>
+							data-lager="<?php echo $stock ? '1' : '0'; ?>">
 							<?php echo wp_get_attachment_image( AK_Data::image_id( $w ), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy' ) ); ?>
 							<span class="ak-card-name"><?php echo esc_html( $p->get_name() ); ?></span>
 							<span class="ak-card-price"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
+							<?php // 1.0.20: kurze Lagerzeile statt Bestelltext; der volle Text (Storno/Rückgabe) steht in der Zusammenfassung. ?>
+							<?php if ( $stock ) : ?>
+								<span class="ak-card-lager">An Lager</span>
+							<?php else : ?>
+								<span class="ak-card-bestellung">Auf Bestellung</span>
+							<?php endif; ?>
 							<?php if ( 'publish' !== $p->get_status() ) : ?>
 								<span class="ak-card-hint">Entwurf (nur für Admins)</span>
 							<?php endif; ?>
@@ -507,6 +539,33 @@ class AK_Frontend {
 		</section>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * Ab 1.0.20: voller Lieferhinweis für Artikel auf Bestellung (Text des Shops, z.B. mit «Storno und Rückgabe nicht
+	 * mehr möglich»), einmal für die Zusammenfassung. Vom ersten Artikel der Auswahl, der nicht an Lager ist.
+	 *
+	 * @param array $items Daten aus AK_Data::item_payload.
+	 */
+	public static function backorder_text( $items ) {
+		foreach ( $items as $it ) {
+			if ( empty( $it['id'] ) || 'An Lager' === ( $it['stock'] ?? '' ) ) {
+				continue;
+			}
+			$p = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $it['id'] ) : null;
+			if ( ! $p ) {
+				return '';
+			}
+			$a = $p->get_availability();
+			$t = trim( wp_strip_all_tags( (string) ( $a['availability'] ?? '' ) ) );
+			return '' !== $t ? $t : 'Auf Bestellung.';
+		}
+		return '';
+	}
+
+	/** Ab 1.0.20: Lagerstatus «An Lager» (instock) aus dem Feld _stock_status (in der Waffenauswahl vorab geladen). */
+	public static function in_stock( $product_id ) {
+		return 'instock' === get_post_meta( (int) $product_id, '_stock_status', true );
 	}
 
 	/** Kategorie, Marke, Kaliber, Schrotkaliber und Lauflänge einer Waffe für die Filter der Waffenauswahl (wie Shop-Kategorie Waffen). */
@@ -649,6 +708,7 @@ class AK_Frontend {
 			'merkPage'  => AK_Merkliste::page_url(),
 			'mailUrl'   => WC_AJAX::get_endpoint( 'ak_mail' ),
 			'cartCount' => self::cart_count(),
+			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $rails, ...array_column( $groups, 'items' ) ) ),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
 		);
@@ -686,9 +746,12 @@ class AK_Frontend {
 					<div class="ak-summary">
 						<ul class="ak-lines"></ul>
 						<p class="ak-total"></p>
-						<div class="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-						<button type="button" class="button alt ak-add" disabled>Paket in den Warenkorb</button>
+						<?php // 1.0.20 (Funnel 14.12.): Total → Knopf → Grund (falls gesperrt) → Erwerbshinweis (kurz, Details aufklappbar). ?>
+						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why">Paket in den Warenkorb</button>
+						<p class="ak-add-why" id="ak-add-why" hidden></p>
 						<p class="ak-msg" role="status"></p>
+						<div class="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+						<p class="ak-bestellung" hidden></p>
 						<p class="ak-share"><button type="button" class="button ak-share-copy">Link kopieren</button> <span class="ak-share-msg" role="status"></span></p>
 						<?php if ( AK_Merkliste::page_url() ) : ?>
 						<p class="ak-merk-all"><button type="button" class="button ak-merk-alle">Alles auf die Merkliste</button> <span class="ak-merk-msg" role="status"></span></p>

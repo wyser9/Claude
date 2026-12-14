@@ -295,5 +295,17 @@ check( 'Funktion aus Kategorie', AK_Erwerb::function_type( 4 ), 'repetierer' );
 check( 'Funktion Pistole', AK_Erwerb::function_type( 2 ), 'halbautomat' );
 check( 'Magazin «21/23 Schuss»', AK_Erwerb::magazine( 7 ), 23 );
 
+// Ab 1.0.20: Kurzfassung (sichtbar unter dem Paket-Knopf), voller Satz unter «Details».
+check( 'Kurz Glock + Rotpunkt', run( 2, array( 202 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Waffenerwerbschein (WES) und eine Ausweiskopie.' );
+check( 'Kurz SIG516 + Dämpfer: strengstes + weitere', run( 1, array( 103, 101 ) )['kurz'], 'Für diese Zusammenstellung brauchst du eine kantonale Ausnahmebewilligung und weitere Dokumente.' );
+check( 'Kurz AXSR ohne Schaft: Bedingung mit «+» = weitere', run( 4, array( 117 ) )['kurz'], 'Für diese Zusammenstellung brauchst du einen Auszug aus dem Strafregister und weitere Dokumente.' );
+check( 'Kurz gesperrt = voller Satz', run( 1, array( 113 ) )['kurz'], 'Diese Zusammenstellung können wir so nicht anbieten.' );
+check( 'HTML gesperrt: Grund sichtbar', false !== strpos( AK_Erwerb::html( run( 1, array( 113 ) ) ), '<p class="ak-erwerb-sperre">' ), true );
+check( 'Leiste Glock + Rotpunkt', AK_Erwerb::bar_sentence( run( 2, array( 202 ) ) ), 'Erwerb: WES + Ausweiskopie' );
+check( 'Leiste SIG516 + Dämpfer', AK_Erwerb::bar_sentence( run( 1, array( 103, 101 ) ) ), 'Erwerb: kantonale Ausnahmebewilligung + weitere' );
+check( 'Leiste gesperrt = voller Satz', AK_Erwerb::bar_sentence( run( 1, array( 113 ) ) ), 'Diese Zusammenstellung können wir so nicht anbieten.' );
+$h = AK_Erwerb::html( run( 2, array( 202 ) ) );
+check( 'HTML: Kurzfassung sichtbar, voller Satz in Details', (bool) preg_match( '#^<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES \+ Ausweiskopie">Für diese.*?</p>.*<details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: #s', $h ), true );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

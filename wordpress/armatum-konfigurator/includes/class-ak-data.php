@@ -267,6 +267,20 @@ class AK_Data {
 			self::options_for_weapon( $w );
 			self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
 		}
+		// 1.0.20 (Funnel 14.12.): danach alle übrigen Waffen ohne gültigen Merker «Auswahl leer» nachrechnen, damit die
+		// Waffenauswahl Sackgassen (Waffe ohne passendes Zubehör) sicher ausblenden kann. Etappen wie oben.
+		if ( class_exists( 'AK_Frontend' ) ) {
+			$missing = array();
+			self::known_empty_map( AK_Frontend::weapons(), $missing );
+			foreach ( $missing as $w ) {
+				if ( ( microtime( true ) - $start ) > 20 ) {
+					wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
+					return;
+				}
+				self::options_for_weapon( $w, false );
+				self::release( $w );
+			}
+		}
 	}
 
 	const ROLES = array( 'waffe', 'montage', 'optik', 'magnifier', 'zubehoer' );
@@ -1478,21 +1492,28 @@ class AK_Data {
 	 * drop_weapon() löscht beide, bump_cache() macht beide über die Version ungültig.
 	 * Ohne externen Objektcache: eine Datenbankabfrage für alle Merker statt zwei Abfragen je Waffe.
 	 *
-	 * @param int[] $ids Waffen.
+	 * @param int[]      $ids     Waffen.
+	 * @param int[]|null $missing Ab 1.0.20 (Funnel 14.12.): erhält die Waffen ohne gültigen Merker (noch nicht oder
+	 *                            nicht mehr gerechnet). Für sie ist «leer» unbekannt; warm_cache() rechnet sie nach.
 	 * @return array<int,bool> id => true, wenn die Auswahl sicher leer ist.
 	 */
-	public static function known_empty_map( $ids ) {
-		$ids   = array_map( 'intval', (array) $ids );
-		$ver   = self::cache_version();
-		$marks = self::empty_marks( $ids );
-		$out   = array();
+	public static function known_empty_map( $ids, &$missing = null ) {
+		$ids     = array_map( 'intval', (array) $ids );
+		$ver     = self::cache_version();
+		$marks   = self::empty_marks( $ids );
+		$out     = array();
+		$missing = array();
 		foreach ( $ids as $id ) {
 			if ( isset( self::$options_memo[ $id ] ) ) {
 				$out[ $id ] = self::options_empty( self::$options_memo[ $id ] );
 				continue;
 			}
-			$m          = isset( $marks[ $id ] ) ? $marks[ $id ] : null;
-			$out[ $id ] = is_array( $m ) && isset( $m['v'], $m['e'] ) && $ver === (int) $m['v'] && (bool) $m['e'];
+			$m     = isset( $marks[ $id ] ) ? $marks[ $id ] : null;
+			$valid = is_array( $m ) && isset( $m['v'], $m['e'] ) && $ver === (int) $m['v'];
+			if ( ! $valid ) {
+				$missing[] = $id;
+			}
+			$out[ $id ] = $valid && (bool) $m['e'];
 		}
 		return $out;
 	}

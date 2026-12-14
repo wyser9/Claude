@@ -8,6 +8,7 @@
  *                      Punkte (anchor, p1, p2, tube_anchor, bottom, rail_*, slot_*_anchor) als «x,y» in Bildpixeln.
  *                      Für Waffen auch Steckplätze slot_{muendung|unten|seite|vorne|schaft|griff}_if und _anchor.
  * POST /ak/v1/check     { ids:[], checked:true } → als geprüft markieren
+ * GET  /ak/v1/stats     ?monat=JJJJ-MM (Standard: laufender Monat) → Pakete in den Warenkorb je Tag (ab 1.0.20)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,11 +66,51 @@ class AK_Rest {
 		);
 		register_rest_route(
 			'ak/v1',
+			'/stats',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'stats' ),
+				'permission_callback' => array( __CLASS__, 'can' ),
+				'args'                => array(
+					'monat' => array(
+						'type'    => 'string',
+						'pattern' => '^\\d{4}-\\d{2}$',
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'ak/v1',
 			'/check',
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'check' ),
 				'permission_callback' => array( __CLASS__, 'can' ),
+			)
+		);
+	}
+
+	/** Ab 1.0.20: Zähler aus AK_Cart::count_package (Option ak_stats_<JJJJ-MM>), nur lesen. */
+	public static function stats( $request ) {
+		$monat = (string) $request->get_param( 'monat' );
+		if ( ! preg_match( '/^\d{4}-\d{2}$/', $monat ) ) {
+			$monat = current_time( 'Y-m' );
+		}
+		$tage = get_option( 'ak_stats_' . $monat, array() );
+		$tage = is_array( $tage ) ? $tage : array();
+		ksort( $tage );
+		$pakete = 0;
+		$chf    = 0.0;
+		foreach ( $tage as $row ) {
+			$pakete += (int) ( $row['pakete'] ?? 0 );
+			$chf    += (float) ( $row['chf'] ?? 0 );
+		}
+		return rest_ensure_response(
+			array(
+				'monat'  => $monat,
+				'pakete' => $pakete,
+				'chf'    => round( $chf, 2 ),
+				'tage'   => (object) $tage,
 			)
 		);
 	}

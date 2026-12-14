@@ -172,11 +172,12 @@ class AK_Cart {
 			$out[]  = array(
 				'id'    => (int) $pid,
 				'sku'   => (string) $p->get_sku(),
-				'name'  => $p->get_name(),
+				'name'  => wp_specialchars_decode( $p->get_name(), ENT_QUOTES ), // 1.0.20: GA item_name ohne «&amp;».
 				'price' => $price,
 				'role'  => $role,
 			);
 		}
+		self::count_package( $value );
 		wp_send_json_success(
 			array(
 				'message' => 'Paket liegt im Warenkorb.',
@@ -187,6 +188,29 @@ class AK_Cart {
 				'erwerb'  => $erwerb['satz'],
 			)
 		);
+	}
+
+	/**
+	 * Ab 1.0.20: einfacher Zähler auf dem Server als Kontrolle zu GA4 (zählt auch ohne Einwilligung, ohne Personenbezug).
+	 * Option ak_stats_<JJJJ-MM> (nicht autoload): Tag (Ortszeit des Shops) => array( pakete, chf ). Lesen: GET /ak/v1/stats.
+	 */
+	public static function count_package( $value ) {
+		if ( ! function_exists( 'current_time' ) ) {
+			return;
+		}
+		$day   = current_time( 'Y-m-d' );
+		$key   = 'ak_stats_' . substr( $day, 0, 7 );
+		$stats = get_option( $key, array() );
+		$stats = is_array( $stats ) ? $stats : array();
+		$row   = isset( $stats[ $day ] ) && is_array( $stats[ $day ] ) ? $stats[ $day ] : array( 'pakete' => 0, 'chf' => 0 );
+		$row['pakete'] = (int) $row['pakete'] + 1;
+		$row['chf']    = round( (float) $row['chf'] + (float) $value, 2 );
+		$stats[ $day ] = $row;
+		if ( false === get_option( $key, false ) ) {
+			add_option( $key, $stats, '', 'no' );
+		} else {
+			update_option( $key, $stats, false );
+		}
 	}
 
 	public static function item_data( $data, $item ) {

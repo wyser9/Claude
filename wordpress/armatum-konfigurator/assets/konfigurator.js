@@ -605,7 +605,13 @@
 			if (this.barMsgUntil && Date.now() < this.barMsgUntil) { return; }
 			var $s = $box.find('.ak-erwerb-sperre').first();
 			cls = $s.length ? 'ak-bar-sperre' : '';
-			text = $.trim(($s.length ? $s : $box.find('.ak-erwerb-satz, .ak-erwerb-abkl').first()).text());
+			// 1.0.20: Knopf gesperrt (ohne Erwerbssperre): Grund statt Erwerbshinweis (der steht in der Zusammenfassung).
+			if (!$s.length && this.why) {
+				this.$bar.find('.ak-bar-hint').attr('class', 'ak-bar-hint ak-bar-why').text(this.why).prop('hidden', false).attr('title', this.why);
+				return;
+			}
+			var $k = $s.length ? $s : $box.find('.ak-erwerb-kurz, .ak-erwerb-satz, .ak-erwerb-abkl').first();
+			text = $.trim($k.attr('data-leiste') || $k.text()); // 1.0.20: eigener kurzer Satz für die Leiste
 			erwerb = true;
 		}
 		var inner = '';
@@ -1126,19 +1132,66 @@
 		}
 		var opticOk = (!this.optic || !this.optic.mounts.length || this.mount) && (!this.mag || !this.mag.mounts.length || this.magMount);
 		this.ready = opticOk && !railMissing && lines.length > 1;
+		// 1.0.20 (Funnel 14.12.): Grund, wenn der Knopf gesperrt ist (unter dem Knopf und in der Leiste).
+		var why = '';
+		if (lines.length <= 1) {
+			why = 'Wähle mindestens ein Teil, zum Beispiel eine Optik oder Zubehör.';
+		} else if (this.optic && this.optic.mounts.length && !this.mount) {
+			why = 'Wähle eine Montage für die Optik.';
+		} else if (this.mag && this.mag.mounts.length && !this.magMount) {
+			why = 'Wähle eine Montage für den Magnifier.';
+		} else if (railMissing) {
+			var g = this.selectedParts().filter(function (x) { return x.item.adapters && x.item.adapters.length && !self.rails[x.g.key]; })[0];
+			why = 'Wähle eine Adapterschiene' + (g ? ' für: ' + g.item.name : '') + '.';
+		}
+		this.why = why;
+		// 1.0.20: voller Lieferhinweis des Shops (Storno/Rückgabe), sobald ein gewählter Artikel auf Bestellung ist.
+		var bestell = lines.filter(function (l) { return l.stock && l.stock !== 'An Lager'; });
+		var $best = this.$root.find('.ak-bestellung');
+		if (bestell.length && cfg.bestellText) {
+			$best.html(esc(cfg.bestellText) + ' <span class="ak-bestellung-teile">Betrifft: ' + esc(bestell.map(function (l) { return l.name; }).join(', ')) + '.</span>').prop('hidden', false);
+		} else {
+			$best.empty().prop('hidden', true);
+		}
 		this.total = total;
 		this.lineCount = lines.length;
 		this.updateButton();
 		this.draw();
 		this.loadErwerb();
-		// Adresszeile zeigt die Zusammenstellung (Teilen über den Browser, Neuladen behält die Auswahl).
-		if (window.history && window.history.replaceState) {
-			try { window.history.replaceState(null, '', this.shareUrl(false)); } catch (e) { /* z.B. file:// */ }
+		this.queueUrl();
+	};
+
+	/**
+	 * Adresszeile zeigt die Zusammenstellung (Teilen über den Browser, Neuladen behält die Auswahl).
+	 * 1.0.20: gebündelt (1,5 s nach der letzten Änderung, sofort beim Verlassen/Ausblenden der Seite) und nur bei
+	 * echter Änderung. Grund: GA4 (erweiterte Messung) zählt jedes replaceState als page_view.
+	 */
+	Konfigurator.prototype.queueUrl = function () {
+		var self = this;
+		if (!window.history || !window.history.replaceState) { return; }
+		clearTimeout(this.urlTimer);
+		this.urlTimer = setTimeout(function () { self.flushUrl(); }, 1500);
+		if (!this.urlBound) {
+			this.urlBound = true;
+			$(window).on('pagehide beforeunload', function () { self.flushUrl(); });
+			document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { self.flushUrl(); } });
 		}
 	};
 
+	Konfigurator.prototype.flushUrl = function () {
+		clearTimeout(this.urlTimer);
+		var url = this.shareUrl(false);
+		if (url === window.location.href) { return; }
+		try { window.history.replaceState(null, '', url); } catch (e) { /* z.B. file:// */ }
+	};
+
 	Konfigurator.prototype.updateButton = function () {
-		this.$add.prop('disabled', !this.ready || this.sperre);
+		var locked = !this.ready || this.sperre;
+		this.$add.prop('disabled', locked);
+		// 1.0.20: Grund unter dem Knopf. Erwerbssperre: Grund steht rot im Erwerbshinweis direkt darunter.
+		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
+		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
+		this.barHint();
 	};
 
 	/** Auswahl als Formulardaten (für Warenkorb und Meldung). */
@@ -1244,6 +1297,7 @@
 			$root.find('.ak-pf-sel').each(function () { if (this.value) { sel[$(this).data('facet')] = this.value; } });
 			var chip = $root.find('.ak-pf-chips button.is-active').attr('data-value');
 			if (chip) { sel.cat = chip; }
+			if ($root.find('.ak-pf-lager-cb').prop('checked')) { sel.lager = '1'; } // 1.0.20: nur Waffen an Lager
 			var n = 0;
 			$cards.each(function () {
 				var el = this, ok = words.every(function (w) { return el._q.indexOf(w) >= 0; });
@@ -1256,7 +1310,7 @@
 			$count.text(n + (n === 1 ? ' Waffe' : ' Waffen'));
 			$none.prop('hidden', n > 0);
 		}
-		$root.on('input change', '.ak-pf-q, .ak-pf-sel', apply);
+		$root.on('input change', '.ak-pf-q, .ak-pf-sel, .ak-pf-lager-cb', apply);
 		track('konfigurator_auswahl', { anzahl_waffen: parseInt($root.data('anzahl'), 10) || $cards.length, teil_id: parseInt($root.data('teil'), 10) || 0 });
 		$root.on('click', '.ak-pf-chips button', function () {
 			$(this).addClass('is-active').siblings().removeClass('is-active');

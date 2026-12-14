@@ -36,6 +36,10 @@ function wc_get_price_decimals() { return 2; }
 function get_option( $k, $d = false ) { $o = array( 'ak_testmode' => 'yes' ); $o = array_merge( $o, json_decode( (string) getenv( 'AK_OPTS' ), true ) ?: array() ); return array_key_exists( $k, $o ) ? $o[ $k ] : $d; }
 if ( ! function_exists( 'get_privacy_policy_url' ) ) { function get_privacy_policy_url() { return '/datenschutz/'; } } // Ab 1.0.16.
 class AK_Merkliste { public static function page_url() { return '/merkliste/'; } } // Ab 1.0.15.
+// Ab 1.0.20: Lieferhinweis für Artikel auf Bestellung (Text wie live, Store-API 14.12.).
+function wp_strip_all_tags( $s ) { return trim( strip_tags( (string) $s ) ); }
+class T_Avail { public function get_availability() { return array( 'availability' => 'Auf Bestellung: Ist der Artikel beim Lieferanten an Lager, ist er in 3–5 Arbeitstagen bei dir. Andernfalls melden wir uns innert 1 Arbeitstag mit dem genauen Liefertermin. Diesen Artikel bestellen wir extra für dich beim Lieferanten. Danach sind Storno und Rückgabe nicht mehr möglich.' ); } }
+function wc_get_product( $id ) { return new T_Avail(); }
 class WC_AJAX { public static function get_endpoint( $e ) { return '/?wc-ajax=' . $e; } }
 
 function price_html( $reg, $sale = null ) {
@@ -113,7 +117,8 @@ class AK_Data {
 class AK_Erwerb {
 	public static function for_selection() { return array(); }
 	public static function html( $r ) {
-		return '<p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du: Waffenerwerbsschein (WES), gültige Ausweiskopie (Pass/ID).</p><details class="ak-erwerb-details"><summary>Je Teil</summary><ul><li><strong>Waffe</strong> Daniel Defense DDM4 V7 Pro: WES (Waffenerwerbschein)</li></ul></details>';
+		// Ab 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (wie AK_Erwerb::html).
+		return '<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES + Ausweiskopie">Für diese Zusammenstellung brauchst du einen Waffenerwerbschein (WES) und eine Ausweiskopie.</p><details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbschein) + gültige Ausweiskopie (Pass/ID).</p><ul><li><strong>Waffe</strong> Daniel Defense DDM4 V7 Pro: WES (Waffenerwerbschein)</li></ul></details>';
 	}
 }
 

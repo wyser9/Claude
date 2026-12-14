@@ -555,6 +555,7 @@ class AK_Erwerb {
 			'sperre'     => $sperre,
 		);
 		$out['satz'] = self::sentence( $out );
+		$out['kurz'] = self::short_sentence( $out );
 		return $out;
 	}
 
@@ -610,9 +611,63 @@ class AK_Erwerb {
 		return 'Für diese Zusammenstellung brauchst du mindestens: ' . implode( ' + ', $parts ) . '.';
 	}
 
+	/** Ab 1.0.20: strengstes Dokument in Kurzform (Kurzfassung unter dem Paket-Knopf). */
+	const KURZ = array(
+		self::KANTON  => 'eine kantonale Ausnahmebewilligung',
+		self::AB      => 'eine Ausnahmebewilligung',
+		self::WES     => 'einen Waffenerwerbschein (WES)',
+		self::STRAF   => 'einen Auszug aus dem Strafregister',
+		self::VERTRAG => 'einen schriftlichen Vertrag (ab 18 Jahren)',
+	);
+
+	/**
+	 * Ab 1.0.20 (Funnel 14.12.): Kurzfassung des Satzes für Zusammenfassung und Leiste. Nennt immer das strengste
+	 * Dokument (nie weniger als der volle Satz, UWG Art. 3 Abs. 1 Bst. b) und ob weitere dazukommen.
+	 * Der volle Satz bleibt unter «Details». Gesperrt, nichts nötig oder nur Abklärung: wie der volle Satz.
+	 */
+	public static function short_sentence( $r ) {
+		if ( $r['sperre'] || $r['stufe'] < self::AUSWEIS ) {
+			return self::sentence( $r );
+		}
+		if ( ! isset( self::KURZ[ $r['stufe'] ] ) ) {
+			return 'Für diese Zusammenstellung brauchst du eine gültige Ausweiskopie (Pass/ID).';
+		}
+		// Weitere Dokumente ausser der Ausweiskopie? (mehrere Bedingungen oder eine Bedingung mit «+»)
+		$texts = array();
+		foreach ( $r['zeilen'] as $z ) {
+			if ( '' !== $z['text'] ) {
+				$texts[ $z['text'] ] = true;
+			}
+		}
+		$more = count( $texts ) > 1 || ( $texts && false !== strpos( (string) key( $texts ), ' + ' ) );
+		return 'Für diese Zusammenstellung brauchst du ' . self::KURZ[ $r['stufe'] ] . ( $more ? ' und weitere Dokumente.' : ' und eine Ausweiskopie.' );
+	}
+
+	/** Ab 1.0.20: noch kürzer für die Handy-Leiste (eine Zeile), gleiche Aussage wie short_sentence(). */
+	const LEISTE = array(
+		self::KANTON  => 'kantonale Ausnahmebewilligung',
+		self::AB      => 'Ausnahmebewilligung',
+		self::WES     => 'WES',
+		self::STRAF   => 'Strafregisterauszug',
+		self::VERTRAG => 'schriftlicher Vertrag',
+	);
+
+	public static function bar_sentence( $r ) {
+		$kurz = self::short_sentence( $r );
+		if ( $r['sperre'] || $r['stufe'] < self::AUSWEIS ) {
+			return $kurz;
+		}
+		if ( ! isset( self::LEISTE[ $r['stufe'] ] ) ) {
+			return 'Erwerb: Ausweiskopie';
+		}
+		return 'Erwerb: ' . self::LEISTE[ $r['stufe'] ] . ( false !== strpos( $kurz, 'weitere Dokumente' ) ? ' + weitere' : ' + Ausweiskopie' );
+	}
+
 	/** HTML für Konfigurator und Warenkorb-Schritt. */
 	public static function html( $r ) {
-		$h = '<p class="ak-erwerb-satz">' . esc_html( $r['satz'] ) . '</p>';
+		// 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (aufklappbar).
+		$kurz = isset( $r['kurz'] ) ? $r['kurz'] : self::short_sentence( $r );
+		$h    = '<p class="ak-erwerb-kurz" data-leiste="' . esc_html( self::bar_sentence( $r ) ) . '">' . esc_html( $kurz ) . '</p>';
 		if ( $r['sperre'] ) {
 			$h .= '<p class="ak-erwerb-sperre">' . esc_html( implode( ' ', $r['sperre'] ) ) . '</p>';
 		}
@@ -624,8 +679,10 @@ class AK_Erwerb {
 			$items .= '<li><strong>' . esc_html( $z['fuer'] ) . '</strong> ' . esc_html( $z['name'] ) . ': ' . esc_html( '' !== $z['text'] ? $z['text'] : self::TEXT_AUSWEIS ) .
 				( $z['grund'] ? '<br><small>' . esc_html( $z['grund'] ) . '</small>' : '' ) . '</li>';
 		}
-		if ( $items ) {
-			$h .= '<details class="ak-erwerb-details"><summary>Je Teil</summary><ul>' . $items . '</ul></details>';
+		if ( $kurz !== $r['satz'] || $items ) {
+			$h .= '<details class="ak-erwerb-details"><summary>Details</summary>' .
+				( $kurz !== $r['satz'] ? '<p class="ak-erwerb-satz">' . esc_html( $r['satz'] ) . '</p>' : '' ) .
+				( $items ? '<ul>' . $items . '</ul>' : '' ) . '</details>';
 		}
 		return $h;
 	}
