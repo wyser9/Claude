@@ -142,6 +142,117 @@ class AK_Data {
 		add_action( 'woocommerce_variation_set_stock_status', $stock );
 		add_action( 'ak_warm_cache', array( __CLASS__, 'warm_cache' ) );
 		self::weapons_cache_hooks();
+		self::picker_cache_hooks();
+	}
+
+	/** Ab 1.0.21: Sekunde des letzten Schreibens von ak_picker_gen in dieser Anfrage; ob seither gelesen wurde; ob etwas aussteht. */
+	private static $picker_bumped = 0;
+	private static $picker_read = true;
+	private static $picker_pending = false;
+
+	/**
+	 * Ab 1.0.21: fertige Waffenauswahl (AK_Frontend::render_picker, Option ak_picker_html_*) ungültig machen über den
+	 * Zähler ak_picker_gen. Bei Massenänderungen (Import, bexio-Abgleich) höchstens einmal je Sekunde geschrieben, solange
+	 * diese Anfrage den Zähler nicht gelesen hat; Ausstehendes vor dem nächsten Lesen und am Ende der Anfrage.
+	 * WP-Cron rechnet die Auswahl danach neu (warm_cache).
+	 */
+	public static function bump_picker() {
+		if ( ! self::$picker_read && time() === self::$picker_bumped ) {
+			if ( ! self::$picker_pending ) {
+				self::$picker_pending = true;
+				add_action( 'shutdown', array( __CLASS__, 'bump_picker_late' ) );
+			}
+			return;
+		}
+		self::write_picker_gen();
+		self::schedule_warm();
+	}
+
+	/** Ab 1.0.21: Ausstehendes schreiben (am Ende der Anfrage und vor dem Lesen des Zählers). */
+	public static function bump_picker_late() {
+		if ( self::$picker_pending ) {
+			self::write_picker_gen();
+		}
+	}
+
+	private static function write_picker_gen() {
+		self::$picker_pending = false;
+		self::$picker_read    = false;
+		self::$picker_bumped  = time();
+		update_option( 'ak_picker_gen', (int) get_option( 'ak_picker_gen', 0 ) + 1, false );
+	}
+
+	/** Ab 1.0.21: Zähler für den Schlüssel der Waffenauswahl (AK_Frontend::picker_key). */
+	public static function picker_gen() {
+		self::bump_picker_late();
+		self::$picker_read = true;
+		return (int) get_option( 'ak_picker_gen', 0 );
+	}
+
+	/**
+	 * Ab 1.0.21: Haken für den Speicher der Waffenauswahl. Bewusst breit: jedes Feld, jeder Begriff und jeder Status
+	 * eines Produkts oder einer Variante (Name, Preis, Lager, Bild, eingerichtet, Rolle …), Bilder, und der Merker
+	 * «Auswahl leer», wenn er wechselt. Was nicht erfasst ist (z.B. Steuer-Einstellungen), gilt nach PICKER_TTL neu.
+	 */
+	public static function picker_cache_hooks() {
+		$product = function ( $post_id ) {
+			return in_array( get_post_type( (int) $post_id ), array( 'product', 'product_variation' ), true );
+		};
+		$meta = function ( $meta_id, $object_id, $meta_key ) use ( $product ) {
+			if ( ! in_array( $meta_key, array( '_edit_lock', '_edit_last', 'total_sales', '_ak_checked' ), true ) && $product( $object_id ) ) {
+				self::bump_picker();
+			}
+		};
+		add_action( 'added_post_meta', $meta, 10, 3 );
+		add_action( 'updated_post_meta', $meta, 10, 3 );
+		add_action( 'deleted_post_meta', $meta, 10, 3 );
+		$post = function ( $post_id ) use ( $product ) {
+			if ( $product( $post_id ) ) {
+				self::bump_picker();
+			}
+		};
+		add_action( 'set_object_terms', $post );
+		add_action( 'save_post', $post );
+		add_action( 'deleted_post', $post );
+		add_action( 'trashed_post', $post );
+		add_action( 'untrashed_post', $post );
+		add_action( 'edit_attachment', array( __CLASS__, 'bump_picker' ) );
+		add_action( 'delete_attachment', array( __CLASS__, 'bump_picker' ) );
+		$mark = function ( $option ) {
+			return 0 === strpos( (string) $option, self::EMPTY_MARK );
+		};
+		$empty = function ( $v ) {
+			return is_array( $v ) && ! empty( $v['e'] );
+		};
+		// Neuer Merker: nur «leer» blendet eine Waffe aus (unbekannt erscheint wie nicht leer).
+		add_action(
+			'added_option',
+			function ( $option, $value ) use ( $mark, $empty ) {
+				if ( $mark( $option ) && $empty( $value ) ) {
+					self::bump_picker();
+				}
+			},
+			10,
+			2
+		);
+		add_action(
+			'updated_option',
+			function ( $option, $old, $value ) use ( $mark, $empty ) {
+				if ( $mark( $option ) && $empty( $old ) !== $empty( $value ) ) {
+					self::bump_picker();
+				}
+			},
+			10,
+			3
+		);
+		add_action(
+			'deleted_option',
+			function ( $option ) use ( $mark ) {
+				if ( $mark( $option ) ) {
+					self::bump_picker();
+				}
+			}
+		);
 	}
 
 	/** Ab 1.0.20: Ist die Taxonomie für die Filter der Waffenauswahl relevant (Kategorie, Marke, Attribute)? */
@@ -323,8 +434,19 @@ class AK_Data {
 		return array_merge( $fixed, array_slice( $weapons, 0, self::WARM_TOP ) );
 	}
 
-	/** Hintergrund (WP-Cron): Optionen der meistbesuchten Waffen vorrechnen, in Etappen von höchstens 20 Sekunden. */
+	/**
+	 * Hintergrund (WP-Cron): Optionen der meistbesuchten Waffen vorrechnen, in Etappen von höchstens 20 Sekunden.
+	 * 1.0.21: danach die fertige Waffenauswahl für Gäste neu rechnen, falls ungültig (AK_Frontend::refresh_picker).
+	 */
 	public static function warm_cache() {
+		self::warm_stage();
+		if ( class_exists( 'AK_Frontend' ) ) {
+			AK_Frontend::refresh_picker();
+		}
+	}
+
+	/** Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache). */
+	public static function warm_stage() {
 		$start = microtime( true );
 		// 1.0.20: Filter-Speicher der Waffenauswahl (fehlende Einträge) im Hintergrund füllen.
 		if ( class_exists( 'AK_Frontend' ) ) {

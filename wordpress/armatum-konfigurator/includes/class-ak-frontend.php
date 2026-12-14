@@ -391,9 +391,138 @@ class AK_Frontend {
 		return 'no' !== get_option( 'ak_testmode', 'yes' ) ? '<p class="ak-testmode">Testmodus: nur für Admins sichtbar.</p>' : '';
 	}
 
+	/** Ab 1.0.21: wie lange die fertige Waffenauswahl (ak_picker_html_*) höchstens gilt, auch ohne erkannte Änderung. */
+	const PICKER_TTL = HOUR_IN_SECONDS;
+
 	/** Schritt 0: Waffe wählen (optional nur Waffen, auf die das Teil passt). */
 	public static function render_picker( $part_id ) {
 		self::assets();
+		// 1.0.21: Waffenauswahl ohne Teil fertig gerechnet aus dem Speicher (Gäste und Admins je eigener Stand).
+		if ( ! $part_id ) {
+			$variant = self::picker_variant();
+			if ( null !== $variant ) {
+				$html = self::cached_picker( $variant );
+				if ( null !== $html ) {
+					return $html;
+				}
+				return self::store_picker( $variant );
+			}
+		}
+		return self::build_picker( $part_id );
+	}
+
+	/**
+	 * Ab 1.0.21: Speicher-Variante der Waffenauswahl für den aktuellen Benutzer: 'a' (darf Produkte bearbeiten, sieht
+	 * Entwürfe), 'g' (nicht angemeldet), null (angemeldete Kunden: immer frisch, falls Preise je Kunde abweichen).
+	 */
+	public static function picker_variant() {
+		if ( current_user_can( 'edit_products' ) ) {
+			return 'a';
+		}
+		return is_user_logged_in() ? null : 'g';
+	}
+
+	/**
+	 * Ab 1.0.21: Schlüssel des Speichers. Ändert sich, wenn sich etwas ändert, das die Waffenauswahl betrifft:
+	 * Produkte und Varianten (Felder, Begriffe, Status, Lager, Preis), Merker «Auswahl leer» (AK_Data::picker_cache_hooks),
+	 * Filter-Speicher (ak_weapons_cache_ver), Testmodus, Plugin-Version.
+	 */
+	public static function picker_key( $variant ) {
+		return md5(
+			wp_json_encode(
+				array(
+					defined( 'AK_VERSION' ) ? AK_VERSION : '',
+					AK_Data::picker_gen(),
+					self::weapons_cache_version(),
+					(string) get_option( 'ak_testmode', 'yes' ),
+					(string) $variant,
+				)
+			)
+		);
+	}
+
+	/** Ab 1.0.21: gespeicherte Waffenauswahl, wenn gültig (Schlüssel gleich, nicht älter als PICKER_TTL), sonst null. */
+	public static function cached_picker( $variant ) {
+		$hit = get_option( 'ak_picker_html_' . $variant );
+		if ( ! is_array( $hit ) || ! isset( $hit['k'], $hit['t'], $hit['h'] ) || self::picker_key( $variant ) !== $hit['k'] ) {
+			return null;
+		}
+		if ( time() - (int) $hit['t'] > self::PICKER_TTL ) {
+			return null;
+		}
+		$raw = self::unpack_html( (string) $hit['h'] );
+		return null === $raw ? null : self::picker_links( $raw );
+	}
+
+	/**
+	 * Ab 1.0.21: Waffenauswahl neu rechnen und speichern. Der Schlüssel wird vorher bestimmt: Ändert sich während des
+	 * Rechnens etwas, passt der gespeicherte Stand nicht und wird beim nächsten Aufruf neu gerechnet.
+	 */
+	public static function store_picker( $variant ) {
+		$key = self::picker_key( $variant );
+		$raw = self::build_picker( 0, true );
+		update_option(
+			'ak_picker_html_' . $variant,
+			array(
+				'k' => $key,
+				't' => time(),
+				'h' => self::pack_html( $raw ),
+			),
+			false
+		);
+		return self::picker_links( $raw );
+	}
+
+	/** Ab 1.0.21: im Hintergrund (WP-Cron, ohne Benutzer): Gäste-Stand neu rechnen, falls ungültig. */
+	public static function refresh_picker() {
+		if ( is_user_logged_in() || ! AK_Data::visible_for_current_user() ) {
+			return;
+		}
+		if ( null === self::cached_picker( 'g' ) ) {
+			self::store_picker( 'g' );
+		}
+	}
+
+	/** Ab 1.0.21: Platzhalter {ak_waffe:ID} durch den Link zur Waffe ersetzen (wie bisher mit den Parametern der Anfrage). */
+	public static function picker_links( $raw ) {
+		return preg_replace_callback(
+			'/\{ak_waffe:(\d+)\}/',
+			function ( $m ) {
+				return esc_url( add_query_arg( array( 'waffe' => (int) $m[1] ) ) );
+			},
+			$raw
+		);
+	}
+
+	/** Ab 1.0.21: HTML gepackt (rund 1.5 MB → rund 150 KB, nur ASCII) für die Option. */
+	private static function pack_html( $raw ) {
+		if ( function_exists( 'gzdeflate' ) ) {
+			$z = gzdeflate( $raw, 6 );
+			if ( false !== $z ) {
+				return 'z:' . base64_encode( $z ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+			}
+		}
+		return 'r:' . $raw;
+	}
+
+	private static function unpack_html( $packed ) {
+		if ( 0 === strpos( $packed, 'r:' ) ) {
+			return substr( $packed, 2 );
+		}
+		if ( 0 === strpos( $packed, 'z:' ) && function_exists( 'gzinflate' ) ) {
+			$raw = gzinflate( (string) base64_decode( substr( $packed, 2 ), true ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+			return false === $raw ? null : $raw;
+		}
+		return null;
+	}
+
+	/**
+	 * Waffenauswahl rechnen (bis 1.0.20 render_picker).
+	 *
+	 * @param int  $part_id      Teil (?teil=) oder 0.
+	 * @param bool $placeholders 1.0.21: Links der Karten als Platzhalter {ak_waffe:ID} (für den Speicher, siehe picker_links).
+	 */
+	public static function build_picker( $part_id, $placeholders = false ) {
 		// 1.0.20 (Ivo F2): nicht lieferbare Waffen (outofstock) nicht anbieten. Direktaufruf ?waffe= zeigt den Hinweis.
 		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
 		$part    = $part_id ? wc_get_product( $part_id ) : null;
@@ -514,7 +643,7 @@ class AK_Frontend {
 							$args['teil'] = $part_id;
 						}
 						?>
-						<a class="ak-weapon-card" href="<?php echo esc_url( add_query_arg( $args ) ); ?>"
+						<a class="ak-weapon-card" href="<?php echo $placeholders ? '{ak_waffe:' . (int) $w . '}' : esc_url( add_query_arg( $args ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"
 							data-q="<?php echo esc_attr( strtolower( $p->get_name() . ' ' . $p->get_sku() . ' ' . implode( ' ', $m['brand'] ) . ' ' . implode( ' ', $m['kal'] ) ) ); ?>"
 							<?php foreach ( array( 'cat', 'brand', 'kal', 'schrot', 'lauf' ) as $f ) : ?>
 								data-<?php echo esc_attr( $f ); ?>="<?php echo esc_attr( implode( '|', $m[ $f ] ) ); ?>"
