@@ -148,6 +148,12 @@ function akd_test() {
 	$t( 'Kontaktnummer aus Titel hat Vorrang vor Zahl in Adresse', 648 === $h[1]['contact'] && array( 'ab.pdf' ) === AKD_Index::contact_files( 648 )['f'] && ! AKD_Index::contact_files( 7 ) && false !== strpos( $h[1]['msg'], 'Kontakt 648' ), print_r( $h, true ) );
 	$t( 'Übertragung protokolliert', 648 === get_option( 'akd_bexio_log' )[0]['c'] && 7 === get_option( 'akd_bexio_log' )[0]['u'] );
 
+	// Cron zur Minute 20 (Viktor 14.12.).
+	wp_clear_scheduled_hook( AKD_Index::HOOK ); wp_schedule_event( time() + 3000, 'hourly', AKD_Index::HOOK );
+	if ( 20 !== (int) gmdate( 'i', wp_next_scheduled( AKD_Index::HOOK ) ) ) { AKD_Index::init(); }
+	$t( 'Index-Lauf auf Minute 20 verschoben', 20 === (int) gmdate( 'i', wp_next_scheduled( AKD_Index::HOOK ) ) && wp_next_scheduled( AKD_Index::HOOK ) > time() );
+	$t( 'next_slot', 1765699200 + 1200 === AKD_Index::next_slot( 1765699200 + 60 ) && 1765699200 + 3600 + 1200 === AKD_Index::next_slot( 1765699200 + 1150 ) );
+
 	// Status «Beim Lieferanten bestellt» (Pascal 13.12.): gilt als offen.
 	$t( 'lief-bestellt ist offener Status', in_array( 'wc-lief-bestellt', AKD_Check::open_statuses(), true ) && in_array( 'wc-on-hold', AKD_Check::open_statuses(), true ) );
 	register_post_status( 'wc-lief-bestellt', array( 'label' => 'Beim Lieferanten bestellt', 'public' => false, 'internal' => false ) );

@@ -45,3 +45,6 @@ Die Kontaktnummer aus dem bexio-Titel («000648 - Name») wird über die API in 
 
 ## Status «Beim Lieferanten bestellt» (1.8.4)
 `AKD_Check::open_statuses()` liefert die offenen Status für die Neuprüfung nach einer bexio-Übertragung und nach einem Upload im Kundenkonto: pending, processing, on-hold und lief-bestellt (Status aus dem Shop-Snippet, Pascal 13.12.). Filter `akd_open_order_statuses` (Status ohne wc-Präfix). Der Upload-Link der Bestellung prüft nur den Schlüssel, nicht den Status, und gilt darum auch für diesen Status. Enthält ausserdem: «.pdf»-Symbol in bexio zählt nicht als Datei.
+
+## Cron zur Minute 20 (1.8.5)
+`akd_index_refresh` läuft stündlich zur Minute 20 (UTC-Minute = Schweizer Minute), weg von den WooCommerce-Stundenjobs. Ein bestehender Termin zu einer anderen Minute wird beim nächsten Seitenaufruf automatisch verschoben.

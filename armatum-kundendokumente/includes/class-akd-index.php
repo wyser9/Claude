@@ -17,17 +17,34 @@ class AKD_Index {
 	const HOOK       = 'akd_index_refresh';
 	const PAGE       = 100;
 	const MAX_USAGE  = 150;
+	const MINUTE     = 20;
 
 	public static function init() {
 		add_action( self::HOOK, array( __CLASS__, 'refresh' ) );
-		if ( ! wp_next_scheduled( self::HOOK ) ) {
+		$next = wp_next_scheduled( self::HOOK );
+		// Lauf immer zur Minute 20, weg von den WooCommerce-Stundenjobs (Viktor 14.12.).
+		if ( $next && self::MINUTE !== (int) gmdate( 'i', $next ) ) {
+			wp_clear_scheduled_hook( self::HOOK );
+			$next = false;
+		}
+		if ( ! $next ) {
 			self::schedule();
 		}
 	}
 
+	/** Nächster Zeitpunkt zur Minute MINUTE (frühestens in 2 Minuten). */
+	public static function next_slot( $now = null ) {
+		$now  = $now ?? time();
+		$slot = (int) ( floor( $now / HOUR_IN_SECONDS ) * HOUR_IN_SECONDS ) + self::MINUTE * MINUTE_IN_SECONDS;
+		while ( $slot < $now + 120 ) {
+			$slot += HOUR_IN_SECONDS;
+		}
+		return $slot;
+	}
+
 	public static function schedule() {
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
-			wp_schedule_event( time() + 60, 'hourly', self::HOOK );
+			wp_schedule_event( self::next_slot(), 'hourly', self::HOOK );
 		}
 	}
 
