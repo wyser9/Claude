@@ -1149,10 +1149,13 @@
 			this.barHint();
 		}
 		var opticOk = (!this.optic || !this.optic.mounts.length || this.mount) && (!this.mag || !this.mag.mounts.length || this.magMount);
-		this.ready = opticOk && !railMissing && lines.length > 1;
+		var soldOut = cfg.weapon.lager === 'outofstock'; // 1.0.20 (Ivo F2): Waffe nicht lieferbar (nur per Direktaufruf).
+		this.ready = !soldOut && opticOk && !railMissing && lines.length > 1;
 		// 1.0.20 (Funnel 14.12.): Grund, wenn der Knopf gesperrt ist (unter dem Knopf und in der Leiste).
 		var why = '';
-		if (lines.length <= 1) {
+		if (soldOut) {
+			why = 'Zurzeit nicht lieferbar: Diese Waffe können wir im Moment nicht bestellen.';
+		} else if (lines.length <= 1) {
 			why = 'Wähle mindestens ein Teil, zum Beispiel eine Optik oder Zubehör.';
 		} else if (this.optic && this.optic.mounts.length && !this.mount) {
 			why = 'Wähle eine Montage für die Optik.';
@@ -1165,9 +1168,9 @@
 		this.why = why;
 		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, sobald die Waffe oder ein gewählter Teil auf Bestellung
 		// ist. Ein Satz je Ansicht: in der Zusammenfassung (mit den betroffenen Artikeln) und in der Handy-Leiste.
-		var bestell = lines.filter(function (l) { return l.stock && l.stock !== 'An Lager'; });
+		var bestell = lines.filter(function (l) { return l.lager ? l.lager === 'onbackorder' : (l.stock && l.stock !== 'An Lager'); });
 		var $best = this.$root.find('.ak-bestellung');
-		var storno = bestell.length && cfg.bestellText ? cfg.bestellText : '';
+		var storno = !soldOut && bestell.length && cfg.bestellText ? cfg.bestellText : ''; // 1.0.20: nicht bei nicht lieferbarer Waffe
 		if (storno) {
 			// Handy: der Satz steht fest in der Leiste, hier dann nur die betroffenen Artikel (CSS blendet .ak-bestellung-satz aus).
 			$best.html('<span class="ak-bestellung-satz">' + esc(storno) + ' </span><span class="ak-bestellung-teile">Auf Bestellung: ' + esc(bestell.map(function (l) { return l.name; }).join(', ')) + '.</span>').prop('hidden', false);

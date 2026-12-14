@@ -63,22 +63,22 @@ check( 'setup: Waffe', $res->get_status(), 200 );
 $ver = AK_Data::cache_version();
 AK_Data::options_for_weapon( $w, false );
 AK_Data::release( $w );
-$emp = get_transient( 'ak_emp_' . $w );
+$emp = get_option( AK_Data::EMPTY_MARK . $w );
 check( 'Merker «Auswahl leer» vorhanden', is_array( $emp ), true );
 $st  = state( setup( $w, array( 'werks_muendung' => '1845,265,1700.04,205' ) ) );
 check( 'normalisiert (links, oben, rechts, unten)', get_post_meta( $w, '_ak_werks_muendung', true ), '1700,205,1845,265' );
 check( 'ohne Steckplatz Mündung: nicht aktiv', AK_Data::werks_muendung( $w ), null );
 check( 'ohne Steckplatz Mündung: Hinweis', false !== strpos( $st['werks_muendung_hinweis'], 'Steckplatz Mündung' ), true );
 check( 'kein Leeren des Auswahl-Caches (Version)', AK_Data::cache_version(), $ver );
-check( 'Merker «Auswahl leer» unverändert', get_transient( 'ak_emp_' . $w ), $emp );
+check( 'Merker «Auswahl leer» unverändert', get_option( AK_Data::EMPTY_MARK . $w ), $emp );
 
 // Mit Gewinde und M an der Gewindeschulter (hinteres Ende des Rechtecks).
 setup( $w, array( 'slot_muendung_if' => '1/2x28', 'slot_muendung_anchor' => '1700,235' ) );
 AK_Data::options_for_weapon( $w, false );
 AK_Data::release( $w );
-$emp2 = get_transient( 'ak_emp_' . $w );
+$emp2 = get_option( AK_Data::EMPTY_MARK . $w );
 $st   = state( setup( $w, array( 'werks_muendung' => '1700,205,1845,265' ) ) );
-check( 'mit Gewinde: Merker «Auswahl leer» bleibt (Bilanz unverändert)', is_array( $emp2 ) && get_transient( 'ak_emp_' . $w ) === $emp2, true );
+check( 'mit Gewinde: Merker «Auswahl leer» bleibt (Bilanz unverändert)', is_array( $emp2 ) && get_option( AK_Data::EMPTY_MARK . $w ) === $emp2, true );
 check( 'aktiv', AK_Data::werks_muendung( $w ), array( 1700.0, 205.0, 1845.0, 265.0 ) );
 check( 'REST: Feld und aktiv', array( $st['werks_muendung'], $st['werks_muendung_aktiv'], $st['werks_muendung_hinweis'] ), array( '1700,205,1845,265', true, '' ) );
 // M am vorderen Ende (wie bisher oft eingemessen): Hinweis.
@@ -105,7 +105,7 @@ setup( $w, array( 'werks_muendung' => '' ) );
 check( 'leer → gelöscht', get_post_meta( $w, '_ak_werks_muendung', true ), '' );
 
 // Waffenauswahl: Karte «Auf Bestellung» mit Storno-Satz (Auswahl der Waffe noch offen → eingeblendet).
-delete_transient( 'ak_emp_' . $w );
+delete_option( AK_Data::EMPTY_MARK . $w );
 AK_Data::drop_weapon( $w );
 wp_set_current_user( 1 );
 $pick = AK_Frontend::render_picker( 0 );

@@ -129,5 +129,10 @@ $empty->items = array( new T_OrderItem( 'Putzzeug', 7, 'PZ-1' ) );
 AK_Cart::workshop_note( $empty );
 check( 'Bestellung ohne Paket: keine Notiz, kein Speichern', ! $empty->notes && 0 === $empty->saves );
 
+// --- 1.0.20 (Ivo F2): Meldung von WooCommerce nicht doppelt maskiert ---
+$wc_notice = 'You cannot add &quot;Ausverkauft Test Foxtrot&quot; to the cart because the product is out of stock.';
+check( 'Meldung ohne &quot; (Text für .text())', 'You cannot add "Ausverkauft Test Foxtrot" to the cart because the product is out of stock.' === AK_Cart::notice_text( $wc_notice ) );
+check( 'Meldung: Link entfernt, &amp; als &', 'Smith & Wesson ist nicht lieferbar.' === AK_Cart::notice_text( '<a href="#">Smith &amp; Wesson</a> ist nicht lieferbar.' ) );
+
 echo $fails ? "\n$fails Fehler\n" : "\nAlle Tests bestanden\n";
 exit( $fails ? 1 : 0 );

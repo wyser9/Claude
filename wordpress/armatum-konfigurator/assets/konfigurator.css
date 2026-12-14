@@ -226,6 +226,7 @@
 .ak-total { font-size: 1.2em; margin: .2em 0 .5em; }
 .ak-add-why { margin: .4em 0 0; color: #4e5743; font-size: .9em; font-weight: 600; }
 .ak-add-why[hidden] { display: none; }
+.ak-head .ak-nicht-lieferbar { color: #b32d2e; } /* 1.0.20 (Ivo F2): Waffe nicht lieferbar (Direktaufruf) */
 .ak-konfigurator .ak-erwerb { margin: .8em 0 .6em; padding: .55em .75em; border: 1px solid #d3d7cb; border-radius: 4px; background: #f7f8f4; font-size: .85em; color: #333; }
 .ak-erwerb-kurz { font-weight: 400; }
 .ak-erwerb-satz { font-weight: 400; }
@@ -250,6 +251,8 @@
 	.ak-konfigurator { margin-top: .75em; }
 	.ak-konfigurator .ak-head h2 { margin: 0 0 .25em; font-size: 1.2rem; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
 	.ak-konfigurator .ak-head p { margin: 0 0 .6em; font-size: .85rem; line-height: 1.4; }
+	/* 1.0.20 (Ivo H2): letzte Zeile nicht unter dem weissen Rand der Vorschau (box-shadow .75em). */
+	.ak-konfigurator .ak-head > p:last-child { margin-bottom: .9rem; }
 	.ak-konfigurator .ak-head .ak-testmode { margin-bottom: .3em; }
 	.ak-picker > h2 { font-size: 1.3rem; line-height: 1.25; }
 }

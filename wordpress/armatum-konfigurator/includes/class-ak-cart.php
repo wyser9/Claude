@@ -154,7 +154,7 @@ class AK_Cart {
 			}
 			$notices = wc_get_notices( 'error' );
 			wc_clear_notices();
-			$msg = $notices ? wp_strip_all_tags( $notices[0]['notice'] ) : 'Das Paket konnte nicht in den Warenkorb gelegt werden.';
+			$msg = $notices ? self::notice_text( $notices[0]['notice'] ) : 'Das Paket konnte nicht in den Warenkorb gelegt werden.';
 			wp_send_json_error( array( 'message' => $msg ), 409 );
 		}
 
@@ -191,6 +191,14 @@ class AK_Cart {
 	}
 
 	/**
+	 * Ab 1.0.20 (Ivo F2): Meldung von WooCommerce (HTML mit &quot; usw.) als reiner Text. Das JavaScript setzt sie mit
+	 * .text(), Entities würden sonst sichtbar («&amp;quot;»).
+	 */
+	public static function notice_text( $html ) {
+		return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	}
+
+	/**
 	 * Ab 1.0.20: einfacher Zähler auf dem Server als Kontrolle zu GA4 (zählt auch ohne Einwilligung, ohne Personenbezug).
 	 * Option ak_stats_<JJJJ-MM> (nicht autoload): Tag (Ortszeit des Shops) => array( pakete, chf ). Lesen: GET /ak/v1/stats.
 	 */
@@ -200,6 +208,10 @@ class AK_Cart {
 		}
 		$day   = current_time( 'Y-m-d' );
 		$key   = 'ak_stats_' . substr( $day, 0, 7 );
+		$got   = self::stats_lock( true ); // 1.0.20 (Ivo H4)
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( $key, 'options' ); // Frisch aus der Datenbank (ein anderer Prozess hat evtl. gerade gezählt).
+		}
 		$stats = get_option( $key, array() );
 		$stats = is_array( $stats ) ? $stats : array();
 		$row   = isset( $stats[ $day ] ) && is_array( $stats[ $day ] ) ? $stats[ $day ] : array( 'pakete' => 0, 'chf' => 0 );
@@ -211,6 +223,42 @@ class AK_Cart {
 		} else {
 			update_option( $key, $stats, false );
 		}
+		if ( $got ) {
+			self::stats_lock( false );
+		}
+	}
+
+	/**
+	 * Ab 1.0.20 (Ivo H4): einfache Sperre für den Zähler, damit zwei gleichzeitige Pakete sich nicht überschreiben.
+	 * INSERT IGNORE ist atomar (eindeutiger Schlüssel option_name), anders als add_option (ON DUPLICATE KEY UPDATE).
+	 * Höchstens rund 2 s warten, eine Sperre älter als 10 s gilt als verwaist. Ohne Sperre wird trotzdem gezählt.
+	 *
+	 * @param bool $take true = Sperre holen, false = freigeben.
+	 * @return bool Sperre erhalten.
+	 */
+	private static function stats_lock( $take ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return false;
+		}
+		$name = 'ak_stats_lock';
+		if ( ! $take ) {
+			$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			return true;
+		}
+		for ( $i = 0; $i < 40; $i++ ) {
+			$ok = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $name, (string) time() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( $ok ) {
+				return true;
+			}
+			$since = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( $since && time() - $since > 10 ) {
+				$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				continue;
+			}
+			usleep( 50000 );
+		}
+		return false;
 	}
 
 	public static function item_data( $data, $item ) {

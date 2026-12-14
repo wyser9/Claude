@@ -201,14 +201,9 @@ class AK_Frontend {
 	 * Produktseite), damit Produktseite und Waffenauswahl schnell bleiben und sich nicht widersprechen.
 	 */
 	public static function known_empty( $weapon_id ) {
-		if ( ! AK_Data::options_cached( $weapon_id ) ) {
-			return false;
-		}
-		$o     = AK_Data::options_for_weapon( $weapon_id );
-		$empty = empty( $o['optics'] ) && empty( $o['parts'] );
-		unset( $o );
-		AK_Data::release( $weapon_id ); // 1.0.19: Speicher in der Waffenauswahl freigeben.
-		return $empty;
+		// 1.0.20 (Ivo F1): gleicher Merker wie die Waffenauswahl (letzter bekannter Wert, auch nach neuer Version).
+		$map = AK_Data::known_empty_map( array( (int) $weapon_id ) );
+		return ! empty( $map[ (int) $weapon_id ] );
 	}
 
 	/** Ab 1.0.13: Kontakt aus den Shop-Einstellungen (Adresse des Ladens, Absender-Mail), nichts erfunden. */
@@ -277,6 +272,9 @@ class AK_Frontend {
 		$role = AK_Data::role( $id );
 		if ( ! $role || ! AK_Data::is_ready( $id ) ) {
 			return;
+		}
+		if ( ! AK_Data::orderable( $id ) ) {
+			return; // 1.0.20 (Ivo F2): nicht lieferbar (outofstock): kein Knopf in den Konfigurator.
 		}
 		if ( 'waffe' === $role ) {
 			// Ab 1.0.9: kein Knopf, wenn die (zwischengespeicherte) Auswahl der Waffe leer ist.
@@ -396,7 +394,8 @@ class AK_Frontend {
 	/** Schritt 0: Waffe wählen (optional nur Waffen, auf die das Teil passt). */
 	public static function render_picker( $part_id ) {
 		self::assets();
-		$weapons = self::weapons();
+		// 1.0.20 (Ivo F2): nicht lieferbare Waffen (outofstock) nicht anbieten. Direktaufruf ?waffe= zeigt den Hinweis.
+		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
 		$part    = $part_id ? wc_get_product( $part_id ) : null;
 		if ( $part ) {
 			$weapons = self::weapons_for_part( $weapons, $part_id );
@@ -414,8 +413,9 @@ class AK_Frontend {
 			)
 		);
 		unset( $empty );
-		// 1.0.20 (Funnel 14.12.): Waffen ohne gültigen Merker erscheinen noch (unbekannt ist nicht leer), WP-Cron rechnet
-		// sie im Hintergrund nach (AK_Data::warm_cache). Danach sind Sackgassen ohne Zubehör ausgeblendet.
+		// 1.0.20 (Funnel 14.12.): Waffen ohne Merker erscheinen noch (unbekannt ist nicht leer), WP-Cron rechnet sie
+		// im Hintergrund nach (AK_Data::warm_cache). Danach sind Sackgassen ohne Zubehör ausgeblendet. Ivo F1: Merker
+		// einer älteren Version gelten bis dahin weiter, Sackgassen bleiben also auch nach einer Teil-Änderung weg.
 		if ( $missing ) {
 			AK_Data::schedule_warm();
 		}
@@ -556,7 +556,9 @@ class AK_Frontend {
 	 */
 	public static function backorder_text( $items ) {
 		foreach ( $items as $it ) {
-			if ( ! empty( $it['id'] ) && 'An Lager' !== ( $it['stock'] ?? '' ) ) {
+			// 1.0.20 (Ivo F2): nur «auf Bestellung», nicht «nicht lieferbar».
+			$lager = isset( $it['lager'] ) ? $it['lager'] : ( 'An Lager' !== ( $it['stock'] ?? '' ) ? 'onbackorder' : 'instock' );
+			if ( ! empty( $it['id'] ) && 'onbackorder' === $lager ) {
 				return self::STORNO;
 			}
 		}
@@ -598,8 +600,12 @@ class AK_Frontend {
 		);
 	}
 
-	/** Ab 1.0.13: Waffe ohne Option (z.B. über einen alten Link): freundlicher Text statt Sackgasse. */
-	public static function render_empty( $weapon_id ) {
+	/**
+	 * Ab 1.0.13: Waffe ohne Option (z.B. über einen alten Link): freundlicher Text statt Sackgasse.
+	 *
+	 * @param bool $stock 1.0.20: passende Teile gibt es, aber zurzeit ist keines lieferbar.
+	 */
+	public static function render_empty( $weapon_id, $stock = false ) {
 		self::assets();
 		$change_url = remove_query_arg( array( 'waffe', 'teil', 'teile' ) );
 		$product    = function_exists( 'wc_get_product' ) ? wc_get_product( $weapon_id ) : null;
@@ -609,7 +615,11 @@ class AK_Frontend {
 		<section class="ak-konfigurator ak-empty">
 			<?php echo self::testmode_badge(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<h2><?php echo esc_html( get_the_title( $weapon_id ) ); ?></h2>
-			<p>Für diese Waffe haben wir im Konfigurator noch kein passendes Zubehör erfasst. Wähle eine andere Waffe oder frag uns direkt, was passt.</p>
+			<?php if ( $stock ) : ?>
+				<p>Für diese Waffe ist zurzeit kein passendes Zubehör lieferbar. Wähle eine andere Waffe oder frag uns direkt, was passt.</p>
+			<?php else : ?>
+				<p>Für diese Waffe haben wir im Konfigurator noch kein passendes Zubehör erfasst. Wähle eine andere Waffe oder frag uns direkt, was passt.</p>
+			<?php endif; ?>
 			<p class="ak-empty-actions">
 				<a class="button alt ak-empty-change" href="<?php echo esc_url( $change_url ); ?>">Andere Waffe wählen</a>
 				<?php if ( $product ) : ?>
@@ -629,6 +639,10 @@ class AK_Frontend {
 		$options = AK_Data::options_for_weapon( $weapon_id );
 		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
 			return self::render_empty( $weapon_id );
+		}
+		$options = AK_Data::available_options( $options ); // 1.0.20 (Ivo F2): nicht lieferbare Teile nicht anbieten.
+		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
+			return self::render_empty( $weapon_id, true );
 		}
 
 		$optics = array();
@@ -726,6 +740,9 @@ class AK_Frontend {
 				<?php echo self::testmode_badge(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<h2><?php echo esc_html( get_the_title( $weapon_id ) ); ?> konfigurieren</h2>
 				<p>Wähle Optik und Zubehör und sieh direkt, wie die Waffe damit aussieht. Die Montage ist im Paket gratis. <a href="<?php echo esc_url( $change_url ); ?>">Andere Waffe wählen</a></p>
+				<?php if ( 'outofstock' === ( $weapon['lager'] ?? '' ) ) : // 1.0.20 (Ivo F2): nur über einen Direktaufruf erreichbar. ?>
+					<p class="ak-nicht-lieferbar"><strong>Zurzeit nicht lieferbar.</strong> Du kannst die Zusammenstellung ansehen und teilen, aber im Moment nicht bestellen.</p>
+				<?php endif; ?>
 			</div>
 			<div class="ak-layout">
 				<div class="ak-stage-wrap">

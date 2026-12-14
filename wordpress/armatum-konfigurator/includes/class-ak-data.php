@@ -23,6 +23,8 @@ class AK_Data {
 	private static $options_memo = array();
 	private static $role_memo    = array();
 	private static $bumped       = false;
+	/** Ab 1.0.20 (Ivo F1): Rolle vor einer Änderung von _ak_role (Produkt-ID => alte Rolle), siehe cache_hooks(). */
+	private static $old_roles    = array();
 
 	/** Aufbewahrung der zwischengespeicherten Auswahl (Gültigkeit regelt ak_cache_ver), ab 1.0.9 7 Tage statt 12 h. */
 	const CACHE_TTL = 604800;
@@ -30,14 +32,30 @@ class AK_Data {
 	/** Sperre gegen gleichzeitiges Neuberechnen: nach so vielen Sekunden gilt sie als verwaist. */
 	const LOCK_TTL = 60;
 
+	/**
+	 * Ab 1.0.20 (Ivo F1): dauerhafter Merker «Auswahl leer» je Waffe (Option ak_emp_last_<id>, nicht autoload,
+	 * ohne Ablaufzeit): array( 'v' => Version, 'e' => 1|0 ). Der letzte bekannte Wert gilt auch nach einer neuen
+	 * Version weiter («stale-while-revalidate»), bis warm_cache() die Waffe neu gerechnet hat.
+	 */
+	const EMPTY_MARK = 'ak_emp_last_';
+
 	/** So viele meistbesuchte Waffen werden nach einer Änderung im Hintergrund vorgerechnet. */
 	const WARM_TOP = 30;
 
 	/** _ak_-Felder, die die Auswahl nicht beeinflussen (nur Anzeige oder Prüfliste): kein Leeren des Caches. */
 	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung' ); // 1.0.20: Werks-Mündungsteil nur Bild
 
-	/** Shop-Felder (ausser _ak_), die bei Konfigurator-Produkten die Auswahl ändern: Preis (kaufbar), Lager, Bild, Attribute. */
+	/** Shop-Felder (ausser _ak_), die bei Konfigurator-Produkten die Auswahl ändern können: Preis (kaufbar), Lager, Bild, Attribute. */
 	const CACHE_SHOP_META = array( '_price', '_stock_status', '_thumbnail_id', '_product_attributes' );
+
+	/**
+	 * Ab 1.0.20 (Ivo F1): Lager und Preis bestimmen nicht, welche Teile auf eine Waffe passen. Die zwischengespeicherte
+	 * Auswahl (ak_opt_<id>) enthält auch nicht lieferbare Teile, der Konfigurator blendet sie beim Anzeigen aus
+	 * (available_options), der Warenkorb prüft frisch (validate_selection). Darum lösen Lagerwechsel (auch durch eine
+	 * Bestellung) und Preisänderungen kein Neuberechnen aller Waffen aus. Ausnahme: ein Teil wird durch den Preis
+	 * kaufbar oder nicht mehr kaufbar (leerer Preis), siehe purchasable_changed().
+	 */
+	const STOCK_PRICE_KEYS = array( '_price', '_stock_status', 'stock' );
 
 	/**
 	 * Cache gezielt leeren (ab 1.0.8):
@@ -65,6 +83,14 @@ class AK_Data {
 		add_action( 'added_post_meta', $meta, 10, 3 );
 		add_action( 'updated_post_meta', $meta, 10, 3 );
 		add_action( 'deleted_post_meta', $meta, 10, 3 );
+		// 1.0.20 (Ivo F1): alte Rolle merken (vor dem Schreiben), damit eine Rollenänderung einer Waffe nur diese Waffe betrifft.
+		$before = function ( $meta_id, $object_id, $meta_key ) {
+			if ( '_ak_role' === $meta_key ) {
+				self::$old_roles[ (int) $object_id ] = (string) get_post_meta( (int) $object_id, '_ak_role', true );
+			}
+		};
+		add_action( 'update_post_meta', $before, 10, 3 );
+		add_action( 'delete_post_meta', $before, 10, 3 );
 		// Attribute (pa_*), Kategorie (Waffenart) und Produkttyp: nur wenn sich die Zuordnung wirklich ändert.
 		add_action(
 			'set_object_terms',
@@ -162,12 +188,31 @@ class AK_Data {
 			return;
 		}
 		if ( '_ak_role' === $what ) {
+			// 1.0.20 (Ivo F1): Rolle «waffe» gesetzt oder entfernt (sonst keine Rolle): betrifft nur diese Waffe.
+			$old = isset( self::$old_roles[ $product_id ] ) ? self::$old_roles[ $product_id ] : '';
+			unset( self::$old_roles[ $product_id ] );
+			$old = in_array( $old, self::ROLES, true ) ? $old : '';
+			$new = self::role( $product_id );
+			if ( in_array( $old, array( '', 'waffe' ), true ) && in_array( $new, array( '', 'waffe' ), true ) ) {
+				if ( $old !== $new ) {
+					$parent = self::parent_of( $product_id );
+					self::drop_weapon( $parent ? $parent : $product_id );
+				}
+				return;
+			}
 			self::bump_cache();
 			return;
 		}
 		$role = self::role( $product_id );
 		if ( '' === $role ) {
 			return; // Kein Konfigurator-Produkt: Auswahl unverändert.
+		}
+		if ( in_array( $what, self::STOCK_PRICE_KEYS, true ) ) {
+			// 1.0.20 (Ivo F1): Lager und Preis ändern die passenden Teile nicht (siehe STOCK_PRICE_KEYS).
+			if ( 'waffe' !== $role && '_price' === $what && self::purchasable_changed( $product_id, $role ) ) {
+				self::bump_cache();
+			}
+			return;
 		}
 		if ( 'waffe' === $role ) {
 			$parent = self::parent_of( $product_id );
@@ -177,12 +222,38 @@ class AK_Data {
 		self::bump_cache();
 	}
 
+	/**
+	 * Ab 1.0.20: Ist ein Teil durch eine Preisänderung kaufbar geworden oder nicht mehr kaufbar (leerer Preis)?
+	 * Vergleicht die zwischengespeicherte Liste der Rolle (products_by_role) mit dem jetzigen Stand.
+	 */
+	public static function purchasable_changed( $product_id, $role ) {
+		$id     = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : (int) $product_id;
+		$p      = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
+		if ( ! $p ) {
+			return true;
+		}
+		$live = 'publish' === get_post_status( $id ) && self::is_ready( $id ); // wie query_role()
+		if ( $p->is_type( 'variable' ) ) {
+			$cands = array_map( 'intval', $p->get_children() );
+			$now   = $live ? self::variations( $id ) : array();
+		} else {
+			$cands = array( $id );
+			$now   = ( $live && $p->is_purchasable() ) ? array( $id ) : array();
+		}
+		$listed = array_values( array_intersect( $cands, self::products_by_role( $role ) ) );
+		sort( $listed );
+		sort( $now );
+		return $listed !== $now;
+	}
+
 	/** Nur den Eintrag einer Waffe verwerfen (Teile-Listen bleiben gültig). */
 	public static function drop_weapon( $weapon_id ) {
 		$weapon_id = (int) $weapon_id;
 		unset( self::$options_memo[ $weapon_id ] );
 		delete_transient( 'ak_opt_' . $weapon_id );
-		delete_transient( 'ak_emp_' . $weapon_id ); // 1.0.20: Merker «Auswahl leer» gehört zum Eintrag.
+		// 1.0.20: Merker «Auswahl leer» gehört zum Eintrag. Die Waffe selbst hat sich geändert (Schnittstellen, Rolle …),
+		// der alte Wert gilt nicht mehr: «unbekannt», bis neu gerechnet (Waffe erscheint, Sackgasse erst danach weg).
+		delete_option( self::EMPTY_MARK . $weapon_id );
 		self::schedule_warm();
 	}
 
@@ -512,7 +583,9 @@ class AK_Data {
 		$out = array();
 		foreach ( $product->get_children() as $vid ) {
 			$v = wc_get_product( $vid );
-			if ( $v && $v->is_purchasable() && $v->is_in_stock() && $v->variation_is_visible() ) {
+			// 1.0.20 (Ivo F1): ohne Lagerprüfung (nicht lieferbare Varianten blendet available_options aus).
+			// Nicht variation_is_visible(): das blendet je nach Shop-Einstellung auch ausverkaufte Varianten aus.
+			if ( $v && 'publish' === $v->get_status() && $v->is_purchasable() ) {
 				$out[] = (int) $vid;
 			}
 		}
@@ -1469,7 +1542,7 @@ class AK_Data {
 			if ( $p->is_type( 'variable' ) ) {
 				// Jede kaufbare Variante ist ein eigener Eintrag (eigener Preis, Lager, Mittelrohr).
 				$out = array_merge( $out, self::variations( $id ) );
-			} elseif ( $p->is_purchasable() && $p->is_in_stock() ) {
+			} elseif ( $p->is_purchasable() ) { // 1.0.20 (Ivo F1): Lager wird erst beim Anzeigen geprüft (available_options).
 				$out[] = (int) $id;
 			}
 		}
@@ -1500,7 +1573,7 @@ class AK_Data {
 			// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
 			set_transient( 'ak_opt_' . $weapon_id, array( 'v' => $ver, 'o' => $o ), self::CACHE_TTL );
 			// 1.0.20: kleiner Merker daneben, damit die Waffenauswahl nicht jede Auswahl laden muss (known_empty_map).
-			set_transient( 'ak_emp_' . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), self::CACHE_TTL );
+			update_option( self::EMPTY_MARK . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), false );
 			if ( ! empty( $locked ) ) {
 				self::unlock( $weapon_id );
 			}
@@ -1543,72 +1616,141 @@ class AK_Data {
 	}
 
 	/**
-	 * Ab 1.0.20: known_empty für viele Waffen auf einmal (Waffenauswahl). Gleiches Ergebnis wie
-	 * AK_Frontend::known_empty() je Waffe, aber ohne jede zwischengespeicherte Auswahl (je rund 50 KB) zu laden:
-	 * options_for_weapon() legt neben ak_opt_<id> den Merker ak_emp_<id> mit derselben Version ab,
-	 * drop_weapon() löscht beide, bump_cache() macht beide über die Version ungültig.
-	 * Ohne externen Objektcache: eine Datenbankabfrage für alle Merker statt zwei Abfragen je Waffe.
+	 * Ab 1.0.20: known_empty für viele Waffen auf einmal (Waffenauswahl, Knopf auf der Produktseite), ohne jede
+	 * zwischengespeicherte Auswahl (je rund 50 KB) zu laden: options_for_weapon() schreibt daneben den Merker
+	 * ak_emp_last_<id> (EMPTY_MARK). Ohne externen Objektcache: eine Datenbankabfrage für alle Merker.
+	 *
+	 * 1.0.20 (Ivo F1, «stale-while-revalidate»): Ein Merker einer älteren Version (bump_cache, z.B. nach einer
+	 * Änderung an einem Teil oder einer neuen Plugin-Version) gilt weiter, bis warm_cache() die Waffe neu gerechnet
+	 * hat. Sackgassen bleiben so ausgeblendet. Nur Waffen ganz ohne Merker (nie gerechnet oder selbst geändert,
+	 * drop_weapon) gelten als «unbekannt» und erscheinen.
 	 *
 	 * @param int[]      $ids     Waffen.
-	 * @param int[]|null $missing Ab 1.0.20 (Funnel 14.12.): erhält die Waffen ohne gültigen Merker (noch nicht oder
-	 *                            nicht mehr gerechnet). Für sie ist «leer» unbekannt; warm_cache() rechnet sie nach.
-	 * @return array<int,bool> id => true, wenn die Auswahl sicher leer ist.
+	 * @param int[]|null $missing Erhält die Waffen ohne Merker der aktuellen Version (zum Nachrechnen in warm_cache):
+	 *                            zuerst bisher leere (neues Teil könnte passen), dann unbekannte, dann übrige.
+	 * @return array<int,bool> id => true, wenn die Auswahl (zuletzt bekannt) leer ist.
 	 */
 	public static function known_empty_map( $ids, &$missing = null ) {
 		$ids     = array_map( 'intval', (array) $ids );
 		$ver     = self::cache_version();
 		$marks   = self::empty_marks( $ids );
 		$out     = array();
-		$missing = array();
+		$todo    = array( array(), array(), array() );
 		foreach ( $ids as $id ) {
 			if ( isset( self::$options_memo[ $id ] ) ) {
 				$out[ $id ] = self::options_empty( self::$options_memo[ $id ] );
 				continue;
 			}
 			$m     = isset( $marks[ $id ] ) ? $marks[ $id ] : null;
-			$valid = is_array( $m ) && isset( $m['v'], $m['e'] ) && $ver === (int) $m['v'];
-			if ( ! $valid ) {
-				$missing[] = $id;
+			$known = is_array( $m ) && isset( $m['v'], $m['e'] );
+			$out[ $id ] = $known && (bool) $m['e'];
+			if ( ! $known ) {
+				$todo[1][] = $id;
+			} elseif ( $ver !== (int) $m['v'] ) {
+				$todo[ $m['e'] ? 0 : 2 ][] = $id;
 			}
-			$out[ $id ] = $valid && (bool) $m['e'];
+		}
+		$missing = array_merge( $todo[0], $todo[1], $todo[2] );
+		return $out;
+	}
+
+	/** Merker ak_emp_last_<id> lesen: wenige Waffen einzeln, sonst alle mit einer Abfrage. */
+	private static function empty_marks( $ids ) {
+		global $wpdb;
+		$out = array();
+		if ( count( $ids ) <= 3 || ! ( $wpdb instanceof wpdb ) || ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) ) {
+			foreach ( $ids as $id ) {
+				$out[ $id ] = get_option( self::EMPTY_MARK . $id );
+			}
+			return $out;
+		}
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$wpdb->esc_like( self::EMPTY_MARK ) . '%'
+			)
+		);
+		$len = strlen( self::EMPTY_MARK );
+		foreach ( (array) $rows as $r ) {
+			$out[ (int) substr( $r->option_name, $len ) ] = maybe_unserialize( $r->option_value );
 		}
 		return $out;
 	}
 
-	/** Merker ak_emp_<id> lesen (abgelaufene wie get_transient() nicht berücksichtigen). */
-	private static function empty_marks( $ids ) {
-		global $wpdb;
-		$out = array();
-		if ( ! ( $wpdb instanceof wpdb ) || ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) ) {
-			foreach ( $ids as $id ) {
-				$out[ $id ] = get_transient( 'ak_emp_' . $id );
+	/**
+	 * Ab 1.0.20 (Ivo F2): Lieferbar (Lagerstatus nicht «nicht vorrätig»)? Liest nur das Feld _stock_status
+	 * (schnell, im Feld-Cache). Varianten haben ein eigenes Feld.
+	 */
+	public static function orderable( $product_id ) {
+		return 'outofstock' !== get_post_meta( (int) $product_id, '_stock_status', true );
+	}
+
+	/**
+	 * Ab 1.0.20 (Ivo F2): Auswahl einer Waffe ohne nicht lieferbare Teile (outofstock). Die zwischengespeicherte Auswahl
+	 * hängt nicht vom Lager ab (siehe STOCK_PRICE_KEYS), darum hier beim Anzeigen. Eine Optik, deren passende Montagen
+	 * alle nicht lieferbar sind, fällt mit weg, ebenso Zubehör, dessen nötige Adapterschienen alle fehlen.
+	 */
+	public static function available_options( $o ) {
+		$ok     = array( __CLASS__, 'orderable' );
+		$keep   = function ( $ids ) use ( $ok ) {
+			return array_values( array_filter( array_map( 'intval', (array) $ids ), $ok ) );
+		};
+		$mounts = $keep( $o['mounts'] );
+		$optics = array();
+		foreach ( $o['optics'] as $id => $need ) {
+			if ( ! self::orderable( $id ) ) {
+				continue;
 			}
-			return $out;
+			$have = array_values( array_intersect( array_map( 'intval', (array) $need ), $mounts ) );
+			if ( $need && ! $have ) {
+				continue;
+			}
+			$optics[ $id ] = $have;
 		}
-		$rows    = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->prepare(
-				"SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-				$wpdb->esc_like( '_transient_ak_emp_' ) . '%',
-				$wpdb->esc_like( '_transient_timeout_ak_emp_' ) . '%'
-			)
-		);
-		$vals    = array();
-		$timeout = array();
-		foreach ( (array) $rows as $r ) {
-			if ( 0 === strpos( $r->option_name, '_transient_timeout_ak_emp_' ) ) {
-				$timeout[ (int) substr( $r->option_name, 26 ) ] = (int) $r->option_value;
-			} else {
-				$vals[ (int) substr( $r->option_name, 18 ) ] = $r->option_value;
+		$mag_mounts = $keep( isset( $o['mag_mounts'] ) ? $o['mag_mounts'] : array() );
+		$mags       = array();
+		foreach ( isset( $o['magnifiers'] ) ? $o['magnifiers'] : array() as $id => $need ) {
+			if ( ! self::orderable( $id ) ) {
+				continue;
+			}
+			$have = array_values( array_intersect( array_map( 'intval', (array) $need ), $mag_mounts ) );
+			if ( $need && ! $have ) {
+				continue;
+			}
+			$mags[ $id ] = $have;
+		}
+		$optic_mags = array();
+		foreach ( isset( $o['optic_mags'] ) ? $o['optic_mags'] : array() as $id => $list ) {
+			if ( isset( $optics[ $id ] ) ) {
+				$list = array_values( array_intersect( array_map( 'intval', (array) $list ), array_keys( $mags ) ) );
+				if ( $list ) {
+					$optic_mags[ $id ] = $list;
+				}
 			}
 		}
-		$now = time();
-		foreach ( $vals as $id => $raw ) {
-			if ( isset( $timeout[ $id ] ) && $timeout[ $id ] < $now ) {
-				continue; // Abgelaufen (wie get_transient).
+		$adapters = array();
+		$parts    = array();
+		foreach ( isset( $o['parts'] ) ? $o['parts'] : array() as $g => $ids ) {
+			foreach ( $keep( $ids ) as $id ) {
+				$need = isset( $o['adapters'][ $id ] ) ? (array) $o['adapters'][ $id ] : array();
+				if ( $need ) {
+					$have = $keep( $need );
+					if ( ! $have ) {
+						continue;
+					}
+					$adapters[ $id ] = $have;
+				}
+				$parts[ $g ][] = $id;
 			}
-			$out[ $id ] = maybe_unserialize( $raw );
 		}
-		return $out;
+		$o['optics']     = $optics;
+		$o['mounts']     = $mounts;
+		$o['magnifiers'] = $mags;
+		$o['mag_mounts'] = $mag_mounts;
+		$o['optic_mags'] = $optic_mags;
+		$o['parts']      = $parts;
+		$o['adapters']   = $adapters;
+		return $o;
 	}
 
 	/** Liegen die Optionen dieser Waffe schon im Cache? */
@@ -1937,6 +2079,15 @@ class AK_Data {
 		if ( 'waffe' !== self::role( $weapon_id ) || ! self::is_ready( $weapon_id ) ) {
 			return new WP_Error( 'ak_weapon', 'Diese Waffe ist nicht für den Konfigurator eingerichtet.' );
 		}
+		// 1.0.20 (Ivo F2): nicht lieferbare Waffe oder Teile mit klarem Grund statt Fehlermeldung von WooCommerce.
+		if ( ! self::orderable( $weapon_id ) ) {
+			return new WP_Error( 'ak_stock', 'Diese Waffe ist zurzeit nicht lieferbar.' );
+		}
+		foreach ( array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id ), array_values( (array) $parts ), array_values( (array) $adapters ) ) as $sel_id ) {
+			if ( $sel_id && ! self::orderable( $sel_id ) ) {
+				return new WP_Error( 'ak_stock', wp_specialchars_decode( get_the_title( $sel_id ), ENT_QUOTES ) . ' ist zurzeit nicht lieferbar. Bitte ein anderes Teil wählen.' );
+			}
+		}
 		$options = self::options_for_weapon( $weapon_id, false ); // Warenkorb: nie die alte Auswahl während des Neuberechnens.
 		if ( $optic_id ) {
 			if ( ! array_key_exists( $optic_id, $options['optics'] ) ) {
@@ -2077,6 +2228,14 @@ class AK_Data {
 		return $short;
 	}
 
+	/** Ab 1.0.20 (Ivo F2): Lagertext im Konfigurator: instock «An Lager», onbackorder «Lieferbar auf Bestellung», outofstock «Nicht lieferbar». */
+	public static function stock_label( $status ) {
+		if ( 'outofstock' === $status ) {
+			return 'Nicht lieferbar';
+		}
+		return 'onbackorder' === $status ? 'Lieferbar auf Bestellung' : 'An Lager';
+	}
+
 	/** Daten eines Produkts für die Vorschau (JavaScript). */
 	public static function item_payload( $product_id ) {
 		$product  = wc_get_product( $product_id );
@@ -2097,7 +2256,9 @@ class AK_Data {
 			'erwerb'     => class_exists( 'AK_Erwerb' ) ? AK_Erwerb::product_text( $product_id ) : '',
 			'price'      => (float) wc_get_price_to_display( $product ),
 			'priceHtml'  => $product->get_price_html(),
-			'stock'      => $product->is_on_backorder() ? 'Lieferbar auf Bestellung' : 'An Lager',
+			// 1.0.20 (Ivo F2): drei Fälle statt zwei (ausverkauft war «An Lager»).
+			'stock'      => self::stock_label( $product->get_stock_status() ),
+			'lager'      => (string) $product->get_stock_status(),
 			'url'        => $product->get_permalink(),
 			'img'        => $src ? $src[0] : '',
 			'imgW'       => $src ? (int) $src[1] : 0,

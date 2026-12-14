@@ -1,7 +1,11 @@
 <?php
 /**
- * Integrationstest Waffenauswahl-Speicher (ab 1.0.20): Merker «Auswahl leer» (ak_emp_<id>) und Filter-Speicher
+ * Integrationstest Waffenauswahl-Speicher (ab 1.0.20): Merker «Auswahl leer» (ak_emp_last_<id>) und Filter-Speicher
  * (ak_weapons_cache) bleiben aktuell, wenn eine Waffe über /ak/v1/setup ein- oder ausgeblendet wird.
+ * Ab 1.0.20 (Ivo F1): Sackgassen bleiben nach Teil-Änderungen (Preis, Lager, Bestellung) und Rollenänderungen anderer
+ * Waffen ausgeblendet (letzter bekannter Merker gilt), und solche Änderungen rechnen nicht alle Waffen neu.
+ * Ab 1.0.20 (Ivo F2): nicht lieferbare Waffe (outofstock) nicht in der Auswahl, Direktaufruf mit Hinweis und
+ * gesperrtem Knopf, nicht lieferbare Teile nicht wählbar, Warenkorb mit klarem Grund.
  *
  * Braucht ein echtes WordPress mit WooCommerce und dem Plugin (NUR Testumgebung, legt Produkte an und löscht sie):
  *   AK_WP_LOAD=/pfad/zu/wp-load.php php wordpress/tests/ak-picker-cache-test.php
@@ -16,6 +20,7 @@ if ( ! $load || ! file_exists( $load ) ) {
 $_SERVER['HTTP_HOST']   = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : 'localhost';
 $_SERVER['REQUEST_URI'] = '/konfigurator/';
 require $load;
+add_filter( 'pre_wp_mail', '__return_false' ); // Testbestellung: keine Mails.
 
 $fail = 0;
 $n    = 0;
@@ -49,6 +54,12 @@ function setup( $id, $set ) {
 	$res = rest_do_request( $r );
 	wp_set_current_user( 0 );
 	return $res->get_status();
+}
+/** bump_cache() wirkt nur einmal je Anfrage: für den Test wie eine neue Anfrage zurücksetzen. */
+function new_request() {
+	$r = new ReflectionProperty( 'AK_Data', 'bumped' );
+	$r->setAccessible( true );
+	$r->setValue( null, false );
 }
 /** known_empty_map muss für alle Waffen dasselbe sagen wie known_empty je Waffe. */
 function same_as_known_empty() {
@@ -91,13 +102,13 @@ check( 'Filter: Kategorie', false !== strpos( card( $h, $w ), 'data-cat="' . esc
 $o = AK_Data::options_for_weapon( $w, false );
 check( 'Auswahl leer', AK_Data::options_empty( $o ), true );
 AK_Data::release( $w );
-check( 'Merker geschrieben', is_array( get_transient( 'ak_emp_' . $w ) ), true );
+check( 'Merker geschrieben', is_array( get_option( AK_Data::EMPTY_MARK . $w ) ), true );
 check( 'leer → ausgeblendet', listed( picker(), $w ), false );
 check( 'known_empty_map = known_empty (alle Waffen)', same_as_known_empty(), true );
 
 // Über setup ändern: Eintrag der Waffe wird verworfen (drop_weapon) → Merker weg → wieder eingeblendet.
 setup( $w, array( 'schnittstelle' => 'picatinny' ) );
-check( 'setup: Merker gelöscht', get_transient( 'ak_emp_' . $w ), false );
+check( 'setup: Merker gelöscht', get_option( AK_Data::EMPTY_MARK . $w ), false );
 check( 'nach setup wieder eingeblendet', listed( picker(), $w ), true );
 check( 'known_empty_map = known_empty nach setup', same_as_known_empty(), true );
 
@@ -107,14 +118,155 @@ check( 'setup ref_mm leer → ausgeblendet', listed( picker(), $w ), false );
 setup( $w, array( 'ref_mm' => '500' ) );
 check( 'setup ref_mm 500 → eingeblendet', listed( picker(), $w ), true );
 
-// Wieder leer rechnen, dann ändert sich ein Teil (bump_cache): Merker veraltet → nicht mehr «sicher leer».
+// Wieder leer rechnen, dann ändert sich ein Teil (bump_cache): 1.0.20 (Ivo F1) letzter Merker gilt weiter.
 setup( $w, array( 'schnittstelle' => 'xyz-test' ) );
 AK_Data::options_for_weapon( $w, false );
 AK_Data::release( $w );
 check( 'wieder leer → ausgeblendet', listed( picker(), $w ), false );
 update_option( 'ak_cache_ver', AK_Data::cache_version() + 1, false ); // Teil geändert (bump_cache in einer anderen Anfrage).
-check( 'nach bump_cache: eingeblendet (Auswahl unbekannt)', listed( picker(), $w ), true );
+check( 'F1: nach bump_cache weiter ausgeblendet (letzter Merker gilt)', listed( picker(), $w ), false );
+check( 'F1: known_empty (Produktseite) gleich', AK_Frontend::known_empty( $w ), true );
 check( 'known_empty_map = known_empty nach bump', same_as_known_empty(), true );
+$missing = array();
+AK_Data::known_empty_map( AK_Frontend::weapons(), $missing );
+check( 'F1: veraltete Sackgasse wird nachgerechnet (in missing)', in_array( $w, $missing, true ), true );
+AK_Data::options_for_weapon( $w, false ); // wie warm_cache
+AK_Data::release( $w );
+$missing = array();
+AK_Data::known_empty_map( array( $w ), $missing );
+check( 'F1: nach Nachrechnen aktuell', $missing, array() );
+
+// --- F1: Preis- und Lageränderungen eines Teils, Bestellung, Rollenänderung einer anderen Waffe -------------
+$part_id = 0;
+foreach ( AK_Data::products_by_role( 'zubehoer' ) as $cand ) {
+	$cp = wc_get_product( $cand );
+	if ( $cp && $cp->is_type( 'simple' ) && 'instock' === $cp->get_stock_status() && ! $cp->get_manage_stock() ) {
+		$part_id = (int) $cand;
+		break;
+	}
+}
+check( 'F1: Testteil gefunden', $part_id > 0, true );
+$pp        = wc_get_product( $part_id );
+$old_price = $pp->get_regular_price();
+$ver       = AK_Data::cache_version();
+$pp->set_regular_price( (string) ( (float) $old_price + 7 ) );
+$pp->save();
+check( 'F1: Teilpreis geändert → keine neue Version (kein Neurechnen aller Waffen)', AK_Data::cache_version(), $ver );
+check( 'F1: Teilpreis geändert → Sackgasse bleibt ausgeblendet', listed( picker(), $w ), false );
+new_request();
+$pp = wc_get_product( $part_id );
+$pp->set_regular_price( '' );
+$pp->save();
+check( 'F1: Preis leer (nicht mehr kaufbar) → neue Version', AK_Data::cache_version(), $ver + 1 );
+check( 'F1: Preis leer → Sackgasse bleibt ausgeblendet', listed( picker(), $w ), false );
+check( 'F1: Preis leer → Teil nicht mehr in der Liste der Rolle', in_array( $part_id, AK_Data::products_by_role( 'zubehoer' ), true ), false );
+new_request();
+$pp = wc_get_product( $part_id );
+$pp->set_regular_price( $old_price );
+$pp->save();
+check( 'F1: Preis wieder gesetzt → neue Version', AK_Data::cache_version(), $ver + 2 );
+check( 'F1: Teil wieder in der Liste der Rolle', in_array( $part_id, AK_Data::products_by_role( 'zubehoer' ), true ), true );
+new_request();
+$ver = AK_Data::cache_version();
+$pp  = wc_get_product( $part_id );
+$pp->set_stock_status( 'onbackorder' );
+$pp->save();
+check( 'F1: Teil auf Bestellung → keine neue Version', AK_Data::cache_version(), $ver );
+
+// Bestellung: letztes Stück verkauft → Teil nicht vorrätig.
+$pp = wc_get_product( $part_id );
+$pp->set_manage_stock( true );
+$pp->set_stock_quantity( 1 );
+$pp->set_backorders( 'no' );
+$pp->save();
+$order = wc_create_order();
+$order->add_product( wc_get_product( $part_id ), 1 );
+$order->calculate_totals();
+$order->save();
+wc_reduce_stock_levels( $order->get_id() );
+$pp = wc_get_product( $part_id );
+check( 'F1: Bestellung → Teil nicht vorrätig', $pp->get_stock_status(), 'outofstock' );
+check( 'F1: Bestellung → keine neue Version (kein Neurechnen aller Waffen)', AK_Data::cache_version(), $ver );
+check( 'F1: Bestellung → Sackgasse bleibt ausgeblendet', listed( picker(), $w ), false );
+check( 'F1: Bestellung → Teil nicht lieferbar', AK_Data::orderable( $part_id ), false );
+$order->delete( true );
+$pp = wc_get_product( $part_id );
+$pp->set_manage_stock( false );
+$pp->set_stock_status( 'instock' );
+$pp->save();
+check( 'F1: Teil wieder an Lager → keine neue Version', AK_Data::cache_version(), $ver );
+
+// Rolle einer anderen Waffe entfernen und wieder setzen: betrifft nur diese Waffe.
+$other = 0;
+foreach ( AK_Frontend::weapons() as $cand ) {
+	if ( $cand !== $w && AK_Data::orderable( $cand ) ) {
+		$other = (int) $cand;
+		break;
+	}
+}
+setup( $other, array( 'role' => '' ) );
+check( 'F1: Rolle einer anderen Waffe leer → keine neue Version', AK_Data::cache_version(), $ver );
+$h = picker();
+check( 'F1: … Waffe weg, Sackgasse bleibt ausgeblendet', array( listed( $h, $other ), listed( $h, $w ) ), array( false, false ) );
+setup( $other, array( 'role' => 'waffe' ) );
+check( 'F1: Rolle wieder «waffe» → keine neue Version', AK_Data::cache_version(), $ver );
+$h = picker();
+check( 'F1: … Waffe wieder da, Sackgasse bleibt ausgeblendet', array( listed( $h, $other ), listed( $h, $w ) ), array( true, false ) );
+
+// --- F2: nicht lieferbare Waffe und Teile ----------------------------------------------------------------
+setup( $w, array( 'schnittstelle' => 'picatinny' ) );
+$o = AK_Data::options_for_weapon( $w, false );
+AK_Data::release( $w );
+check( 'F2: Testwaffe hat Auswahl (picatinny)', AK_Data::options_empty( $o ), false );
+check( 'F2: an Lager → in der Auswahl', listed( picker(), $w ), true );
+$pw = wc_get_product( $w );
+$pw->set_stock_status( 'outofstock' );
+$pw->save();
+check( 'F2: nicht vorrätig → nicht in der Waffenauswahl', listed( picker(), $w ), false );
+wp_set_current_user( 0 );
+$html = AK_Frontend::render( $w, 0, array() );
+preg_match( '/data-config="([^"]*)"/', $html, $m );
+$cfg = json_decode( html_entity_decode( $m[1] ?? '', ENT_QUOTES ), true );
+check( 'F2: Direktaufruf zeigt «Zurzeit nicht lieferbar»', false !== strpos( $html, 'Zurzeit nicht lieferbar' ), true );
+check( 'F2: Waffe im Konfigurator «Nicht lieferbar» (nicht «An Lager»)', array( $cfg['weapon']['stock'] ?? '', $cfg['weapon']['lager'] ?? '' ), array( 'Nicht lieferbar', 'outofstock' ) );
+check( 'F2: kein Storno-Satz für nicht lieferbare Waffe', $cfg['bestellText'] ?? null, '' );
+$first = $o['parts'] ? reset( $o['parts'] )[0] : 0;
+$opt   = $first ? 0 : array_key_first( $o['optics'] );
+$grp   = $first ? array( AK_Data::group( $first ) => $first ) : array();
+$mnt   = $opt && $o['optics'][ $opt ] ? $o['optics'][ $opt ][0] : 0;
+$r     = AK_Data::validate_selection( $w, $opt, $mnt, $grp );
+check( 'F2: Warenkorb: Waffe nicht lieferbar mit Grund', is_wp_error( $r ) ? $r->get_error_code() . ' ' . $r->get_error_message() : $r, 'ak_stock Diese Waffe ist zurzeit nicht lieferbar.' );
+check( 'F2: Knopf im JavaScript gesperrt mit Grund', false !== strpos( file_get_contents( AK_DIR . 'assets/konfigurator.js' ), "why = 'Zurzeit nicht lieferbar: Diese Waffe können wir im Moment nicht bestellen.';" ), true );
+$pw = wc_get_product( $w );
+$pw->set_stock_status( 'onbackorder' );
+$pw->save();
+check( 'F2: auf Bestellung → wieder in der Auswahl', listed( picker(), $w ), true );
+check( 'F2: auf Bestellung → Text und Storno', array( AK_Data::item_payload( $w )['stock'], AK_Frontend::backorder_text( array( AK_Data::item_payload( $w ) ) ) ), array( 'Lieferbar auf Bestellung', AK_Frontend::STORNO ) );
+$pw = wc_get_product( $w );
+$pw->set_stock_status( 'instock' );
+$pw->save();
+check( 'F2: Validierung ok, wenn alles lieferbar', AK_Data::validate_selection( $w, $opt, $mnt, $grp ), true );
+
+// Teil nicht vorrätig: bleibt in der gespeicherten Auswahl, wird aber nicht angeboten.
+$tid = $first ? $first : $opt;
+$tp  = wc_get_product( $tid );
+$ver = AK_Data::cache_version();
+$tp->set_stock_status( 'outofstock' );
+$tp->save();
+check( 'F2: Teil nicht vorrätig → keine neue Version', AK_Data::cache_version(), $ver );
+$avail = AK_Data::available_options( AK_Data::options_for_weapon( $w ) );
+AK_Data::release( $w );
+$in    = isset( $avail['optics'][ $tid ] ) || in_array( $tid, array_merge( array(), ...array_values( $avail['parts'] ) ), true );
+check( 'F2: nicht vorrätiges Teil nicht wählbar', $in, false );
+$r = AK_Data::validate_selection( $w, $opt, $mnt, $grp );
+check( 'F2: Warenkorb: Teil nicht lieferbar mit Grund', is_wp_error( $r ) ? $r->get_error_code() : $r, 'ak_stock' );
+$tp = wc_get_product( $tid );
+$tp->set_stock_status( 'instock' );
+$tp->save();
+$avail = AK_Data::available_options( AK_Data::options_for_weapon( $w ) );
+AK_Data::release( $w );
+check( 'F2: wieder an Lager → wählbar', isset( $avail['optics'][ $tid ] ) || in_array( $tid, array_merge( array(), ...array_values( $avail['parts'] ) ), true ), true );
+setup( $w, array( 'schnittstelle' => 'xyz-test' ) );
 
 // Filter-Speicher: andere Kategorie an der Waffe (Fingerabdruck) und Umbenennen des Begriffs (Version).
 $cat2 = wp_insert_term( 'AK Testkategorie B ' . wp_rand(), 'product_cat', array( 'parent' => $parent->term_id ) );
