@@ -401,14 +401,77 @@ class AK_Frontend {
 		if ( ! $part_id ) {
 			$variant = self::picker_variant();
 			if ( null !== $variant ) {
-				$html = self::cached_picker( $variant );
-				if ( null !== $html ) {
-					return $html;
-				}
-				return self::store_picker( $variant );
+				return self::stored_picker( $variant );
 			}
 		}
 		return self::build_picker( $part_id );
+	}
+
+	/** Ab 1.0.22: nach so vielen Sekunden gilt die Sperre beim Neubau der Waffenauswahl als verwaist (live 4,5 s, max_execution_time 30 s). */
+	const PICKER_LOCK_TTL = 60;
+
+	/**
+	 * Ab 1.0.22 (Ausfall 14.12.): Waffenauswahl aus dem Speicher, sonst neu rechnen, aber nie mehrere Anfragen
+	 * gleichzeitig (bis 1.0.21 rechnete jede Anfrage selbst, Ivo H3). Wer die Sperre bekommt, rechnet und speichert.
+	 * Alle anderen bekommen bis dahin den letzten gespeicherten Stand («stale»), oder, wenn es noch keinen gibt, einen
+	 * kurzen Hinweis, der die Seite nach wenigen Sekunden neu lädt. Beides nicht in WP Super Cache.
+	 */
+	public static function stored_picker( $variant ) {
+		$hit = self::picker_hit( $variant );
+		if ( null !== $hit && self::picker_fresh( $variant, $hit ) ) {
+			$raw = self::unpack_html( (string) $hit['h'] );
+			if ( null !== $raw ) {
+				return self::picker_links( $raw );
+			}
+		}
+		$lock = self::picker_lock( $variant );
+		if ( AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
+			try {
+				return self::store_picker( $variant );
+			} finally {
+				AK_Data::release_lock( $lock );
+			}
+		}
+		self::no_page_cache();
+		$raw = null !== $hit ? self::unpack_html( (string) $hit['h'] ) : null;
+		if ( null !== $raw ) {
+			return self::picker_links( $raw );
+		}
+		return self::picker_wait();
+	}
+
+	/** Ab 1.0.22: Name der Sperre je Variante. */
+	public static function picker_lock( $variant ) {
+		return 'ak_lock_picker_' . preg_replace( '/[^a-z]/', '', (string) $variant );
+	}
+
+	/** Ab 1.0.22: gespeicherter Eintrag (auch veraltet) oder null. */
+	private static function picker_hit( $variant ) {
+		$hit = get_option( 'ak_picker_html_' . $variant );
+		return is_array( $hit ) && isset( $hit['k'], $hit['t'], $hit['h'] ) ? $hit : null;
+	}
+
+	/** Ab 1.0.22: Eintrag gilt (Schlüssel gleich, nicht älter als PICKER_TTL). */
+	private static function picker_fresh( $variant, $hit ) {
+		return self::picker_key( $variant ) === $hit['k'] && time() - (int) $hit['t'] <= self::PICKER_TTL;
+	}
+
+	/** Ab 1.0.22: Seite nicht in WP Super Cache (und anderen Seiten-Caches) ablegen. */
+	private static function no_page_cache() {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		if ( function_exists( 'nocache_headers' ) && ! headers_sent() ) {
+			nocache_headers();
+		}
+	}
+
+	/** Ab 1.0.22: Hinweis, solange eine andere Anfrage die Waffenauswahl zum ersten Mal rechnet. */
+	private static function picker_wait() {
+		$url = esc_url( add_query_arg( array() ) );
+		return '<section class="ak-konfigurator ak-empty ak-picker-wait"><h2>Waffe wählen</h2>'
+			. '<p>Die Waffenauswahl wird gerade aktualisiert. Die Seite lädt in wenigen Sekunden neu. <a href="' . $url . '">Jetzt neu laden</a></p>'
+			. '<script>setTimeout(function(){location.reload();},5000);</script></section>';
 	}
 
 	/**
@@ -425,7 +488,7 @@ class AK_Frontend {
 	/**
 	 * Ab 1.0.21: Schlüssel des Speichers. Ändert sich, wenn sich etwas ändert, das die Waffenauswahl betrifft:
 	 * Produkte und Varianten (Felder, Begriffe, Status, Lager, Preis), Merker «Auswahl leer» (AK_Data::picker_cache_hooks),
-	 * Filter-Speicher (ak_weapons_cache_ver), Testmodus, Plugin-Version.
+	 * Filter-Speicher (ak_weapons_cache_ver), Testmodus, Plugin-Version, ab 1.0.22 auch Cache-Version (ak_cache_ver).
 	 */
 	public static function picker_key( $variant ) {
 		return md5(
@@ -433,6 +496,7 @@ class AK_Frontend {
 				array(
 					defined( 'AK_VERSION' ) ? AK_VERSION : '',
 					AK_Data::picker_gen(),
+					AK_Data::cache_version(), // 1.0.22 (Ivo B2): steigt bei jedem Versionswechsel, auch nach einer Rückstufung.
 					self::weapons_cache_version(),
 					(string) get_option( 'ak_testmode', 'yes' ),
 					(string) $variant,
@@ -443,11 +507,8 @@ class AK_Frontend {
 
 	/** Ab 1.0.21: gespeicherte Waffenauswahl, wenn gültig (Schlüssel gleich, nicht älter als PICKER_TTL), sonst null. */
 	public static function cached_picker( $variant ) {
-		$hit = get_option( 'ak_picker_html_' . $variant );
-		if ( ! is_array( $hit ) || ! isset( $hit['k'], $hit['t'], $hit['h'] ) || self::picker_key( $variant ) !== $hit['k'] ) {
-			return null;
-		}
-		if ( time() - (int) $hit['t'] > self::PICKER_TTL ) {
+		$hit = self::picker_hit( $variant );
+		if ( null === $hit || ! self::picker_fresh( $variant, $hit ) ) {
 			return null;
 		}
 		$raw = self::unpack_html( (string) $hit['h'] );
@@ -473,13 +534,25 @@ class AK_Frontend {
 		return self::picker_links( $raw );
 	}
 
-	/** Ab 1.0.21: im Hintergrund (WP-Cron, ohne Benutzer): Gäste-Stand neu rechnen, falls ungültig. */
+	/**
+	 * Ab 1.0.21: im Hintergrund (WP-Cron, ohne Benutzer): Gäste-Stand neu rechnen, falls ungültig.
+	 * Ab 1.0.22 mit derselben Sperre wie die Besucher: rechnet gerade eine Anfrage, lässt der Cron es bleiben.
+	 */
 	public static function refresh_picker() {
 		if ( is_user_logged_in() || ! AK_Data::visible_for_current_user() ) {
 			return;
 		}
-		if ( null === self::cached_picker( 'g' ) ) {
+		if ( null !== self::cached_picker( 'g' ) ) {
+			return;
+		}
+		$lock = self::picker_lock( 'g' );
+		if ( ! AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
+			return;
+		}
+		try {
 			self::store_picker( 'g' );
+		} finally {
+			AK_Data::release_lock( $lock );
 		}
 	}
 

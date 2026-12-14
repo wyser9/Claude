@@ -218,6 +218,15 @@ class AK_Data {
 		add_action( 'untrashed_post', $post );
 		add_action( 'edit_attachment', array( __CLASS__, 'bump_picker' ) );
 		add_action( 'delete_attachment', array( __CLASS__, 'bump_picker' ) );
+		// 1.0.22 (Ivo B1): Bild in der Mediathek bearbeitet (drehen, zuschneiden, wp_save_image) oder Grössen neu
+		// erzeugt: ändert nur Felder am Anhang (Datei, Metadaten mit den Grössen), nicht am Produkt.
+		$file = function ( $meta_id, $object_id, $meta_key ) {
+			if ( in_array( $meta_key, array( '_wp_attached_file', '_wp_attachment_metadata' ), true ) && 'attachment' === get_post_type( (int) $object_id ) ) {
+				self::bump_picker();
+			}
+		};
+		add_action( 'added_post_meta', $file, 10, 3 );
+		add_action( 'updated_post_meta', $file, 10, 3 );
 		$mark = function ( $option ) {
 			return 0 === strpos( (string) $option, self::EMPTY_MARK );
 		};
@@ -435,15 +444,34 @@ class AK_Data {
 	}
 
 	/**
-	 * Hintergrund (WP-Cron): Optionen der meistbesuchten Waffen vorrechnen, in Etappen von höchstens 20 Sekunden.
+	 * Hintergrund (WP-Cron): Optionen der meistbesuchten Waffen vorrechnen, in Etappen von höchstens WARM_STAGE_SECONDS.
 	 * 1.0.21: danach die fertige Waffenauswahl für Gäste neu rechnen, falls ungültig (AK_Frontend::refresh_picker).
 	 */
 	public static function warm_cache() {
-		self::warm_stage();
-		if ( class_exists( 'AK_Frontend' ) ) {
-			AK_Frontend::refresh_picker();
+		// 1.0.22 (Ausfall 14.12.): nie zwei Etappen gleichzeitig (Host-Cron und wp-cron.php, überlappende Läufe).
+		if ( ! self::try_lock( self::WARM_LOCK, self::WARM_LOCK_TTL ) ) {
+			self::schedule_warm();
+			return;
+		}
+		try {
+			self::warm_stage();
+			if ( class_exists( 'AK_Frontend' ) ) {
+				AK_Frontend::refresh_picker(); // Rechnet nur, wenn der Gäste-Stand veraltet ist und niemand sonst rechnet.
+			}
+		} finally {
+			self::release_lock( self::WARM_LOCK );
 		}
 	}
+
+	/** Ab 1.0.22: Sperre des Vorrechnens (warm_cache) und nach wie vielen Sekunden sie als verwaist gilt. */
+	const WARM_LOCK     = 'ak_lock_warm';
+	const WARM_LOCK_TTL = 120;
+
+	/**
+	 * Ab 1.0.22: höchstens so viele Sekunden je Etappe (bis 1.0.21: 20). Mit der Waffenauswahl danach (live rund 4,5 s)
+	 * bleibt ein Lauf deutlich unter max_execution_time (live 30 s), auch wenn der Host-Cron wp-cron.php über HTTP aufruft.
+	 */
+	const WARM_STAGE_SECONDS = 10;
 
 	/** Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache). */
 	public static function warm_stage() {
@@ -453,7 +481,7 @@ class AK_Data {
 			AK_Frontend::facets_for( AK_Frontend::weapons() );
 		}
 		foreach ( self::warm_list() as $w ) {
-			if ( ( microtime( true ) - $start ) > 20 ) {
+			if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS ) {
 				wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
 				return;
 			}
@@ -466,7 +494,7 @@ class AK_Data {
 			$missing = array();
 			self::known_empty_map( AK_Frontend::weapons(), $missing );
 			foreach ( $missing as $w ) {
-				if ( ( microtime( true ) - $start ) > 20 ) {
+				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS ) {
 					wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
 					return;
 				}
@@ -1706,29 +1734,56 @@ class AK_Data {
 
 	/**
 	 * Sperre gegen gleichzeitiges Neuberechnen derselben Waffe (ab 1.0.9).
-	 * add_option ist atomar (eindeutiger Schlüssel): nur ein Prozess bekommt die Sperre. Nach LOCK_TTL Sekunden gilt sie als verwaist.
+	 * Nach LOCK_TTL Sekunden gilt sie als verwaist. Ab 1.0.22 über try_lock() (INSERT IGNORE statt add_option).
 	 *
 	 * @return bool true = Sperre erhalten (selbst rechnen), false = ein anderer Prozess rechnet.
 	 */
 	public static function lock( $weapon_id ) {
-		if ( ! function_exists( 'add_option' ) ) {
-			return true;
-		}
-		$key = 'ak_lock_' . (int) $weapon_id;
-		if ( add_option( $key, time(), '', 'no' ) ) {
-			return true;
-		}
-		$since = (int) get_option( $key, 0 );
-		if ( $since && time() - $since < self::LOCK_TTL ) {
-			return false;
-		}
-		update_option( $key, time(), false );
-		return true;
+		return self::try_lock( 'ak_lock_' . (int) $weapon_id, self::LOCK_TTL );
 	}
 
 	public static function unlock( $weapon_id ) {
-		if ( function_exists( 'delete_option' ) ) {
-			delete_option( 'ak_lock_' . (int) $weapon_id );
+		self::release_lock( 'ak_lock_' . (int) $weapon_id );
+	}
+
+	/**
+	 * Ab 1.0.22 (Ausfall 14.12.): Sperre unter einem Namen in wp_options, ohne zu warten. INSERT IGNORE ist atomar
+	 * (eindeutiger Schlüssel option_name), anders als add_option (prüft zuerst den Objektcache, dann ON DUPLICATE KEY
+	 * UPDATE: zwei Prozesse können beide «erhalten» melden). Eine Sperre älter als $ttl Sekunden gilt als verwaist und
+	 * wird nur gelöscht, wenn sie noch denselben Zeitstempel trägt (sonst hat sie inzwischen ein anderer übernommen).
+	 * Ohne Datenbank (Tests ohne WordPress): immer erhalten.
+	 *
+	 * @param string $name Optionsname, z.B. ak_lock_picker_g.
+	 * @param int    $ttl  Sekunden, nach denen die Sperre als verwaist gilt.
+	 * @return bool true = Sperre erhalten.
+	 */
+	public static function try_lock( $name, $ttl ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return true;
+		}
+		for ( $i = 0; $i < 2; $i++ ) {
+			$ok = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $name, (string) time() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( $ok ) {
+				return true;
+			}
+			$since = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( null !== $since && (int) $since > 0 && time() - (int) $since < (int) $ttl ) {
+				return false;
+			}
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", $name, (string) $since ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		return false;
+	}
+
+	/** Ab 1.0.22: Sperre aus try_lock() freigeben. */
+	public static function release_lock( $name ) {
+		global $wpdb;
+		if ( $wpdb instanceof wpdb ) {
+			$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( $name, 'options' ); // Falls 1.0.21 (add_option) sie noch im Objektcache hat.
 		}
 	}
 
@@ -2190,6 +2245,16 @@ class AK_Data {
 	}
 
 	/**
+	 * Ab 1.0.22 (Ivo N1): Produktname als reiner Text für Meldungen, die der Browser mit .text() setzt (JSON).
+	 * get_the_title() macht aus «1/2x28» «1/2&#215;28» (wptexturize); get_name() liefert den gespeicherten Namen.
+	 */
+	public static function plain_name( $product_id ) {
+		$p = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
+		$name = $p ? $p->get_name() : get_the_title( $product_id );
+		return html_entity_decode( (string) $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	/**
 	 * Serverseitige Prüfung einer Auswahl.
 	 *
 	 * @param int   $weapon_id Waffe.
@@ -2207,7 +2272,7 @@ class AK_Data {
 		}
 		foreach ( array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id ), array_values( (array) $parts ), array_values( (array) $adapters ) ) as $sel_id ) {
 			if ( $sel_id && ! self::orderable( $sel_id ) ) {
-				return new WP_Error( 'ak_stock', wp_specialchars_decode( get_the_title( $sel_id ), ENT_QUOTES ) . ' ist zurzeit nicht lieferbar. Bitte ein anderes Teil wählen.' );
+				return new WP_Error( 'ak_stock', self::plain_name( $sel_id ) . ' ist zurzeit nicht lieferbar. Bitte ein anderes Teil wählen.' );
 			}
 		}
 		$options = self::options_for_weapon( $weapon_id, false ); // Warenkorb: nie die alte Auswahl während des Neuberechnens.
@@ -2251,10 +2316,10 @@ class AK_Data {
 			$need = isset( $options['adapters'][ $acc_id ] ) ? $options['adapters'][ $acc_id ] : array();
 			$got  = isset( $adapters[ $group ] ) ? (int) $adapters[ $group ] : 0;
 			if ( $need && ! in_array( $got, $need, true ) ) {
-				return new WP_Error( 'ak_adapter', 'Für ' . get_the_title( $acc_id ) . ' braucht es eine passende Adapterschiene.' );
+				return new WP_Error( 'ak_adapter', 'Für ' . self::plain_name( $acc_id ) . ' braucht es eine passende Adapterschiene.' );
 			}
 			if ( ! $need && $got ) {
-				return new WP_Error( 'ak_adapter', 'Für ' . get_the_title( $acc_id ) . ' braucht es keine Adapterschiene.' );
+				return new WP_Error( 'ak_adapter', 'Für ' . self::plain_name( $acc_id ) . ' braucht es keine Adapterschiene.' );
 			}
 		}
 		if ( array_diff_key( $adapters, $parts ) ) {

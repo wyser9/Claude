@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Armatum Konfigurator
  * Description: Waffen-Konfigurator für WooCommerce: Kunde wählt Optik, Montage, Magnifier und Zubehör (Schalldämpfer, Frontgriff, Laser, Lampe, Zweibein, Schulterstütze, Pistolengriff), sieht eine Vorschau und legt das Paket (jede Komponente als eigene Position) in den Warenkorb. Montage im Paket gratis.
- * Version: 1.0.21
+ * Version: 1.0.22
  * Author: Armatum GmbH
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AK_VERSION', '1.0.21' );
+define( 'AK_VERSION', '1.0.22' );
 define( 'AK_FILE', __FILE__ );
 define( 'AK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AK_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,15 @@ require_once AK_DIR . 'includes/class-ak-auto.php';
 require_once AK_DIR . 'includes/class-ak-report.php';
 require_once AK_DIR . 'includes/class-ak-rest.php';
 require_once AK_DIR . 'includes/class-ak-review.php';
+
+// 1.0.22 (Ivo B2): Beim Deaktivieren den Speicher der Waffenauswahl ungültig machen. Was sich ändert, solange das Plugin
+// aus ist, zählt niemand mit; nach dem Aktivieren wird die Auswahl darum neu gerechnet statt bis zu 1 h alt gezeigt.
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		update_option( 'ak_picker_gen', (int) get_option( 'ak_picker_gen', 0 ) + 1, false );
+	}
+);
 
 add_action(
 	'plugins_loaded',

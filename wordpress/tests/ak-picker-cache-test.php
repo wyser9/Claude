@@ -6,6 +6,9 @@
  * Waffen ausgeblendet (letzter bekannter Merker gilt), und solche Änderungen rechnen nicht alle Waffen neu.
  * Ab 1.0.20 (Ivo F2): nicht lieferbare Waffe (outofstock) nicht in der Auswahl, Direktaufruf mit Hinweis und
  * gesperrtem Knopf, nicht lieferbare Teile nicht wählbar, Warenkorb mit klarem Grund.
+ * Ab 1.0.22 (Ausfall 14.12.): Sperre beim Neubau der Waffenauswahl (andere Anfragen bekommen den letzten Stand oder
+ * einen Hinweis, nie einen zweiten Neubau), Sperre des Vorrechnens, Ivo B1 (Bild in der Mediathek bearbeitet),
+ * B2 (ak_cache_ver im Schlüssel), N1 (Teilname ohne HTML-Entity in der Meldung).
  *
  * Braucht ein echtes WordPress mit WooCommerce und dem Plugin (NUR Testumgebung, legt Produkte an und löscht sie):
  *   AK_WP_LOAD=/pfad/zu/wp-load.php php wordpress/tests/ak-picker-cache-test.php
@@ -291,6 +294,91 @@ foreach ( $ws as $x ) {
 	}
 }
 check( 'Filter-Speicher = weapon_facets für alle Waffen', $diff, 0 );
+
+// --- 1.0.22: Sperren, letzter Stand, B1, B2, N1 ---------------------------------------------------
+$L = 'ak_lock_test_' . wp_rand();
+check( '1.0.22 Sperre: erste erhält', AK_Data::try_lock( $L, 60 ), true );
+check( '1.0.22 Sperre: zweite nicht', AK_Data::try_lock( $L, 60 ), false );
+AK_Data::release_lock( $L );
+check( '1.0.22 Sperre: nach Freigabe wieder', AK_Data::try_lock( $L, 60 ), true );
+$wpdb->update( $wpdb->options, array( 'option_value' => (string) ( time() - 100 ) ), array( 'option_name' => $L ) );
+check( '1.0.22 Sperre: verwaiste wird übernommen', AK_Data::try_lock( $L, 60 ), true );
+check( '1.0.22 Sperre: danach wieder belegt', AK_Data::try_lock( $L, 60 ), false );
+AK_Data::release_lock( $L );
+
+$PL   = AK_Frontend::picker_lock( 'g' );
+picker(); // gültiger Stand
+$name = wc_get_product( $w )->get_name();
+$pw   = wc_get_product( $w );
+$pw->set_name( $name . ' Neu' );
+$pw->save();
+check( '1.0.22: Name geändert → Speicher veraltet', AK_Frontend::cached_picker( 'g' ), null );
+$t0 = get_option( 'ak_picker_html_g' )['t'];
+check( '1.0.22: andere Anfrage hält die Sperre', AK_Data::try_lock( $PL, AK_Frontend::PICKER_LOCK_TTL ), true );
+$h = picker();
+check( '1.0.22: gesperrt → letzter Stand (alter Name)', array( false !== strpos( $h, $name . '<' ), false !== strpos( $h, $name . ' Neu' ) ), array( true, false ) );
+check( '1.0.22: gesperrt → kein zweiter Neubau (Speicher unverändert)', get_option( 'ak_picker_html_g' )['t'], $t0 );
+check( '1.0.22: letzter Stand nicht in WP Super Cache', defined( 'DONOTCACHEPAGE' ), true );
+check( '1.0.22: letzter Stand mit Links der Anfrage', listed( $h, $w ), true );
+AK_Frontend::refresh_picker();
+check( '1.0.22: Cron rechnet nicht, solange gesperrt', AK_Frontend::cached_picker( 'g' ), null );
+AK_Data::release_lock( $PL );
+$h = picker();
+check( '1.0.22: frei → neu gerechnet (neuer Name)', false !== strpos( $h, $name . ' Neu<' ), true );
+check( '1.0.22: Sperre danach frei', AK_Data::try_lock( $PL, 60 ), true );
+AK_Data::release_lock( $PL );
+delete_option( 'ak_picker_html_g' );
+AK_Data::try_lock( $PL, 60 );
+check( '1.0.22: noch kein Stand und gesperrt → Hinweis statt Neubau', array( false !== strpos( picker(), 'ak-picker-wait' ), get_option( 'ak_picker_html_g' ) ), array( true, false ) );
+AK_Data::release_lock( $PL );
+AK_Frontend::refresh_picker();
+check( '1.0.22: Cron rechnet, wenn frei und veraltet', null !== AK_Frontend::cached_picker( 'g' ), true );
+$t1 = get_option( 'ak_picker_html_g' )['t'];
+sleep( 1 );
+AK_Frontend::refresh_picker();
+check( '1.0.22: Cron rechnet nicht, wenn gültig', get_option( 'ak_picker_html_g' )['t'], $t1 );
+$pw = wc_get_product( $w );
+$pw->set_name( $name );
+$pw->save();
+
+// Vorrechnen: nie zwei Etappen gleichzeitig.
+wp_clear_scheduled_hook( 'ak_warm_cache' );
+AK_Data::try_lock( AK_Data::WARM_LOCK, 60 );
+$t   = microtime( true );
+AK_Data::warm_cache();
+check( '1.0.22: Vorrechnen gesperrt → kehrt sofort zurück', microtime( true ) - $t < 1, true );
+check( '1.0.22: Vorrechnen gesperrt → später neu geplant', (bool) wp_next_scheduled( 'ak_warm_cache' ), true );
+AK_Data::release_lock( AK_Data::WARM_LOCK );
+AK_Data::warm_cache();
+check( '1.0.22: Vorrechnen gibt die Sperre frei', AK_Data::try_lock( AK_Data::WARM_LOCK, 60 ), true );
+AK_Data::release_lock( AK_Data::WARM_LOCK );
+
+// B1: Bild in der Mediathek bearbeitet (wp_save_image ändert nur Felder am Anhang).
+picker();
+check( 'B1: Speicher gültig vorher', null !== AK_Frontend::cached_picker( 'g' ), true );
+update_post_meta( $img, '_wp_attachment_metadata', array( 'width' => 10, 'height' => 10, 'file' => 'ak-test-e1.png' ) );
+check( 'B1: Anhang-Metadaten geändert → Speicher veraltet', AK_Frontend::cached_picker( 'g' ), null );
+picker();
+update_post_meta( $img, '_wp_attached_file', 'ak-test-e2.png' );
+check( 'B1: Anhang-Datei geändert → Speicher veraltet', AK_Frontend::cached_picker( 'g' ), null );
+
+// B2: ak_cache_ver im Schlüssel (steigt bei jedem Versionswechsel, auch Rückstufung und zurück).
+picker();
+update_option( 'ak_cache_ver', AK_Data::cache_version() + 1, false );
+check( 'B2: Cache-Version +1 → Speicher veraltet', AK_Frontend::cached_picker( 'g' ), null );
+
+// N1: Teilname mit «1/2x28» in der Meldung ohne HTML-Entity.
+$tp    = wc_get_product( $tid );
+$tname = $tp->get_name();
+$tp->set_name( 'Test Kompensator 1/2x28 "Spezial"' );
+$tp->set_stock_status( 'outofstock' );
+$tp->save();
+$r = AK_Data::validate_selection( $w, $opt, $mnt, $grp );
+check( 'N1: Meldung mit reinem Namen', is_wp_error( $r ) ? $r->get_error_message() : $r, 'Test Kompensator 1/2x28 "Spezial" ist zurzeit nicht lieferbar. Bitte ein anderes Teil wählen.' );
+$tp = wc_get_product( $tid );
+$tp->set_name( $tname );
+$tp->set_stock_status( 'instock' );
+$tp->save();
 
 // --- Aufräumen ------------------------------------------------------------------------------------
 wp_set_current_user( 1 );
