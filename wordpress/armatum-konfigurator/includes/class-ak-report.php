@@ -58,6 +58,7 @@ class AK_Report {
 		$weapon = absint( $p['weapon'] ?? 0 );
 		$items  = array_merge(
 			array(
+				'basis'   => absint( $p['basis'] ?? 0 ), // 1.0.23
 				'optik'   => absint( $p['optic'] ?? 0 ),
 				'montage' => absint( $p['mount'] ?? 0 ),
 				'magnifier' => absint( $p['mag'] ?? 0 ),

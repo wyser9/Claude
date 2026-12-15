@@ -9,6 +9,9 @@
  *                      Für Waffen auch Steckplätze slot_{muendung|unten|seite|vorne|schaft|griff}_if und _anchor.
  *                      Ab 1.0.20: werks_muendung = «x1,y1,x2,y2» (Bildrechteck des montierten Werks-Mündungsteils,
  *                      Pixel des Vorschaubilds vor dem Spiegeln, leer = löschen). Antwort: state.werks_muendung(_hinweis).
+ *                      Ab 1.0.23: werks_griff = Polygon «x1,y1;x2,y2;x3,y3;…» oder Rechteck «x1,y1,x2,y2» (Werks-Griffschale,
+ *                      Pixel vor dem Spiegeln), griff_winkel (Waffe) und neigung (Teil der Gruppe griff) in Grad (±45,
+ *                      positiv = im Uhrzeigersinn in der Vorschau). Antwort: state.werks_griff(_aktiv, _hinweis).
  * POST /ak/v1/check     { ids:[], checked:true } → als geprüft markieren
  * GET  /ak/v1/stats     ?monat=JJJJ-MM (Standard: laufender Monat) → Pakete in den Warenkorb je Tag (ab 1.0.20)
  */
@@ -23,7 +26,8 @@ class AK_Rest {
 	const SETTABLE = array( 'role', 'gruppe', 'direkt', 'schnittstelle', 'ausgang', 'laenge', 'mittelrohr', 'hinweis', 'freigestellt', 'flip', 'vflip', 'image_id', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear',
 		'anchor', 'p1', 'p2', 'ref_mm', 'tube_anchor', 'bottom', 'muzzle_device_if', 'muzzle_device_anchor', 'gesperrt', 'waffenart', 'plattform', 'kaliber',
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
-		'werks_muendung' ); // 1.0.20
+		'werks_muendung', // 1.0.20
+		'werks_griff', 'griff_winkel', 'neigung' ); // 1.0.23
 
 	/** Erlaubte Felder inkl. Steckplätze der Waffe. */
 	public static function settable() {
@@ -149,6 +153,11 @@ class AK_Rest {
 			'werks_muendung'         => 'waffe' === $role ? (string) AK_Data::meta( $id, 'werks_muendung' ) : '', // 1.0.20
 			'werks_muendung_aktiv'   => 'waffe' === $role && null !== AK_Data::werks_muendung( $id ),
 			'werks_muendung_hinweis' => 'waffe' === $role ? AK_Data::werks_muendung_hinweis( $id ) : '',
+			'werks_griff'            => 'waffe' === $role ? (string) AK_Data::meta( $id, 'werks_griff' ) : '', // 1.0.23
+			'werks_griff_aktiv'      => 'waffe' === $role && null !== AK_Data::werks_griff( $id ),
+			'werks_griff_hinweis'    => 'waffe' === $role ? AK_Data::werks_griff_hinweis( $id ) : '',
+			'griff_winkel'           => 'waffe' === $role ? AK_Data::angle( $id, 'griff_winkel' ) : 0,
+			'neigung'                => 'griff' === $g ? AK_Data::angle( $id, 'neigung' ) : 0,
 			'points'      => self::points( $id ),
 			'axis_height' => 'montage' === $role ? round( AK_Data::axis_height( $id ), 1 ) : 0,
 			'laenge'   => AK_Auto::length( $id ),
@@ -318,6 +327,12 @@ class AK_Rest {
 			if ( 'werks_muendung' === $k ) {
 				$v = self::rect_value( $v );
 			}
+			if ( 'werks_griff' === $k ) {
+				$v = self::poly_value( $v );
+			}
+			if ( in_array( $k, array( 'griff_winkel', 'neigung' ), true ) ) {
+				$v = self::angle_value( $v );
+			}
 			if ( in_array( $k, array( 'schnittstelle', 'ausgang', 'muzzle_device_if' ), true ) || preg_match( '/^slot_.+_if$/', $k ) ) {
 				$v = implode( ', ', AK_Data::split( $v ) );
 			}
@@ -333,6 +348,27 @@ class AK_Rest {
 	public static function rect_value( $v ) {
 		$r = AK_Data::parse_rect( (string) $v );
 		return $r ? implode( ',', array_map( function ( $n ) { return rtrim( rtrim( number_format( $n, 1, '.', '' ), '0' ), '.' ); }, $r ) ) : '';
+	}
+
+	/** Ab 1.0.23: Polygon «x1,y1;x2,y2;…» normalisiert (Rechteck wird zu 4 Ecken; 1 Nachkommastelle), ungültig = ''. */
+	public static function poly_value( $v ) {
+		$pts = AK_Data::parse_poly( (string) $v );
+		if ( ! $pts ) {
+			return '';
+		}
+		$num = function ( $n ) {
+			return rtrim( rtrim( number_format( $n, 1, '.', '' ), '0' ), '.' );
+		};
+		return implode( ';', array_map( function ( $p ) use ( $num ) { return $num( $p[0] ) . ',' . $num( $p[1] ); }, $pts ) );
+	}
+
+	/** Ab 1.0.23: Winkel in Grad (Komma erlaubt), auf ±45 begrenzt, 0 oder ungültig = '' (Feld löschen). */
+	public static function angle_value( $v ) {
+		if ( ! preg_match( '/^\s*(-?\d+(?:[.,]\d+)?)\s*°?\s*$/u', (string) $v, $m ) ) {
+			return '';
+		}
+		$a = max( -45.0, min( 45.0, (float) str_replace( ',', '.', $m[1] ) ) );
+		return abs( $a ) < 0.01 ? '' : rtrim( rtrim( number_format( $a, 2, '.', '' ), '0' ), '.' );
 	}
 
 	public static function setup( WP_REST_Request $r ) {

@@ -164,6 +164,9 @@
 		$.each(this.cfg.mags || [], function (_, m) { self.magsById[m.id] = m; });
 		this.magMountsById = {};
 		$.each(this.cfg.magMounts || [], function (_, m) { self.magMountsById[m.id] = m; });
+		this.basesById = {}; // 1.0.23: Basis (Schiene) unter der Optik, z.B. auf der M1A-Aufnahme
+		$.each(this.cfg.bases || [], function (_, b) { self.basesById[b.id] = b; });
+		this.basis = null;
 		this.rails = {};
 		this.merked = {}; // Ab 1.0.15: in dieser Sitzung auf die Merkliste gelegte IDs.
 		this.optic = null;
@@ -214,10 +217,10 @@
 		var pick = function (list) { return (list || []).filter(function (id) { return want[id]; })[0] || 0; };
 		var optic = this.cfg.optics.filter(function (o) { return want[o.id]; })[0];
 		if (optic) {
-			this.setOptic(optic.id, pick(optic.mounts));
-			var magId = pick(optic.mags);
+			this.setOptic(optic.id, pick(optic.mounts), pick((optic.bases || []).map(function (b) { return b.id; })));
+			var magId = pick(this.opticMags());
 			if (magId && this.magsById[magId]) {
-				this.renderMags(magId, pick(this.magsById[magId].mounts));
+				this.renderMags(magId, pick(this.magMountList(this.magsById[magId])));
 			}
 		}
 		$.each(this.groups, function (_, g) {
@@ -238,6 +241,7 @@
 		var ids = [];
 		if (this.optic) {
 			ids.push(this.optic.id);
+			if (this.basis) { ids.push(this.basis.id); }
 			if (this.mount) { ids.push(this.mount.id); }
 			if (this.mag) { ids.push(this.mag.id); }
 			if (this.mag && this.magMount) { ids.push(this.magMount.id); }
@@ -379,9 +383,10 @@
 			// oder Footprint), aus dem vorhandenen Feld direct. Nur wenn beide Arten vorkommen (Pistole: nur Rotpunkte).
 			var nZf = 0;
 			$.each(this.cfg.optics, function (_, o) {
-				var sub = o.mounts && o.mounts.length ? 'mit Adapterplatte' : (pistol ? 'direkt auf Schlitten' : 'direkt auf Schiene');
+				var base = o.bases && o.bases.length; // 1.0.23: nur über eine Basis (Schiene) auf der Waffe
+				var sub = base ? 'auf Basis (Schiene)' : (o.mounts && o.mounts.length ? 'mit Adapterplatte' : (pistol ? 'direkt auf Schlitten' : 'direkt auf Schiene'));
 				if (!o.direct) { nZf++; }
-				list += self.card(o, 'ak_optic', o.direct ? sub : 'Mittelrohr ' + o.tube + 'mm', o.direct ? 'direkt' : 'zf');
+				list += self.card(o, 'ak_optic', o.direct ? sub : 'Mittelrohr ' + o.tube + 'mm' + (base ? ', auf Basis (Schiene)' : ''), o.direct ? 'direkt' : 'zf');
 			});
 			var nDir = this.cfg.optics.length - nZf;
 			var chips = !pistol && nZf && nDir ? [
@@ -389,6 +394,7 @@
 				{ type: 'direkt', label: 'Rotpunkt / direkt', n: nDir, title: 'Rotpunkt und Optik mit eigener Halterung oder Adapterplatte' }
 			] : null;
 			html += this.step('optik', pistol ? 'Rotpunkt' : 'Optik', this.filterBar(this.cfg.optics, chips) + '<div class="ak-list" role="radiogroup">' + list + '</div>' +
+				'<div class="ak-step-base" hidden><h4>Basis (Schiene)</h4><div class="ak-list ak-bases" role="radiogroup"></div></div>' +
 				'<div class="ak-step-mount" hidden><h4>Montage</h4><div class="ak-mount-filter"></div><div class="ak-list ak-mounts" role="radiogroup"></div></div>' +
 				'<div class="ak-step-mag" hidden><h4>Magnifier dazu?</h4><div class="ak-list ak-mags" role="radiogroup"></div>' +
 				'<div class="ak-step-magmount" hidden><h4>Halterung für den Magnifier</h4><div class="ak-list ak-magmounts" role="radiogroup"></div></div></div>', true);
@@ -409,6 +415,11 @@
 		$steps.on('change', '.ak-step[data-group="optik"] > .ak-step-body > .ak-list input', function () {
 			self.setOptic(parseInt(this.value, 10));
 			self.trackPick('optik', self.optic);
+			self.update();
+		});
+		$steps.on('change', '.ak-bases input', function () {
+			self.setBasis(parseInt(this.value, 10));
+			self.trackPick('basis', self.basis);
 			self.update();
 		});
 		$steps.on('change', '.ak-mounts input', function () {
@@ -663,12 +674,71 @@
 		return this.groups.filter(function (x) { return x.key === key; })[0] || null;
 	};
 
-	Konfigurator.prototype.setOptic = function (id, mountId) {
+	Konfigurator.prototype.setOptic = function (id, mountId, baseId) {
 		this.optic = this.cfg.optics.filter(function (o) { return o.id === id; })[0] || null;
 		this.mount = null;
 		this.$root.find('input[name="ak_optic"][value="' + (this.optic ? id : 0) + '"]').prop('checked', true);
+		this.renderBases(baseId || this.baseFor(mountId));
 		this.renderMounts(mountId);
 		this.renderMags(0, 0);
+	};
+
+	/**
+	 * Ab 1.0.23: Optik nur über eine Basis (Schiene auf einer eigenen Aufnahme der Waffe, z.B. M1A). Die Basis wird wie
+	 * eine Adapterschiene gewählt (erste vorgewählt). Montagen und Magnifier gelten je Basis (Ausgang der Basis).
+	 */
+	Konfigurator.prototype.baseEntry = function () {
+		var o = this.optic, b = this.basis;
+		if (!o || !o.bases || !o.bases.length || !b) { return null; }
+		return o.bases.filter(function (e) { return e.id === b.id; })[0] || null;
+	};
+	Konfigurator.prototype.needsBase = function () {
+		return !!(this.optic && this.optic.bases && this.optic.bases.length);
+	};
+	Konfigurator.prototype.opticMounts = function () {
+		if (!this.optic) { return []; }
+		var e = this.baseEntry();
+		return e ? e.mounts : (this.needsBase() ? [] : this.optic.mounts);
+	};
+	Konfigurator.prototype.opticMags = function () {
+		if (!this.optic) { return []; }
+		var e = this.baseEntry();
+		return e ? e.mags : (this.needsBase() ? [] : (this.optic.mags || []));
+	};
+	Konfigurator.prototype.magMountList = function (mag) {
+		if (!mag) { return []; }
+		var e = this.baseEntry();
+		return e ? ((e.magMounts || {})[mag.id] || []) : (mag.mounts || []);
+	};
+	/** Basis, auf der die Montage mountId für die gewählte Optik sitzt (Vorwahl über ?teil=), sonst 0. */
+	Konfigurator.prototype.baseFor = function (mountId) {
+		if (!mountId || !this.needsBase()) { return 0; }
+		return (this.optic.bases.filter(function (e) { return e.mounts.indexOf(mountId) >= 0; })[0] || {}).id || 0;
+	};
+	Konfigurator.prototype.renderBases = function (baseId) {
+		var self = this;
+		var $box = this.$root.find('.ak-step-base');
+		this.basis = null;
+		if (!this.needsBase()) {
+			$box.prop('hidden', true).find('.ak-bases').empty();
+			return;
+		}
+		var html = '';
+		$.each(this.optic.bases, function (_, e) {
+			var b = self.basesById[e.id];
+			if (b) { html += self.card(b, 'ak_basis', b.outs && b.outs.length ? 'Ausgang ' + b.outs.join(', ') : ''); }
+		});
+		$box.prop('hidden', false).find('.ak-bases').html(html);
+		var $pick = baseId ? $box.find('input[value="' + baseId + '"]') : $();
+		if (!$pick.length) { $pick = $box.find('input').first(); }
+		$pick.prop('checked', true);
+		this.basis = this.basesById[parseInt($pick.val(), 10)] || null;
+	};
+	Konfigurator.prototype.setBasis = function (id) {
+		var mountId = this.mount ? this.mount.id : 0, magId = this.mag ? this.mag.id : 0, mmId = this.magMount ? this.magMount.id : 0;
+		this.renderBases(id);
+		this.renderMounts(mountId);
+		this.renderMags(magId, mmId);
 	};
 
 	/** Passt der Magnifier (mit Halterung mm) hinter den gewählten Rotpunkt (mit Platte)? Wie AK_Data::mag_combo_ok. */
@@ -701,9 +771,10 @@
 	Konfigurator.prototype.renderMags = function (magId, mountId) {
 		var self = this;
 		var $box = this.$root.find('.ak-step-mag');
-		var list = this.optic && this.optic.mags ? this.optic.mags.map(function (id) { return self.magsById[id]; }).filter(function (m) {
-			return m && (m.mounts.length ? m.mounts.some(function (mid) { return self.magMountsById[mid] && self.magFits(m, self.magMountsById[mid]); }) : self.magFits(m, null));
-		}) : [];
+		var list = this.opticMags().map(function (id) { return self.magsById[id]; }).filter(function (m) {
+			var mm = self.magMountList(m);
+			return m && (mm.length ? mm.some(function (mid) { return self.magMountsById[mid] && self.magFits(m, self.magMountsById[mid]); }) : self.magFits(m, null));
+		});
 		if (!list.length) {
 			this.mag = null;
 			this.magMount = null;
@@ -712,7 +783,7 @@
 			return;
 		}
 		var html = this.noneCard('ak_mag', 'Kein Magnifier');
-		$.each(list, function (_, m) { html += self.card(m, 'ak_mag', m.mounts.length ? 'braucht Halterung' : 'mit Halterung'); });
+		$.each(list, function (_, m) { html += self.card(m, 'ak_mag', self.magMountList(m).length ? 'braucht Halterung' : 'mit Halterung'); });
 		$box.prop('hidden', false).find('.ak-mags').html(html);
 		var keep = list.some(function (m) { return m.id === magId; }) ? magId : 0;
 		this.setMag(keep, mountId);
@@ -724,12 +795,12 @@
 		this.magMount = null;
 		this.$root.find('input[name="ak_mag"][value="' + (this.mag ? id : 0) + '"]').prop('checked', true);
 		var $box = this.$root.find('.ak-step-magmount');
-		if (!this.mag || !this.mag.mounts.length) {
+		if (!this.mag || !this.magMountList(this.mag).length) {
 			$box.prop('hidden', true).find('.ak-magmounts').empty();
 			return;
 		}
 		var html = '';
-		$.each(this.mag.mounts, function (_, mid) {
+		$.each(this.magMountList(this.mag), function (_, mid) {
 			var mm = self.magMountsById[mid];
 			if (mm && self.magFits(self.mag, mm)) { html += self.card(mm, 'ak_magmount'); }
 		});
@@ -776,14 +847,34 @@
 		if (this.cfg.optics.some(function (o) { return o.id === id; })) {
 			this.setOptic(id);
 			key = 'optik';
+		} else if (this.basesById[id]) {
+			// 1.0.23: Basis aus ?teil=: erste Optik, die auf dieser Basis sitzt.
+			var ob = this.cfg.optics.filter(function (x) { return (x.bases || []).some(function (e) { return e.id === id; }); })[0];
+			if (ob) { this.setOptic(ob.id, 0, id); key = 'optik'; }
 		} else if (this.mountsById[id]) {
 			var o = this.cfg.optics.filter(function (x) { return x.mounts.indexOf(id) >= 0; })[0];
 			if (o) { this.setOptic(o.id, id); key = 'optik'; }
 		} else if (this.magsById[id] || this.magMountsById[id]) {
 			var magId = this.magsById[id] ? id : ((this.cfg.mags || []).filter(function (m) { return m.mounts.indexOf(id) >= 0; })[0] || {}).id;
+			// 1.0.23: auch Magnifier und Halterungen auf einer Basis.
+			var viaBase = 0;
+			if (!magId) {
+				$.each(this.cfg.optics, function (_, x) {
+					$.each(x.bases || [], function (_, e) {
+						$.each(e.magMounts || {}, function (mid, list) {
+							if (!magId && list.indexOf(id) >= 0) { magId = parseInt(mid, 10); viaBase = e.id; }
+						});
+					});
+				});
+			}
 			var ro = this.cfg.optics.filter(function (x) { return (x.mags || []).indexOf(magId) >= 0; })[0];
+			if (!ro) {
+				ro = this.cfg.optics.filter(function (x) {
+					return (x.bases || []).some(function (e) { if (e.mags.indexOf(magId) >= 0 && (!viaBase || viaBase === e.id)) { viaBase = e.id; return true; } return false; });
+				})[0];
+			}
 			if (ro && magId) {
-				this.setOptic(ro.id);
+				this.setOptic(ro.id, 0, viaBase);
 				this.renderMags(magId, this.magMountsById[id] ? id : 0);
 				key = 'optik';
 			}
@@ -854,7 +945,7 @@
 			var key = $(this).data('group');
 			var text;
 			if (key === 'optik') {
-				text = self.optic ? self.optic.name + (self.mount ? ' + ' + self.mount.name : '') + (self.mag ? ' + ' + self.mag.name : '') : self.noneOptic();
+				text = self.optic ? self.optic.name + (self.basis ? ' + ' + self.basis.name : '') + (self.mount ? ' + ' + self.mount.name : '') + (self.mag ? ' + ' + self.mag.name : '') : self.noneOptic();
 			} else {
 				var g = self.group(key);
 				text = self.parts[key] ? self.parts[key].name + (self.rails[key] ? ' + ' + self.rails[key].name : '') : (NONE[key] || 'Kein ' + (g ? g.label : ''));
@@ -881,13 +972,14 @@
 	Konfigurator.prototype.renderMounts = function (mountId) {
 		var self = this;
 		var $step = this.$root.find('.ak-step-mount');
-		if (!this.optic || !this.optic.mounts.length) {
+		this.mount = null;
+		if (!this.optic || !this.opticMounts().length) {
 			$step.prop('hidden', true).find('.ak-mounts, .ak-mount-filter').empty();
 			return;
 		}
 		// Rotpunkt mit Footprint auf einer Schiene: Adapterplatte statt Ringmontage.
 		$step.find('h4').text(this.optic.direct ? 'Adapterplatte' : 'Montage');
-		var list = this.sortMounts(this.optic.mounts.map(function (id) { return self.mountsById[id]; }).filter(Boolean));
+		var list = this.sortMounts(this.opticMounts().map(function (id) { return self.mountsById[id]; }).filter(Boolean));
 		var html = '';
 		$.each(list, function (_, m) {
 			html += self.card(m, 'ak_mount', m.axisHeight > 0 ? 'Achshöhe ' + axisText(m.axisHeight) : '');
@@ -1004,6 +1096,11 @@
 					at = [at[0] + (rt[0] - ra[0]) * r.mmPerPx, at[1] + (rt[1] - ra[1]) * r.mmPerPx];
 				}
 			}
+			if (x.g.key === 'griff') {
+				// 1.0.23 (Ruedi 15.12.): Werks-Griffschale abdecken (Polygon im Originalbild), der neue Griff liegt darüber.
+				var gm = self.werksGriffMask(list[0]);
+				if (gm) { list.push(gm); }
+			}
 			if (x.g.key === 'schaft') {
 				// Original-Schulterstütze abdecken: alles hinter dem Gehäuseende (Mündung zeigt nach rechts).
 				var wl = list[0];
@@ -1018,7 +1115,9 @@
 				pl.left = at[0];
 				pl.top = at[1] - pl.h / 2;
 			}
-			list.push($.extend(pl, { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph }));
+			// 1.0.23: Griff drehen (Winkel der Waffe + Neigung des Teils, Grad im Uhrzeigersinn, um den Ankerpunkt).
+			var rot = x.g.key === 'griff' && !pl.ph ? (w.griffWinkel || 0) + (x.item.neigung || 0) : 0;
+			list.push($.extend(pl, { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph, rot: rot, pivot: rot ? pt(x.item, x.item.anchor) : null }));
 		});
 		// Ab 1.0.15 (Pascal 03.12.): Sitzt ein Mündungsteil direkt auf dem Laufgewinde (Punkt M), den Original-Aufsatz der Waffe
 		// abdecken. Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.
@@ -1027,17 +1126,30 @@
 		// Mit Magnifier: Rotpunkt nach vorne, Magnifier dahinter.
 		var off = this.optic && this.mag ? this.pairOffsets(this.mag, this.magMount) : null;
 		var dx = off ? off[0] : 0;
+		// 1.0.23: Basis (Schiene) am Optik-Anker der Waffe, Optik und Magnifier sitzen auf ihrem Ausgangspunkt.
+		var bo = [0, 0];
+		if (this.optic && this.basis) {
+			var b = this.basis;
+			list.push($.extend(place(b, b.anchor, 0, 0), { z: 3, autocut: !b.cutout && !b.ph }));
+			if (b.ph) {
+				bo = [0, -phHeight(b)];
+			} else if (b.tubeAnchor) {
+				var ba = pt(b, b.anchor), bt = pt(b, b.tubeAnchor);
+				bo = [(bt[0] - ba[0]) * b.mmPerPx, (bt[1] - ba[1]) * b.mmPerPx];
+			}
+		}
 		var mounted = function (item, mount, x, z) {
+			x += bo[0];
 			if (!mount) {
-				list.push($.extend(place(item, item.anchor, x, 0), { z: z }));
+				list.push($.extend(place(item, item.anchor, x, bo[1]), { z: z }));
 				return;
 			}
 			var a = pt(mount, mount.anchor);
 			var t = pt(mount, mount.tubeAnchor);
 			// 1.0.18 (Ivo F1): Fotos auf Weiss werden multipliziert, dann wirkt die Reihenfolge nicht. Optik deshalb
 			// im Browser freistellen (wie Schaft und Griff), damit sie die Montage darunter wirklich verdeckt.
-			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, (t[1] - a[1]) * mount.mmPerPx), { z: z, autocut: !item.cutout && !item.ph }));
-			list.push($.extend(place(mount, mount.anchor, x, 0), { z: z - 1 })); // 1.0.17: Montage unter der Optik (Pascal 07.12.: schwarze Blöcke)
+			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, bo[1] + (t[1] - a[1]) * mount.mmPerPx), { z: z, autocut: !item.cutout && !item.ph }));
+			list.push($.extend(place(mount, mount.anchor, x, bo[1]), { z: z - 1 })); // 1.0.17: Montage unter der Optik (Pascal 07.12.: schwarze Blöcke)
 		};
 		if (this.optic && (this.optic.direct || this.mount)) {
 			mounted(this.optic, this.mount, dx, 4);
@@ -1069,6 +1181,30 @@
 		return mx > wl.left && mx < right ? { mask: true, left: mx, top: wl.top, w: right - mx, h: wl.h, z: 1 } : null;
 	};
 
+	/**
+	 * Ab 1.0.23 (Ruedi 15.12.): Abdeckung der Werks-Griffschale, wenn ein Griff gewählt ist. Feld werksGriff = Punkte
+	 * [[x,y],…] im Originalbild, über pt() gespiegelt wie alle Punkte (flip, vflip). Weisse Fläche in Polygonform
+	 * (clip-path) über dem Waffenbild, der neue Griff liegt darüber (Ebene 2). Ohne Feld: nichts (wie bis 1.0.22).
+	 */
+	Konfigurator.prototype.werksGriffMask = function (wl) {
+		var w = this.cfg.weapon;
+		var poly = w.werksGriff;
+		if (!poly || poly.length < 3 || w.ph) { return null; }
+		var s = w.mmPerPx;
+		var pts = poly.map(function (p) {
+			var q = pt(w, p);
+			return [Math.max(0, Math.min(w.imgW, q[0])), Math.max(0, Math.min(w.imgH, q[1]))];
+		});
+		var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+		var x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs), y1 = Math.min.apply(null, ys), y2 = Math.max.apply(null, ys);
+		if (x2 <= x1 || y2 <= y1) { return null; }
+		return {
+			mask: true, werks: true, griff: true, z: 1,
+			left: wl.left + x1 * s, top: wl.top + y1 * s, w: (x2 - x1) * s, h: (y2 - y1) * s,
+			poly: pts.map(function (p) { return [(p[0] - x1) / (x2 - x1) * 100, (p[1] - y1) / (y2 - y1) * 100]; })
+		};
+	};
+
 	Konfigurator.prototype.draw = function () {
 		var $stage = this.$root.find('.ak-stage');
 		var layers = this.layers();
@@ -1092,7 +1228,13 @@
 			var box = 'left:' + (dx + (l.left - minX) * k).toFixed(1) + 'px;top:' + ((l.top - minY) * k).toFixed(1) + 'px;' +
 				'width:' + (l.w * k).toFixed(1) + 'px;';
 			if (l.mask) {
-				html += '<div class="ak-mask' + (l.werks ? ' ak-mask-werks' : '') + '" style="' + box + 'height:' + (l.h * k).toFixed(1) + 'px;z-index:' + l.z + '"></div>';
+				var clip = '';
+				if (l.poly) {
+					// 1.0.23: Polygon (Werksgriff) als clip-path in Prozent der Box.
+					clip = 'polygon(' + l.poly.map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(',') + ')';
+					clip = '-webkit-clip-path:' + clip + ';clip-path:' + clip + ';';
+				}
+				html += '<div class="ak-mask' + (l.werks ? ' ak-mask-werks' : '') + (l.griff ? ' ak-mask-griff' : '') + '" style="' + box + 'height:' + (l.h * k).toFixed(1) + 'px;' + clip + 'z-index:' + l.z + '"></div>';
 				return;
 			}
 			if (l.ph) {
@@ -1105,8 +1247,16 @@
 			}
 			var src = l.autocut && CUT_CACHE[l.item.img] ? CUT_CACHE[l.item.img] : l.item.img;
 			var cut = l.item.cutout || (l.autocut && CUT_CACHE[l.item.img]);
+			var tf = '';
+			if (l.rot && l.pivot) {
+				// 1.0.23: Drehen um den Ankerpunkt. Spiegeln bleibt um die Bildmitte (wie .ak-flip), danach die Drehung.
+				var bw = l.w * k, bh = l.h * k, mm = l.item.mmPerPx * k;
+				var px = l.pivot[0] * mm - bw / 2, py = l.pivot[1] * mm - bh / 2;
+				tf = 'transform:translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + Number(l.rot).toFixed(2) + 'deg) translate(' + (-px).toFixed(1) + 'px,' + (-py).toFixed(1) + 'px)' +
+					(l.item.flip || l.item.vflip ? ' scale(' + (l.item.flip ? -1 : 1) + ',' + (l.item.vflip ? -1 : 1) + ')' : '') + ';';
+			}
 			html += '<img class="ak-layer' + (l.item.flip ? ' ak-flip' : '') + (l.item.vflip ? ' ak-vflip' : '') + (cut ? ' ak-cutout' : '') + (l.autocut && !cut ? ' ak-autocut' : '') +
-				'" alt="' + esc(l.item.name) + '" src="' + esc(src) + '" data-src="' + esc(l.item.img) + '" style="' + box + 'z-index:' + (l.z || (i + 1)) + '">';
+				'" alt="' + esc(l.item.name) + '" src="' + esc(src) + '" data-src="' + esc(l.item.img) + '" style="' + box + tf + 'z-index:' + (l.z || (i + 1)) + '">';
 		});
 		$stage.css('height', ((maxY - minY) * k).toFixed(0) + 'px').html(html);
 		if (this.$root[0] && $stage[0]) { this.$root[0].style.setProperty('--ak-stage-h', $stage[0].offsetHeight + 'px'); }
@@ -1119,6 +1269,7 @@
 		this.filterMuzzle();
 		this.updateChoices();
 		var lines = [cfg.weapon];
+		if (this.basis && this.optic) { lines.push(this.basis); }
 		if (this.mount && this.optic) { lines.push(this.mount); }
 		if (this.optic) { lines.push(this.optic); }
 		if (this.optic && this.magMount && this.mag) { lines.push(this.magMount); }
@@ -1148,7 +1299,8 @@
 			this.$bar.find('.ak-bar-total').html('<small>Total</small> <strong>' + fmt(total, cfg) + '</strong>');
 			this.barHint();
 		}
-		var opticOk = (!this.optic || !this.optic.mounts.length || this.mount) && (!this.mag || !this.mag.mounts.length || this.magMount);
+		var baseMissing = this.needsBase() && !this.basis; // 1.0.23
+		var opticOk = !baseMissing && (!this.optic || !this.opticMounts().length || this.mount) && (!this.mag || !this.magMountList(this.mag).length || this.magMount);
 		var soldOut = cfg.weapon.lager === 'outofstock'; // 1.0.20 (Ivo F2): Waffe nicht lieferbar (nur per Direktaufruf).
 		this.ready = !soldOut && opticOk && !railMissing && lines.length > 1;
 		// 1.0.20 (Funnel 14.12.): Grund, wenn der Knopf gesperrt ist (unter dem Knopf und in der Leiste).
@@ -1157,9 +1309,11 @@
 			why = 'Zurzeit nicht lieferbar: Diese Waffe können wir im Moment nicht bestellen.';
 		} else if (lines.length <= 1) {
 			why = 'Wähle mindestens ein Teil, zum Beispiel eine Optik oder Zubehör.';
-		} else if (this.optic && this.optic.mounts.length && !this.mount) {
+		} else if (baseMissing) {
+			why = 'Wähle eine Basis (Schiene) für: ' + this.optic.name + '.';
+		} else if (this.optic && this.opticMounts().length && !this.mount) {
 			why = 'Wähle eine Montage für die Optik.';
-		} else if (this.mag && this.mag.mounts.length && !this.magMount) {
+		} else if (this.mag && this.magMountList(this.mag).length && !this.magMount) {
 			why = 'Wähle eine Montage für den Magnifier.';
 		} else if (railMissing) {
 			var g = this.selectedParts().filter(function (x) { return x.item.adapters && x.item.adapters.length && !self.rails[x.g.key]; })[0];
@@ -1226,6 +1380,7 @@
 			weapon: this.cfg.weapon.id,
 			optic: this.optic ? this.optic.id : 0,
 			mount: this.optic && this.mount ? this.mount.id : 0,
+			basis: this.optic && this.basis ? this.basis.id : 0,
 			mag: this.optic && this.mag ? this.mag.id : 0,
 			mag_mount: this.optic && this.mag && this.magMount ? this.magMount.id : 0
 		};

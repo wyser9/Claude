@@ -235,6 +235,29 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
 - **Feld «Freigegebene Kaliber»** (`_ak_kaliber_frei`, Mündungsteile, v.a. Schalldämpfer): Liste mit Komma, Semikolon oder `|`; Einträge sind Kaliber genau wie im Attribut «Kaliber» der Waffe (Vergleich ohne Leerzeichen, «mm», Gross/klein, Komma = Punkt, z.B. «.300 AAC Blackout, 7.62x35 mm») und/oder die Klassen `kk`, `pistole`, `gewehr`. Gesetzt passt das Teil nur noch an Waffen mit einem dieser Kaliber bzw. dieser Klasse, zusätzlich zur Bohrungsregel; Waffe ohne Kaliberangabe passt dann nicht. Leer = nur Bohrungsregel wie bisher. Fall: Acheron ACS E1 .300 BLK (110-006-060) nicht mehr an .308 / .300 WM.
 - **Prüfung** `wordpress/tests/ak-mobile/check.js` erweitert (Pixel 7, 360 px, Desktop): Blast Regulator wählbar, blendet Dämpfer aus und nach Abwahl wieder ein; Meldung mit Warenkorb-Link und ohne Lieferfrist, Erwerbshinweis antippbar ≥ 44 px und springt sichtbar zur Zusammenfassung, Art-Chips filtern richtig, Montage-Reihenfolge, Achshöhe auf der Karte, Montage-Suche filtert nur die Montagen. Die Testseite (`gen.php`) enthält dazu Zielfernrohre und acht Montagen mit verschiedenen Achshöhen. Screenshots: `/mnt/project-files/konfigurator/screenshots/1.0.13-*`.
 
+## Neu in 1.0.23
+
+- **A) Werksgriff abdecken (Gruppe «griff»):** Neues Waffenfeld `_ak_werks_griff` (Vieleck «x1,y1;x2,y2;…», 3–64 Punkte, oder Rechteck «x1,y1,x2,y2» wie beim Werksteil der Mündung, in Bildpixeln vor Spiegelung). Ist ein Griff gewählt, wird diese Fläche weiss abgedeckt (Maske `ak-mask-werks ak-mask-griff`), der neue Griff liegt darüber. Ohne Griff bleibt der Werksgriff sichtbar.
+  - Drehung: `_ak_griff_winkel` (Waffe, Grad) plus `_ak_neigung` (Griff-Teil, Grad), je höchstens ±45, Drehpunkt ist der Ankerpunkt des Griffs; `flip`/`vflip` werden berücksichtigt.
+  - Admin: Werkzeug «Werksgriff (Vieleck)» (Punkte ins Bild klicken, «fertig»), Feld Griffwinkel, beim Zubehör Feld Neigung. Hinweis, wenn der Griff-Ankerpunkt nicht in der Nähe des Vielecks liegt.
+  - `/ak/v1/setup`: `werks_griff`, `griff_winkel`, `neigung` setzbar und im Status sichtbar (`werks_griff_aktiv`, `werks_griff_hinweis`). Prüfbild (Review) zeichnet das Vieleck ein.
+- **B) Zweistufige Kette Waffe → Basis → Optik:** Neue Montage-Art `basis` (`montage_art: "basis"`): Schnittstelle = Waffe (z. B. `m1a`, `marlin-1895-schiene`), Ausgang = Schiene (z. B. `picatinny`), `tube_anchor` = Oberkante der Schiene. Auf der Basis passen dann Rotpunkt direkt, Zielfernrohr mit Montage/Ringen und Magnifier wie auf einer Waffenschiene.
+  - Nur Optiken, die **nicht** direkt auf die Waffe passen, laufen über eine Basis. Ohne gewählte Basis fragt der Konfigurator «Wähle eine Basis (Schiene) für: …», Warenkorb und Prüfung (`validate_selection`, Fehler `ak_basis`) verlangen sie. Basis erscheint im Warenkorb vor der Montage, im Bericht und beim Erwerb.
+  - «Auswahl leer» (known_empty) zählt Optiken über eine Basis mit. Für Waffen ohne Basis bleibt die Auswahl gleich (alle 729 Waffen lokal verglichen, identisch zu 1.0.22).
+- **Ivo H5:** Hinweisseite ohne gespeicherten Stand (Neubau läuft in anderer Anfrage) antwortet mit `503`, `Retry-After: 5`, `X-Robots-Tag: noindex, nofollow` und `noindex` im Kopf.
+- **Ivo H6:** Kein-Cache-Header (`DONOTCACHEPAGE`, `nocache_headers()`) werden jetzt vor jeder Ausgabe in `template_redirect` gesetzt (`AK_Frontend::early_picker`), also auch ohne Ausgabepuffer. Die Sperre wird dort genommen; gerechnet wird wie bisher im Shortcode (Seite bytegleich zu 1.0.22).
+- Tempo: Waffenauswahl aus dem Speicher Median 0,29 s wie 1.0.22 (81 Abfragen), kalt 0,84–0,94 s wie 1.0.22.
+- Tests (neu): `ak-werksgriff-test.php` 21/21, `ak-basis-test.php` 52/52, `ak-hinweis-test.php` 32/32 (HTTP, braucht `AK_TEST_URL`), Browser `tests/ak-werksgriff/` (Pixel: Werksgriff ganz abgedeckt, auch gespiegelt/gedreht) und `tests/ak-basis/`. Bestehend grün: ak-picker-cache 82/82, ak-werksmuendung 17/17, ak-erwerb 119, ak-kaliber 194, ak-cart, ak-merkliste, ak-mail, ak-mobile.
+
+Beispiele `/ak/v1/setup`:
+
+```json
+{"ids":[WAFFE], "set":{"werks_griff":"700,300;820,300;760,540;640,540", "griff_winkel":"14", "slot_griff_if":"1911-griff", "slot_griff_anchor":"820,300"}, "measure":false}
+{"ids":[GRIFF], "set":{"neigung":"-3"}}
+{"ids":[M1A], "set":{"schnittstelle":"m1a"}}
+{"ids":[BASIS], "set":{"role":"montage", "montage_art":"basis", "schnittstelle":"m1a", "ausgang":"picatinny", "anchor":"…", "tube_anchor":"…"}}
+```
+
 ## Neu in 1.0.22
 
 - **Anlass:** Ausfall 14.12. (15:50–15:57 UTC, Cloudflare 522 auf allen Seiten). Ursache nicht eindeutig belegbar (kein PHP-Fehlerlog, keine Server-Logs), PHP-FPM wurde um 15:56:24 UTC neu gestartet. 1.0.21 kann mitgewirkt haben: Nach jeder Produktänderung rechnete **jede** Gast-Anfrage die Waffenauswahl gleichzeitig neu (live rund 4,5 s je Anfrage, ohne Sperre, Ivo H3), dazu das Vorrechnen per Cron (Etappe 20 s plus Waffenauswahl) ohne Sperre gegen überlappende Läufe.

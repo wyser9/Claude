@@ -43,7 +43,8 @@ class AK_Data {
 	const WARM_TOP = 30;
 
 	/** _ak_-Felder, die die Auswahl nicht beeinflussen (nur Anzeige oder Prüfliste): kein Leeren des Caches. */
-	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung' ); // 1.0.20: Werks-Mündungsteil nur Bild
+	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung', // 1.0.20: Werks-Mündungsteil nur Bild
+		'_ak_werks_griff', '_ak_griff_winkel', '_ak_neigung' ); // 1.0.23: Werksgriff und Drehen nur Bild
 
 	/** Shop-Felder (ausser _ak_), die bei Konfigurator-Produkten die Auswahl ändern können: Preis (kaufbar), Lager, Bild, Attribute. */
 	const CACHE_SHOP_META = array( '_price', '_stock_status', '_thumbnail_id', '_product_attributes' );
@@ -511,6 +512,9 @@ class AK_Data {
 		''          => 'Optik mit Mittelrohr (Zielfernrohr)',
 		'magnifier' => 'nur Magnifier',
 		'footprint' => 'Adapterplatte / Erhöhung für Rotpunkt (Schiene auf Footprint)',
+		// 1.0.23: Basis bzw. Schiene auf einer eigenen Aufnahme der Waffe (z.B. M1A, Marlin), Ausgang meist picatinny.
+		// Darauf sitzt alles, was auf den Ausgang passt: Rotpunkt direkt, Zielfernrohr mit Montage, Magnifier.
+		'basis'     => 'Basis / Schiene (eigene Aufnahme der Waffe, Ausgang z.B. picatinny: trägt Montage, Rotpunkt, Magnifier)',
 	);
 
 	/** Waffenarten: bestimmen die Auswahl im Konfigurator (Pistolen: Rotpunkt mit Footprint, Lauf, Unterschiene). */
@@ -1219,6 +1223,9 @@ class AK_Data {
 		if ( 'montage' === $role && 'footprint' === self::mount_type( $product_id ) && ! self::outputs( $product_id ) ) {
 			$out[] = 'Ausgang (Footprint des Rotpunkts)';
 		}
+		if ( 'montage' === $role && 'basis' === self::mount_type( $product_id ) && ! self::outputs( $product_id ) ) {
+			$out[] = 'Ausgang (Schiene der Basis, z.B. picatinny)';
+		}
 		if ( 'zubehoer' === $role && ! self::group( $product_id ) ) {
 			$out[] = 'Gruppe';
 		}
@@ -1500,6 +1507,98 @@ class AK_Data {
 			return 'Werks-Mündungsteil: Punkt M (Gewindeschulter) sollte am hinteren Ende des Rechtecks auf der Laufachse liegen, sonst sitzt der neue Teil nicht an der Schulter.';
 		}
 		return '';
+	}
+
+	/**
+	 * Ab 1.0.23 (Ruedi 15.12.): Fläche der Werks-Griffschale im Waffenbild. Feld «werks_griff» = Polygon
+	 * «x1,y1;x2,y2;x3,y3;…» (mindestens 3 Punkte) oder Rechteck «x1,y1,x2,y2», in Bildpixeln des Vorschaubilds vor dem
+	 * Spiegeln (wie werks_muendung). Die Vorschau deckt die Fläche weiss ab, sobald ein Teil der Gruppe «griff» gewählt
+	 * ist; der neue Griff liegt darüber. Nur bei Waffen mit Steckplatz Griff (Punkt G und Schnittstelle). Ändert nichts an
+	 * der Auswahl (kein Cache-Leeren).
+	 *
+	 * @return array|null Liste von Punkten array( x, y ), sonst null.
+	 */
+	public static function werks_griff( $weapon_id ) {
+		$poly = self::parse_poly( self::meta( $weapon_id, 'werks_griff' ) );
+		if ( ! $poly || 'waffe' !== self::role( $weapon_id ) ) {
+			return null;
+		}
+		$slot = self::weapon_slot( $weapon_id, 'griff' );
+		return $slot && $slot['interfaces'] ? $poly : null;
+	}
+
+	/**
+	 * Ab 1.0.23: «x1,y1;x2,y2;…» (Polygon, ab 3 Punkten) oder «x1,y1,x2,y2» (Rechteck, wird zu 4 Ecken) → Punkte als float,
+	 * sonst null (auch bei Fläche unter 1 px² oder mehr als 64 Punkten).
+	 */
+	public static function parse_poly( $raw ) {
+		if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
+			return null;
+		}
+		$rect = self::parse_rect( $raw );
+		if ( $rect ) {
+			return array( array( $rect[0], $rect[1] ), array( $rect[2], $rect[1] ), array( $rect[2], $rect[3] ), array( $rect[0], $rect[3] ) );
+		}
+		$pts = array();
+		foreach ( explode( ';', trim( $raw, " \t;" ) ) as $pair ) {
+			if ( ! preg_match( '/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/', $pair, $m ) ) {
+				return null;
+			}
+			$pts[] = array( (float) $m[1], (float) $m[2] );
+		}
+		if ( count( $pts ) < 3 || count( $pts ) > 64 ) {
+			return null;
+		}
+		return self::poly_area( $pts ) >= 1 ? $pts : null;
+	}
+
+	/** Ab 1.0.23: Fläche eines Polygons (Gausssche Trapezformel), Betrag. */
+	public static function poly_area( $pts ) {
+		$a = 0.0;
+		$n = count( $pts );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$j  = ( $i + 1 ) % $n;
+			$a += $pts[ $i ][0] * $pts[ $j ][1] - $pts[ $j ][0] * $pts[ $i ][1];
+		}
+		return abs( $a ) / 2;
+	}
+
+	/**
+	 * Ab 1.0.23: Plausibilität für Einmessung und REST. Der neue Griff sitzt mit seinem Anker an Punkt G (Griffaufnahme
+	 * oben vorne). G muss deshalb am Rand der Werksschale liegen (innerhalb des umschliessenden Rechtecks, 25 % Toleranz),
+	 * sonst liegt der neue Griff neben der abgedeckten Fläche. '' = in Ordnung.
+	 */
+	public static function werks_griff_hinweis( $weapon_id ) {
+		$raw = (string) self::meta( $weapon_id, 'werks_griff' );
+		if ( '' === $raw ) {
+			return '';
+		}
+		$poly = self::parse_poly( $raw );
+		if ( ! $poly ) {
+			return 'Werksgriff: Fläche ungültig (erwartet «x1,y1;x2,y2;x3,y3;…» oder «x1,y1,x2,y2» in Bildpixeln).';
+		}
+		$slot = self::weapon_slot( $weapon_id, 'griff' );
+		if ( ! $slot || ! $slot['interfaces'] ) {
+			return 'Werksgriff wirkt erst mit Steckplatz Griff (Schnittstelle und Punkt G).';
+		}
+		$xs = array_column( $poly, 0 );
+		$ys = array_column( $poly, 1 );
+		$w  = max( $xs ) - min( $xs );
+		$h  = max( $ys ) - min( $ys );
+		$g  = $slot['anchor'];
+		if ( $g[0] < min( $xs ) - 0.25 * $w || $g[0] > max( $xs ) + 0.25 * $w || $g[1] < min( $ys ) - 0.25 * $h || $g[1] > max( $ys ) + 0.25 * $h ) {
+			return 'Werksgriff: Punkt G (Griffaufnahme oben vorne) liegt weit ausserhalb der Fläche. Der neue Griff sitzt an G und deckt die Fläche dann nicht ab.';
+		}
+		return '';
+	}
+
+	/**
+	 * Ab 1.0.23: Winkel in Grad aus einem Feld (griff_winkel an der Waffe, neigung am Teil), auf ±45° begrenzt, 0 = keiner.
+	 * Positiv = im Uhrzeigersinn, so wie die Vorschau das Bild zeigt (Mündung rechts, nach dem Spiegeln).
+	 */
+	public static function angle( $product_id, $key ) {
+		$v = (float) str_replace( ',', '.', (string) self::meta( $product_id, $key, '0' ) );
+		return max( -45.0, min( 45.0, $v ) );
 	}
 
 	/**
@@ -1868,6 +1967,54 @@ class AK_Data {
 	 * alle nicht lieferbar sind, fällt mit weg, ebenso Zubehör, dessen nötige Adapterschienen alle fehlen.
 	 */
 	public static function available_options( $o ) {
+		$ok   = array( __CLASS__, 'orderable' );
+		$keep = function ( $ids ) use ( $ok ) {
+			return array_values( array_filter( array_map( 'intval', (array) $ids ), $ok ) );
+		};
+		// Ab 1.0.23: direkt auf der Waffe und je Basis getrennt; eine nicht lieferbare Basis fällt mit ihren Optiken weg.
+		$bases  = isset( $o['optic_bases'] ) ? (array) $o['optic_bases'] : array();
+		$direct = self::available_optic_set(
+			array(
+				'optics'     => array_diff_key( $o['optics'], $bases ),
+				'mounts'     => $o['mounts'],
+				'magnifiers' => isset( $o['magnifiers'] ) ? $o['magnifiers'] : array(),
+				'mag_mounts' => isset( $o['mag_mounts'] ) ? $o['mag_mounts'] : array(),
+				'optic_mags' => isset( $o['optic_mags'] ) ? $o['optic_mags'] : array(),
+			)
+		);
+		$via = array();
+		foreach ( isset( $o['via'] ) ? (array) $o['via'] : array() as $base_id => $set ) {
+			if ( ! self::orderable( $base_id ) ) {
+				continue;
+			}
+			$set = self::available_optic_set( $set );
+			if ( $set['optics'] ) {
+				$via[ (int) $base_id ] = $set;
+			}
+		}
+		$o = array_merge( $o, self::merge_via( $direct, $via, array_keys( $o['optics'] ) ) );
+		$adapters = array();
+		$parts    = array();
+		foreach ( isset( $o['parts'] ) ? $o['parts'] : array() as $g => $ids ) {
+			foreach ( $keep( $ids ) as $id ) {
+				$need = isset( $o['adapters'][ $id ] ) ? (array) $o['adapters'][ $id ] : array();
+				if ( $need ) {
+					$have = $keep( $need );
+					if ( ! $have ) {
+						continue;
+					}
+					$adapters[ $id ] = $have;
+				}
+				$parts[ $g ][] = $id;
+			}
+		}
+		$o['parts']      = $parts;
+		$o['adapters']   = $adapters;
+		return $o;
+	}
+
+	/** Ab 1.0.23: nicht lieferbare Optiken, Montagen und Magnifier aus einer Teil-Auswahl (optic_set) entfernen. */
+	public static function available_optic_set( $o ) {
 		$ok     = array( __CLASS__, 'orderable' );
 		$keep   = function ( $ids ) use ( $ok ) {
 			return array_values( array_filter( array_map( 'intval', (array) $ids ), $ok ) );
@@ -1905,29 +2052,13 @@ class AK_Data {
 				}
 			}
 		}
-		$adapters = array();
-		$parts    = array();
-		foreach ( isset( $o['parts'] ) ? $o['parts'] : array() as $g => $ids ) {
-			foreach ( $keep( $ids ) as $id ) {
-				$need = isset( $o['adapters'][ $id ] ) ? (array) $o['adapters'][ $id ] : array();
-				if ( $need ) {
-					$have = $keep( $need );
-					if ( ! $have ) {
-						continue;
-					}
-					$adapters[ $id ] = $have;
-				}
-				$parts[ $g ][] = $id;
-			}
-		}
-		$o['optics']     = $optics;
-		$o['mounts']     = $mounts;
-		$o['magnifiers'] = $mags;
-		$o['mag_mounts'] = $mag_mounts;
-		$o['optic_mags'] = $optic_mags;
-		$o['parts']      = $parts;
-		$o['adapters']   = $adapters;
-		return $o;
+		return array(
+			'optics'     => $optics,
+			'mounts'     => $mounts,
+			'magnifiers' => $mags,
+			'mag_mounts' => $mag_mounts,
+			'optic_mags' => $optic_mags,
+		);
 	}
 
 	/** Liegen die Optionen dieser Waffe schon im Cache? */
@@ -1985,74 +2116,39 @@ class AK_Data {
 				)
 			);
 		};
-		$mounts  = $allowed( self::products_by_role( 'montage' ) );
-		$optics  = array();
-		$used_mounts = array();
-
-		// Einmal pro Montage vorrechnen statt für jedes Paar Optik/Montage (sonst bei vielen Montagen zu langsam).
+		$mounts    = $allowed( self::products_by_role( 'montage' ) );
+		$optic_ids = $allowed( self::products_by_role( 'optik' ) );
+		$pistol    = 'pistole' === self::weapon_type( $weapon_id );
+		$mag_ids   = $pistol ? array() : $allowed( self::products_by_role( 'magnifier' ) );
 		$w_ifs     = self::interfaces( $weapon_id );
-		$clearance = self::clearance( $weapon_id );
-		$ring      = array(); // Montagen für Optik mit Mittelrohr: id => array( Rohr, Achshöhe ).
-		$plate_out = array(); // Adapterplatten: id => Ausgänge.
-		foreach ( $mounts as $mount_id ) {
-			$type = self::mount_type( $mount_id );
-			if ( 'magnifier' === $type || ! array_intersect( $w_ifs, self::interfaces( $mount_id ) ) ) {
-				continue;
-			}
-			if ( 'footprint' === $type ) {
-				$plate_out[ $mount_id ] = self::outputs( $mount_id );
-			} else {
-				$ring[ $mount_id ] = array( self::tube( $mount_id ), self::axis_height( $mount_id ) );
-			}
-		}
 
-		$pistol = 'pistole' === self::weapon_type( $weapon_id );
-		foreach ( $allowed( self::products_by_role( 'optik' ) ) as $optic_id ) {
-			$direct = self::is_direct( $optic_id );
-			if ( $pistol && ( ! $direct || self::is_rail_scope( $optic_id ) ) ) {
-				continue; // Pistole: nur Rotpunkte (direkt oder über Adapterplatte), keine Zielfernrohre (auch nicht mit Schiene).
-			}
-			if ( $direct ) {
-				$o_ifs = self::interfaces( $optic_id );
-				if ( array_intersect( $w_ifs, $o_ifs ) ) {
-					$optics[ $optic_id ] = array();
+		// Optik, Montage und Magnifier direkt auf der Optik-Aufnahme der Waffe (wie bis 1.0.22).
+		$direct = self::optic_set( $weapon_id, $w_ifs, $mounts, $optic_ids, $mag_ids, $pistol, 0.0 );
+
+		// Ab 1.0.23 (Ruedi 15.12.): zweistufige Kette wie an der Mündung. Eine Basis (Montage-Art «basis») sitzt auf der
+		// Optik-Aufnahme der Waffe (z.B. m1a) und hat einen Ausgang (z.B. picatinny). Darauf passt alles, was auf den
+		// Ausgang passt (Rotpunkt direkt oder mit Platte, Zielfernrohr mit Montage, Magnifier). Nur für Optiken, die nicht
+		// schon direkt auf die Waffe passen. Eine Basis ohne passende Optik wird nicht angeboten (keine Sackgasse).
+		$via   = array();
+		$skip  = array_map( 'intval', array_keys( $direct['optics'] ) );
+		$rest  = array_values( array_diff( $optic_ids, $skip ) );
+		if ( $w_ifs && $rest ) {
+			foreach ( $mounts as $base_id ) {
+				if ( 'basis' !== self::mount_type( $base_id ) || ! array_intersect( $w_ifs, self::interfaces( $base_id ) ) ) {
 					continue;
 				}
-				// Rotpunkt mit Footprint auf Schiene: über eine passende Adapterplatte.
-				$plates = array();
-				foreach ( $plate_out as $plate_id => $outs ) {
-					if ( array_intersect( $outs, $o_ifs ) ) {
-						$plates[] = $plate_id;
-					}
-				}
-				if ( $plates ) {
-					$optics[ $optic_id ] = $plates;
-					$used_mounts         = array_merge( $used_mounts, $plates );
-				}
-				continue;
-			}
-			$o_tube = self::tube( $optic_id );
-			if ( $o_tube <= 0 ) {
-				continue;
-			}
-			$depth   = self::optic_depth( $optic_id );
-			$fitting = array();
-			foreach ( $ring as $mount_id => $info ) {
-				list( $m_tube, $height ) = $info;
-				if ( abs( $o_tube - $m_tube ) >= 0.01 ) {
+				$outs = self::outputs( $base_id );
+				if ( ! $outs ) {
 					continue;
 				}
-				// Wie height_ok(): Optik darf nicht auf der Waffe aufliegen.
-				if ( $depth > 0 && $height > 0 && $height + $clearance < $depth + 1 ) {
-					continue;
+				$set = self::optic_set( $weapon_id, $outs, $mounts, $rest, $mag_ids, $pistol, self::axis_height( $base_id ) );
+				if ( $set['optics'] ) {
+					$via[ (int) $base_id ] = $set;
 				}
-				$fitting[] = $mount_id;
-			}
-			if ( $fitting ) {
-				$optics[ $optic_id ] = $fitting;
-				$used_mounts         = array_merge( $used_mounts, $fitting );
 			}
 		}
+		$merged = self::merge_via( $direct, $via, $optic_ids );
+
 
 		$parts = array();
 		$muzzle = array();
@@ -2169,22 +2265,116 @@ class AK_Data {
 			}
 		}
 
+		return array_merge(
+			$merged,
+			array(
+				'parts'    => $parts,
+				'adapters' => $adapters,
+				'slots'    => $slots,
+			)
+		);
+	}
+
+	/**
+	 * Ab 1.0.23: Optiken, Montagen und Magnifier auf einer Optik-Aufnahme (Schnittstellen $ifs): der Waffe selbst oder
+	 * dem Ausgang einer Basis. Gleiche Regeln wie bis 1.0.22 (Rohr, Achshöhe gegen Freiraum, Adapterplatte, Magnifier).
+	 *
+	 * @param int   $weapon_id Waffe (Freiraum, Schienenenden für Rotpunkt + Magnifier).
+	 * @param array $ifs       Schnittstellen der Aufnahme.
+	 * @param int[] $mounts    erlaubte Montagen.
+	 * @param int[] $optic_ids erlaubte Optiken.
+	 * @param int[] $mag_ids   erlaubte Magnifier (Pistole: keine).
+	 * @param bool  $pistol    Pistole: nur Rotpunkte.
+	 * @param float $base_h    Höhe der Basis in mm (Auflage Waffe → Ausgang), 0 = direkt auf der Waffe.
+	 * @return array{optics: array, mounts: int[], magnifiers: array, mag_mounts: int[], optic_mags: array}
+	 */
+	public static function optic_set( $weapon_id, $ifs, $mounts, $optic_ids, $mag_ids, $pistol, $base_h ) {
+		$optics      = array();
+		$used_mounts = array();
+		// Einmal pro Montage vorrechnen statt für jedes Paar Optik/Montage (sonst bei vielen Montagen zu langsam).
+		// Auf einer Basis steht die Optik um die Höhe der Basis höher: mehr Freiraum unter Objektiv und Okular.
+		$clearance = self::clearance( $weapon_id ) + max( 0.0, (float) $base_h );
+		$ring      = array(); // Montagen für Optik mit Mittelrohr: id => array( Rohr, Achshöhe ).
+		$plate_out = array(); // Adapterplatten: id => Ausgänge.
+		$mag_ring  = array(); // Magnifier-Montagen auf dieser Aufnahme.
+		foreach ( $mounts as $mount_id ) {
+			$type = self::mount_type( $mount_id );
+			if ( 'basis' === $type || ! array_intersect( $ifs, self::interfaces( $mount_id ) ) ) {
+				continue;
+			}
+			if ( 'magnifier' === $type ) {
+				$mag_ring[] = $mount_id;
+			} elseif ( 'footprint' === $type ) {
+				$plate_out[ $mount_id ] = self::outputs( $mount_id );
+			} else {
+				$ring[ $mount_id ] = array( self::tube( $mount_id ), self::axis_height( $mount_id ) );
+			}
+		}
+
+		foreach ( $optic_ids as $optic_id ) {
+			$direct = self::is_direct( $optic_id );
+			if ( $pistol && ( ! $direct || self::is_rail_scope( $optic_id ) ) ) {
+				continue; // Pistole: nur Rotpunkte (direkt oder über Adapterplatte), keine Zielfernrohre (auch nicht mit Schiene).
+			}
+			if ( $direct ) {
+				$o_ifs = self::interfaces( $optic_id );
+				if ( array_intersect( $ifs, $o_ifs ) ) {
+					$optics[ $optic_id ] = array();
+					continue;
+				}
+				// Rotpunkt mit Footprint auf Schiene: über eine passende Adapterplatte.
+				$plates = array();
+				foreach ( $plate_out as $plate_id => $outs ) {
+					if ( array_intersect( $outs, $o_ifs ) ) {
+						$plates[] = $plate_id;
+					}
+				}
+				if ( $plates ) {
+					$optics[ $optic_id ] = $plates;
+					$used_mounts         = array_merge( $used_mounts, $plates );
+				}
+				continue;
+			}
+			$o_tube = self::tube( $optic_id );
+			if ( $o_tube <= 0 ) {
+				continue;
+			}
+			$depth   = self::optic_depth( $optic_id );
+			$fitting = array();
+			foreach ( $ring as $mount_id => $info ) {
+				list( $m_tube, $height ) = $info;
+				if ( abs( $o_tube - $m_tube ) >= 0.01 ) {
+					continue;
+				}
+				// Wie height_ok(): Optik darf nicht auf der Waffe aufliegen.
+				if ( $depth > 0 && $height > 0 && $height + $clearance < $depth + 1 ) {
+					continue;
+				}
+				$fitting[] = $mount_id;
+			}
+			if ( $fitting ) {
+				$optics[ $optic_id ] = $fitting;
+				$used_mounts         = array_merge( $used_mounts, $fitting );
+			}
+		}
+
 		// Magnifier: mit eigener Halterung direkt auf die Schiene, sonst über eine Magnifier-Montage.
 		$mags       = array();
 		$mag_mounts = array();
-		foreach ( $pistol ? array() : $allowed( self::products_by_role( 'magnifier' ) ) as $mag_id ) {
-			if ( self::optic_direct_fits( $weapon_id, $mag_id ) ) {
-				$mags[ $mag_id ] = array();
+		foreach ( $mag_ids as $mag_id ) {
+			if ( self::is_direct( $mag_id ) ) {
+				if ( array_intersect( $ifs, self::interfaces( $mag_id ) ) ) {
+					$mags[ $mag_id ] = array();
+				}
 				continue;
 			}
-			$fit = array_values(
-				array_filter(
-					$mounts,
-					function ( $m ) use ( $weapon_id, $mag_id ) {
-						return self::mag_mount_fits( $weapon_id, $m, $mag_id );
-					}
-				)
-			);
+			$tube = self::tube( $mag_id );
+			$fit  = array();
+			foreach ( $mag_ring as $m ) {
+				if ( $tube > 0 && abs( $tube - self::tube( $m ) ) < 0.01 ) {
+					$fit[] = $m;
+				}
+			}
 			if ( $fit ) {
 				$mags[ $mag_id ] = $fit;
 				$mag_mounts      = array_merge( $mag_mounts, $fit );
@@ -2214,14 +2404,83 @@ class AK_Data {
 		return array(
 			'optics'     => $optics,
 			'mounts'     => array_values( array_unique( $used_mounts ) ),
-			'parts'      => $parts,
-			'adapters'   => $adapters,
-			'slots'      => $slots,
 			'magnifiers' => $mags,
 			'mag_mounts' => array_values( array_unique( $mag_mounts ) ),
 			'optic_mags' => $optic_mags,
 		);
 	}
+
+	/**
+	 * Ab 1.0.23: Auswahl direkt auf der Waffe und über Basen zusammenführen.
+	 *  - optics: alle Optiken in der Reihenfolge der Rolle; Optiken über eine Basis mit allen Montagen aller Basen.
+	 *  - mounts, mag_mounts: alle vorkommenden (für die Vorschau und die Knöpfe auf den Produktseiten).
+	 *  - magnifiers, optic_mags: nur direkt auf der Waffe (über eine Basis: via[Basis]).
+	 *  - via: Basis-ID => Auswahl auf ihrem Ausgang (gleicher Aufbau), optic_bases: Optik => Basen, bases: alle Basen.
+	 *
+	 * @param array $direct Auswahl direkt auf der Waffe (optic_set).
+	 * @param array $via    Basis-ID => Auswahl (optic_set).
+	 * @param int[] $order  Reihenfolge der Optiken (Rolle).
+	 */
+	public static function merge_via( $direct, $via, $order = null ) {
+		$out = array(
+			'optics'      => $direct['optics'],
+			'mounts'      => array_map( 'intval', (array) $direct['mounts'] ),
+			'magnifiers'  => $direct['magnifiers'],
+			'mag_mounts'  => array_map( 'intval', (array) $direct['mag_mounts'] ),
+			'optic_mags'  => $direct['optic_mags'],
+			'via'         => array(),
+			'optic_bases' => array(),
+			'bases'       => array(),
+		);
+		if ( ! $via ) {
+			return $out;
+		}
+		$extra = array();
+		foreach ( $via as $base_id => $set ) {
+			$out['via'][ (int) $base_id ] = $set;
+			$out['bases'][]               = (int) $base_id;
+			foreach ( $set['optics'] as $optic_id => $m ) {
+				if ( isset( $out['optics'][ $optic_id ] ) ) {
+					continue; // Passt direkt auf die Waffe: keine Basis nötig.
+				}
+				$out['optic_bases'][ $optic_id ][] = (int) $base_id;
+				$extra[ $optic_id ]                = array_values( array_unique( array_merge( isset( $extra[ $optic_id ] ) ? $extra[ $optic_id ] : array(), array_map( 'intval', (array) $m ) ) ) );
+			}
+			$out['mounts']     = array_merge( $out['mounts'], array_map( 'intval', (array) $set['mounts'] ) );
+			$out['mag_mounts'] = array_merge( $out['mag_mounts'], array_map( 'intval', (array) $set['mag_mounts'] ) );
+		}
+		$all = $out['optics'] + $extra;
+		if ( null !== $order ) {
+			$sorted = array();
+			foreach ( $order as $id ) {
+				if ( isset( $all[ $id ] ) ) {
+					$sorted[ $id ] = $all[ $id ];
+				}
+			}
+			$all = $sorted + $all;
+		}
+		$out['optics']     = $all;
+		$out['mounts']     = array_values( array_unique( $out['mounts'] ) );
+		$out['mag_mounts'] = array_values( array_unique( $out['mag_mounts'] ) );
+		return $out;
+	}
+
+	/**
+	 * Ab 1.0.23: Auswahl für eine Optik: direkt auf der Waffe (Basis 0) oder auf dem Ausgang der Basis.
+	 * Liefert die Teil-Auswahl (optics, magnifiers, optic_mags …) oder null, wenn die Optik so nicht passt.
+	 */
+	public static function optic_source( $o, $optic_id, $base_id = 0 ) {
+		$bases = isset( $o['optic_bases'][ $optic_id ] ) ? (array) $o['optic_bases'][ $optic_id ] : array();
+		if ( ! $base_id ) {
+			return ! $bases && array_key_exists( $optic_id, $o['optics'] ) ? $o : null;
+		}
+		if ( ! in_array( (int) $base_id, array_map( 'intval', $bases ), true ) || empty( $o['via'][ $base_id ]['optics'] ) ) {
+			return null;
+		}
+		$set = $o['via'][ $base_id ];
+		return array_key_exists( $optic_id, $set['optics'] ) ? $set : null;
+	}
+
 
 	/** Adapterschienen, über die ein Zubehör an seinen Steckplatz passt (Eingang = Steckplatz, Ausgang = Zubehör). */
 	public static function adapters_for( $weapon_id, $acc_id, $rails ) {
@@ -2261,8 +2520,9 @@ class AK_Data {
 	 * @param int   $optic_id  Optik oder 0.
 	 * @param int   $mount_id  Montage oder 0.
 	 * @param array $parts     Gruppe => Produkt-ID.
+	 * @param int   $base_id   Ab 1.0.23: Basis (Montage-Art «basis») unter der Optik oder 0.
 	 */
-	public static function validate_selection( $weapon_id, $optic_id, $mount_id, $parts = array(), $adapters = array(), $mag_id = 0, $mag_mount_id = 0 ) {
+	public static function validate_selection( $weapon_id, $optic_id, $mount_id, $parts = array(), $adapters = array(), $mag_id = 0, $mag_mount_id = 0, $base_id = 0 ) {
 		if ( 'waffe' !== self::role( $weapon_id ) || ! self::is_ready( $weapon_id ) ) {
 			return new WP_Error( 'ak_weapon', 'Diese Waffe ist nicht für den Konfigurator eingerichtet.' );
 		}
@@ -2270,15 +2530,28 @@ class AK_Data {
 		if ( ! self::orderable( $weapon_id ) ) {
 			return new WP_Error( 'ak_stock', 'Diese Waffe ist zurzeit nicht lieferbar.' );
 		}
-		foreach ( array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id ), array_values( (array) $parts ), array_values( (array) $adapters ) ) as $sel_id ) {
+		foreach ( array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id, $base_id ), array_values( (array) $parts ), array_values( (array) $adapters ) ) as $sel_id ) {
 			if ( $sel_id && ! self::orderable( $sel_id ) ) {
 				return new WP_Error( 'ak_stock', self::plain_name( $sel_id ) . ' ist zurzeit nicht lieferbar. Bitte ein anderes Teil wählen.' );
 			}
 		}
-		$options = self::options_for_weapon( $weapon_id, false ); // Warenkorb: nie die alte Auswahl während des Neuberechnens.
+		$all     = self::options_for_weapon( $weapon_id, false ); // Warenkorb: nie die alte Auswahl während des Neuberechnens.
+		$options = $all;
 		if ( $optic_id ) {
-			if ( ! array_key_exists( $optic_id, $options['optics'] ) ) {
+			if ( ! array_key_exists( $optic_id, $all['optics'] ) ) {
 				return new WP_Error( 'ak_optic', 'Diese Optik passt nicht auf die gewählte Waffe.' );
+			}
+			// Ab 1.0.23: Optik über eine Basis (z.B. Schiene auf der M1A-Aufnahme): Montage und Magnifier auf deren Ausgang.
+			$needs_base = ! empty( $all['optic_bases'][ $optic_id ] );
+			if ( $needs_base && ! $base_id ) {
+				return new WP_Error( 'ak_basis', 'Für ' . self::plain_name( $optic_id ) . ' braucht es eine passende Basis (Schiene) auf der Waffe.' );
+			}
+			if ( ! $needs_base && $base_id ) {
+				return new WP_Error( 'ak_basis', 'Diese Optik braucht keine Basis.' );
+			}
+			$options = self::optic_source( $all, $optic_id, $base_id );
+			if ( null === $options ) {
+				return new WP_Error( 'ak_basis', 'Diese Basis passt nicht zur gewählten Optik.' );
 			}
 			$needs_mount = ! empty( $options['optics'][ $optic_id ] );
 			if ( $needs_mount && ! in_array( $mount_id, $options['optics'][ $optic_id ], true ) ) {
@@ -2289,6 +2562,8 @@ class AK_Data {
 			}
 		} elseif ( $mount_id ) {
 			return new WP_Error( 'ak_mount', 'Eine Montage gibt es nur zusammen mit einer Optik.' );
+		} elseif ( $base_id ) {
+			return new WP_Error( 'ak_basis', 'Eine Basis gibt es nur zusammen mit einer Optik.' );
 		}
 		if ( $mag_id ) {
 			if ( ! $optic_id || empty( $options['optic_mags'][ $optic_id ] ) || ! in_array( $mag_id, $options['optic_mags'][ $optic_id ], true ) ) {
@@ -2307,6 +2582,7 @@ class AK_Data {
 		} elseif ( $mag_mount_id ) {
 			return new WP_Error( 'ak_mag', 'Eine Magnifier-Halterung gibt es nur zusammen mit einem Magnifier.' );
 		}
+		$options = $all;
 		foreach ( $parts as $group => $acc_id ) {
 			if ( ! isset( self::GROUPS[ $group ] ) || empty( $options['parts'][ $group ] ) || ! in_array( $acc_id, $options['parts'][ $group ], true ) ) {
 				return new WP_Error( 'ak_part', 'Ein gewähltes Zubehör passt nicht auf diese Waffe.' );
@@ -2333,7 +2609,7 @@ class AK_Data {
 			return new WP_Error( 'ak_empty', 'Bitte mindestens ein Zubehör wählen.' );
 		}
 		// Ab 1.0.9: gesperrte Kombinationen (z.B. Langwaffe ohne Schulterstütze, Art. 33 Abs. 3 WV).
-		$erwerb = AK_Erwerb::for_selection( $weapon_id, array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id ), array_values( $parts ), array_values( $adapters ) ) );
+		$erwerb = AK_Erwerb::for_selection( $weapon_id, array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount_id, $base_id ), array_values( $parts ), array_values( $adapters ) ) );
 		if ( $erwerb['sperre'] ) {
 			return new WP_Error( 'ak_sperre', implode( ' ', $erwerb['sperre'] ) );
 		}
@@ -2470,6 +2746,7 @@ class AK_Data {
 			'axis'       => self::own_axis( $product_id ),
 			'axisHeight' => 'montage' === self::role( $product_id ) ? self::axis_height( $product_id ) : 0,
 			'mountType'  => 'montage' === self::role( $product_id ) ? self::mount_type( $product_id ) : '',
+			'neigung'    => 'griff' === self::group( $product_id ) ? self::angle( $product_id, 'neigung' ) : 0, // 1.0.23
 		);
 	}
 }

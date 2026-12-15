@@ -32,6 +32,92 @@ class AK_Frontend {
 		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'product_button' ), 34 );
 		add_action( 'wc_ajax_ak_erwerb', array( __CLASS__, 'ajax_erwerb' ) );
 		add_shortcode( 'armatum_konfigurator', array( __CLASS__, 'shortcode' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'early_picker' ), 5 ); // 1.0.23 (Ivo H5, H6)
+	}
+
+	/** Ab 1.0.23: Entscheid über die Waffenauswahl vor der ersten Ausgabe: null (nicht entschieden), 'built' (gültig oder gerechnet), 'lock' (diese Anfrage hält die Sperre und rechnet im Shortcode), 'stale', 'wait'. */
+	private static $early = null;
+
+	/** Ab 1.0.23: in early_picker() fertig gerechnete Waffenauswahl (mit Links), sonst null. */
+	private static $early_html = null;
+
+	/**
+	 * Ab 1.0.23 (Ivo H5, H6): Waffenauswahl schon vor der ersten Ausgabe (template_redirect) prüfen, damit Statuscode und
+	 * Cache-Header auch ohne Ausgabepuffer (klassisches Theme, output_buffering=0) gesendet werden können.
+	 *  - Speicher gültig: nichts zu tun (Seite darf gecacht werden).
+	 *  - Speicher veraltet oder leer und Sperre frei: Sperre holen, gerechnet und gespeichert wird wie bisher im Shortcode.
+	 *  - Sperre belegt (eine andere Anfrage rechnet): no-cache-Header und DONOTCACHEPAGE; gibt es noch gar keinen Stand,
+	 *    zusätzlich HTTP 503 mit Retry-After: 5 und noindex (Hinweisseite nicht im Suchindex).
+	 * Nur auf der Konfigurator-Seite (ak_page_id oder Seite mit dem Shortcode), ohne Waffe und ohne Teil.
+	 */
+	public static function early_picker() {
+		self::$early      = null;
+		self::$early_html = null;
+		if ( isset( $_GET['waffe'] ) || isset( $_GET['teil'] ) || ! is_singular() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$post = get_queried_object();
+		if ( ! $post instanceof WP_Post || ! ( (int) get_option( 'ak_page_id' ) === (int) $post->ID || has_shortcode( (string) $post->post_content, 'armatum_konfigurator' ) ) ) {
+			return;
+		}
+		if ( ! AK_Data::visible_for_current_user() ) {
+			return;
+		}
+		$variant = self::picker_variant();
+		if ( null === $variant ) {
+			return;
+		}
+		$hit = self::picker_hit( $variant );
+		$raw = null !== $hit ? self::unpack_html( (string) $hit['h'] ) : null;
+		if ( null !== $raw && self::picker_fresh( $variant, $hit ) ) {
+			// Gültig: für den Shortcode merken (nicht zweimal entpacken), Seite darf gecacht werden.
+			self::$early_html = self::picker_links( $raw );
+			self::$early      = 'built';
+			return;
+		}
+		$lock = self::picker_lock( $variant );
+		if ( AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
+			// Diese Anfrage rechnet: Sperre halten, gerechnet wird wie bisher im Shortcode (gleiches HTML wie 1.0.22).
+			// Freigabe dort, sonst spätestens am Ende der Anfrage (auch nach einem Fehler).
+			self::$early = 'lock';
+			add_action(
+				'shutdown',
+				function () use ( $lock ) {
+					if ( 'lock' === self::$early ) {
+						AK_Data::release_lock( $lock );
+					}
+				}
+			);
+			return;
+		}
+		self::$early = null !== $raw ? 'stale' : 'wait';
+		self::no_page_cache();
+		if ( 'wait' === self::$early ) {
+			self::wait_headers();
+		}
+	}
+
+	/** Ab 1.0.23 (Ivo H5): Hinweisseite ohne Stand: 503 mit Retry-After und noindex (Header und Meta-Tag). */
+	private static function wait_headers() {
+		if ( ! headers_sent() ) {
+			if ( function_exists( 'status_header' ) ) {
+				status_header( 503 );
+			}
+			header( 'Retry-After: 5' );
+			header( 'X-Robots-Tag: noindex, nofollow', true );
+		}
+		if ( function_exists( 'add_filter' ) && ! did_action( 'wp_head' ) ) {
+			add_filter(
+				'wp_robots',
+				function ( $robots ) {
+					$robots['noindex']  = true;
+					$robots['nofollow'] = true;
+					unset( $robots['max-image-preview'] );
+					return $robots;
+				},
+				99
+			);
+		}
 	}
 
 	/** Body-Klasse ak-konfigurator-seite auf der Konfigurator-Seite bzw. jeder Seite mit dem Shortcode (JS setzt sie zusätzlich). */
@@ -244,8 +330,19 @@ class AK_Frontend {
 		if ( array_key_exists( $part_id, $o['optics'] ) || in_array( $part_id, $o['mounts'], true ) || in_array( $part_id, $o['mag_mounts'], true ) ) {
 			return true;
 		}
-		if ( isset( $o['magnifiers'][ $part_id ] ) && array_filter( $o['optic_mags'], function ( $l ) use ( $part_id ) { return in_array( $part_id, $l, true ); } ) ) {
+		if ( in_array( $part_id, isset( $o['bases'] ) ? (array) $o['bases'] : array(), true ) ) {
+			return true; // 1.0.23: Basis unter der Optik
+		}
+		$has_mag = function ( $set ) use ( $part_id ) {
+			return isset( $set['magnifiers'][ $part_id ] ) && array_filter( $set['optic_mags'], function ( $l ) use ( $part_id ) { return in_array( $part_id, $l, true ); } );
+		};
+		if ( $has_mag( $o ) ) {
 			return true;
+		}
+		foreach ( isset( $o['via'] ) ? (array) $o['via'] : array() as $set ) {
+			if ( $has_mag( $set ) ) {
+				return true;
+			}
 		}
 		foreach ( $o['parts'] as $ids ) {
 			if ( in_array( $part_id, $ids, true ) ) {
@@ -417,6 +514,21 @@ class AK_Frontend {
 	 * kurzen Hinweis, der die Seite nach wenigen Sekunden neu lädt. Beides nicht in WP Super Cache.
 	 */
 	public static function stored_picker( $variant ) {
+		// 1.0.23: schon vor der Ausgabe entschieden (early_picker): gleiches Ergebnis wie die gesendeten Header.
+		if ( 'built' === self::$early && null !== self::$early_html ) {
+			return self::$early_html;
+		}
+		if ( 'lock' === self::$early ) {
+			$lock = self::picker_lock( $variant );
+			try {
+				self::$early_html = self::store_picker( $variant );
+				self::$early      = 'built';
+				return self::$early_html;
+			} finally {
+				self::$early = 'built';
+				AK_Data::release_lock( $lock );
+			}
+		}
 		$hit = self::picker_hit( $variant );
 		if ( null !== $hit && self::picker_fresh( $variant, $hit ) ) {
 			$raw = self::unpack_html( (string) $hit['h'] );
@@ -425,7 +537,7 @@ class AK_Frontend {
 			}
 		}
 		$lock = self::picker_lock( $variant );
-		if ( AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
+		if ( ! in_array( self::$early, array( 'stale', 'wait' ), true ) && AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
 			try {
 				return self::store_picker( $variant );
 			} finally {
@@ -468,6 +580,7 @@ class AK_Frontend {
 
 	/** Ab 1.0.22: Hinweis, solange eine andere Anfrage die Waffenauswahl zum ersten Mal rechnet. */
 	private static function picker_wait() {
+		self::wait_headers(); // 1.0.23 (Ivo H5): falls nicht schon in early_picker() gesendet (Shortcode auf anderer Seite).
 		$url = esc_url( add_query_arg( array() ) );
 		return '<section class="ak-konfigurator ak-empty ak-picker-wait"><h2>Waffe wählen</h2>'
 			. '<p>Die Waffenauswahl wird gerade aktualisiert. Die Seite lädt in wenigen Sekunden neu. <a href="' . $url . '">Jetzt neu laden</a></p>'
@@ -847,12 +960,36 @@ class AK_Frontend {
 			return self::render_empty( $weapon_id, true );
 		}
 
-		$optics = array();
+		$optics   = array();
+		$via      = isset( $options['via'] ) ? (array) $options['via'] : array();
+		$via_mags = array();
 		foreach ( $options['optics'] as $optic_id => $mount_ids ) {
 			$item           = AK_Data::item_payload( $optic_id );
 			$item['mounts'] = array_map( 'intval', $mount_ids );
 			$item['mags']   = isset( $options['optic_mags'][ $optic_id ] ) ? $options['optic_mags'][ $optic_id ] : array();
-			$optics[]       = $item;
+			// 1.0.23: Optik nur über eine Basis: je Basis die Montagen, Magnifier und deren Halterungen auf dem Ausgang.
+			if ( ! empty( $options['optic_bases'][ $optic_id ] ) ) {
+				$item['bases'] = array();
+				foreach ( $options['optic_bases'][ $optic_id ] as $base_id ) {
+					if ( empty( $via[ $base_id ]['optics'] ) || ! array_key_exists( $optic_id, $via[ $base_id ]['optics'] ) ) {
+						continue;
+					}
+					$set       = $via[ $base_id ];
+					$mag_ids   = isset( $set['optic_mags'][ $optic_id ] ) ? array_map( 'intval', $set['optic_mags'][ $optic_id ] ) : array();
+					$mag_mount = array();
+					foreach ( $mag_ids as $mag_id ) {
+						$mag_mount[ $mag_id ] = array_map( 'intval', (array) $set['magnifiers'][ $mag_id ] );
+						$via_mags[ $mag_id ]  = true;
+					}
+					$item['bases'][] = array(
+						'id'        => (int) $base_id,
+						'mounts'    => array_map( 'intval', (array) $set['optics'][ $optic_id ] ),
+						'mags'      => $mag_ids,
+						'magMounts' => (object) $mag_mount,
+					);
+				}
+			}
+			$optics[] = $item;
 		}
 		$mounts = array_map( array( 'AK_Data', 'item_payload' ), $options['mounts'] );
 		$mags   = array();
@@ -860,8 +997,16 @@ class AK_Frontend {
 			$item           = AK_Data::item_payload( $mag_id );
 			$item['mounts'] = array_map( 'intval', $mm );
 			$mags[]         = $item;
+			unset( $via_mags[ $mag_id ] );
+		}
+		foreach ( array_keys( $via_mags ) as $mag_id ) {
+			$item           = AK_Data::item_payload( $mag_id );
+			$item['mounts'] = array(); // Halterungen je Basis: optics[].bases[].magMounts
+			$item['viaOnly'] = true;
+			$mags[]         = $item;
 		}
 		$mag_mounts = array_map( array( 'AK_Data', 'item_payload' ), $options['mag_mounts'] );
+		$bases      = array_map( array( 'AK_Data', 'item_payload' ), isset( $options['bases'] ) ? (array) $options['bases'] : array() );
 
 		$weapon          = AK_Data::item_payload( $weapon_id );
 		$weapon['slots'] = array();
@@ -876,6 +1021,8 @@ class AK_Frontend {
 		$weapon['deviceIfs']    = AK_Data::matchable( AK_Data::split( AK_Data::meta( $weapon_id, 'muzzle_device_if' ) ) );
 		$weapon['deviceAnchor'] = AK_Data::point( $weapon_id, 'muzzle_device_anchor' );
 		$weapon['werksMuendung'] = AK_Data::werks_muendung( $weapon_id ); // 1.0.20: Rechteck des Werks-Mündungsteils im Bild
+		$weapon['werksGriff']    = AK_Data::werks_griff( $weapon_id ); // 1.0.23: Fläche der Werks-Griffschale im Bild
+		$weapon['griffWinkel']   = AK_Data::angle( $weapon_id, 'griff_winkel' ); // 1.0.23: Drehung jedes Griffs an dieser Waffe
 		$weapon['railFront']    = AK_Data::weapon_x( $weapon_id, 'rail_front' );
 		$weapon['railRear']     = AK_Data::weapon_x( $weapon_id, 'rail_rear' );
 		$weapon['magGap']       = AK_Data::MAG_GAP;
@@ -913,6 +1060,7 @@ class AK_Frontend {
 			'mounts'    => $mounts,
 			'mags'      => $mags,
 			'magMounts' => $mag_mounts,
+			'bases'     => $bases,
 			'groups'    => $groups,
 			'adapters'  => $rails,
 			'preselect' => $part_id ? self::resolve_part( $weapon_id, $part_id ) : 0,
@@ -925,7 +1073,7 @@ class AK_Frontend {
 			'merkPage'  => AK_Merkliste::page_url(),
 			'mailUrl'   => WC_AJAX::get_endpoint( 'ak_mail' ),
 			'cartCount' => self::cart_count(),
-			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $rails, ...array_column( $groups, 'items' ) ) ),
+			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
 		);

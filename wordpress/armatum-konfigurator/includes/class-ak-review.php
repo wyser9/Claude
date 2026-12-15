@@ -199,6 +199,21 @@ class AK_Review {
 									?>
 									<span class="ak-rect-box" title="Werks-Mündungsteil" style="left:<?php echo esc_attr( round( $l / $fw * 100, 2 ) ); ?>%;top:<?php echo esc_attr( round( $t / $fh * 100, 2 ) ); ?>%;width:<?php echo esc_attr( round( ( $wm[2] - $wm[0] ) / $fw * 100, 2 ) ); ?>%;height:<?php echo esc_attr( round( ( $wm[3] - $wm[1] ) / $fh * 100, 2 ) ); ?>%"></span>
 								<?php endif; ?>
+								<?php
+								// 1.0.23: Fläche des Werksgriffs (wird bei gewähltem Griff abgedeckt), als SVG über dem Bild.
+								$wg = 'waffe' === $r ? AK_Data::parse_poly( (string) AK_Data::meta( $id, 'werks_griff' ) ) : null;
+								if ( $wg ) :
+									$fw  = max( 1, $full[1] );
+									$fh  = max( 1, $full[2] );
+									$fl  = 'yes' === AK_Data::meta( $id, 'flip', 'no' );
+									$vf  = 'yes' === AK_Data::meta( $id, 'vflip', 'no' );
+									$pts = array();
+									foreach ( $wg as $q ) {
+										$pts[] = round( ( $fl ? $fw - $q[0] : $q[0] ) / $fw * 100, 2 ) . ',' . round( ( $vf ? $fh - $q[1] : $q[1] ) / $fh * 100, 2 );
+									}
+									?>
+									<svg class="ak-poly-box" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><title>Werksgriff</title><polygon points="<?php echo esc_attr( implode( ' ', $pts ) ); ?>" style="fill:rgba(78,87,67,.18);stroke:#4e5743;stroke-width:.4;stroke-dasharray:1 .6" vector-effect="non-scaling-stroke"/></svg>
+								<?php endif; ?>
 							<?php else : ?>
 								<p>Kein Bild</p>
 							<?php endif; ?>

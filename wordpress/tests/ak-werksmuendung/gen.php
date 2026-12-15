@@ -95,6 +95,8 @@ class AK_Data {
 	public static function meta( $id, $k, $d = '' ) { return ''; }
 	public static function point( $id, $k ) { return null; }
 	public static function werks_muendung( $id ) { return self::$w['rect']; }
+	public static function werks_griff( $id ) { return null; } // 1.0.23
+	public static function angle( $id, $k ) { return 0.0; } // 1.0.23
 	public static function available_options( $o ) { return $o; } // 1.0.20 (Ivo F2): alles lieferbar
 	public static function weapon_x( $id, $k ) { return 0; }
 	public static function weapon_type( $id ) { return 'langwaffe'; }

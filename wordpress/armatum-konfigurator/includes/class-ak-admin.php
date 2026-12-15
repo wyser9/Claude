@@ -12,7 +12,8 @@ class AK_Admin {
 	const FIELDS = array( 'role', 'image_id', 'flip', 'vflip', 'p1', 'p2', 'ref_mm', 'anchor', 'tube_anchor', 'schnittstelle', 'mittelrohr', 'direkt', 'gesperrt', 'gruppe', 'hinweis', 'freigestellt', 'ausgang', 'muzzle_device_if', 'muzzle_device_anchor', 'laenge', 'bottom', 'freiraum', 'montage_art', 'achshoehe', 'rail_front', 'rail_rear', 'waffenart', 'plattform', 'kaliber',
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
 		'tiefe', 'kaliber_frei', // 1.0.13
-		'werks_muendung' ); // 1.0.20
+		'werks_muendung', // 1.0.20
+		'werks_griff', 'griff_winkel', 'neigung' ); // 1.0.23
 
 	/** Alle gespeicherten Felder inkl. Steckplätze der Waffe. */
 	public static function fields() {
@@ -248,13 +249,16 @@ class AK_Admin {
 				<label>Hinweis für Kunden (z.B. «Bewilligungspflichtig»)
 					<input type="text" name="ak[hinweis]" value="<?php echo esc_attr( $v['hinweis'] ); ?>" size="40">
 				</label>
+				<label>Neigung [°] (nur Griff)
+					<input type="text" name="ak[neigung]" value="<?php echo esc_attr( $v['neigung'] ); ?>" size="4" placeholder="0">
+				</label>
 				<label><input type="checkbox" name="ak[freigestellt]" value="yes" <?php checked( $v['freigestellt'], 'yes' ); ?>> Bild ist freigestellt (PNG ohne Hintergrund, verdeckt Originalteil)</label>
 			</p>
 			<p class="ak-row ak-only-zubehoer ak-only-montage">
 				<label>Ausgang (Mündungsaufsatz und HUB: z.B. HUB-Standard 1.375x24; Adapterschiene: picatinny)
 					<input type="text" name="ak[ausgang]" class="ak-if" data-kind="auto-out" value="<?php echo esc_attr( $v['ausgang'] ); ?>" size="22" placeholder="<?php echo esc_attr( $out_hint ); ?>">
 				</label>
-				<span class="description">Bei Mündungsaufsatz und HUB zusätzlich «Ausgangspunkt» (vorderes Ende) setzen. Adapterschiene: Schnittstelle = m-lok, Ausgang = picatinny, Ankerpunkt = Auflage am Handschutz, Ausgangspunkt = Oberfläche der Schiene.</span>
+				<span class="description">Bei Mündungsaufsatz und HUB zusätzlich «Ausgangspunkt» (vorderes Ende) setzen. Adapterschiene: Schnittstelle = m-lok, Ausgang = picatinny, Ankerpunkt = Auflage am Handschutz, Ausgangspunkt = Oberfläche der Schiene. Montage-Art «Basis / Schiene» (ab 1.0.23): Schnittstelle = Aufnahme der Waffe (z.B. m1a), Ausgang = picatinny, Ankerpunkt = Auflage auf der Waffe, «Rohrmitte» = Oberkante der Schiene in der Mitte (dort sitzen Montage, Rotpunkt und Magnifier).</span>
 			</p>
 			<div class="ak-slots ak-only-waffe">
 				<strong>Steckplätze</strong> <span class="description">Schnittstellen (z.B. m-lok, picatinny, 1/2x28, ar15-buffer, ar15-griff) und Punkt im Bild. Leer = Steckplatz nicht verwendet.</span>
@@ -291,6 +295,22 @@ class AK_Admin {
 					<?php $ak_wm_hint = 'waffe' === $v['role'] ? AK_Data::werks_muendung_hinweis( $post->ID ) : ''; ?>
 					<?php if ( '' !== $ak_wm_hint ) : ?>
 						<span class="ak-rect-warn"><?php echo esc_html( $ak_wm_hint ); ?></span>
+					<?php endif; ?>
+				</p>
+				<p class="ak-row">
+					<?php // 1.0.23 (Ruedi 15.12.): Werks-Griffschale im Bild abdecken, sobald ein Griff gewählt ist. ?>
+					<span>Werksgriff im Bild (Griffschale):</span>
+					<button type="button" class="button ak-tool ak-poly-tool" data-target="werks_griff">Fläche setzen (Ecken klicken, dann «fertig»)</button>
+					<button type="button" class="button ak-poly-done" data-target="werks_griff" hidden>fertig</button>
+					<button type="button" class="button-link ak-rect-clear" data-target="werks_griff">entfernen</button>
+					<input type="hidden" name="ak[werks_griff]" class="ak-poly" data-poly="werks_griff" value="<?php echo esc_attr( $v['werks_griff'] ); ?>">
+					<label>Griffwinkel [°]
+						<input type="text" name="ak[griff_winkel]" value="<?php echo esc_attr( $v['griff_winkel'] ); ?>" size="4" placeholder="0">
+					</label>
+					<span class="description">Nur wenn das Bild die Waffe mit Werksgriff zeigt. Mit gewähltem Griff wird die Fläche weiss abgedeckt, der neue Griff liegt darüber und muss die Fläche ganz füllen: Polygon eher eng um die Schale legen. Punkt G (Steckplatz Griff) an die Griffaufnahme oben vorne. Griffwinkel dreht jeden Griff an dieser Waffe (Grad, positiv = im Uhrzeigersinn, wie in der Vorschau mit Mündung rechts).</span>
+					<?php $ak_wg_hint = 'waffe' === $v['role'] ? AK_Data::werks_griff_hinweis( $post->ID ) : ''; ?>
+					<?php if ( '' !== $ak_wg_hint ) : ?>
+						<span class="ak-rect-warn"><?php echo esc_html( $ak_wg_hint ); ?></span>
 					<?php endif; ?>
 				</p>
 			</div>
@@ -413,6 +433,12 @@ class AK_Admin {
 			}
 			if ( 'werks_muendung' === $f ) {
 				$val = AK_Rest::rect_value( $val );
+			}
+			if ( 'werks_griff' === $f ) {
+				$val = AK_Rest::poly_value( $val ); // 1.0.23
+			}
+			if ( in_array( $f, array( 'griff_winkel', 'neigung' ), true ) ) {
+				$val = AK_Rest::angle_value( $val ); // 1.0.23
 			}
 			if ( '' === $val ) {
 				delete_post_meta( $post_id, '_ak_' . $f );

@@ -12,6 +12,7 @@
 		if (!$box.length) { return; }
 		var active = null;
 		var corner = null; // 1.0.20: erste Ecke beim Rechteck
+		var poly = null; // 1.0.23: Ecken beim Polygon (Werksgriff), bis «fertig»
 
 		function img() { return $box.find('.ak-img'); }
 
@@ -53,6 +54,31 @@
 			if (corner) {
 				$('<span class="ak-marker ak-rect-corner"></span>').css({ left: corner[0] * k, top: corner[1] * k }).appendTo($canvas);
 			}
+			// 1.0.23: Polygon des Werksgriffs (x1,y1;x2,y2;… im Originalbild), während der Eingabe die gesetzten Ecken.
+			var drawPoly = function (pts, title, open) {
+				if (!pts.length) { return; }
+				var svg = '<svg class="ak-marker ak-poly-box" width="' + $img.width() + '" height="' + $img.height() + '"><' + (open ? 'polyline' : 'polygon') + ' points="' +
+					pts.map(function (p) { return (p[0] * k).toFixed(1) + ',' + (p[1] * k).toFixed(1); }).join(' ') + '"/></svg>';
+				$(svg).attr('title', title).appendTo($canvas);
+				$.each(pts, function (_, p) { $('<span class="ak-marker ak-rect-corner"></span>').css({ left: p[0] * k, top: p[1] * k }).appendTo($canvas); });
+			};
+			$box.find('.ak-poly').each(function () {
+				var v = parsePoly($(this).val());
+				if (v && !(poly && active === $(this).data('poly'))) { drawPoly(v, 'Werksgriff', false); }
+			});
+			if (poly) { drawPoly(poly, 'Werksgriff (in Arbeit)', true); }
+		}
+
+		/** «x1,y1;x2,y2;…» oder «x1,y1,x2,y2» → [[x,y],…] (ab 3 Punkten), sonst null. */
+		function parsePoly(val) {
+			val = $.trim(val || '');
+			if (!val) { return null; }
+			var r = val.split(',').map(parseFloat);
+			if (val.indexOf(';') < 0 && r.length === 4 && !r.some(isNaN)) {
+				return [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]];
+			}
+			var pts = val.split(';').map(function (p) { return p.split(',').map(parseFloat); }).filter(function (p) { return p.length === 2 && !isNaN(p[0]) && !isNaN(p[1]); });
+			return pts.length >= 3 ? pts : null;
 		}
 
 		function syncRole() {
@@ -142,14 +168,37 @@
 
 		$box.on('click', '.ak-rect-clear', function (e) {
 			e.preventDefault();
-			$box.find('.ak-rect[data-rect="' + $(this).data('target') + '"]').val('');
+			$box.find('.ak-rect[data-rect="' + $(this).data('target') + '"], .ak-poly[data-poly="' + $(this).data('target') + '"]').val('');
 			corner = null;
+			poly = null;
+			$box.find('.ak-poly-done').prop('hidden', true);
 			drawMarkers();
+		});
+
+		function stopTool() {
+			active = null;
+			poly = null;
+			$box.find('.ak-poly-done').prop('hidden', true);
+			$box.find('.ak-tool').removeClass('button-primary');
+			$box.find('.ak-canvas').removeClass('ak-picking');
+			drawMarkers();
+		}
+
+		// 1.0.23: Polygon abschliessen (mindestens 3 Ecken), Werte mit 1 Nachkommastelle wie das Rechteck.
+		$box.on('click', '.ak-poly-done', function (e) {
+			e.preventDefault();
+			var target = $(this).data('target');
+			if (poly && poly.length >= 3) {
+				$box.find('.ak-poly[data-poly="' + target + '"]').val(poly.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(';'));
+			}
+			stopTool();
 		});
 
 		$box.on('click', '.ak-tool', function () {
 			active = $(this).data('target');
 			corner = null;
+			poly = $(this).hasClass('ak-poly-tool') ? [] : null;
+			$box.find('.ak-poly-done').prop('hidden', !poly).filter(function () { return $(this).data('target') !== active; }).prop('hidden', true);
 			$box.find('.ak-tool').removeClass('button-primary');
 			$(this).addClass('button-primary');
 			$box.find('.ak-canvas').addClass('ak-picking');
@@ -163,6 +212,12 @@
 			var x = (e.clientX - rect.left) * n.w / rect.width;
 			var y = (e.clientY - rect.top) * n.h / rect.height;
 			var $rect = $box.find('.ak-rect[data-rect="' + active + '"]');
+			if (poly) {
+				// 1.0.23: Ecke anhängen, «fertig» übernimmt das Polygon.
+				poly.push([x, y]);
+				drawMarkers();
+				return;
+			}
 			if ($rect.length) {
 				// 1.0.20: Rechteck mit zwei Klicks (gegenüberliegende Ecken).
 				if (!corner) {
@@ -195,7 +250,7 @@
 				var a = frame.state().get('selection').first().toJSON();
 				$box.find('.ak-image-id').val(a.id);
 				$box.find('.ak-canvas').html('<img class="ak-img" alt="" src="' + a.url + '" data-w="' + a.width + '" data-h="' + a.height + '">');
-				$box.find('.ak-pt, .ak-rect').val('');
+				$box.find('.ak-pt, .ak-rect, .ak-poly').val('');
 				img().on('load', drawMarkers);
 			});
 			frame.open();
