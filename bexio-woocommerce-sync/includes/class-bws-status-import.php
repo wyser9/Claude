@@ -164,15 +164,15 @@ class BWS_Status_Import {
 
 		$numbers = implode( ', ', array_map( function ( $i ) { return $i['document_nr'] ?? $i['id']; }, $invoices ) );
 
-		if ( ! $order->is_paid() ) {
+		$supplier = $order->has_status( self::SUPPLIER_STATUS );
+		// «Beim Lieferanten bestellt» meldet das Status-Snippet als bezahlt (woocommerce_order_is_paid_statuses): dort zählt nur das Zahldatum.
+		if ( $supplier ? ! $order->get_date_paid() : ! $order->is_paid() ) {
 			$note = sprintf( 'bexio: Rechnung %s bezahlt.', $numbers );
 			$order->add_order_note( $note );
-			if ( $order->has_status( self::SUPPLIER_STATUS ) ) {
+			if ( $supplier ) {
 				// payment_complete() würde den Status nicht kennen; Zahldatum setzen, Status bleibt.
-				if ( ! $order->get_date_paid() ) {
-					$order->set_date_paid( time() );
-					$order->save();
-				}
+				$order->set_date_paid( time() );
+				$order->save();
 			} else {
 				$order->payment_complete();
 				if ( ! $order->is_paid() ) {
@@ -180,7 +180,7 @@ class BWS_Status_Import {
 				}
 			}
 			$done[] = 'paid';
-			bws_log( 'info', sprintf( 'Bestellung #%s: %s -> In Bearbeitung', $order->get_order_number(), $note ) );
+			bws_log( 'info', sprintf( 'Bestellung #%s: %s -> %s', $order->get_order_number(), $note, $supplier ? 'bezahlt, Status bleibt «Beim Lieferanten bestellt»' : 'In Bearbeitung' ) );
 		}
 
 		// Bestellungen ohne Versand (z.B. nur virtuelle Artikel) schliesst WooCommerce beim Bezahlen selbst ab.

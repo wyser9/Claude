@@ -1223,7 +1223,17 @@ $st = get_option( BWS_Stock_Import::OPTION_STATE );
 t( 'Lager: Speicher knapp -> Bündel in eigene Etappe verschoben', is_array( $st ) && ! empty( $st['tail'] ) && 0 === wc_get_product( $bund->get_id() )->get_stock_quantity(), wp_json_encode( $st ? array_diff_key( $st, array( 'articles' => 1 ) ) : $st ) );
 BWS_Stock_Import::step( 0 ); // Tail läuft auch bei knappem Speicher einmal durch (kein Endlos-Verschieben).
 t( 'Lager: Folge-Etappe schliesst Bündel ab', false === get_option( BWS_Stock_Import::OPTION_STATE ) && 10 === wc_get_product( $bund->get_id() )->get_stock_quantity(), wc_get_product( $bund->get_id() )->get_stock_quantity() );
-remove_filter( 'bws_memory_tight', $tight_cb );
+// 1.15.4 (Ivo B2): Speicher knapp -> nächste Etappe in 1 Minute statt sofort im selben Prozess.
+BWS_Stock_Import::start(); as_unschedule_all_actions( BWS_Stock_Import::HOOK_STEP, array(), BWS_AS_GROUP );
+$tight = false; $tight_at = 0;
+$tight_cb2 = function () use ( &$tight_at ) { return ++$tight_at > 1; }; // erst nach dem ersten Artikel knapp
+remove_filter( 'bws_memory_tight', $tight_cb ); add_filter( 'bws_memory_tight', $tight_cb2 );
+BWS_Stock_Import::run_step();
+$next = as_next_scheduled_action( BWS_Stock_Import::HOOK_STEP, array(), BWS_AS_GROUP );
+t( 'Lager: Speicher knapp -> Folge-Etappe verzögert (neuer Prozess)', is_int( $next ) && $next >= time() + 50, var_export( $next, true ) );
+remove_filter( 'bws_memory_tight', $tight_cb2 );
+while ( BWS_Stock_Import::step( 0 ) ) {}
+as_unschedule_all_actions( BWS_Stock_Import::HOOK_STEP, array(), BWS_AS_GROUP );
 t( 'Verkauf: Text ohne HTML-Entities, Zeilen erhalten', "SA-35\nProduktcode: HP57054 gültig & gut" === BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ), BWS_Sales::plain( 'SA-35<br>Produktcode: HP57054 g&uuml;ltig &amp; gut' ) );
 foreach ( array( $base, $bund, $skip ) as $pp ) { $pp->delete( true ); }
 
@@ -1276,6 +1286,7 @@ remove_filter( 'pre_http_request', $ek_mock, 30 );
 // --- 1.14.4: Status «Beim Lieferanten bestellt» (wc-lief-bestellt) ---
 register_post_status( 'wc-lief-bestellt', array( 'label' => 'Beim Lieferanten bestellt', 'public' => false, 'internal' => false ) );
 add_filter( 'wc_order_statuses', function ( $s ) { $s['wc-lief-bestellt'] = 'Beim Lieferanten bestellt'; return $s; } );
+add_filter( 'woocommerce_order_is_paid_statuses', function ( $s ) { $s[] = 'lief-bestellt'; return $s; } ); // wie das Status-Snippet im Shop (Ivo B1)
 $lp = new WC_Product_Simple(); $lp->set_name( 'Lieferantenware' ); $lp->set_regular_price( 80 ); $lp->save();
 $mkl = function ( $bexio_id ) use ( $lp ) { $o = wc_create_order(); $o->add_product( $lp, 1 ); $o->set_payment_method( 'bacs' ); $o->set_total( 80 ); $o->set_status( 'lief-bestellt' ); $o->update_meta_data( BWS_Order_Sync::META_ORDER_ID, $bexio_id ); $o->save(); return $o; };
 $ol1 = $mkl( 811 ); $ol2 = $mkl( 812 );

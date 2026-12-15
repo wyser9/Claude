@@ -133,8 +133,8 @@ class BWS_Stock_Import {
 		as_unschedule_all_actions( self::HOOK_STEP, array(), BWS_AS_GROUP );
 		as_schedule_single_action( time() + 2 * MINUTE_IN_SECONDS, self::HOOK_STEP, array(), BWS_AS_GROUP );
 
-		if ( BWS_Util::deadline( self::STEP_SECONDS ) - time() < 5 ) {
-			return; // Kaum Zeit übrig in diesem Aufruf – die Ersatz-Etappe übernimmt.
+		if ( BWS_Util::deadline( self::STEP_SECONDS ) - time() < 5 || BWS_Util::memory_tight() ) {
+			return; // Kaum Zeit oder Speicher übrig in diesem Aufruf – die Ersatz-Etappe übernimmt.
 		}
 		set_transient( self::LOCK, 1, 90 );
 		try {
@@ -149,7 +149,10 @@ class BWS_Stock_Import {
 		}
 		delete_transient( self::LOCK );
 		as_unschedule_all_actions( self::HOOK_STEP, array(), BWS_AS_GROUP );
-		if ( $more ) {
+		if ( $more && BWS_Util::memory_tight() ) {
+			// Ivo B2: im selben PHP-Prozess schaffte jede weitere Etappe nur noch 1 Artikel. In 1 Minute, also in neuem Prozess, weiter.
+			as_schedule_single_action( time() + MINUTE_IN_SECONDS, self::HOOK_STEP, array(), BWS_AS_GROUP );
+		} elseif ( $more ) {
 			as_enqueue_async_action( self::HOOK_STEP, array(), BWS_AS_GROUP );
 		}
 	}
@@ -213,8 +216,16 @@ class BWS_Stock_Import {
 				update_option( self::OPTION_STATE, $state, false );
 				return true;
 			}
+			$state['tail'] = true;
 			BWS_Util::free_memory();
-			self::process_leftover_serials( $ctx, $state['stats'], $state['handled'] );
+			// Zeit- und Speicherbudget auch im Schlussteil (Ivo B3: 47–51 s bei 30 s Servergrenze); weiter bei tail_pos.
+			$pos = (int) ( $state['tail_pos'] ?? 0 );
+			$fin = self::process_leftover_serials( $ctx, $state['stats'], $state['handled'], $pos, $until );
+			$state['tail_pos'] = $pos;
+			if ( ! $fin ) {
+				update_option( self::OPTION_STATE, $state, false );
+				return true;
+			}
 			BWS_Util::free_memory();
 			self::process_bundles( $state['articles'], $ctx, $state['stats'] );
 		} finally {
@@ -249,7 +260,8 @@ class BWS_Stock_Import {
 			foreach ( $articles as $article ) {
 				self::process_article( $article, $ctx, $stats, $handled );
 			}
-			self::process_leftover_serials( $ctx, $stats, $handled );
+			$pos = 0;
+			self::process_leftover_serials( $ctx, $stats, $handled, $pos, 0 );
 			self::process_bundles( $articles, $ctx, $stats );
 		} finally {
 			BWS_Product_Sync::$suspended = false;
@@ -356,9 +368,22 @@ class BWS_Stock_Import {
 	 * @param array $ctx     Kontext.
 	 * @param array $stats   Zusammenfassung.
 	 * @param array $handled Bereits behandelte Hauptartikel-Nummern.
+	 * @param int   $pos     Position (wird fortgeschrieben), ab der weitergearbeitet wird.
+	 * @param int   $until   Zeitgrenze (0 = keine, auch keine Speichergrenze).
+	 * @return bool Fertig?
 	 */
-	private static function process_leftover_serials( array $ctx, array &$stats, array $handled ) {
-		foreach ( $ctx['serials'] as $code => $info ) {
+	private static function process_leftover_serials( array $ctx, array &$stats, array $handled, &$pos, $until ) {
+		$codes = array_keys( $ctx['serials'] );
+		$total = count( $codes );
+		$start = $pos;
+		while ( $pos < $total ) {
+			// Mindestens einen Code je Etappe, sonst bei Zeit-/Speichergrenze in der nächsten weiter.
+			if ( $until && $pos > $start && ( time() >= $until || BWS_Util::memory_tight() ) ) {
+				return false;
+			}
+			$code = $codes[ $pos ];
+			$info = $ctx['serials'][ $code ];
+			$pos++;
 			if ( isset( $handled[ $code ] ) ) {
 				continue;
 			}
@@ -374,6 +399,7 @@ class BWS_Stock_Import {
 				BWS_Util::free_memory();
 			}
 		}
+		return true;
 	}
 
 	/** Produkt-Meta: «yes» = Bestand nie aus bexio übernehmen. */
