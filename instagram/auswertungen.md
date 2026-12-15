@@ -268,3 +268,32 @@ Follower 05.12.: 2512. Erkenntnis bestätigt: Schweizer Klassiker erreichen gut 
 | #34 Für Werkbank und Wiederlader (11.12.) | 333 | 727 | 4 | 0 | 1 | 0 |
 | Reel Konfigurator gegen echt (12.12.) | 24-h-Werte folgen 13.12. 18:35 | | | | | |
 Follower 13.12.: 2509. Das Werkbank-Karussell mit Pascals eigenem Foto erreicht rund 50 % mehr als #33 (215), bleibt aber weit unter dem Schweizer Klassiker #32 (724).
+
+## Tina 4-Wochen-Treiber 15.12.
+
+Zeitraum 16.11.–15.12.2026, Insights lifetime (Stand 15.12. 10:20). Follower: 2514 (29.11.) → 2509 (15.12.), also netto −5. Kein einziger Feed-Beitrag hat messbar Follows gebracht (follows = 0 bei allen).
+
+| Datum | Beitrag | Format | Thema | Zeit | Reach | Views | Profilbesuche | Likes | Saves | Shares |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02.12. | SIG P225 Kapo Bern | Karussell | Klassiker | 18:31 | **838** | **1932** | **9** | **61** | **5** | 1 |
+| 11.12. | #34 Werkbank/Wiederlader | Karussell | Geschenk | 18:31 | 381 | 823 | 0 | 6 | 1 | 0 |
+| 16.11. | CZ TS 2 Orange | Karussell | Produkt (Waffe) | 18:31 | 363 | 846 | 1 | 28 | 0 | 0 |
+| 04.12. | #33 Geschenke bis 150 | Karussell | Geschenk | 18:31 | 319 | 769 | 3 | 9 | 1 | 0 |
+| 21.11. | Kydex @custom_gear.ch | Karussell | Produkt/Partner | 08:31 | 264 | 663 | 2 | 10 | 0 | 0 |
+| 01.12. | Opinel Sonderedition | Karussell | Geschenk | 18:31 | 192 | 528 | 0 | 6 | 0 | 0 |
+| 12.12. | Konfigurator-Reel MK18 | Reel | Werkstatt/Konfigurator | 19:26 | – | – | – | – | – | – |
+| 14.12. | Story Flimmerband 14.9716 | Story | Produkt (Zubehör) | 12:05 | 253 | 298 | 0 | – | – | 0 |
+
+Reel: seit 13.12. archiviert, Insights über die API nicht abrufbar. Ältere Storys: Insights verfallen nach 24 h, nicht mehr abrufbar.
+
+**Nach Thema (Reach Ø):** Klassiker 838 · Produkt 314 (Waffe 363, Partner 264) · Geschenk 297. Der Klassiker bringt 2,7× mehr Reach, 10× mehr Likes und als einziger Saves und Shares in Zahl. Das bestätigt den K31-Befund (4–8×).
+**Nach Format:** Nur Karussells mit Messwerten. Eine Story erreicht etwa 250 (~10 % der Follower), also etwa gleich viel wie ein schwaches Karussell.
+**Nach Uhrzeit:** 5 von 6 um 18:31, nur Kydex um 08:31 (Samstag) und schwächer. Zu wenig Streuung für einen Schluss; Abend bleibt Standard.
+**Geschenk-Serie:** Ø 297 Reach, 0 Follows, kaum Likes. Sie erfüllt den Verkaufszweck (Geschenkseite), bringt aber kein Wachstum.
+
+**Empfehlung Tina an Mark:**
+1. Jede Woche 1 Schweizer Klassiker (K31, Stgw 57, P210, Kapo-Waffen, Ordonnanz-Revolver), am besten mit Geschichte und Frage an die Community. Er ist der einzige erkennbare Wachstumstreiber.
+2. Reels testen: Das Wintercheck-Reel (Ordonnanz) verbindet Klassiker und Werkstatt. Erst Reels erreichen Nicht-Follower in grösserer Zahl.
+3. Wachstum kommt nicht aus Produkt- und Geschenk-Posts: diese über Storys führen, Feed-Plätze für Klassiker/Werkstatt freihalten.
+4. Collabs (ab Januar) sind der zweite Hebel, weil Follows nur über neue Publikumsgruppen kommen.
+5. Messung: Follows pro Beitrag bleibt 0, darum Wochen-Followerzahl (KPI-Montag) als Hauptwert.
