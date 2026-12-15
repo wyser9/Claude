@@ -373,6 +373,9 @@ class AK_Frontend {
 		if ( ! AK_Data::orderable( $id ) ) {
 			return; // 1.0.20 (Ivo F2): nicht lieferbar (outofstock): kein Knopf in den Konfigurator.
 		}
+		if ( ! $product->is_purchasable() || '' === (string) $product->get_price() ) {
+			return; // 1.0.23: ohne Preis kein Kaufknopf, dann auch kein Konfigurator-Knopf (Pascal 15.12., EC9409BFC-U).
+		}
 		if ( 'waffe' === $role ) {
 			// Ab 1.0.9: kein Knopf, wenn die (zwischengespeicherte) Auswahl der Waffe leer ist.
 			if ( self::known_empty( $id ) ) {
