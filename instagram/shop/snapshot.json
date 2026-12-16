@@ -717,7 +717,7 @@
 "name": "Springfield Armory Prodigy 1911 DS mit Hex Dragonfly",
 "on_sale": true,
 "price": "199900",
-"regular": "225000",
+"regular": "224900",
 "short": "Die Springfield Armory Prodigy mit Hex Dragonfly ist eine hochpräzise Pistole, die durch ihre robuste Konstruktion und die fortschrittliche Hex Dragonfly Optik überzeugt. Ideal für Wettkämpfe und taktische Einsätze.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-prodigy-1911-mit-hex-dragonfly-2/"
@@ -2878,8 +2878,8 @@
 "images": 4,
 "name": "Strike Industries JCOMP Gen2",
 "on_sale": false,
-"price": "0",
-"regular": "0",
+"price": "6390",
+"regular": "6390",
 "short": "Der Strike Industries JCOMP Gen2 ist ein Kompensator und Blitzverberger in einem, der Rückstoss und Mündungsfeuer minimiert. Robust, kompakt und ideal für AR-Systeme.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-jcomp-gen2-rueckstoss-und-muendungsfeuerkontrolle-in-einem-kompensator/"
@@ -116234,5 +116234,19 @@
 "short": "ERATAC Picatinny Schiene für Marlin 1895, 336 und 444 sowie verschiedene Henry-Unterhebler. 136 mm lang, Bauhöhe 7.5 mm, 0 MOA, Schrauben im Lieferumfang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eratac-picatinny-schiene-fuer-marlin-1895-336-444/"
+},
+"44619": {
+"cats": [
+".460 S&W Magnum",
+"Armatum"
+],
+"images": 1,
+"name": "Armatum .460 S&W Magnum 250 gr TC 10 Stück, handgeladen, neue Hornady-Hülsen",
+"on_sale": false,
+"price": "2200",
+"regular": "2200",
+"short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Hornady-Hülsen. .460 S&W Magnum mit 250 gr Flachkopf-Geschoss (TC, verkupfert) für Training und Sport, 10 Stück.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/armatum-460-sw-magnum-250-gr-tc-10-stueck-handgeladen-neue-hornady-huelsen/"
 }
 }
