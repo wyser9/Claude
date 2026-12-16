@@ -297,3 +297,5 @@ Reel: seit 13.12. archiviert, Insights über die API nicht abrufbar. Ältere Sto
 3. Wachstum kommt nicht aus Produkt- und Geschenk-Posts: diese über Storys führen, Feed-Plätze für Klassiker/Werkstatt freihalten.
 4. Collabs (ab Januar) sind der zweite Hebel, weil Follows nur über neue Publikumsgruppen kommen.
 5. Messung: Follows pro Beitrag bleibt 0, darum Wochen-Followerzahl (KPI-Montag) als Hauptwert.
+
+**Story «Ab Lager in Fulenbach» (6 Lagerwaffen, 15.12. 18:28), nach ca. 23 h:** Reach 270, Views 359, Profilbesuche 6, Follows 0, Shares 0, Navigation 304. Im Vergleich: Flimmerband-Story 14.12. Reach 253, 0 Profilbesuche. Die Waffen-Story bringt also leicht mehr Reach und als erste Story Profilbesuche (6), aber keine Follows.
