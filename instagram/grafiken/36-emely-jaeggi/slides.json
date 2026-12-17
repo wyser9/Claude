@@ -1,0 +1,37 @@
+{
+ "slides": [
+  {
+   "type": "zahl",
+   "theme": "oliv",
+   "kicker": "Gratulation aus Fulenbach",
+   "zahl": "1.",
+   "size": 220,
+   "text": "**Emely Jäggi** gewinnt den ISSF-Weltcupfinal\n50 m Gewehr Dreistellung."
+  },
+  {
+   "type": "zitat",
+   "theme": "dunkel",
+   "text": "Die erste Schweizerin seit 1988, die diesen Final gewinnt.",
+   "von": "ISSF-Weltcupfinal, 5. Dezember 2026"
+  },
+  {
+   "type": "liste",
+   "theme": "hell",
+   "kicker": "Aus unserem Kanton",
+   "title": "Stolz auf Solothurn",
+   "items": [
+    "**18 Jahre** jung",
+    "**50 m Dreistellung:** kniend, liegend, stehend",
+    "**Ganz oben** gegen die Weltspitze"
+   ]
+  },
+  {
+   "type": "zahl",
+   "theme": "dunkel",
+   "kicker": "Herzliche Gratulation",
+   "zahl": "Bravo, Emely!",
+   "size": 120,
+   "text": "Wir freuen uns mit dir und mit Swiss Shooting."
+  }
+ ]
+}
