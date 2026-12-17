@@ -1311,7 +1311,7 @@ t( 'Beim Lieferanten bestellt: Bestellung wird nach bexio übertragen', (bool) a
 $grp_mock = function ( $pre, $args, $url ) {
 	$path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) );
 	if ( 'GET' === $args['method'] && '2.0/article_groups' === $path ) {
-		return resp( array( array( 'id' => 301, 'name' => 'Ausrüstung' ), array( 'id' => 302, 'name' => 'Holster', 'parent_id' => 301 ), array( 'id' => 303, 'name' => 'Munition' ), array( 'id' => 304, 'name' => 'Zubehör', 'parent_id' => 301 ), array( 'id' => 305, 'name' => 'Zubehör', 'parent_id' => 306 ), array( 'id' => 306, 'name' => 'Waffen' ), array( 'id' => 307, 'name' => 'Fernglas/Monokular' ) ) );
+		return resp( array( array( 'id' => 308, 'name' => '.308 Winchester', 'parent_id' => 303 ), array( 'id' => 309, 'name' => '9mm Para' ), array( 'id' => 301, 'name' => 'Ausrüstung' ), array( 'id' => 302, 'name' => 'Holster', 'parent_id' => 301 ), array( 'id' => 303, 'name' => 'Munition' ), array( 'id' => 304, 'name' => 'Zubehör', 'parent_id' => 301 ), array( 'id' => 305, 'name' => 'Zubehör', 'parent_id' => 306 ), array( 'id' => 306, 'name' => 'Waffen' ), array( 'id' => 307, 'name' => 'Fernglas/Monokular' ) ) );
 	}
 	return $pre;
 };
@@ -1322,9 +1322,11 @@ $c_aus = $mkc( 'Ausrüstung' ); $c_hol = $mkc( 'Holster', $c_aus ); $c_zub = $mk
 $c_mun = $mkc( 'Munition' ); $c_9 = $mkc( '9mm Para', $c_mun );
 $c_her = $mkc( 'Hersteller' ); $c_glo = $mkc( 'Glock', $c_her ); $c_fern = $mkc( 'Fernglas / Monokular', $c_aus );
 $gp = function ( $sku, $cats ) { $p = new WC_Product_Simple(); $p->set_props( array( 'name' => $sku, 'sku' => $sku, 'regular_price' => '10', 'category_ids' => $cats ) ); $p->save(); return wc_get_product( $p->get_id() ); };
-t( 'Warengruppen: Liste über zweiten Pfad gefunden', '2.0/article_groups' === BWS_Lookup::article_groups()['path'] && 7 === count( BWS_Lookup::article_groups()['groups'] ) );
+t( 'Warengruppen: Liste über zweiten Pfad gefunden', '2.0/article_groups' === BWS_Lookup::article_groups()['path'] && 9 === count( BWS_Lookup::article_groups()['groups'] ) );
 t( 'Warengruppe: Unterkategorie gleichnamig', 302 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-1', array( $c_hol, $c_glo ) ) ) );
 t( 'Warengruppe: Munitionskaliber -> Munition', 303 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-2', array( $c_9 ) ) ) );
+$c_308 = $mkc( '.308 Winchester', $c_mun );
+t( 'Warengruppe: Kaliber mit eigener bexio-Gruppe -> trotzdem Munition', 303 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-8', array( $c_308 ) ) ) );
 t( 'Warengruppe: doppelter Name über Pfad eindeutig', 304 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-3', array( $c_zub ) ) ) );
 t( 'Warengruppe: nur Hersteller -> keine', null === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-4', array( $c_glo ) ) ) );
 t( 'Warengruppe: Schreibweise mit Leerzeichen um /', 307 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-5', array( $c_fern ) ) ) );
@@ -1337,6 +1339,16 @@ BWS_Product_Sync::sync( wc_get_product( wc_get_product_id_by_sku( 'GRP-6' ) ) );
 $upd = array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && preg_match( '#^2\.0/article/\d+$#', $r[1] ); } ) );
 t( 'Warengruppe: beim Bearbeiten nicht überschrieben', $upd && ! isset( $upd[0][2]['article_group_id'] ) );
 remove_filter( 'pre_http_request', $grp_mock, 30 );
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+// Ivo N1/N2: 5xx ohne Wiederholung, nur kurz gemerkt; Objekt statt Liste zählt nicht.
+$g500 = function ( $pre, $args, $url ) { $path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) ); if ( '2.0/article_group' === $path ) { $GLOBALS['g500n'] = ( $GLOBALS['g500n'] ?? 0 ) + 1; return resp( array( 'message' => 'boom' ), 500 ); } if ( '2.0/article_groups' === $path ) { return resp( array( 'id' => 1, 'name' => 'x' ) ); } return $pre; };
+add_filter( 'pre_http_request', $g500, 30, 3 );
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+$t0 = time(); $ag = BWS_Lookup::article_groups();
+t( 'Warengruppen: 5xx ohne Wiederholung, Objekt zählt nicht', null === $ag['path'] && 1 === $GLOBALS['g500n'] && time() - $t0 < 3 && 'keine Liste' === ( $ag['tried']['2.0/article_groups'] ?? '' ), wp_json_encode( $ag ) );
+$to = (int) get_option( '_transient_timeout_' . BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+t( 'Warengruppen: vorübergehender Fehler nur 10 Min. gemerkt', $to > 0 && $to <= time() + 600, $to - time() );
+remove_filter( 'pre_http_request', $g500, 30 );
 delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
 t( 'Warengruppen: ohne Endpunkt leer, kein Fehler', null === BWS_Lookup::article_groups()['path'] && null === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-7', array( $c_hol ) ) ) );
 

@@ -99,6 +99,7 @@ class BWS_Stock_Import {
 	 * Startet einen Import in Etappen (jede Etappe bleibt deutlich unter dem PHP-Zeitlimit des Servers).
 	 */
 	public static function start() {
+		delete_option( self::OPTION_TIGHT );
 		update_option(
 			self::OPTION_STATE,
 			array(
@@ -457,7 +458,7 @@ class BWS_Stock_Import {
 			array(
 				'post_type'      => array( 'product', 'product_variation' ),
 				'post_status'    => 'any',
-				'posts_per_page' => 2000,
+				'posts_per_page' => -1,
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
 				'fields'         => 'ids',

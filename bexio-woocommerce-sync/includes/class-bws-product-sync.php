@@ -622,6 +622,9 @@ class BWS_Product_Sync {
 		if ( in_array( $names[0], self::NON_GROUP_CATEGORIES, true ) ) {
 			return null;
 		}
+		if ( 'munition' === $names[0] ) {
+			$names = array( $names[0] ); // Kaliber sind keine Warengruppen: immer «Munition» (Ivo B1).
+		}
 		for ( $n = count( $names ); $n > 0; $n-- ) {
 			$part = array_slice( $names, 0, $n );
 			$path = implode( ' > ', $part );

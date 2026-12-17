@@ -101,6 +101,9 @@ class BWS_Client {
 	 * @return mixed Dekodierte JSON-Antwort.
 	 * @throws BWS_Exception Bei Fehlern.
 	 */
+	/** Wiederholungen bei 429/5xx/Netzfehler (null = MAX_RETRIES), z. B. 0 für optionale Abfragen. */
+	public $max_retries = null;
+
 	public function request( $method, $path, array $query = array(), $body = null ) {
 		$url = self::BASE_URL . ltrim( $path, '/' );
 		if ( $query ) {
@@ -120,11 +123,12 @@ class BWS_Client {
 			$args['body']                    = wp_json_encode( $body );
 		}
 
+		$retries = null === $this->max_retries ? self::MAX_RETRIES : (int) $this->max_retries;
 		for ( $attempt = 0; ; $attempt++ ) {
 			$response = wp_remote_request( $url, $args );
 
 			if ( is_wp_error( $response ) ) {
-				if ( $attempt < self::MAX_RETRIES ) {
+				if ( $attempt < $retries ) {
 					sleep( 2 ** $attempt );
 					continue;
 				}
@@ -134,7 +138,7 @@ class BWS_Client {
 			$status = (int) wp_remote_retrieve_response_code( $response );
 			$raw    = wp_remote_retrieve_body( $response );
 
-			if ( ( 429 === $status || $status >= 500 ) && $attempt < self::MAX_RETRIES ) {
+			if ( ( 429 === $status || $status >= 500 ) && $attempt < $retries ) {
 				$wait = (int) wp_remote_retrieve_header( $response, 'retry-after' );
 				sleep( min( max( $wait, 2 ** $attempt ), 30 ) );
 				continue;

@@ -291,26 +291,49 @@ class BWS_Lookup {
 	 * @return array
 	 */
 	public static function article_groups() {
-		return self::cached(
-			'article_groups',
-			function () {
-				$tried = array();
-				foreach ( apply_filters( 'bws_article_group_paths', self::ARTICLE_GROUP_PATHS ) as $path ) {
-					try {
-						$list = BWS_Client::instance()->get( $path );
-					} catch ( BWS_Exception $e ) {
-						$tried[ $path ] = $e->getCode();
-						continue;
+		$cached = get_transient( self::CACHE_PREFIX . 'article_groups' );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$client = BWS_Client::instance();
+		$tried  = array();
+		$temp   = false; // Vorübergehender Fehler (5xx, 429, Netz): nur kurz merken.
+		$found  = null;
+		$client->max_retries = 0; // Optionale Abfrage: keine Wartezeiten im Produkt-Job (Ivo N1).
+		try {
+			foreach ( apply_filters( 'bws_article_group_paths', self::ARTICLE_GROUP_PATHS ) as $path ) {
+				try {
+					$list = $client->get( $path );
+				} catch ( BWS_Exception $e ) {
+					$code           = (int) $e->getCode();
+					$tried[ $path ] = $code;
+					if ( 0 === $code || 429 === $code || $code >= 500 ) {
+						$temp = true;
 					}
-					if ( is_array( $list ) && isset( $list['data'] ) && is_array( $list['data'] ) ) {
-						$list = $list['data'];
-					}
-					if ( is_array( $list ) ) {
-						return array( 'path' => $path, 'groups' => array_values( array_filter( $list, 'is_array' ) ), 'tried' => $tried );
-					}
+					continue;
 				}
-				return array( 'path' => null, 'groups' => array(), 'tried' => $tried );
+				if ( is_array( $list ) && isset( $list['data'] ) && is_array( $list['data'] ) ) {
+					$list = $list['data'];
+				}
+				// Nur eine Liste von Gruppen zählt (Ivo N2), ein einzelnes Objekt nicht.
+				if ( is_array( $list ) && array_values( $list ) === $list && ( ! $list || isset( $list[0]['id'] ) ) ) {
+					$found = array( 'path' => $path, 'groups' => array_values( array_filter( $list, 'is_array' ) ), 'tried' => $tried );
+					break;
+				}
+				$tried[ $path ] = 'keine Liste';
 			}
-		);
+		} finally {
+			$client->max_retries = null;
+		}
+		if ( $found ) {
+			set_transient( self::CACHE_PREFIX . 'article_groups', $found, self::CACHE_TTL );
+			return $found;
+		}
+		$result = array( 'path' => null, 'groups' => array(), 'tried' => $tried );
+		if ( $temp ) {
+			bws_log( 'warning', 'Warengruppen aus bexio vorübergehend nicht abrufbar (' . wp_json_encode( $tried ) . '), neuer Versuch in 10 Minuten.' );
+		}
+		set_transient( self::CACHE_PREFIX . 'article_groups', $result, $temp ? 10 * MINUTE_IN_SECONDS : self::CACHE_TTL );
+		return $result;
 	}
 }

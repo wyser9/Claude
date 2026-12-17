@@ -3,12 +3,13 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 delete_option( 'bws_settings' );
 delete_option( 'bws_stock_import_last' );
+delete_option( 'bws_stock_import_tight' );
 delete_option( 'bws_stock_import_scheduled' );
 delete_option( 'bws_customer_reminder_since' );
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'bws_import_stock' );
 }
-foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages' ) as $key ) {
+foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages', 'article_groups' ) as $key ) {
 	delete_transient( 'bws_lookup_' . $key );
 }
 // Verknüpfungen (_bws_article_id, _bws_order_id, _bws_contact_id) bleiben bewusst erhalten,
