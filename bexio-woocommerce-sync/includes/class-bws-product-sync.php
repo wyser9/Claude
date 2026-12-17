@@ -376,6 +376,13 @@ class BWS_Product_Sync {
 		if ( $tax ) {
 			$fields['tax_expense_id'] = $tax;
 		}
+		// Warengruppe wie die Produktkategorie (Pascal 17.12.2026), nur beim Anlegen.
+		if ( BWS_Settings::enabled( 'auto_article_group' ) ) {
+			$group = self::auto_article_group_id( $product );
+			if ( $group ) {
+				$fields['article_group_id'] = $group;
+			}
+		}
 		return apply_filters( 'bws_article_create_fields', $fields, $product );
 	}
 
@@ -542,6 +549,112 @@ class BWS_Product_Sync {
 					break;
 				}
 				$depth--;
+			}
+		}
+		return $best ? $best[2] : null;
+	}
+
+	/** Kategorien, die keine Warengruppe sind (Marken, Aktionen). */
+	const NON_GROUP_CATEGORIES = array( 'hersteller', 'sale', 'sale %', 'unkategorisiert', 'uncategorized' );
+
+	public static function group_key( $name ) {
+		$name = html_entity_decode( wp_strip_all_tags( (string) $name ), ENT_QUOTES, 'UTF-8' );
+		$name = preg_replace( '/\s+/u', ' ', str_replace( array( ' / ', '/ ', ' /' ), '/', $name ) );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( trim( $name ), 'UTF-8' ) : strtolower( trim( $name ) );
+	}
+
+	/**
+	 * Warengruppen aus bexio nach Name und Pfad: [ 'path' => [k => id], 'name' => [k => id|0 bei mehrdeutig] ].
+	 *
+	 * @return array
+	 */
+	public static function group_index() {
+		static $cache = array();
+		$groups = (array) ( BWS_Lookup::article_groups()['groups'] ?? array() );
+		$hash   = md5( wp_json_encode( $groups ) );
+		if ( isset( $cache[ $hash ] ) ) {
+			return $cache[ $hash ];
+		}
+		$by_id  = array();
+		foreach ( $groups as $g ) {
+			if ( ! empty( $g['id'] ) ) {
+				$by_id[ (int) $g['id'] ] = $g;
+			}
+		}
+		$index = array( 'path' => array(), 'name' => array() );
+		foreach ( $by_id as $id => $g ) {
+			$name = self::group_key( $g['name'] ?? ( $g['title'] ?? '' ) );
+			if ( '' === $name ) {
+				continue;
+			}
+			$index['name'][ $name ] = isset( $index['name'][ $name ] ) ? 0 : $id;
+			$chain  = array( $name );
+			$parent = (int) ( $g['parent_id'] ?? ( $g['parent_article_group_id'] ?? ( $g['article_group_id'] ?? 0 ) ) );
+			$guard  = 0;
+			while ( $parent && isset( $by_id[ $parent ] ) && $guard++ < 10 ) {
+				array_unshift( $chain, self::group_key( $by_id[ $parent ]['name'] ?? '' ) );
+				$parent = (int) ( $by_id[ $parent ]['parent_id'] ?? ( $by_id[ $parent ]['parent_article_group_id'] ?? 0 ) );
+			}
+			$index['path'][ implode( ' > ', $chain ) ] = $id;
+		}
+		$cache = array( $hash => $index );
+		return $index;
+	}
+
+	/**
+	 * Warengruppe zu einer Produktkategorie: zuerst ganzer Pfad, sonst eindeutiger Name, sonst Oberkategorie
+	 * (Munition: Kaliber -> «Munition»).
+	 *
+	 * @param int $term_id Kategorie.
+	 * @return int|null
+	 */
+	public static function group_for_category( $term_id ) {
+		$index = self::group_index();
+		if ( ! $index['name'] ) {
+			return null;
+		}
+		$chain = array_reverse( array_merge( array( (int) $term_id ), array_map( 'intval', get_ancestors( (int) $term_id, 'product_cat', 'taxonomy' ) ) ) );
+		$names = array();
+		foreach ( $chain as $id ) {
+			$term    = get_term( $id, 'product_cat' );
+			$names[] = $term && ! is_wp_error( $term ) ? self::group_key( $term->name ) : '';
+		}
+		if ( in_array( $names[0], self::NON_GROUP_CATEGORIES, true ) ) {
+			return null;
+		}
+		for ( $n = count( $names ); $n > 0; $n-- ) {
+			$part = array_slice( $names, 0, $n );
+			$path = implode( ' > ', $part );
+			if ( ! empty( $index['path'][ $path ] ) ) {
+				return $index['path'][ $path ];
+			}
+			if ( ! empty( $index['name'][ $part[ $n - 1 ] ] ) ) {
+				return $index['name'][ $part[ $n - 1 ] ];
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Warengruppe für ein neues Produkt: genaueste passende Kategorie (ohne Hersteller/Aktion).
+	 *
+	 * @param WC_Product $product Produkt oder Variante.
+	 * @return int|null
+	 */
+	public static function auto_article_group_id( WC_Product $product ) {
+		$cat_ids = $product->get_category_ids();
+		if ( ! $cat_ids && $product->get_parent_id() ) {
+			$parent  = wc_get_product( $product->get_parent_id() );
+			$cat_ids = $parent ? $parent->get_category_ids() : array();
+		}
+		$best = null;
+		foreach ( $cat_ids as $cat_id ) {
+			$group = self::group_for_category( $cat_id );
+			if ( $group ) {
+				$candidate = array( count( get_ancestors( (int) $cat_id, 'product_cat', 'taxonomy' ) ), -(int) $cat_id, $group );
+				if ( null === $best || $candidate > $best ) {
+					$best = $candidate;
+				}
 			}
 		}
 		return $best ? $best[2] : null;

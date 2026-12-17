@@ -26,6 +26,16 @@ class BWS_Article_Price {
 		};
 		register_rest_route(
 			'bws/v1',
+			'/article-groups',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => $admin,
+				'callback'            => array( __CLASS__, 'rest_groups' ),
+				'args'                => array( 'refresh' => array( 'type' => 'boolean', 'default' => false ) ),
+			)
+		);
+		register_rest_route(
+			'bws/v1',
 			'/article-price',
 			array(
 				array(
@@ -47,6 +57,42 @@ class BWS_Article_Price {
 				),
 			)
 		);
+	}
+
+	/**
+	 * GET bws/v1/article-groups: Warengruppen aus bexio und Zuordnung der Produktkategorien (refresh=1 lädt neu).
+	 */
+	public static function rest_groups( WP_REST_Request $request ) {
+		if ( $request['refresh'] ) {
+			delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+		}
+		$data  = BWS_Lookup::article_groups();
+		$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+		$map   = array();
+		$miss  = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			$path = implode( ' > ', array_map( function ( $id ) { $t = get_term( $id, 'product_cat' ); return $t ? $t->name : ''; }, array_reverse( array_merge( array( $term->term_id ), get_ancestors( $term->term_id, 'product_cat', 'taxonomy' ) ) ) ) );
+			$group = BWS_Product_Sync::group_for_category( $term->term_id );
+			if ( $group ) {
+				$map[ html_entity_decode( $path, ENT_QUOTES, 'UTF-8' ) ] = $group;
+			} else {
+				$miss[] = html_entity_decode( $path, ENT_QUOTES, 'UTF-8' );
+			}
+		}
+		ksort( $map );
+		sort( $miss );
+		$response = rest_ensure_response(
+			array(
+				'path'         => $data['path'] ?? null,
+				'tried'        => $data['tried'] ?? array(),
+				'groups'       => count( $data['groups'] ?? array() ),
+				'sample'       => array_slice( $data['groups'] ?? array(), 0, 5 ),
+				'mapped'       => $map,
+				'without_group' => $miss,
+			)
+		);
+		$response->header( 'Cache-Control', 'no-store, private' );
+		return $response;
 	}
 
 	public static function rest_log( WP_REST_Request $request ) {

@@ -31,7 +31,7 @@ class BWS_Lookup {
 	 * Löscht alle zwischengespeicherten Stammdaten.
 	 */
 	public static function flush() {
-		foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages' ) as $key ) {
+		foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages', 'article_groups' ) as $key ) {
 			delete_transient( self::CACHE_PREFIX . $key );
 		}
 	}
@@ -277,6 +277,39 @@ class BWS_Lookup {
 			'languages',
 			function () {
 				return BWS_Client::instance()->get_all( '2.0/language' );
+			}
+		);
+	}
+
+	/** Mögliche Pfade der Warengruppen-Liste (nicht öffentlich dokumentiert, darum mehrere). */
+	const ARTICLE_GROUP_PATHS = array( '2.0/article_group', '2.0/article_groups', '3.0/article_groups', '3.0/article-groups' );
+
+	/**
+	 * Warengruppen (Artikelgruppen) aus bexio: [ 'path' => gefundener Pfad|null, 'groups' => [...] ].
+	 * Antwortet kein Pfad, bleibt die Liste leer (1 Tag zwischengespeichert, dann neuer Versuch).
+	 *
+	 * @return array
+	 */
+	public static function article_groups() {
+		return self::cached(
+			'article_groups',
+			function () {
+				$tried = array();
+				foreach ( apply_filters( 'bws_article_group_paths', self::ARTICLE_GROUP_PATHS ) as $path ) {
+					try {
+						$list = BWS_Client::instance()->get( $path );
+					} catch ( BWS_Exception $e ) {
+						$tried[ $path ] = $e->getCode();
+						continue;
+					}
+					if ( is_array( $list ) && isset( $list['data'] ) && is_array( $list['data'] ) ) {
+						$list = $list['data'];
+					}
+					if ( is_array( $list ) ) {
+						return array( 'path' => $path, 'groups' => array_values( array_filter( $list, 'is_array' ) ), 'tried' => $tried );
+					}
+				}
+				return array( 'path' => null, 'groups' => array(), 'tried' => $tried );
 			}
 		);
 	}

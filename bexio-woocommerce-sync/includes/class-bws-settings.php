@@ -46,6 +46,7 @@ class BWS_Settings {
 			'serial_to_order'    => 'yes', // Bestellte Waffe an Lager: Kopie mit Seriennummer in den bexio-Auftrag.
 			'serial_categories'  => array(), // Kategorien der Seriennummer-Artikel (leer = Waffen, Waffenzubehör, Laser).
 			'category_groups'    => array(), // Produktkategorie-ID => bexio Artikelgruppen-ID.
+			'auto_article_group' => 'yes', // Neue bexio-Artikel: Warengruppe = gleichnamige Produktkategorie.
 			'default_tax_id'     => '',
 			'contact_group_id'   => '',
 			'language_id'        => '',

@@ -157,6 +157,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.15.5:** Neue bexio-Artikel erhalten die Warengruppe mit dem gleichen Namen wie ihre Produktkategorie (Pascal 17.12.2026). Massgebend ist die genaueste Kategorie, bei Munition die Hauptgruppe; Hersteller- und Aktionskategorien zählen nicht. Bestehende Artikel bleiben unverändert. Einstellung «Warengruppe wie Kategorie», Kontrolle über `GET bws/v1/article-groups` (`refresh=1` lädt die Liste neu). Lagerimport: Bündel mit Zeitbudget; ist der Speicher schon beim Start der Etappe knapp, wird nach 5 Versuchen abgebrochen und gemeldet.
+
 **Ab 1.15.4:** Bestellungen «Beim Lieferanten bestellt» erhalten das Zahldatum auch, wenn das Status-Snippet den Status als bezahlt meldet. Log-Text ohne «In Bearbeitung». Lagerimport: Bei knappem Speicher läuft die nächste Etappe nach 1 Minute in einem neuen PHP-Prozess. Der Schlussteil (Seriennummer-Waffen) hält das Zeitbudget ein und macht in der nächsten Etappe weiter.
 
 **Ab 1.15.3:** Lagerimport: Ist der Speicher nach der Artikelschleife knapp, laufen Seriennummer-Waffen und Bündel in einer frischen Etappe; dort wird der Laufzeit-Cache alle 50 Produkte geleert (14.12. noch Abbruch mit 1.15.0).

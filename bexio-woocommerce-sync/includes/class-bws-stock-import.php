@@ -21,6 +21,8 @@ class BWS_Stock_Import {
 	const OPTION_STATE = 'bws_stock_import_state';
 	const HOOK_STEP    = 'bws_import_stock_step';
 	const PAGE         = 500;
+	const OPTION_TIGHT = 'bws_stock_import_tight';
+	const MAX_TIGHT    = 5;
 	const STEP_SECONDS = 15; // Server bricht nach 30 s ab (gezählt ab Beginn des Aufrufs).
 	const LOCK         = 'bws_stock_import_lock';
 
@@ -133,9 +135,26 @@ class BWS_Stock_Import {
 		as_unschedule_all_actions( self::HOOK_STEP, array(), BWS_AS_GROUP );
 		as_schedule_single_action( time() + 2 * MINUTE_IN_SECONDS, self::HOOK_STEP, array(), BWS_AS_GROUP );
 
-		if ( BWS_Util::deadline( self::STEP_SECONDS ) - time() < 5 || BWS_Util::memory_tight() ) {
-			return; // Kaum Zeit oder Speicher übrig in diesem Aufruf – die Ersatz-Etappe übernimmt.
+		if ( BWS_Util::deadline( self::STEP_SECONDS ) - time() < 5 ) {
+			return; // Kaum Zeit übrig in diesem Aufruf – die Ersatz-Etappe übernimmt.
 		}
+		if ( BWS_Util::memory_tight() ) {
+			// Ivo N2: Speicher schon beim Start knapp. Ersatz-Etappe versuchen, nach 5 Versuchen abbrechen und melden.
+			$tries = (int) get_option( self::OPTION_TIGHT, 0 ) + 1;
+			if ( $tries >= self::MAX_TIGHT ) {
+				delete_option( self::OPTION_TIGHT );
+				delete_option( self::OPTION_STATE );
+				as_unschedule_all_actions( self::HOOK_STEP, array(), BWS_AS_GROUP );
+				$msg = sprintf( 'Lagerimport abgebrochen: Speicher schon beim Start der Etappe über 75 %% (%d MB von %s), %d Versuche.', (int) ( memory_get_usage( true ) / 1048576 ), ini_get( 'memory_limit' ), $tries );
+				bws_log( 'error', $msg );
+				update_option( self::OPTION_LAST, array( 'time' => time(), 'error' => $msg ), false );
+				return;
+			}
+			update_option( self::OPTION_TIGHT, $tries, false );
+			bws_log( 'warning', sprintf( 'Lagerimport: Speicher beim Start der Etappe knapp (%d MB von %s), Versuch %d von %d in 2 Minuten.', (int) ( memory_get_usage( true ) / 1048576 ), ini_get( 'memory_limit' ), $tries, self::MAX_TIGHT ) );
+			return;
+		}
+		delete_option( self::OPTION_TIGHT );
 		set_transient( self::LOCK, 1, 90 );
 		try {
 			$more = self::step( self::STEP_SECONDS );
@@ -227,7 +246,14 @@ class BWS_Stock_Import {
 				return true;
 			}
 			BWS_Util::free_memory();
-			self::process_bundles( $state['articles'], $ctx, $state['stats'] );
+			// Bündel ebenfalls mit Budget (Ivo N1: 401 Bündel = 47–54 s).
+			$bpos = (int) ( $state['bundle_pos'] ?? 0 );
+			$fin  = self::process_bundles( $state['articles'], $ctx, $state['stats'], $bpos, $until );
+			$state['bundle_pos'] = $bpos;
+			if ( ! $fin ) {
+				update_option( self::OPTION_STATE, $state, false );
+				return true;
+			}
 		} finally {
 			BWS_Product_Sync::$suspended = false;
 		}
@@ -422,13 +448,18 @@ class BWS_Stock_Import {
 	 * @param array $articles bexio-Artikel (kompakt).
 	 * @param array $ctx      Kontext.
 	 * @param array $stats    Zusammenfassung.
+	 * @param int   $pos      Position (wird fortgeschrieben).
+	 * @param int   $until    Zeitgrenze (0 = keine).
+	 * @return bool Fertig?
 	 */
-	public static function process_bundles( array $articles, array $ctx, array &$stats ) {
+	public static function process_bundles( array $articles, array $ctx, array &$stats, &$pos = 0, $until = 0 ) {
 		$ids = get_posts(
 			array(
 				'post_type'      => array( 'product', 'product_variation' ),
 				'post_status'    => 'any',
-				'posts_per_page' => 500,
+				'posts_per_page' => 2000,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
 				'fields'         => 'ids',
 				'meta_key'       => self::META_FROM, // phpcs:ignore WordPress.DB.SlowDBQuery
 				'meta_compare'   => '!=',
@@ -436,7 +467,7 @@ class BWS_Stock_Import {
 			)
 		);
 		if ( ! $ids ) {
-			return;
+			return true;
 		}
 		$field = $ctx['field'];
 		$stock = array();
@@ -446,8 +477,15 @@ class BWS_Stock_Import {
 				$stock[ $code ] = ( empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 ) ) + (float) ( $ctx['serials'][ $code ]['stock'] ?? 0 );
 			}
 		}
-		foreach ( $ids as $n => $id ) {
-			if ( $n > 0 && 0 === $n % 50 ) {
+		$start = $pos;
+		$total = count( $ids );
+		while ( $pos < $total ) {
+			if ( $until && $pos > $start && ( time() >= $until || BWS_Util::memory_tight() ) ) {
+				return false;
+			}
+			$id = $ids[ $pos ];
+			$pos++;
+			if ( 0 === $pos % 50 ) {
 				BWS_Util::free_memory();
 			}
 			$product = wc_get_product( $id );
@@ -469,6 +507,7 @@ class BWS_Stock_Import {
 				bws_log( 'error', sprintf( 'Lagerimport: Bündel %s: %s', $product->get_sku(), $e->getMessage() ) );
 			}
 		}
+		return true;
 	}
 
 	private static function finish( array $stats ) {

@@ -1306,4 +1306,48 @@ as_unschedule_all_actions( 'bws_sync_order' );
 $ol3->update_status( 'lief-bestellt' );
 t( 'Beim Lieferanten bestellt: Bestellung wird nach bexio übertragen', (bool) as_next_scheduled_action( 'bws_sync_order', null, BWS_AS_GROUP ) );
 
+
+// --- 1.15.5: Warengruppe = Produktkategorie beim Anlegen (Pascal 17.12.) ---
+$grp_mock = function ( $pre, $args, $url ) {
+	$path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) );
+	if ( 'GET' === $args['method'] && '2.0/article_groups' === $path ) {
+		return resp( array( array( 'id' => 301, 'name' => 'Ausrüstung' ), array( 'id' => 302, 'name' => 'Holster', 'parent_id' => 301 ), array( 'id' => 303, 'name' => 'Munition' ), array( 'id' => 304, 'name' => 'Zubehör', 'parent_id' => 301 ), array( 'id' => 305, 'name' => 'Zubehör', 'parent_id' => 306 ), array( 'id' => 306, 'name' => 'Waffen' ), array( 'id' => 307, 'name' => 'Fernglas/Monokular' ) ) );
+	}
+	return $pre;
+};
+add_filter( 'pre_http_request', $grp_mock, 30, 3 );
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+$mkc = function ( $name, $parent = 0 ) { $r = wp_insert_term( $name, 'product_cat', array( 'parent' => $parent, 'slug' => sanitize_title( $name . '-' . $parent . '-g' ) ) ); return is_wp_error( $r ) ? (int) $r->get_error_data() : (int) $r['term_id']; };
+$c_aus = $mkc( 'Ausrüstung' ); $c_hol = $mkc( 'Holster', $c_aus ); $c_zub = $mkc( 'Zubehör', $c_aus );
+$c_mun = $mkc( 'Munition' ); $c_9 = $mkc( '9mm Para', $c_mun );
+$c_her = $mkc( 'Hersteller' ); $c_glo = $mkc( 'Glock', $c_her ); $c_fern = $mkc( 'Fernglas / Monokular', $c_aus );
+$gp = function ( $sku, $cats ) { $p = new WC_Product_Simple(); $p->set_props( array( 'name' => $sku, 'sku' => $sku, 'regular_price' => '10', 'category_ids' => $cats ) ); $p->save(); return wc_get_product( $p->get_id() ); };
+t( 'Warengruppen: Liste über zweiten Pfad gefunden', '2.0/article_groups' === BWS_Lookup::article_groups()['path'] && 7 === count( BWS_Lookup::article_groups()['groups'] ) );
+t( 'Warengruppe: Unterkategorie gleichnamig', 302 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-1', array( $c_hol, $c_glo ) ) ) );
+t( 'Warengruppe: Munitionskaliber -> Munition', 303 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-2', array( $c_9 ) ) ) );
+t( 'Warengruppe: doppelter Name über Pfad eindeutig', 304 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-3', array( $c_zub ) ) ) );
+t( 'Warengruppe: nur Hersteller -> keine', null === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-4', array( $c_glo ) ) ) );
+t( 'Warengruppe: Schreibweise mit Leerzeichen um /', 307 === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-5', array( $c_fern ) ) ) );
+$GLOBALS['bws_requests'] = array();
+BWS_Product_Sync::sync( $gp( 'GRP-6', array( $c_hol ) ) );
+$created = array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && '2.0/article' === $r[1]; } ) );
+t( 'Warengruppe: beim Anlegen gesendet', $created && 302 === ( $created[0][2]['article_group_id'] ?? null ), wp_json_encode( $created[0][2]['article_group_id'] ?? null ) );
+$GLOBALS['bws_requests'] = array();
+BWS_Product_Sync::sync( wc_get_product( wc_get_product_id_by_sku( 'GRP-6' ) ) );
+$upd = array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && preg_match( '#^2\.0/article/\d+$#', $r[1] ); } ) );
+t( 'Warengruppe: beim Bearbeiten nicht überschrieben', $upd && ! isset( $upd[0][2]['article_group_id'] ) );
+remove_filter( 'pre_http_request', $grp_mock, 30 );
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+t( 'Warengruppen: ohne Endpunkt leer, kein Fehler', null === BWS_Lookup::article_groups()['path'] && null === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-7', array( $c_hol ) ) ) );
+
+// --- 1.15.5 (Ivo N2): Speicher schon beim Start knapp -> nach 5 Versuchen Abbruch mit Meldung ---
+$GLOBALS['bws_bexio_articles'] = array( array( 'id' => 801, 'intern_code' => 'FR100', 'is_stock' => true, 'stock_nr' => 5, 'stock_available_nr' => 5 ) );
+BWS_Stock_Import::start();
+$tight_all = function () { return true; };
+add_filter( 'bws_memory_tight', $tight_all );
+for ( $k = 0; $k < 5; $k++ ) { BWS_Stock_Import::run_step(); }
+remove_filter( 'bws_memory_tight', $tight_all );
+$last = get_option( BWS_Stock_Import::OPTION_LAST );
+t( 'Lager: Speicher beim Start knapp -> Abbruch mit Meldung', false === get_option( BWS_Stock_Import::OPTION_STATE ) && false !== strpos( (string) ( $last['error'] ?? '' ), 'Speicher' ) && false === as_next_scheduled_action( BWS_Stock_Import::HOOK_STEP, array(), BWS_AS_GROUP ), wp_json_encode( $last ) );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

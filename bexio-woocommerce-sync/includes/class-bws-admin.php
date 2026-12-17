@@ -152,6 +152,7 @@ class BWS_Admin {
 						</td>
 					</tr>
 					<?php
+					self::checkbox( 'auto_article_group', 'Warengruppe wie Kategorie', 'Neue bexio-Artikel erhalten die Warengruppe mit dem gleichen Namen wie ihre Produktkategorie (genaueste Kategorie, Munition: Hauptgruppe). Hersteller- und Aktionskategorien zählen nicht. Eine Zuordnung unten in der Tabelle geht vor.', $s );
 					self::checkbox( 'description_bullets', 'Beschreibung als Stichpunkte', 'Die bexio-Produktbeschreibung enthält die wichtigsten Fakten als Aufzählung (Merkmale wie Hersteller, Kaliber, Packungsgrösse sowie die Aufzählungspunkte der Shop-Beschreibung) statt Fliesstext.', $s );
 					self::checkbox( 'new_article_stock', 'Neue Artikel als Lagerartikel', 'Neu in bexio angelegte Artikel erhalten „Ist ein Produkt mit Lager“ (Bestand/Mindestbestand 0, Lagerort und Lagerplatz aus den Zuordnungen unten). Bestehende Artikel bleiben unverändert.', $s );
 					self::checkbox( 'sku_fallback', 'Ohne SKU übertragen', 'Produkte ohne SKU erhalten in bexio die Artikel-Nr. "WC-&lt;ID&gt;".', $s );
@@ -413,7 +414,7 @@ class BWS_Admin {
 		check_admin_referer( 'bws_save' );
 
 		$values = array();
-		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets', 'sales_import', 'sales_offers' ) as $key ) {
+		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets', 'sales_import', 'sales_offers', 'auto_article_group' ) as $key ) {
 			$values[ $key ] = isset( $_POST[ $key ] ) ? 'yes' : 'no';
 		}
 		$token        = isset( $_POST['api_token'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['api_token'] ) ) ) : '';
