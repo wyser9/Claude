@@ -9,10 +9,12 @@
    "text": "**Emely Jäggi** gewinnt den ISSF-Weltcupfinal\n50 m Gewehr Dreistellung."
   },
   {
-   "type": "zitat",
+   "type": "zahl",
    "theme": "dunkel",
-   "text": "Die erste Schweizerin seit 1988, die diesen Final gewinnt.",
-   "von": "ISSF-Weltcupfinal, 5. Dezember 2026"
+   "kicker": "Erstmals seit",
+   "zahl": "1988",
+   "size": 220,
+   "text": "ist wieder eine Schweizerin Weltcupfinal-Siegerin in dieser Disziplin."
   },
   {
    "type": "liste",
@@ -31,7 +33,7 @@
    "kicker": "Herzliche Gratulation",
    "zahl": "Bravo, Emely!",
    "size": 120,
-   "text": "Wir freuen uns mit dir und mit Swiss Shooting."
+   "text": "Wir freuen uns mit dir und mit @swissshooting.\n\nWer von euch schiesst selbst 50 m?"
   }
  ]
 }
