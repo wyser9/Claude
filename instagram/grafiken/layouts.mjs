@@ -1,4 +1,5 @@
 // Neue Layout-Bausteine für mehr Abwechslung (Irene, 12.11.2026).
+// CI Carla 17.12.2026: Kicker/Seitenzahl dunkel #a7a7a7 (kein Messing), hell #efefeb, ganzes Logo mit Signet im Fuss.
 // Aufruf: node layouts.mjs <slides.json> <ausgabe-ordner>
 // Jede Slide hat "type" (fototitel | split | zahl | grid | liste | zitat | vergleich)
 // und optional "theme": "dunkel" (Standard) | "hell" | "oliv".
@@ -15,8 +16,8 @@ const img = (f) => b64(resolve(dirname(specPath), f));
 mkdirSync(outDir, { recursive: true });
 
 const T = {
-  dunkel: { bg: '#202020', fg: '#ffffff', muted: '#b89b5e', acc: '#4e5743', line: '#4a4a4a', logo: 'weiss' },
-  hell: { bg: '#efe9df', fg: '#1f1f1f', muted: '#6b665d', acc: '#4e5743', line: '#d3cbbd', logo: 'schwarz' },
+  dunkel: { bg: '#202020', fg: '#ffffff', muted: '#a7a7a7', acc: '#4e5743', line: '#4a4a4a', logo: 'weiss' },
+  hell: { bg: '#efefeb', fg: '#1f1f1f', muted: '#6b665d', acc: '#4e5743', line: '#d3cbbd', logo: 'schwarz' },
   oliv: { bg: '#4e5743', fg: '#ffffff', muted: '#d7dccf', acc: '#e9e4d8', line: '#66705a', logo: 'weiss' },
 };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -30,10 +31,10 @@ body{width:1080px;height:1350px;background:${t.bg};color:${t.fg};font-family:Ari
 .cz{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.01em}
 .k{font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:${t.muted}}
 .foot{position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:${t.muted}}
-.foot img{height:34px}
+.foot img{height:64px}
 strong{font-weight:800}
 `;
-const foot = (t, i, n) => `<div class="foot"><img src="${logo(`schriftzug-${t.logo}.png`)}"><span>${i + 1}/${n}</span></div>`;
+const foot = (t, i, n) => `<div class="foot"><img src="${logo(`logo-${t.logo}.png`)}"><span>${i + 1}/${n}</span></div>`;
 
 const L = {
   // Vollflächiges Foto, Verlauf unten, grosser Titel darüber
