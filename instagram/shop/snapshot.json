@@ -611,7 +611,7 @@
 "Fiocchi",
 "Munition"
 ],
-"images": 2,
+"images": 1,
 "name": "Fiocchi .223 Remington FMJ 55gr",
 "on_sale": false,
 "price": "3400",
@@ -898,7 +898,7 @@
 "Pistolen",
 "Stoeger"
 ],
-"images": 6,
+"images": 5,
 "name": "Stoeger STR-9C Compact Optic Ready",
 "on_sale": true,
 "price": "42900",
@@ -5414,7 +5414,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 9,
+"images": 8,
 "name": "Springfield Armory Hellcat Micro Compact OSP",
 "on_sale": false,
 "price": "63000",
@@ -6715,7 +6715,7 @@
 "Benelli",
 "Flinten"
 ],
-"images": 7,
+"images": 6,
 "name": "Benelli M4 A.I. Drone Guardian inkl. Steiner MPS",
 "on_sale": false,
 "price": "338900",
@@ -7784,7 +7784,7 @@
 "SIG Sauer",
 "Visiere / Optik"
 ],
-"images": 7,
+"images": 6,
 "name": "Sig Sauer Romeo4T",
 "on_sale": false,
 "price": "68900",
@@ -9148,7 +9148,7 @@
 "Powder Measure / Pulverfüllgerät",
 "Pulverwaagen"
 ],
-"images": 3,
+"images": 2,
 "name": "Hornady M2 Digital Bench Scale 1500 gr",
 "on_sale": false,
 "price": "29900",
@@ -9224,7 +9224,7 @@
 "price": "9750",
 "regular": "9750",
 "short": "Tikka T3x CTR Magazin mit 10 Schuss Kapazität. Passend für T3x CTR, Tact A1 und Arctic Modelle. Ideal für .260, 7mm-08, 6.5 Creedmoor, .243, .308 Win.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-t3x-ctr-magazin-10-schuss/"
 },
 "18790": {
@@ -9812,7 +9812,7 @@
 "Brügger & Thomet",
 "Schalldämpfer-Zubehör"
 ],
-"images": 4,
+"images": 3,
 "name": "B&T HUB Adapter QDN – für Print-X (NATO Birdcage)",
 "on_sale": false,
 "price": "26990",
@@ -9826,7 +9826,7 @@
 "Brügger & Thomet",
 "Schalldämpfer-Zubehör"
 ],
-"images": 6,
+"images": 5,
 "name": "B&T HUB Adapter QDM – für Print-X (M.A.R.S. QD)",
 "on_sale": false,
 "price": "14990",
@@ -10375,7 +10375,7 @@
 "Rotpunkt / Red Dots",
 "Visiere / Optik"
 ],
-"images": 12,
+"images": 11,
 "name": "Eotech HWS EXPS3 DCR Tan",
 "on_sale": false,
 "price": "99900",
@@ -28526,7 +28526,7 @@
 "Iron Sights / Kimme + Korn",
 "Magpul"
 ],
-"images": 8,
+"images": 7,
 "name": "Magpul MBUS Pro Offset Sight – Front",
 "on_sale": false,
 "price": "12990",
@@ -30500,7 +30500,7 @@
 "Hinterschäfte / Stock",
 "Magpul"
 ],
-"images": 5,
+"images": 4,
 "name": "Magpul MOE SL Carbine Stock – Mil-Spec ODG",
 "on_sale": false,
 "price": "8990",
@@ -34649,7 +34649,7 @@
 "Sturmgewehre",
 "WBP"
 ],
-"images": 2,
+"images": 1,
 "name": "WBP AK47 MidiJack Holz 12″ 7.62x39mm",
 "on_sale": false,
 "price": "134900",
@@ -42484,36 +42484,6 @@
 "short": "Arken Flip-Up Cover aus flexiblem Gummi für Objektiv 60-65mm und Okular 37-42mm, passend zum Arken EP-5 5-25×56 und EP-5 Gen2 7-35×56. Der Deckel klappt um 270 Grad auf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-flip-up-objektivschutz-ep5/"
-},
-"27024": {
-"cats": [
-"Arken Optics",
-"Visiere / Optik",
-"Zielfernrohre / Scopes"
-],
-"images": 2,
-"name": "Arken Optics Wasserwaage 34 mm Montagering",
-"on_sale": false,
-"price": "2750",
-"regular": "2750",
-"short": "Die Arken Optics Ultra Light Wasserwaage für 34-mm-Zielfernrohre hilft, Verkippungen der Waffe zu vermeiden und die Präzision auf mittlere und weite Distanzen deutlich zu verbessern.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/arken-optics-wasserwaage-34-mm-montagering/"
-},
-"27027": {
-"cats": [
-"Arken Optics",
-"Visiere / Optik",
-"Zielfernrohre / Scopes"
-],
-"images": 2,
-"name": "Arken Optics Wasserwaage 30 mm Montagering",
-"on_sale": false,
-"price": "2750",
-"regular": "2750",
-"short": "Die Arken Optics Ultra Light Wasserwaage für 30-mm-Zielfernrohre hilft, Verkippungen der Waffe zu vermeiden und die Präzision auf mittlere und weite Distanzen zu verbessern.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/arken-optics-wasserwaage-30-mm-montagering/"
 },
 "27030": {
 "cats": [
@@ -54273,7 +54243,7 @@
 "SIG Sauer",
 "Sturmgewehre"
 ],
-"images": 6,
+"images": 5,
 "name": "SIG MCX-SPEAR 6.8x51mm 16″ – Coyote",
 "on_sale": false,
 "price": "625900",
@@ -55049,7 +55019,7 @@
 "price": "5990",
 "regular": "5990",
 "short": "Abwurftasche von Agilite, die sich beim Ziehen des Magazins automatisch öffnet. Montage hinter der Magazintasche oder allein mit MOLLE-Klappe, Mesh-Boden und Zugband. Pincer Single Multi-Caliber Pouch nicht enthalten. Ausführung: Ranger Green.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/agilite-mag-release-dump-pouch-ranger-green/"
 },
 "30497": {
@@ -60340,7 +60310,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 9,
+"images": 8,
 "name": "Springfield Armory Echelon Pro 4.5F Comp 9mm – Kompensator, Tritium-Visier",
 "on_sale": false,
 "price": "94900",
@@ -60354,7 +60324,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 9,
+"images": 8,
 "name": "Springfield Armory Echelon Pro 4.0C Comp 9mm – Kompensator, Tritium-Visier",
 "on_sale": false,
 "price": "94900",
@@ -60368,7 +60338,7 @@
 "Pistolen",
 "Springfield Armory"
 ],
-"images": 10,
+"images": 9,
 "name": "Springfield Armory Echelon Pro 4.0FC Comp 9mm – Kompensator, Tritium-Visier",
 "on_sale": false,
 "price": "94900",
@@ -62213,7 +62183,7 @@
 "Arken Optics",
 "Zielfernrohre / Scopes"
 ],
-"images": 7,
+"images": 6,
 "name": "Arken Optics EP-8 1-8×28 FFP LPVO KLGrid Zielfernrohr mit Montage",
 "on_sale": false,
 "price": "35990",
@@ -66298,21 +66268,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-p3000-tactical-pumpflinte-12-76-tungsten/"
 },
-"35144": {
-"cats": [
-"Agilite",
-"Magazintaschen",
-"Occasionen Ausrüstung"
-],
-"images": 2,
-"name": "Agilite Pincer PLACARD Triple 5.56 Mag Pouch Ranger Green, Vorgängerversion, neuwertig",
-"on_sale": false,
-"price": "5900",
-"regular": "5900",
-"short": "Occasion: Agilite Pincer Placard mit drei Magazinschächten für 5.56-Magazine in Ranger Green. Vorgängerversion, neuwertig. Einzelstück.",
-"stock": "out-of-stock",
-"url": "https://armatum.ch/produkt/agilite-pincer-placard-triple-5-56-mag-pouch-ranger-green-vorgaengerversion-neuwertig/"
-},
 "35145": {
 "cats": [
 "Agilite",
@@ -66325,7 +66280,7 @@
 "price": "6900",
 "regular": "6900",
 "short": "Occasion: Agilite Pincer Placard mit drei Magazinschächten für 5.56-Magazine in Ranger Green. Vorgängerversion, neuwertig in Originalverpackung. Einzelstück.",
-"stock": "out-of-stock",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/agilite-pincer-placard-triple-5-56-mag-pouch-ranger-green-vorgaengerversion-originalverpackung/"
 },
 "35146": {
@@ -66340,7 +66295,7 @@
 "price": "4200",
 "regular": "4200",
 "short": "Occasion: Agilite AG3 Placard für drei AR/M4-Magazine in Ranger Green, mit Bungee-Retention. Neuwertig, mit Beutel und Schnallen. Einzelstück.",
-"stock": "out-of-stock",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/agilite-ag3-placard-triple-mag-pouch-ranger-green-neuwertig/"
 },
 "35147": {
@@ -66369,7 +66324,7 @@
 "price": "5900",
 "regular": "5900",
 "short": "Occasion: Paar Agilite Flank Side Plate Carriers in Ranger Green, Seitentaschen für Seitenplatten mit MOLLE-Front. Neuwertig. Einzelstück.",
-"stock": "out-of-stock",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/agilite-flank-side-plate-carriers-ranger-green-paar-neuwertig/"
 },
 "35149": {
