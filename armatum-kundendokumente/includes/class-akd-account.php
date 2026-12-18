@@ -123,6 +123,11 @@ class AKD_Account {
 		if ( AKD_Docs::FEHLT !== $d[ AKD_Docs::JAGD ]['status'] ) {
 			$rows[] = array( 'Jagdschein', $d[ AKD_Docs::JAGD ], AKD_Docs::JAGD );
 		}
+		foreach ( array( AKD_Docs::DIENST => 'Dienstausweis (nur für Munition)', AKD_Docs::EFP => 'Europäischer Feuerwaffenpass (nur für Munition)' ) as $k => $lab ) {
+			if ( isset( $d[ $k ] ) && AKD_Docs::FEHLT !== $d[ $k ]['status'] ) {
+				$rows[] = array( $lab, $d[ $k ], $k );
+			}
+		}
 		$icons = array( 'ok' => '✔', 'err' => '✘', 'wait' => '?', 'none' => '–' );
 		$color = array( 'ok' => '#0a7c2f', 'err' => '#b32d2e', 'wait' => '#8a6d00', 'none' => '#777' );
 

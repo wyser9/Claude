@@ -232,6 +232,9 @@ function akd_test() {
 	$mails = array();
 	AKD_Check::send_reminder( $oa, $ta );
 	$t( 'Munitions-Betreff', isset( $mails[0] ) && false !== strpos( $mails[0]['subject'], 'Munitionskauf' ) && false === strpos( $mails[0]['subject'], 'Waffen' ) );
+	$ta4 = AKD_Check::reminder_text( $oa, array( 'status' => 'fehlt', 'docs' => array( 'ausweis' => array( 'status' => 'ok' ) ), 'missing' => array( 'b' ) ) );
+	$t( 'Munitions-Mail nennt Dienstausweis und Feuerwaffenpass', false !== strpos( $ta4, 'Dienstausweis' ) && false !== strpos( $ta4, 'Feuerwaffenpass' ) );
+	$t( 'Upload-Arten Dienstausweis und Feuerwaffenpass', isset( AKD_Upload::types()['dienst'], AKD_Upload::types()['efp'] ) );
 
 	// Kundenkonto «Meine Dokumente» (Pascal 29.11.).
 	$uid2 = wp_create_user( 'roy', 'pw', 'roy@example.com' );

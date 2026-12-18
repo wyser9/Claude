@@ -89,5 +89,18 @@ t( 'nichts vorhanden -> fehlt, 2 Punkte', 'fehlt' === $r['status'] && 2 === coun
 $r = AKD_Docs::evaluate( array( array( 'name' => 'Ausweis 12.2030.pdf', 'created' => 0 ), array( 'name' => 'WES 28.11.2024.pdf', 'created' => 0 ) ), $now );
 t( 'WES genau 2 Jahre noch ok', 'ok' === $r['status'] );
 
+// Dienstausweis / Feuerwaffenpass (Pascal 18.12.).
+t( 'Dienstausweis kein normaler Ausweis', 'dienstausweis' === AKD_Docs::classify( '01.03.2024 Dienstausweis Hans.pdf' ) );
+t( 'Polizeiausweis', 'dienstausweis' === AKD_Docs::classify( 'Polizeiausweis.jpg' ) );
+t( 'Feuerwaffenpass kein Pass', 'feuerwaffenpass' === AKD_Docs::classify( '31.12.2029 Feuerwaffenpass Hans.pdf' ) );
+t( 'Europäischer Waffenpass', 'feuerwaffenpass' === AKD_Docs::classify( 'Europäischer Waffenpass.pdf' ) );
+$f = array( array( 'name' => 'Ausweis 12.2030.pdf', 'created' => 0 ), array( 'name' => '31.12.2029 Feuerwaffenpass Hans.pdf', 'created' => 0 ) );
+t( 'EFP bei Waffe: fehlt', 'fehlt' === AKD_Docs::evaluate( $f, $now )['status'] );
+t( 'EFP bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( $f, $now, true )['status'] && 'pruefen' === AKD_Docs::evaluate( $f, $now, true )['docs']['feuerwaffenpass']['status'] );
+$f[1]['name'] = '31.12.2025 Feuerwaffenpass Hans.pdf';
+t( 'EFP abgelaufen: fehlt auch bei Munition', 'fehlt' === AKD_Docs::evaluate( $f, $now, true )['status'] );
+t( 'Dienstausweis bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+t( 'WES bleibt ok neben EFP', 'ok' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'WES 01.11.2026.pdf', 'created' => 0 ), $f[1] ), $now, true )['status'] );
+
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
 exit( $fail ? 1 : 0 );

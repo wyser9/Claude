@@ -130,7 +130,7 @@ class AKD_Check {
 				'missing' => array(),
 			);
 		} else {
-			$result += AKD_Docs::evaluate( $files, time() );
+			$result += AKD_Docs::evaluate( $files, time(), self::is_ammo( $order ) );
 			$result['files'] = count( $files );
 			if ( $contact && ! $files && ! AKD_Index::contact_files( $contact ) ) {
 				$result['status'] = 'pruefen';
@@ -314,7 +314,7 @@ class AKD_Check {
 		$known   = ! empty( $r['status'] ) && 'warten' !== $r['status'];
 		$need_id = ! $known || 'ok' !== ( $docs[ AKD_Docs::AUSWEIS ]['status'] ?? '' );
 		$need_pr = ! $known || ! array_filter(
-			array( AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD ),
+			array( AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ),
 			function ( $k ) use ( $docs ) {
 				return in_array( $docs[ $k ]['status'] ?? '', array( 'ok', 'pruefen' ), true );
 			}
@@ -338,7 +338,8 @@ class AKD_Check {
 			$l[] = '  - Waffenerwerbsschein oder Ausnahmebewilligung, nicht älter als 2 Jahre (der Waffenerwerbsschein darf leer sein)';
 			$l[] = '  - Strafregisterauszug, nicht älter als 3 Monate (online bestellen unter www.strafregister.admin.ch)';
 			$l[] = '  - gültiger Jagdschein (Jagdpass)';
-			$l[] = '  - Dienstausweis der Polizei';
+			$l[] = '  - Dienstausweis (z.B. Polizei)';
+			$l[] = '  - Europäischer Feuerwaffenpass';
 		}
 		if ( ! $need_id && ! $need_pr ) {
 			foreach ( $r['missing'] ?? array() as $m ) {

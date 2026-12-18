@@ -92,9 +92,12 @@ class AKD_Admin {
 			echo '<p>' . self::badge( $r['status'] ) . ' <span class="description">geprüft ' . esc_html( wp_date( 'd.m.Y H:i', $r['time'] ) ) . ( $r['contact'] ? ', bexio-Kontakt ' . (int) $r['contact'] : '' ) . '</span></p>'; // phpcs:ignore
 			if ( ! empty( $r['docs'] ) ) {
 				echo '<ul style="margin:0 0 8px 0">';
-				foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD ) as $t ) {
+				foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ) as $t ) {
+					if ( ! isset( $r['docs'][ $t ] ) ) {
+						continue; // ältere Prüfergebnisse ohne diese Art.
+					}
 					$d = $r['docs'][ $t ];
-					if ( AKD_Docs::JAGD === $t && AKD_Docs::FEHLT === $d['status'] ) {
+					if ( in_array( $t, array( AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ), true ) && AKD_Docs::FEHLT === $d['status'] ) {
 						continue;
 					}
 					$icon = array( 'ok' => '✔', 'pruefen' => '?', 'fehlt' => '✘' )[ $d['status'] ] ?? '';

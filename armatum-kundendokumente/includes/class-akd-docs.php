@@ -11,6 +11,8 @@ class AKD_Docs {
 	const WES     = 'wes';
 	const STRAF   = 'strafregister';
 	const JAGD    = 'jagdschein';
+	const DIENST  = 'dienstausweis';
+	const EFP     = 'feuerwaffenpass';
 
 	const OK     = 'ok';
 	const PRUEFEN = 'pruefen';
@@ -27,6 +29,8 @@ class AKD_Docs {
 			self::WES     => 'Waffenerwerbsschein / Ausnahmebewilligung',
 			self::STRAF   => 'Strafregisterauszug',
 			self::JAGD    => 'Jagdschein',
+			self::DIENST  => 'Dienstausweis',
+			self::EFP     => 'Europäischer Feuerwaffenpass',
 		);
 	}
 
@@ -40,6 +44,8 @@ class AKD_Docs {
 			self::STRAF   => array( 'strafregister', 'registerauszug', 'casier', 'straf' ),
 			self::WES     => array( 'waffenerwerb', 'erwerbsschein', 'erwerbsbewilligung', 'wes', 'wbs', 'permis d acquisition', 'pada', 'sammler', 'ausnahmebewilligung', 'ausnahmegenehmigung', 'ausnahme', 'sportschuetze', 'sportschutze', 'autorisation exceptionnelle' ),
 			self::JAGD    => array( 'jagd', 'jagdschein', 'jagdpass', 'chasse' ),
+			self::EFP     => array( 'feuerwaffenpass', 'waffenpass', 'efp', 'carte europeenne', 'firearms pass' ),
+			self::DIENST  => array( 'dienstausweis', 'polizeiausweis', 'polizei', 'police', 'legitimation', 'dienstkarte' ),
 			self::AUSWEIS => array( 'ausweis', 'identitaetskarte', 'identitatskarte', 'identitat', 'identitaet', 'identity', 'id karte', 'idkarte', 'id', 'idk', 'pass', 'reisepass', 'passport', 'carte d identite', 'auslaenderausweis', 'aufenthaltsbewilligung', 'niederlassungsbewilligung', 'aufenthaltstitel', 'permis de sejour', 'titre de sejour', 'permis b', 'permis c' ),
 		);
 	}
@@ -171,7 +177,7 @@ class AKD_Docs {
 	 * @param int   $now   Jetzt.
 	 * @return array status (ok|pruefen|fehlt), docs (je Art: status, name, date, date_source, until, note), missing (Texte für die Kundenmail), unknown (Dateinamen ohne erkannte Art)
 	 */
-	public static function evaluate( array $files, $now ) {
+	public static function evaluate( array $files, $now, $ammo = false ) {
 		$today = gmmktime( 0, 0, 0, (int) gmdate( 'n', $now ), (int) gmdate( 'j', $now ), (int) gmdate( 'Y', $now ) );
 		$by    = array();
 		$unknown = array();
@@ -248,11 +254,35 @@ class AKD_Docs {
 			);
 		}
 
+		// Dienstausweis / Europäischer Feuerwaffenpass (Pascal 18.12., nur Munition): immer von Hand prüfen.
+		foreach ( array( self::DIENST, self::EFP ) as $type ) {
+			$docs[ $type ] = array( 'status' => self::FEHLT, 'note' => 'nicht vorhanden' );
+			if ( empty( $by[ $type ] ) ) {
+				continue;
+			}
+			$list = $by[ $type ];
+			usort( $list, function ( $a, $b ) { return $b['date'] <=> $a['date'] ?: $b['created'] <=> $a['created']; } );
+			$best = $list[0];
+			if ( self::EFP === $type && $best['date'] && $best['date'] < $today ) {
+				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'until' => $best['date'], 'note' => 'abgelaufen am ' . gmdate( 'd.m.Y', $best['date'] ) );
+				continue;
+			}
+			$docs[ $type ] = array( 'status' => self::PRUEFEN, 'name' => $best['name'], 'note' => 'vorhanden' . ( self::EFP === $type && $best['date'] ? ', gültig bis ' . gmdate( 'd.m.Y', $best['date'] ) : '' ) . ', gilt nur für Munition, von Hand prüfen' );
+		}
+
 		// Gesamt: Ausweis UND (WES oder Strafregister).
 		$a     = $docs[ self::AUSWEIS ]['status'];
 		$w     = $docs[ self::WES ]['status'];
 		$s     = $docs[ self::STRAF ]['status'];
 		$proof = ( self::OK === $w || self::OK === $s ) ? self::OK : ( ( self::PRUEFEN === $w || self::PRUEFEN === $s ) ? self::PRUEFEN : self::FEHLT );
+		// Munition: Jagdschein, Dienstausweis oder Feuerwaffenpass genügen ebenfalls (von Hand prüfen).
+		if ( $ammo && self::FEHLT === $proof ) {
+			foreach ( array( self::JAGD, self::DIENST, self::EFP ) as $alt ) {
+				if ( self::PRUEFEN === $docs[ $alt ]['status'] ) {
+					$proof = self::PRUEFEN;
+				}
+			}
+		}
 
 		$missing = array();
 		if ( self::OK !== $a ) {

@@ -48,3 +48,6 @@ Die Kontaktnummer aus dem bexio-Titel («000648 - Name») wird über die API in 
 
 ## Cron zur Minute 20 (1.8.5)
 `akd_index_refresh` läuft stündlich zur Minute 20 (UTC-Minute = Schweizer Minute), weg von den WooCommerce-Stundenjobs. Ein bestehender Termin zu einer anderen Minute wird beim nächsten Seitenaufruf automatisch verschoben.
+
+## Dienstausweis und Europäischer Feuerwaffenpass (1.8.6)
+Pascal 18.12.: Für Munition können Kunden auch einen Dienstausweis (z.B. Polizei) oder den Europäischen Feuerwaffenpass hochladen (Upload-Arten `dienst`, `efp`). Erkennung im Dateinamen: Dienstausweis/Polizeiausweis bzw. Feuerwaffenpass/Waffenpass. Beide gelten nur bei reinen Munitionsbestellungen als Nachweis (`AKD_Docs::evaluate( $files, $now, $ammo )`) und immer mit Status «prüfen» (von Hand ansehen). EFP mit abgelaufenem Datum im Namen zählt nicht. Bei Waffen zählen sie nicht.
