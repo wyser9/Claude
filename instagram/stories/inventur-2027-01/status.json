@@ -31,7 +31,9 @@
     }
    ],
    "body": "**bis −20 %** · Armatum GmbH, Fulenbach SO",
-   "pill": "armatum.ch"
+   "pill": "armatum.ch",
+   "bodyTop": 30,
+   "bodyGap": 20
   },
   {
    "name": "story-04-optik",
@@ -62,7 +64,7 @@
    "name": "story-06-endspurt",
    "kicker": "Nur noch bis Sonntag",
    "title": "Inventur in\nFulenbach",
-   "body": "**Zubehör bis −20 %**\nbis 31. Januar 2027\n\nLaden Fulenbach SO und armatum.ch",
+   "body": "**Zubehör bis −20 %**\nbis 31. Januar 2027\n\nArmatum GmbH, Fulenbach SO · armatum.ch",
    "pill": "Newsletter: armatum.ch/newsletter"
   }
  ]

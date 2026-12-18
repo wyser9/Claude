@@ -15,3 +15,4 @@ Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Mu
 Vor jedem Posten prüfen: Artikel an Lager, Januar-Aktionspreis aktiv (Razor 77.90), sonst Story anpassen.
 Keine Highlights, kein FB (nur Storys). Kein «Restposten/läuft aus».
 Renderer: instagram/whatsapp/status.mjs mit Safe-Zone (Padding 290/400, Kartenbild max. 300 px, Option "row").
+Carla 18.12.: CI-freigegeben (Korrekturen Story 3 Abstand, Story 6 Fuss umgesetzt). Posten mit dem Commit, der in redaktionsplan.md als «Carla-OK» steht.
