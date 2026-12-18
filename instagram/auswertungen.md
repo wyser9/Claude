@@ -299,3 +299,7 @@ Reel: seit 13.12. archiviert, Insights über die API nicht abrufbar. Ältere Sto
 5. Messung: Follows pro Beitrag bleibt 0, darum Wochen-Followerzahl (KPI-Montag) als Hauptwert.
 
 **Story «Ab Lager in Fulenbach» (6 Lagerwaffen, 15.12. 18:28), nach ca. 23 h:** Reach 270, Views 359, Profilbesuche 6, Follows 0, Shares 0, Navigation 304. Im Vergleich: Flimmerband-Story 14.12. Reach 253, 0 Profilbesuche. Die Waffen-Story bringt also leicht mehr Reach und als erste Story Profilbesuche (6), aber keine Follows.
+
+## Konfigurator-Reel wieder im Profil (18.12.2026, 20:50)
+Pascal hat das Reel «Konfigurator gegen echt» (gepostet 12.12.) aus dem Archiv geholt. Stand 18.12.: Reichweite 337, Aufrufe 475, Likes 9, Kommentare 0, Shares 0, Saves 1, Interaktionen 10. Ab jetzt wieder in der Auswertung (Montags-KPI).
+Facebook-Seitenkategorie 18.12. laut Graph API noch «Handel und Industrie» (Commercial & Industrial), nicht «Waffengeschäft».
