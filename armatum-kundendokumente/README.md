@@ -51,3 +51,4 @@ Die Kontaktnummer aus dem bexio-Titel («000648 - Name») wird über die API in 
 
 ## Dienstausweis und Europäischer Feuerwaffenpass (1.8.6)
 Pascal 18.12.: Für Munition können Kunden auch einen Dienstausweis (z.B. Polizei) oder den Europäischen Feuerwaffenpass hochladen (Upload-Arten `dienst`, `efp`). Erkennung im Dateinamen: Dienstausweis/Polizeiausweis bzw. Feuerwaffenpass/Waffenpass. Beide gelten nur bei reinen Munitionsbestellungen als Nachweis (`AKD_Docs::evaluate( $files, $now, $ammo )`) und immer mit Status «prüfen» (von Hand ansehen). EFP mit abgelaufenem Datum im Namen zählt nicht. Bei Waffen zählen sie nicht.
+1.8.7 (Julia 18.12.): Dienstausweis nur Polizei (fedpol, Kanton, Gemeinde) und bewaffnetes BAZG-Personal, Datum im Namen = Ausstelldatum, max. 2 Jahre, ohne Datum zählt er nicht. EFP nur für Kaliber der eingetragenen Waffen (Hinweis bei der Prüfung von Hand).

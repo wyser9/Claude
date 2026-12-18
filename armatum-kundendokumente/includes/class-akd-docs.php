@@ -263,11 +263,27 @@ class AKD_Docs {
 			$list = $by[ $type ];
 			usort( $list, function ( $a, $b ) { return $b['date'] <=> $a['date'] ?: $b['created'] <=> $a['created']; } );
 			$best = $list[0];
-			if ( self::EFP === $type && $best['date'] && $best['date'] < $today ) {
-				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'until' => $best['date'], 'note' => 'abgelaufen am ' . gmdate( 'd.m.Y', $best['date'] ) );
+			if ( self::EFP === $type ) {
+				// EFP: Datum im Namen = gültig bis. Julia 18.12.: nur Kaliber der eingetragenen Waffen.
+				if ( $best['date'] && $best['date'] < $today ) {
+					$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'until' => $best['date'], 'note' => 'abgelaufen am ' . gmdate( 'd.m.Y', $best['date'] ) );
+					continue;
+				}
+				$docs[ $type ] = array( 'status' => self::PRUEFEN, 'name' => $best['name'], 'note' => ( $best['date'] ? 'gültig bis ' . gmdate( 'd.m.Y', $best['date'] ) : 'Ablaufdatum nicht im Dateinamen' ) . '. Nur Munition, von Hand prüfen: gültig, Kaliber der eingetragenen Waffen' );
 				continue;
 			}
-			$docs[ $type ] = array( 'status' => self::PRUEFEN, 'name' => $best['name'], 'note' => 'vorhanden' . ( self::EFP === $type && $best['date'] ? ', gültig bis ' . gmdate( 'd.m.Y', $best['date'] ) : '' ) . ', gilt nur für Munition, von Hand prüfen' );
+			// Dienstausweis (Julia 18.12.): nur Polizei (fedpol, Kanton, Gemeinde) und bewaffnetes BAZG-Personal.
+			// Datum im Namen = Ausstelldatum, gilt max. 2 Jahre; ohne Datum abgelehnt.
+			if ( ! $best['date'] ) {
+				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'note' => 'ohne Datum, zählt nicht: anderen Nachweis verlangen' );
+				continue;
+			}
+			$until = self::add_months( $best['date'], self::WES_MONATE );
+			if ( $until < $today ) {
+				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'until' => $until, 'note' => 'ausgestellt am ' . gmdate( 'd.m.Y', $best['date'] ) . ', zu alt seit ' . gmdate( 'd.m.Y', $until ) );
+				continue;
+			}
+			$docs[ $type ] = array( 'status' => self::PRUEFEN, 'name' => $best['name'], 'date' => $best['date'], 'until' => $until, 'note' => 'ausgestellt am ' . gmdate( 'd.m.Y', $best['date'] ) . '. Nur Munition, von Hand prüfen: nur Polizei (Bund, Kanton, Gemeinde) oder bewaffnetes BAZG-Personal, nicht Armee/Militärpolizei' );
 		}
 
 		// Gesamt: Ausweis UND (WES oder Strafregister).

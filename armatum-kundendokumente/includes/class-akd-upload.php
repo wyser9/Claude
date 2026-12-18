@@ -30,7 +30,7 @@ class AKD_Upload {
 			'ausnahme'     => array( 'Ausnahmebewilligung', 'Ausnahmebewilligung (z.B. Sammler, Sportschütze)', 'ausgestellt am' ),
 			'strafregister' => array( 'Strafregisterauszug', 'Strafregisterauszug', 'ausgestellt am' ),
 			'jagd'         => array( 'Jagdschein', 'Jagdschein / Jagdpass', 'ausgestellt am' ),
-			'dienst'       => array( 'Dienstausweis', 'Dienstausweis (nur für Munition)', 'ausgestellt am' ),
+			'dienst'       => array( 'Dienstausweis', 'Dienstausweis Polizei oder BAZG (nur für Munition)', 'ausgestellt am' ),
 			'efp'          => array( 'Feuerwaffenpass', 'Europäischer Feuerwaffenpass (nur für Munition)', 'gültig bis' ),
 		);
 	}
