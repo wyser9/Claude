@@ -57443,7 +57443,7 @@
 "on_sale": false,
 "price": "5700",
 "regular": "5700",
-"short": "Wechselmagazin für die CZ Shadow 2 im Kaliber 9mm Para und .40 S&W mit 17 Schuss in der Ausführung Nickel mit flachem Boden. Von CZ.",
+"short": "Wechselmagazin für die CZ Shadow 2 im Kaliber 9mm Para mit 17 Schuss in der Ausführung Nickel mit flachem Boden. Von CZ.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cz-shadow-2-magazin-17-schuss-nickel-flacher-boden/"
 },
@@ -116203,5 +116203,47 @@
 "short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Hornady-Hülsen. .460 S&W Magnum mit 250 gr Flachkopf-Geschoss (TC, verkupfert) für Training und Sport, 10 Stück.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/armatum-460-sw-magnum-250-gr-tc-10-stueck-handgeladen-neue-hornady-huelsen/"
+},
+"44646": {
+"cats": [
+"Acheron",
+"Schalldämpfer"
+],
+"images": 6,
+"name": "Acheron LTX mini Schalldämpfer 7.62 mm",
+"on_sale": false,
+"price": "52900",
+"regular": "52900",
+"short": "Kurzer 7.62-Schalldämpfer aus 3D-gedrucktem Inconel 718 mit wechselbaren Endkappen (RF38) und HUB-Anschluss. 240 g leicht, 110 mm lang, in der Schweiz gefertigt. HUB-Adapter erforderlich.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/acheron-ltx-mini-schalldaempfer-7-62-mm/"
+},
+"44647": {
+"cats": [
+"Acheron",
+"Schalldämpfer"
+],
+"images": 6,
+"name": "Acheron LTX-K Schalldämpfer 7.62 mm",
+"on_sale": false,
+"price": "57900",
+"regular": "57900",
+"short": "Ausgewogener 7.62-Schalldämpfer aus 3D-gedrucktem Inconel 718 mit wechselbaren Endkappen (RF38) und HUB-Anschluss. 281 g leicht, 130 mm lang, in der Schweiz gefertigt. HUB-Adapter erforderlich.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/acheron-ltx-k-schalldaempfer-7-62-mm/"
+},
+"44648": {
+"cats": [
+"Acheron",
+"Schalldämpfer"
+],
+"images": 6,
+"name": "Acheron LTX Schalldämpfer 7.62 mm",
+"on_sale": false,
+"price": "62900",
+"regular": "62900",
+"short": "Voll ausgebauter 7.62-Schalldämpfer aus 3D-gedrucktem Inconel 718 mit wechselbaren Endkappen (RF38) und HUB-Anschluss. 323 g leicht, 150 mm lang, in der Schweiz gefertigt. HUB-Adapter erforderlich.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/acheron-ltx-schalldaempfer-7-62-mm/"
 }
 }
