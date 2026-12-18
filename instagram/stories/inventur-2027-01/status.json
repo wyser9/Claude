@@ -1,0 +1,69 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "story-01-start",
+   "kicker": "2. bis 31. Januar 2027",
+   "title": "Inventur in\nFulenbach",
+   "body": "**Zubehör bis −20 %**\nim Laden und auf armatum.ch\n\nArmatum GmbH, Fulenbach SO",
+   "pill": "armatum.ch"
+  },
+  {
+   "name": "story-02-gehoerschutz",
+   "kicker": "Inventur in Fulenbach",
+   "title": "Gehörschutz",
+   "images": [
+    {
+     "src": "razor.jpg",
+     "caption": "Walkers Razor, schwarz\n**CHF 77.90** statt 98.–"
+    }
+   ],
+   "pill": "Newsletter: armatum.ch/newsletter"
+  },
+  {
+   "name": "story-03-taschen",
+   "kicker": "Inventur in Fulenbach",
+   "title": "Taschen und\nAusrüstung",
+   "images": [
+    {
+     "src": "soms.jpg",
+     "caption": "z. B. 5.11 SOMS 3.0 Einsatztasche"
+    }
+   ],
+   "body": "**bis −20 %** · Armatum GmbH, Fulenbach SO",
+   "pill": "armatum.ch"
+  },
+  {
+   "name": "story-04-optik",
+   "kicker": "Inventur in Fulenbach",
+   "title": "Optik und\nZweibein",
+   "images": [
+    {
+     "src": "hs510c.jpg",
+     "caption": "Holosun HS510C"
+    },
+    {
+     "src": "harris.jpg",
+     "caption": "Harris Zweibein M-LOK"
+    }
+   ],
+   "pill": "Newsletter: armatum.ch/newsletter",
+   "row": true,
+   "body": "**bis −20 %** im Januar"
+  },
+  {
+   "name": "story-05-versand",
+   "kicker": "Inventur in Fulenbach",
+   "title": "Gratisversand\nab CHF 199",
+   "body": "ausser Waffen, Munition, Sperrgut\nund Sendungen über 30 kg\n\n**Zubehör bis −20 %** bis 31. Januar\nArmatum GmbH, Fulenbach SO",
+   "pill": "armatum.ch"
+  },
+  {
+   "name": "story-06-endspurt",
+   "kicker": "Nur noch bis Sonntag",
+   "title": "Inventur in\nFulenbach",
+   "body": "**Zubehör bis −20 %**\nbis 31. Januar 2027\n\nLaden Fulenbach SO und armatum.ch",
+   "pill": "Newsletter: armatum.ch/newsletter"
+  }
+ ]
+}
