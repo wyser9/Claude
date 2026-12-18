@@ -30,8 +30,8 @@ ${box('Ihr dürft mein Instagram-Konto markieren: @ ____________________________
 <h2>7. Sicherheit</h2><p>Armatum zeigt keine Seriennummern, keine Wohnadresse und keine Angaben dazu, wo ich meine Waffen aufbewahre.</p>
 <div class="line sig"><span>Ort, Datum:</span><div class="fill"></div><span>Unterschrift:</span><div class="fill"></div></div>
 <p class="small" style="margin-top:12px">Bei Personen unter 18 Jahren zusätzlich die Unterschrift einer erziehungsberechtigten Person:</p>
-<div class="line"><div class="fill" style="margin-top:14px"></div></div>
-<div class="foot">Einverständnis Fotos und Videos · Text Julia (Recht), Stand 18.12.2026</div>
+<div class="line"><div class="fill" style="margin-top:14px"></div></div><p class="small" style="margin-top:2px">Name und Unterschrift</p>
+<div class="foot">Einverständnis Fotos und Videos · Armatum GmbH · Stand 18.12.2026</div>
 </body></html>`;
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});const p=await b.newPage();
 await p.setContent(html,{waitUntil:'networkidle'});await p.pdf({path:'/tmp/ez/z.pdf',format:'A4',preferCSSPageSize:true,printBackground:true});
