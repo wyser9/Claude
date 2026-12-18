@@ -1360,17 +1360,40 @@ t( 'Warengruppen: ohne Endpunkt leer, kein Fehler', null === BWS_Lookup::article
 
 // --- 1.15.7: bexio liefert keine Gruppenliste -> aus bestehenden Zuordnungen lernen, oder von Hand hinterlegen ---
 delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' ); BWS_Lookup::article_groups(); // alle Pfade 404
-$lh1 = $gp( 'LRN-1', array( $c_aus, $c_hol ) ); $lh2 = $gp( 'LRN-2', array( $c_aus, $c_hol ) ); $lz = $gp( 'LRN-3', array( $c_aus, $c_zub ) ); $lm = $gp( 'LRN-4', array( $c_mun, $c_9 ) );
-update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-1' => 52, 'LRN-2' => 52, 'LRN-3' => 53, 'LRN-4' => 54 ), false );
+$lh1 = $gp( 'LRN-1', array( $c_aus, $c_hol ) ); $lh2 = $gp( 'LRN-2', array( $c_aus, $c_hol ) ); $lz = $gp( 'LRN-3', array( $c_aus, $c_zub ) ); $lm = $gp( 'LRN-4', array( $c_mun, $c_9 ) ); $lm2 = $gp( 'LRN-4B', array( $c_mun, $c_308 ) );
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-1' => 52, 'LRN-2' => 52, 'LRN-3' => 53, 'LRN-4' => 54, 'LRN-4B' => 54 ), false );
 delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 t( 'Warengruppe gelernt: Holster', 52 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-5', array( $c_hol ) ) ), wp_json_encode( BWS_Product_Sync::learned_groups() ) );
 t( 'Warengruppe gelernt: Munition über Kaliber', 54 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-6', array( $c_308 ) ) ) );
 t( 'Warengruppe gelernt: nicht gelernte Kategorie -> keine', null === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-7', array( $c_fern ) ) ) );
+// Ivo B1: Kaliber-Gruppen dürfen «Munition» nicht übernehmen; Gleichstand = keine Gruppe.
+$lk = array(); foreach ( array( 'K1', 'K2', 'K3' ) as $k ) { $lk[] = $gp( 'LRN-' . $k, array( $c_mun, $c_9 ) ); }
+$lk[] = $gp( 'LRN-K4', array( $c_mun, $c_308 ) ); $lk[] = $gp( 'LRN-K5', array( $c_mun, $c_308 ) );
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-K1' => 61, 'LRN-K2' => 61, 'LRN-K3' => 61, 'LRN-K4' => 62, 'LRN-K5' => 62 ), false );
+delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
+t( 'Warengruppe gelernt: Kaliber-Gruppen -> Munition ohne Gruppe', null === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-K6', array( $c_9 ) ) ), wp_json_encode( BWS_Product_Sync::learned_groups() ) );
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-K1' => 54, 'LRN-K2' => 54, 'LRN-K3' => 54, 'LRN-K4' => 54, 'LRN-K5' => 62 ), false );
+delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
+t( 'Warengruppe gelernt: Sammelgruppe Munition beherrscht -> Munition', 54 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-K7', array( $c_9 ) ) ) );
+// Varianten zählen über die Kategorien des Elternprodukts (Ivo N1).
+$vp = new WC_Product_Variable(); $vp->set_props( array( 'name' => 'LRN-V', 'category_ids' => array( $c_aus, $c_zub ) ) ); $vp->save();
+$vv1 = new WC_Product_Variation(); $vv1->set_props( array( 'parent_id' => $vp->get_id(), 'sku' => 'LRN-V1', 'regular_price' => '5' ) ); $vv1->save();
+$vv2 = new WC_Product_Variation(); $vv2->set_props( array( 'parent_id' => $vp->get_id(), 'sku' => 'LRN-V2', 'regular_price' => '5' ) ); $vv2->save();
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-V1' => 71, 'LRN-V2' => 71 ), false );
+delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
+t( 'Warengruppe gelernt: Varianten über Elternkategorien', 71 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-V3', array( $c_zub ) ) ), wp_json_encode( BWS_Product_Sync::learned_groups() ) );
+delete_option( BWS_Product_Sync::OPTION_GROUP_CODES ); delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 wp_set_current_user( 1 );
+$rq0 = new WP_REST_Request( 'POST', '/bws/v1/article-groups' ); $rq0->set_param( 'map', array( 'Munition > 9mm Para' => 9, 'Hersteller > Glock' => 8 ) );
+$rs0 = BWS_Article_Price::rest_set_groups( $rq0 )->get_data();
+t( 'Warengruppe von Hand: Kaliber/Hersteller abgelehnt', 0 === $rs0['set'] && 2 === count( $rs0['rejected'] ), wp_json_encode( $rs0 ) );
 $rq = new WP_REST_Request( 'POST', '/bws/v1/article-groups' ); $rq->set_param( 'map', array( 'Ausrüstung > Fernglas / Monokular' => 77, 'Gibt > Es nicht' => 5 ) ); $rq->set_param( 'replace', false );
 $rs = BWS_Article_Price::rest_set_groups( $rq )->get_data();
 t( 'Warengruppe von Hand: Pfad gesetzt, unbekannter gemeldet', 1 === $rs['set'] && array( 'Gibt > Es nicht' ) === $rs['unknown'], wp_json_encode( $rs ) );
 t( 'Warengruppe von Hand: wird beim Anlegen verwendet', 77 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-8', array( $c_fern ) ) ) );
+$rq2 = new WP_REST_Request( 'POST', '/bws/v1/article-groups' ); $rq2->set_param( 'map', array( 'Ausrüstung > Fernglas / Monokular' => 'abc' ) );
+$rs2 = BWS_Article_Price::rest_set_groups( $rq2 )->get_data();
+t( 'Warengruppe von Hand: ungültiger Wert löscht nichts', 0 === $rs2['set'] && 1 === count( $rs2['rejected'] ) && 77 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-9', array( $c_fern ) ) ) );
 delete_option( BWS_Product_Sync::OPTION_GROUP_MAP ); delete_option( BWS_Product_Sync::OPTION_GROUP_CODES ); delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 
 // --- 1.15.5 (Ivo N2): Speicher schon beim Start knapp -> nach 5 Versuchen Abbruch mit Meldung ---

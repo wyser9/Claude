@@ -576,13 +576,15 @@ class BWS_Product_Sync {
 		$codes = (array) get_option( self::OPTION_GROUP_CODES, array() );
 		$votes = array(); // group => [ term => n ]
 		$sizes = array(); // group => Produkte
+		$term_total = array(); // term => Produkte mit Warengruppe
+		$raw        = array(); // group => [ Kaliber-Kategorie => n ]
 		foreach ( array_chunk( array_keys( $codes ), 500 ) as $chunk ) {
 			$in   = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT pm.meta_value AS sku, pm.post_id, tt.term_id FROM {$wpdb->postmeta} pm
-					INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_type = 'product' AND p.post_status <> 'trash'
-					LEFT JOIN {$wpdb->term_relationships} tr ON tr.object_id = pm.post_id
+					INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_type IN ('product','product_variation') AND p.post_status <> 'trash'
+					LEFT JOIN {$wpdb->term_relationships} tr ON tr.object_id = CASE WHEN p.post_type = 'product_variation' THEN p.post_parent ELSE p.ID END
 					LEFT JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'product_cat'
 					WHERE pm.meta_key = '_sku' AND pm.meta_value IN ({$in})", // phpcs:ignore WordPress.DB.PreparedSQL
 					$chunk
@@ -590,6 +592,7 @@ class BWS_Product_Sync {
 			);
 			$seen      = array();
 			$seen_term = array();
+			$seen_raw  = array();
 			foreach ( $rows as $r ) {
 				$group = (int) ( $codes[ $r->sku ] ?? 0 );
 				if ( ! $group ) {
@@ -600,14 +603,23 @@ class BWS_Product_Sync {
 					$sizes[ $group ]     = ( $sizes[ $group ] ?? 0 ) + 1;
 				}
 				$term = $r->term_id ? self::group_term( (int) $r->term_id ) : 0;
+				if ( $term && $term !== (int) $r->term_id && ! isset( $seen_raw[ $r->post_id ][ (int) $r->term_id ] ) ) {
+					$seen_raw[ $r->post_id ][ (int) $r->term_id ] = true;
+					$raw[ $group ][ (int) $r->term_id ]           = ( $raw[ $group ][ (int) $r->term_id ] ?? 0 ) + 1;
+				}
 				if ( $term && ! isset( $seen_term[ $r->post_id ][ $term ] ) ) {
 					$seen_term[ $r->post_id ][ $term ] = true;
 					$votes[ $group ][ $term ]          = ( $votes[ $group ][ $term ] ?? 0 ) + 1;
+					$term_total[ $term ]               = ( $term_total[ $term ] ?? 0 ) + 1;
 				}
 			}
 		}
 		$best = array(); // term => [ n, group ]
 		foreach ( $votes as $group => $terms ) {
+			// Kaliber-Gruppe (Produkte fast alle im gleichen Kaliber): lernt nie «Munition» (Ivo B1).
+			if ( ! empty( $raw[ $group ] ) && max( $raw[ $group ] ) >= 0.9 * $sizes[ $group ] ) {
+				continue;
+			}
 			$pick = null;
 			foreach ( $terms as $term => $n ) {
 				if ( $n < 0.6 * $sizes[ $group ] ) {
@@ -618,7 +630,9 @@ class BWS_Product_Sync {
 					$pick = array( $term, $depth, $n );
 				}
 			}
-			if ( $pick && ( ! isset( $best[ $pick[0] ] ) || $pick[2] > $best[ $pick[0] ][0] ) ) {
+			// Die Gruppe muss die Kategorie auch beherrschen (>= 60 % der zugeordneten Produkte dieser Kategorie).
+			// So bekommt z. B. «Munition» keine Kaliber-Gruppe, und bei Gleichstand gibt es keine Gruppe (Ivo B1).
+			if ( $pick && $pick[2] > 0.6 * $term_total[ $pick[0] ] ) {
 				$best[ $pick[0] ] = array( $pick[2], $group );
 			}
 		}

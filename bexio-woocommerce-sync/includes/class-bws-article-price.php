@@ -122,23 +122,34 @@ class BWS_Article_Price {
 			$paths[ $key ] = (int) $term->term_id;
 		}
 		$map     = $request['replace'] ? array() : (array) get_option( BWS_Product_Sync::OPTION_GROUP_MAP, array() );
-		$unknown = array();
-		$set     = 0;
+		$unknown  = array();
+		$rejected = array();
+		$set      = 0;
 		foreach ( (array) $request['map'] as $path => $group ) {
 			$key = implode( ' > ', array_map( array( 'BWS_Product_Sync', 'group_key' ), explode( '>', (string) $path ) ) );
 			if ( ! isset( $paths[ $key ] ) ) {
 				$unknown[] = $path;
 				continue;
 			}
+			$term = $paths[ $key ];
+			// Kaliber unter Munition und Hersteller/Aktionen bekommen nie eine eigene Warengruppe (Ivo N2).
+			if ( BWS_Product_Sync::group_term( $term ) !== $term ) {
+				$rejected[ $path ] = 'Kaliber, Hersteller oder Aktion: keine eigene Warengruppe';
+				continue;
+			}
+			if ( ! is_numeric( $group ) || (int) $group < 0 || (string) (int) $group !== trim( (string) $group ) ) {
+				$rejected[ $path ] = 'ungültige Warengruppen-ID (Zahl, 0 = Zuordnung entfernen)'; // Ivo N3: nichts löschen.
+				continue;
+			}
 			if ( (int) $group > 0 ) {
-				$map[ $paths[ $key ] ] = (int) $group;
+				$map[ $term ] = (int) $group;
 			} else {
-				unset( $map[ $paths[ $key ] ] );
+				unset( $map[ $term ] );
 			}
 			$set++;
 		}
 		update_option( BWS_Product_Sync::OPTION_GROUP_MAP, $map, false );
-		$response = rest_ensure_response( array( 'set' => $set, 'total' => count( $map ), 'unknown' => $unknown ) );
+		$response = rest_ensure_response( array( 'set' => $set, 'total' => count( $map ), 'unknown' => $unknown, 'rejected' => $rejected ) );
 		$response->header( 'Cache-Control', 'no-store, private' );
 		return $response;
 	}
