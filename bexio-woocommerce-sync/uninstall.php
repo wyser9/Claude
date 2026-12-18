@@ -4,6 +4,9 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 delete_option( 'bws_settings' );
 delete_option( 'bws_stock_import_last' );
 delete_option( 'bws_stock_import_tight' );
+delete_option( 'bws_article_group_codes' );
+delete_option( 'bws_article_group_map' );
+delete_transient( 'bws_learned_article_groups' );
 delete_option( 'bws_stock_import_scheduled' );
 delete_option( 'bws_customer_reminder_since' );
 if ( function_exists( 'as_unschedule_all_actions' ) ) {

@@ -1345,12 +1345,33 @@ $g500 = function ( $pre, $args, $url ) { $path = preg_replace( '#\?.*$#', '', su
 add_filter( 'pre_http_request', $g500, 30, 3 );
 delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
 $t0 = time(); $ag = BWS_Lookup::article_groups();
-t( 'Warengruppen: 5xx ohne Wiederholung, Objekt zählt nicht', null === $ag['path'] && 1 === $GLOBALS['g500n'] && time() - $t0 < 3 && 'keine Liste' === ( $ag['tried']['2.0/article_groups'] ?? '' ), wp_json_encode( $ag ) );
+t( 'Warengruppen: 5xx ohne Wiederholung, danach kein weiterer Pfad', null === $ag['path'] && 1 === $GLOBALS['g500n'] && time() - $t0 < 3 && 1 === count( $ag['tried'] ), wp_json_encode( $ag ) );
 $to = (int) get_option( '_transient_timeout_' . BWS_Lookup::CACHE_PREFIX . 'article_groups' );
 t( 'Warengruppen: vorübergehender Fehler nur 10 Min. gemerkt', $to > 0 && $to <= time() + 600, $to - time() );
 remove_filter( 'pre_http_request', $g500, 30 );
 delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+$gobj = function ( $pre, $args, $url ) { $path = preg_replace( '#\?.*$#', '', substr( $url, strlen( 'https://api.bexio.com/' ) ) ); if ( '2.0/article_groups' === $path ) { return resp( array( 'id' => 1, 'name' => 'x' ) ); } if ( '3.0/article_groups' === $path ) { return resp( array() ); } return $pre; };
+add_filter( 'pre_http_request', $gobj, 30, 3 );
+$ag = BWS_Lookup::article_groups();
+t( 'Warengruppen: Objekt oder leere Liste zählt nicht', null === $ag['path'] && 'keine Liste' === ( $ag['tried']['2.0/article_groups'] ?? '' ) && 'keine Liste' === ( $ag['tried']['3.0/article_groups'] ?? '' ), wp_json_encode( $ag ) );
+remove_filter( 'pre_http_request', $gobj, 30 );
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
 t( 'Warengruppen: ohne Endpunkt leer, kein Fehler', null === BWS_Lookup::article_groups()['path'] && null === BWS_Product_Sync::auto_article_group_id( $gp( 'GRP-7', array( $c_hol ) ) ) );
+
+// --- 1.15.7: bexio liefert keine Gruppenliste -> aus bestehenden Zuordnungen lernen, oder von Hand hinterlegen ---
+delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' ); BWS_Lookup::article_groups(); // alle Pfade 404
+$lh1 = $gp( 'LRN-1', array( $c_aus, $c_hol ) ); $lh2 = $gp( 'LRN-2', array( $c_aus, $c_hol ) ); $lz = $gp( 'LRN-3', array( $c_aus, $c_zub ) ); $lm = $gp( 'LRN-4', array( $c_mun, $c_9 ) );
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'LRN-1' => 52, 'LRN-2' => 52, 'LRN-3' => 53, 'LRN-4' => 54 ), false );
+delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
+t( 'Warengruppe gelernt: Holster', 52 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-5', array( $c_hol ) ) ), wp_json_encode( BWS_Product_Sync::learned_groups() ) );
+t( 'Warengruppe gelernt: Munition über Kaliber', 54 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-6', array( $c_308 ) ) ) );
+t( 'Warengruppe gelernt: nicht gelernte Kategorie -> keine', null === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-7', array( $c_fern ) ) ) );
+wp_set_current_user( 1 );
+$rq = new WP_REST_Request( 'POST', '/bws/v1/article-groups' ); $rq->set_param( 'map', array( 'Ausrüstung > Fernglas / Monokular' => 77, 'Gibt > Es nicht' => 5 ) ); $rq->set_param( 'replace', false );
+$rs = BWS_Article_Price::rest_set_groups( $rq )->get_data();
+t( 'Warengruppe von Hand: Pfad gesetzt, unbekannter gemeldet', 1 === $rs['set'] && array( 'Gibt > Es nicht' ) === $rs['unknown'], wp_json_encode( $rs ) );
+t( 'Warengruppe von Hand: wird beim Anlegen verwendet', 77 === BWS_Product_Sync::auto_article_group_id( $gp( 'LRN-8', array( $c_fern ) ) ) );
+delete_option( BWS_Product_Sync::OPTION_GROUP_MAP ); delete_option( BWS_Product_Sync::OPTION_GROUP_CODES ); delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 
 // --- 1.15.5 (Ivo N2): Speicher schon beim Start knapp -> nach 5 Versuchen Abbruch mit Meldung ---
 $GLOBALS['bws_bexio_articles'] = array( array( 'id' => 801, 'intern_code' => 'FR100', 'is_stock' => true, 'stock_nr' => 5, 'stock_available_nr' => 5 ) );

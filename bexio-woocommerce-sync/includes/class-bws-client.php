@@ -104,6 +104,9 @@ class BWS_Client {
 	/** Wiederholungen bei 429/5xx/Netzfehler (null = MAX_RETRIES), z. B. 0 für optionale Abfragen. */
 	public $max_retries = null;
 
+	/** Zeitlimit je Anfrage in Sekunden (null = 30). */
+	public $timeout = null;
+
 	public function request( $method, $path, array $query = array(), $body = null ) {
 		$url = self::BASE_URL . ltrim( $path, '/' );
 		if ( $query ) {
@@ -112,7 +115,7 @@ class BWS_Client {
 
 		$args = array(
 			'method'  => $method,
-			'timeout' => 30,
+			'timeout' => $this->timeout ? (int) $this->timeout : 30,
 			'headers' => array(
 				'Accept'        => 'application/json',
 				'Authorization' => 'Bearer ' . $this->token,

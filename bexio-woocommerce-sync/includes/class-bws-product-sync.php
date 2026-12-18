@@ -554,6 +554,96 @@ class BWS_Product_Sync {
 		return $best ? $best[2] : null;
 	}
 
+	/** Option: bexio-Artikelnummer => Warengruppen-ID (vom nächtlichen Verkaufsdaten-Lauf). */
+	const OPTION_GROUP_CODES = 'bws_article_group_codes';
+	/** Option: von Hand hinterlegte Zuordnung Kategorie-ID => Warengruppen-ID (nur beim Anlegen). */
+	const OPTION_GROUP_MAP = 'bws_article_group_map';
+	/** Transient: gelernte Zuordnung Kategorie-ID => Warengruppen-ID. */
+	const LEARNED_GROUPS = 'bws_learned_article_groups';
+
+	/**
+	 * Zuordnung Kategorie -> Warengruppe aus Artikeln, die in bexio schon eine Warengruppe haben:
+	 * je Warengruppe die genaueste Kategorie, die mindestens 60 % ihrer Shop-Produkte tragen.
+	 *
+	 * @return array<int,int> Kategorie-ID => Warengruppen-ID.
+	 */
+	public static function learned_groups() {
+		$cached = get_transient( self::LEARNED_GROUPS );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		global $wpdb;
+		$codes = (array) get_option( self::OPTION_GROUP_CODES, array() );
+		$votes = array(); // group => [ term => n ]
+		$sizes = array(); // group => Produkte
+		foreach ( array_chunk( array_keys( $codes ), 500 ) as $chunk ) {
+			$in   = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT pm.meta_value AS sku, pm.post_id, tt.term_id FROM {$wpdb->postmeta} pm
+					INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_type = 'product' AND p.post_status <> 'trash'
+					LEFT JOIN {$wpdb->term_relationships} tr ON tr.object_id = pm.post_id
+					LEFT JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'product_cat'
+					WHERE pm.meta_key = '_sku' AND pm.meta_value IN ({$in})", // phpcs:ignore WordPress.DB.PreparedSQL
+					$chunk
+				)
+			);
+			$seen      = array();
+			$seen_term = array();
+			foreach ( $rows as $r ) {
+				$group = (int) ( $codes[ $r->sku ] ?? 0 );
+				if ( ! $group ) {
+					continue;
+				}
+				if ( ! isset( $seen[ $r->post_id ] ) ) {
+					$seen[ $r->post_id ] = true;
+					$sizes[ $group ]     = ( $sizes[ $group ] ?? 0 ) + 1;
+				}
+				$term = $r->term_id ? self::group_term( (int) $r->term_id ) : 0;
+				if ( $term && ! isset( $seen_term[ $r->post_id ][ $term ] ) ) {
+					$seen_term[ $r->post_id ][ $term ] = true;
+					$votes[ $group ][ $term ]          = ( $votes[ $group ][ $term ] ?? 0 ) + 1;
+				}
+			}
+		}
+		$best = array(); // term => [ n, group ]
+		foreach ( $votes as $group => $terms ) {
+			$pick = null;
+			foreach ( $terms as $term => $n ) {
+				if ( $n < 0.6 * $sizes[ $group ] ) {
+					continue;
+				}
+				$depth = count( get_ancestors( $term, 'product_cat', 'taxonomy' ) );
+				if ( null === $pick || array( $depth, $n ) > array( $pick[1], $pick[2] ) ) {
+					$pick = array( $term, $depth, $n );
+				}
+			}
+			if ( $pick && ( ! isset( $best[ $pick[0] ] ) || $pick[2] > $best[ $pick[0] ][0] ) ) {
+				$best[ $pick[0] ] = array( $pick[2], $group );
+			}
+		}
+		$map = array_map( function ( $b ) { return $b[1]; }, $best );
+		set_transient( self::LEARNED_GROUPS, $map, 12 * HOUR_IN_SECONDS );
+		return $map;
+	}
+
+	/**
+	 * Kategorie, die für die Warengruppe zählt: Munitionskaliber -> «Munition», Hersteller/Aktionen -> 0.
+	 *
+	 * @param int $term_id Kategorie.
+	 * @return int
+	 */
+	public static function group_term( $term_id ) {
+		$ancestors = array_map( 'intval', get_ancestors( $term_id, 'product_cat', 'taxonomy' ) );
+		$top_id    = $ancestors ? end( $ancestors ) : $term_id;
+		$top       = get_term( $top_id, 'product_cat' );
+		$name      = $top && ! is_wp_error( $top ) ? self::group_key( $top->name ) : '';
+		if ( in_array( $name, self::NON_GROUP_CATEGORIES, true ) ) {
+			return 0;
+		}
+		return 'munition' === $name ? $top_id : $term_id;
+	}
+
 	/** Kategorien, die keine Warengruppe sind (Marken, Aktionen). */
 	const NON_GROUP_CATEGORIES = array( 'hersteller', 'sale', 'sale %', 'unkategorisiert', 'uncategorized' );
 
@@ -609,10 +699,6 @@ class BWS_Product_Sync {
 	 * @return int|null
 	 */
 	public static function group_for_category( $term_id ) {
-		$index = self::group_index();
-		if ( ! $index['name'] ) {
-			return null;
-		}
 		$chain = array_reverse( array_merge( array( (int) $term_id ), array_map( 'intval', get_ancestors( (int) $term_id, 'product_cat', 'taxonomy' ) ) ) );
 		$names = array();
 		foreach ( $chain as $id ) {
@@ -624,6 +710,25 @@ class BWS_Product_Sync {
 		}
 		if ( 'munition' === $names[0] ) {
 			$names = array( $names[0] ); // Kaliber sind keine Warengruppen: immer «Munition» (Ivo B1).
+			$chain = array( $chain[0] );
+		}
+		// Von Hand hinterlegt (POST bws/v1/article-groups), genaueste Kategorie zuerst.
+		$manual = (array) get_option( self::OPTION_GROUP_MAP, array() );
+		for ( $n = count( $chain ) - 1; $n >= 0; $n-- ) {
+			if ( ! empty( $manual[ $chain[ $n ] ] ) ) {
+				return (int) $manual[ $chain[ $n ] ];
+			}
+		}
+		$index = self::group_index();
+		if ( ! $index['name'] ) {
+			// bexio liefert keine Gruppenliste: aus bestehenden Zuordnungen gelernt, genaueste Kategorie zuerst.
+			$learned = self::learned_groups();
+			for ( $n = count( $chain ) - 1; $n >= 0; $n-- ) {
+				if ( ! empty( $learned[ $chain[ $n ] ] ) ) {
+					return $learned[ $chain[ $n ] ];
+				}
+			}
+			return null;
 		}
 		for ( $n = count( $names ); $n > 0; $n-- ) {
 			$part = array_slice( $names, 0, $n );

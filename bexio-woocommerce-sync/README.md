@@ -157,6 +157,8 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 
 **Ab 1.13.6:** Seriennummer-Kopien, deren Lieferantencode die führende Null verloren hat (z. B. 86099 statt 086099, Excel), werden dem Hauptartikel trotzdem zugeordnet.
 
+**Ab 1.15.7:** bexio liefert über die Schnittstelle keine Liste der Warengruppen (live geprüft 18.12.2026, alle Pfade 404). Darum lernt der Sync die Zuordnung Kategorie → Warengruppe aus Artikeln, die in bexio schon eine Warengruppe haben: Der Nachtlauf speichert sie, und je Warengruppe gilt die genaueste Kategorie, die mindestens 60 % ihrer Shop-Produkte tragen. Zusätzlich kann die Zuordnung von Hand gesetzt werden: `POST bws/v1/article-groups` mit `map` = {"Kategorie > Unterkategorie": Warengruppen-ID}. Die Gruppenabfrage bricht bei Wartung oder Netzfehler sofort ab (Zeitlimit 8 s), eine leere Antwort gilt nicht als Liste.
+
 **Ab 1.15.6:** Munition erhält immer die Warengruppe «Munition», auch wenn es in bexio eine Gruppe mit Kalibername gibt. Die Warengruppen-Abfrage läuft ohne Wiederholungen. Vorübergehende Fehler werden nur 10 Minuten gemerkt und geloggt. Ein einzelnes Objekt statt einer Liste zählt nicht als Warengruppen-Liste.
 
 **Ab 1.15.5:** Neue bexio-Artikel erhalten die Warengruppe mit dem gleichen Namen wie ihre Produktkategorie (Pascal 17.12.2026). Massgebend ist die genaueste Kategorie, bei Munition die Hauptgruppe; Hersteller- und Aktionskategorien zählen nicht. Bestehende Artikel bleiben unverändert. Einstellung «Warengruppe wie Kategorie», Kontrolle über `GET bws/v1/article-groups` (`refresh=1` lädt die Liste neu). Lagerimport: Bündel mit Zeitbudget; ist der Speicher schon beim Start der Etappe knapp, wird nach 5 Versuchen abgebrochen und gemeldet.

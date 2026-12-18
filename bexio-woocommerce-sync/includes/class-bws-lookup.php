@@ -282,7 +282,7 @@ class BWS_Lookup {
 	}
 
 	/** Mögliche Pfade der Warengruppen-Liste (nicht öffentlich dokumentiert, darum mehrere). */
-	const ARTICLE_GROUP_PATHS = array( '2.0/article_group', '2.0/article_groups', '3.0/article_groups', '3.0/article-groups' );
+	const ARTICLE_GROUP_PATHS = array( '2.0/article_group', '2.0/article_groups', '3.0/article_groups', '3.0/article-groups', '2.0/article/group', '3.0/item_groups', '2.0/product_group', '3.0/product_groups' );
 
 	/**
 	 * Warengruppen (Artikelgruppen) aus bexio: [ 'path' => gefundener Pfad|null, 'groups' => [...] ].
@@ -300,6 +300,7 @@ class BWS_Lookup {
 		$temp   = false; // Vorübergehender Fehler (5xx, 429, Netz): nur kurz merken.
 		$found  = null;
 		$client->max_retries = 0; // Optionale Abfrage: keine Wartezeiten im Produkt-Job (Ivo N1).
+		$client->timeout     = 8;
 		try {
 			foreach ( apply_filters( 'bws_article_group_paths', self::ARTICLE_GROUP_PATHS ) as $path ) {
 				try {
@@ -307,8 +308,9 @@ class BWS_Lookup {
 				} catch ( BWS_Exception $e ) {
 					$code           = (int) $e->getCode();
 					$tried[ $path ] = $code;
-					if ( 0 === $code || 429 === $code || $code >= 500 ) {
+					if ( $e->is_temporary() || 0 === $code || 429 === $code || $code >= 500 ) {
 						$temp = true;
+						break; // Ivo: Wartung/Netzfehler -> nicht alle Pfade abwarten.
 					}
 					continue;
 				}
@@ -316,7 +318,7 @@ class BWS_Lookup {
 					$list = $list['data'];
 				}
 				// Nur eine Liste von Gruppen zählt (Ivo N2), ein einzelnes Objekt nicht.
-				if ( is_array( $list ) && array_values( $list ) === $list && ( ! $list || isset( $list[0]['id'] ) ) ) {
+				if ( is_array( $list ) && $list && array_values( $list ) === $list && isset( $list[0]['id'] ) ) {
 					$found = array( 'path' => $path, 'groups' => array_values( array_filter( $list, 'is_array' ) ), 'tried' => $tried );
 					break;
 				}
@@ -324,6 +326,7 @@ class BWS_Lookup {
 			}
 		} finally {
 			$client->max_retries = null;
+			$client->timeout     = null;
 		}
 		if ( $found ) {
 			set_transient( self::CACHE_PREFIX . 'article_groups', $found, self::CACHE_TTL );

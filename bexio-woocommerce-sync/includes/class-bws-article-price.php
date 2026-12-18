@@ -28,10 +28,21 @@ class BWS_Article_Price {
 			'bws/v1',
 			'/article-groups',
 			array(
-				'methods'             => 'GET',
-				'permission_callback' => $admin,
-				'callback'            => array( __CLASS__, 'rest_groups' ),
-				'args'                => array( 'refresh' => array( 'type' => 'boolean', 'default' => false ) ),
+				array(
+					'methods'             => 'GET',
+					'permission_callback' => $admin,
+					'callback'            => array( __CLASS__, 'rest_groups' ),
+					'args'                => array( 'refresh' => array( 'type' => 'boolean', 'default' => false ) ),
+				),
+				array(
+					'methods'             => 'POST',
+					'permission_callback' => $admin,
+					'callback'            => array( __CLASS__, 'rest_set_groups' ),
+					'args'                => array(
+						'map'     => array( 'type' => 'object', 'required' => true ),
+						'replace' => array( 'type' => 'boolean', 'default' => false ),
+					),
+				),
 			)
 		);
 		register_rest_route(
@@ -65,6 +76,7 @@ class BWS_Article_Price {
 	public static function rest_groups( WP_REST_Request $request ) {
 		if ( $request['refresh'] ) {
 			delete_transient( BWS_Lookup::CACHE_PREFIX . 'article_groups' );
+			delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 		}
 		$data  = BWS_Lookup::article_groups();
 		$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
@@ -86,11 +98,47 @@ class BWS_Article_Price {
 				'path'         => $data['path'] ?? null,
 				'tried'        => $data['tried'] ?? array(),
 				'groups'       => count( $data['groups'] ?? array() ),
+				'learned'      => count( BWS_Product_Sync::learned_groups() ),
+				'articles_with_group' => count( (array) get_option( BWS_Product_Sync::OPTION_GROUP_CODES, array() ) ),
+				'manual'       => count( (array) get_option( BWS_Product_Sync::OPTION_GROUP_MAP, array() ) ),
 				'sample'       => array_slice( $data['groups'] ?? array(), 0, 5 ),
 				'mapped'       => $map,
 				'without_group' => $miss,
 			)
 		);
+		$response->header( 'Cache-Control', 'no-store, private' );
+		return $response;
+	}
+
+	/**
+	 * POST bws/v1/article-groups: {map: {"Ausrüstung > Holster": 12, ...}, replace}. Pfad wie in der Kategorie-Liste.
+	 */
+	public static function rest_set_groups( WP_REST_Request $request ) {
+		$paths = array();
+		$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			$chain = array_reverse( array_merge( array( $term->term_id ), get_ancestors( $term->term_id, 'product_cat', 'taxonomy' ) ) );
+			$key   = implode( ' > ', array_map( function ( $id ) { $t = get_term( $id, 'product_cat' ); return BWS_Product_Sync::group_key( $t ? $t->name : '' ); }, $chain ) );
+			$paths[ $key ] = (int) $term->term_id;
+		}
+		$map     = $request['replace'] ? array() : (array) get_option( BWS_Product_Sync::OPTION_GROUP_MAP, array() );
+		$unknown = array();
+		$set     = 0;
+		foreach ( (array) $request['map'] as $path => $group ) {
+			$key = implode( ' > ', array_map( array( 'BWS_Product_Sync', 'group_key' ), explode( '>', (string) $path ) ) );
+			if ( ! isset( $paths[ $key ] ) ) {
+				$unknown[] = $path;
+				continue;
+			}
+			if ( (int) $group > 0 ) {
+				$map[ $paths[ $key ] ] = (int) $group;
+			} else {
+				unset( $map[ $paths[ $key ] ] );
+			}
+			$set++;
+		}
+		update_option( BWS_Product_Sync::OPTION_GROUP_MAP, $map, false );
+		$response = rest_ensure_response( array( 'set' => $set, 'total' => count( $map ), 'unknown' => $unknown ) );
 		$response->header( 'Cache-Control', 'no-store, private' );
 		return $response;
 	}

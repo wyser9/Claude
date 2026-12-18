@@ -325,6 +325,9 @@ CREATE TABLE {$stock} (
 			} );
 			$page = is_array( $page ) ? $page : array();
 			foreach ( $page as $a ) {
+				if ( ! empty( $a['article_group_id'] ) && '' !== trim( (string) ( $a['intern_code'] ?? '' ) ) ) {
+					$state['groups'][ trim( (string) $a['intern_code'] ) ] = (int) $a['article_group_id'];
+				}
 				$wpdb->replace(
 					$table,
 					array(
@@ -349,6 +352,10 @@ CREATE TABLE {$stock} (
 		if ( count( $page ) === self::PAGE && $state['offset'] < 50000 ) {
 			return; // Weiter in der nächsten Etappe.
 		}
+		// Warengruppe je Artikelnummer: daraus lernt der Sync die Zuordnung Kategorie -> Warengruppe (bexio hat keine Gruppenliste).
+		update_option( BWS_Product_Sync::OPTION_GROUP_CODES, (array) ( $state['groups'] ?? array() ), false );
+		unset( $state['groups'] );
+		delete_transient( BWS_Product_Sync::LEARNED_GROUPS );
 		self::resolve_main_codes( $state['today'] );
 		self::prune_snapshots( $state['today'] );
 		$state['phase'] = 'lookups';
