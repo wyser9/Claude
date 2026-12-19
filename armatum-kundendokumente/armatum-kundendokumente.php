@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Armatum Kundendokumente
  * Description:       Prüft bei Bestellungen mit Erwerbsbedingungen anhand der Dateien beim bexio-Kontakt, ob Ausweiskopie (gültig) und Waffenerwerbsschein (max. 2 Jahre) oder Strafregisterauszug (max. 3 Monate) vorliegen. Nutzt den bexio-Zugang des bexio-Sync-Plugins (nur lesend).
- * Version:           1.8.7
+ * Version:           1.9.0
  * Author:            Armatum GmbH
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AKD_VERSION', '1.8.7' );
+define( 'AKD_VERSION', '1.9.0' );
 define( 'AKD_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-akd-docs.php';
@@ -22,6 +22,7 @@ require_once __DIR__ . '/includes/class-akd-admin.php';
 require_once __DIR__ . '/includes/class-akd-bexio.php';
 require_once __DIR__ . '/includes/class-akd-upload.php';
 require_once __DIR__ . '/includes/class-akd-account.php';
+require_once __DIR__ . '/includes/class-akd-checkout.php';
 
 add_action(
 	'before_woocommerce_init',
@@ -46,6 +47,7 @@ add_action(
 		AKD_Bexio::init();
 		AKD_Upload::init();
 		AKD_Account::init();
+		AKD_Checkout::init();
 		if ( is_admin() ) {
 			AKD_Admin::init();
 		}

@@ -63,7 +63,7 @@ class AKD_Account {
 	 * @param int $user_id Benutzer.
 	 * @return array Ergebnis von AKD_Docs::evaluate plus names.
 	 */
-	public static function status( $user_id ) {
+	public static function status( $user_id, $ammo = false ) {
 		$names   = AKD_Upload::names_for_user( $user_id );
 		$contact = (int) get_user_meta( (int) $user_id, '_bws_contact_id', true );
 		if ( $contact ) {
@@ -71,7 +71,7 @@ class AKD_Account {
 		}
 		$names = array_values( array_unique( $names ) );
 		$files = array_map( function ( $n ) { return array( 'name' => $n, 'created' => 0 ); }, $names );
-		$r     = AKD_Docs::evaluate( $files, time() );
+		$r     = AKD_Docs::evaluate( $files, time(), $ammo );
 		$r['names'] = $names;
 		return $r;
 	}

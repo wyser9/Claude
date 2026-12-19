@@ -52,3 +52,14 @@ Die Kontaktnummer aus dem bexio-Titel («000648 - Name») wird über die API in 
 ## Dienstausweis und Europäischer Feuerwaffenpass (1.8.6)
 Pascal 18.12.: Für Munition können Kunden auch einen Dienstausweis (z.B. Polizei) oder den Europäischen Feuerwaffenpass hochladen (Upload-Arten `dienst`, `efp`). Erkennung im Dateinamen: Dienstausweis/Polizeiausweis bzw. Feuerwaffenpass/Waffenpass. Beide gelten nur bei reinen Munitionsbestellungen als Nachweis (`AKD_Docs::evaluate( $files, $now, $ammo )`) und immer mit Status «prüfen» (von Hand ansehen). EFP mit abgelaufenem Datum im Namen zählt nicht. Bei Waffen zählen sie nicht.
 1.8.7 (Julia 18.12.): Dienstausweis nur Polizei (fedpol, Kanton, Gemeinde) und bewaffnetes BAZG-Personal, Datum im Namen = Ausstelldatum, max. 2 Jahre, ohne Datum zählt er nicht. EFP nur für Kaliber der eingetragenen Waffen (Hinweis bei der Prüfung von Hand).
+
+## Pflicht-Upload im Checkout (1.9.0)
+
+Auftrag Viktor 14.12.2026, Regeln Julia 14.12./18.12., Status Salome 14.12. Erst nach Julias Datenschutz-Ergänzung einschalten: **WooCommerce → Kundendokumente → «Pflicht-Upload einschalten»** (Standard aus).
+
+- Kasten «Deine Dokumente» über der Kasse (Block- und klassischer Checkout), nur bei Artikeln mit Erwerbsbedingung.
+- Angemeldet und Prüfung grün: nur «Deine Dokumente liegen vor». Sonst: Dokumente hochladen (PDF/JPG/PNG, max. 10 MB), «innert 30 Tagen nachreichen» (AGB 8.3) oder «bei Abholung zeigen» (nur mit Abholung). Ohne eines davon lehnt die Kasse die Bestellung ab.
+- Verlangt je Erwerbsbedingung: 272 Ausweis; 617 WES oder Ausnahmebewilligung; 649/10794/658 Ausnahmebewilligung; 271 Strafregisterauszug (oder WES); 11629 eines von WES, Ausnahme, Strafregister, Jagdschein, Dienstausweis, Feuerwaffenpass; 11242 nur Hinweis Vertrag. Filter `akd_term_rules`.
+- Dateien liegen bis zur Bestellung im geschützten Ordner `uploads/akd-tmp` (ohne Endung, max. 6 Std., stündliches Aufräumen), gehen mit der Bestellung an den bexio-Posteingang und werden gelöscht. Mailfehler: Datei gelöscht, Notiz, Kunde lädt über den Link neu hoch.
+- Status «Dokumente fehlen» (`wc-dok-fehlen`): bezahlte Bestellungen ohne grüne Prüfung, gilt als bezahlt und offen (bexio-Abgleich, Filter `bws_open_order_statuses`). «In Bearbeitung» wird zurückgesetzt, solange nicht geprüft. Vorauskasse/Rechnung (wartend) bleibt wartend bis zur Zahlung.
+- «Dokumente geprüft» (`wc-dok-geprueft`) setzen: Prüfer und Zeit gemerkt, Prüfung grün (Snippet 234 erlaubt «Beim Lieferanten bestellt»), Bestellung zurück in den alten Status.

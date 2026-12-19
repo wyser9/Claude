@@ -1,0 +1,206 @@
+<?php
+/**
+ * Test Pflicht-Upload im Checkout und Status «Dokumente fehlen» / «Dokumente geprüft» (1.9.0).
+ * Nur in einer Test-Installation: php boot.php tests/checkout.php
+ */
+defined( 'AKD_TESTING' ) || define( 'AKD_TESTING', true );
+function akd_co_test() {
+	$fail = 0;
+	$t    = function ( $l, $c, $x = '' ) use ( &$fail ) { if ( ! $c ) { $fail++; echo "FAIL $l $x\n"; } else { echo "ok   $l\n"; } };
+	$mails = array();
+	add_filter( 'pre_wp_mail', function ( $null, $atts ) use ( &$mails ) {
+		$mails[] = $atts + array( 'exists' => array_map( 'is_file', (array) $atts['attachments'] ) );
+		return empty( $GLOBALS['akd_mail_fail'] );
+	}, 10, 2 );
+	add_filter( 'pre_http_request', function ( $pre, $args, $url ) { return false !== strpos( $url, 'bexio' ) ? new WP_Error( 'x', 'offline' ) : $pre; }, 10, 3 );
+	update_option( 'akd_checkout_upload', 'yes' );
+
+	if ( ! taxonomy_exists( 'pa_erwerbsbedingungen' ) ) register_taxonomy( 'pa_erwerbsbedingungen', 'product' );
+	$term = function ( $name ) { $x = term_exists( $name, 'pa_erwerbsbedingungen' ); return $x ? (int) $x['term_id'] : (int) wp_insert_term( $name, 'pa_erwerbsbedingungen' )['term_id']; };
+	$mk   = function ( $name, $terms ) use ( $term ) {
+		$p = new WC_Product_Simple(); $p->set_name( $name ); $p->set_regular_price( '100' ); $p->set_status( 'publish' ); $p->save();
+		if ( $terms ) wp_set_object_terms( $p->get_id(), array_map( $term, $terms ), 'pa_erwerbsbedingungen' );
+		return $p->get_id();
+	};
+	$pistole = $mk( 'Testpistole', array( 'gültige Ausweiskopie (Pass/ID)', 'WES (Waffenerwerbschein)' ) );
+	$muni    = $mk( 'Testmunition', array( 'gültige Ausweiskopie (Pass/ID)', 'WES, Jagdschein, Strafregisterauszug, Polizei- oder BAZG-Dienstausweis oder Europäischer Feuerwaffenpass (eines davon, ab 18)' ) );
+	$sammler = $mk( 'Testsammler', array( 'gültige Ausweiskopie (Pass/ID)', 'Ausnahmebewilligung klein (Sammler)' ) );
+	$messer  = $mk( 'Testmesser', array( 'schriftlicher Vertrag, ab 18 Jahren' ) );
+	$holster = $mk( 'Testholster', array() );
+
+	// Regeln.
+	$r = AKD_Checkout::requirements( array( array( $holster ) ) );
+	$t( 'Holster: nichts', ! $r['relevant'] );
+	$r = AKD_Checkout::requirements( array( array( $messer ) ) );
+	$t( 'Vertrag: nur Hinweis', ! $r['relevant'] && $r['hint'] );
+	$r = AKD_Checkout::requirements( array( array( $pistole ), array( $holster ) ) );
+	$t( 'Pistole: Ausweis + WES/Ausnahme', $r['relevant'] && array( 'wes', 'ausnahme' ) === $r['groups']['nachweis'][0] && isset( $r['groups']['ausweis'] ) );
+	$r = AKD_Checkout::requirements( array( array( $muni ) ) );
+	$t( 'Munition: alle sechs Nachweise', $r['ammo'] && 6 === count( $r['groups']['nachweis'][0] ) && in_array( 'efp', $r['groups']['nachweis'][0], true ) );
+	$r = AKD_Checkout::requirements( array( array( $muni ), array( $sammler ) ) );
+	$t( 'Sammler + Munition: Ausnahmebewilligung gilt', ! $r['ammo'] && 'ausnahme' === $r['groups']['nachweis'][0][0] );
+	$t( 'Term-ID 11629 = Munition', 'munition' === AKD_Checkout::term_kind( new WP_Term( (object) array( 'term_id' => 11629, 'name' => 'x' ) ) ) );
+
+	// Gast mit Pistole im Warenkorb.
+	wp_set_current_user( 0 );
+	WC()->frontend_includes();
+	WC()->session = new WC_Session_Handler(); WC()->session->init();
+	WC()->customer = new WC_Customer( 0, true );
+	WC()->cart = new WC_Cart();
+	WC()->cart->add_to_cart( $pistole );
+	$st = AKD_Checkout::state();
+	$t( 'Gast: zwei Dokumente offen', array( 'ausweis', 'nachweis' ) === $st['open'] && ! $st['ok'] );
+	$e = AKD_Checkout::error( false );
+	$t( 'ohne Upload: Bestellung gesperrt', false !== strpos( $e, 'Ausweiskopie' ) && false !== strpos( $e, 'Ausweiskopie; Waffenerwerbsschein' ), $e );
+	$html = AKD_Checkout::panel();
+	$t( 'Kasten mit drei Wahlmöglichkeiten', false !== strpos( $html, 'innert 30 Tagen' ) && false !== strpos( $html, 'bei der Abholung' ) && 2 === substr_count( $html, 'class="akd-send"' ) );
+	$t( 'Block-Checkout: Kasten vor dem Block', 0 === strpos( AKD_Checkout::render_block( '<div class="wp-block-woocommerce-checkout"></div>' ), '<div id="akd-co"' ) );
+
+	// Upload über wc-ajax simulieren.
+	$pdf = tempnam( sys_get_temp_dir(), 'akd' ); file_put_contents( $pdf, "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF" );
+	$png = tempnam( sys_get_temp_dir(), 'akd' ); file_put_contents( $png, base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' ) );
+	$ajax = function ( $fn, $post, $file = null ) {
+		$_POST = $post + array( 'nonce' => wp_create_nonce( 'akd_co' ) );
+		$_FILES = $file ? array( 'file' => $file ) : array();
+		add_filter( 'wp_die_ajax_handler', function () { return function ( $m ) { throw new Exception( 'die' ); }; } );
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		ob_start();
+		try { call_user_func( array( 'AKD_Checkout', $fn ) ); } catch ( Exception $e ) { }
+		$out = ob_get_clean();
+		remove_all_filters( 'wp_doing_ajax' );
+		return json_decode( $out, true );
+	};
+	$j = $ajax( 'ajax_upload', array( 'group' => 'ausweis', 'type' => 'ausweis', 'date' => '31.05.2031', 'birth' => '' ), array( 'name' => 'id.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Ausweis ohne Geburtsdatum abgelehnt', is_array( $j ) && ! $j['ok'] && false !== strpos( $j['msg'], 'Geburtsdatum' ), wp_json_encode( $j ) );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'jagd', 'date' => '01.01.2026' ), array( 'name' => 'j.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => 100 ) );
+	$t( 'Jagdschein bei Pistole nicht erlaubt', ! $j['ok'] && false !== strpos( $j['msg'], 'Art' ) );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'wes', 'date' => '01.01.2026' ), array( 'name' => 'w.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => 11 * 1048576 ) );
+	$t( 'über 10 MB abgelehnt', ! $j['ok'] && false !== strpos( $j['msg'], '10 MB' ), $j['msg'] );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'wes', 'date' => '01.01.2026' ), array( 'name' => 'w.heic', 'tmp_name' => $pdf, 'error' => 0, 'size' => 100 ) );
+	$t( 'HEIC im Checkout abgelehnt', ! $j['ok'] && false !== strpos( $j['msg'], 'JPG oder PNG' ), $j['msg'] );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'ausweis', 'type' => 'ausweis', 'date' => '31.05.2031', 'birth' => '7.7.1975' ), array( 'name' => 'id.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Ausweis angenommen', $j['ok'] && false !== strpos( $j['html'], '✓' ), wp_json_encode( $j ) );
+	$p = AKD_Checkout::pending();
+	$t( 'Datei im geschützten Ordner, ohne Endung', 1 === count( $p ) && false !== strpos( $p[0]['path'], '/akd-tmp/akd-' ) && false === strpos( basename( $p[0]['path'] ), '.' ) && is_file( dirname( $p[0]['path'] ) . '/.htaccess' ) );
+	$t( 'noch Nachweis offen', array( 'nachweis' ) === AKD_Checkout::state()['open'] );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'wes', 'date' => '01.03.2026' ), array( 'name' => 'w.png', 'tmp_name' => $png, 'error' => 0, 'size' => filesize( $png ) ) );
+	$t( 'WES (PNG) angenommen', $j['ok'] );
+	$t( 'jetzt darf bestellt werden', '' === AKD_Checkout::error( false ) );
+
+	// Wahl «bei Abholung zeigen» ohne Abholung.
+	$ajax( 'ajax_choice', array( 'choice' => 'pickup' ) );
+	$t( 'Abholung-Option ohne Abholung gesperrt', false !== strpos( AKD_Checkout::error( false ), 'nur bei Abholung' ) );
+	$t( 'Abholung-Option mit Abholung ok', '' === AKD_Checkout::error( true ) );
+	$t( 'Abholung erkannt', AKD_Checkout::is_pickup( array( 'pickup_location:0' ) ) && ! AKD_Checkout::is_pickup( array( 'flat_rate:1' ) ) );
+	$ajax( 'ajax_choice', array( 'choice' => 'upload' ) );
+
+	// Store-API-Prüfung wirft RouteException.
+	$draft = wc_create_order(); $draft->add_product( wc_get_product( $pistole ) ); $draft->save();
+	$ajax( 'ajax_remove', array( 'group' => 'nachweis' ) );
+	$threw = false;
+	try { AKD_Checkout::validate_store_api( $draft ); } catch ( \Automattic\WooCommerce\StoreApi\Exceptions\RouteException $e ) { $threw = 'akd_documents_missing' === $e->getErrorCode(); }
+	$t( 'Store API: Fehler bei fehlendem Nachweis', $threw );
+	$t( 'entfernte Datei gelöscht', 1 === count( AKD_Checkout::pending() ) );
+	$ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'wes', 'date' => '01.03.2026' ), array( 'name' => 'w.png', 'tmp_name' => $png, 'error' => 0, 'size' => filesize( $png ) ) );
+	$errs = new WP_Error();
+	AKD_Checkout::validate_classic( array( 'shipping_method' => array( 'flat_rate:1' ) ), $errs );
+	$t( 'klassischer Checkout ok mit beiden Dateien', ! $errs->has_errors() );
+
+	// Bestellung angelegt.
+	$paths = wp_list_pluck( AKD_Checkout::pending(), 'path' );
+	$order = wc_create_order(); $order->add_product( wc_get_product( $pistole ) );
+	$order->set_billing_first_name( 'Eva' ); $order->set_billing_last_name( 'Test' ); $order->set_billing_email( 'eva@example.com' ); $order->save();
+	$mails = array();
+	AKD_Checkout::order_processed( $order );
+	$order = wc_get_order( $order->get_id() );
+	$t( 'zwei Mails an bexio-Posteingang', 2 === count( $mails ) && 'upload.Armatum@bexiofiles.com' === $mails[0]['to'] && $mails[0]['exists'] === array( true ), wp_json_encode( wp_list_pluck( $mails, 'to' ) ) );
+	$t( 'keine Kopie an Menschen', ! array_filter( $mails, function ( $m ) { return ! empty( $m['headers'] ); } ) );
+	$t( 'Dateinamen nach Schema', in_array( '31.05.2031 Ausweis Eva Test.pdf', (array) $order->get_meta( '_akd_uploads' ), true ) && in_array( '01.03.2026 Waffenerwerbsschein Eva Test.png', (array) $order->get_meta( '_akd_uploads' ), true ) );
+	$t( 'Zwischendateien gelöscht', ! array_filter( array_map( 'is_file', $paths ) ) );
+	$t( 'Sitzung geleert', ! AKD_Checkout::pending() && 'upload' === AKD_Checkout::choice() );
+	$t( 'Wahl und Prüfpflicht gemerkt', 'upload' === $order->get_meta( '_akd_choice' ) && 'yes' === $order->get_meta( '_akd_need_check' ) );
+	$t( 'Geburtsdatum gemerkt', '1975-07-07' === $order->get_meta( AKD_Check::META_BIRTH ) );
+
+	// Zahlung: Status «Dokumente fehlen».
+	$order->payment_complete( 'TX1' );
+	$order = wc_get_order( $order->get_id() );
+	$t( 'nach Zahlung «Dokumente fehlen»', 'dok-fehlen' === $order->get_status(), $order->get_status() );
+	$t( 'gilt als bezahlt (kein bexio-Hin-und-her)', $order->is_paid() );
+	$t( 'bleibt offen für bexio-Abgleich', in_array( 'dok-fehlen', apply_filters( 'bws_open_order_statuses', array( 'processing' ) ), true ) && in_array( 'wc-dok-fehlen', AKD_Check::open_statuses(), true ) );
+	$t( 'Status in der Liste', isset( wc_get_order_statuses()['wc-dok-fehlen'], wc_get_order_statuses()['wc-dok-geprueft'] ) );
+	$order->update_status( 'processing' );
+	$order = wc_get_order( $order->get_id() );
+	$t( 'zurück auf «In Bearbeitung» geht nicht ohne Prüfung', 'dok-fehlen' === $order->get_status(), $order->get_status() );
+
+	// Snippet 234: lief-bestellt nur bei grüner Prüfung.
+	$t( 'Prüfung nicht grün (Snippet 234 sperrt)', 'ok' !== ( $order->get_meta( '_akd_result' )['status'] ?? '' ) );
+
+	// Geprüft.
+	wp_set_current_user( 1 );
+	$order->update_status( 'dok-geprueft' );
+	$order = wc_get_order( $order->get_id() );
+	$t( 'nach «Dokumente geprüft» wieder «In Bearbeitung»', 'processing' === $order->get_status(), $order->get_status() );
+	$t( 'Prüfung grün mit Name', 'ok' === $order->get_meta( '_akd_result' )['status'] && 'admin' === $order->get_meta( '_akd_checked' )['user'] );
+	AKD_Check::run( $order, true );
+	$order = wc_get_order( $order->get_id() );
+	$t( 'neue Prüfung bleibt grün', 'ok' === $order->get_meta( '_akd_result' )['status'] );
+	$order->update_status( 'on-hold' ); $order->update_status( 'processing' );
+	$t( 'kein erneutes Sperren', 'processing' === wc_get_order( $order->get_id() )->get_status() );
+	ob_start(); AKD_Admin::render_box( $order ); $html = ob_get_clean();
+	$t( 'Kasten zeigt Checkout und Prüfer', false !== strpos( $html, 'im Checkout hochgeladen' ) && false !== strpos( $html, 'Von Hand geprüft' ) );
+
+	// Nachreichen: keine Datei, kein Mail.
+	wp_set_current_user( 0 );
+	$ajax( 'ajax_choice', array( 'choice' => 'later' ) );
+	$t( 'Nachreichen erlaubt', '' === AKD_Checkout::error( false ) );
+	$o2 = wc_create_order(); $o2->add_product( wc_get_product( $pistole ) ); $o2->save();
+	$mails = array();
+	AKD_Checkout::order_processed( $o2 );
+	$o2 = wc_get_order( $o2->get_id() );
+	$t( 'Nachreichen: Meta, kein Mail', 'later' === $o2->get_meta( '_akd_choice' ) && ! $mails );
+	$o2->set_status( 'on-hold' ); $o2->save();
+	$t( 'Vorauskasse (wartend) bleibt wartend', 'on-hold' === wc_get_order( $o2->get_id() )->get_status() );
+
+	// Mailfehler: Datei trotzdem gelöscht, Notiz.
+	$ajax( 'ajax_choice', array( 'choice' => 'upload' ) );
+	$ajax( 'ajax_upload', array( 'group' => 'ausweis', 'type' => 'ausweis', 'date' => '31.05.2031', 'birth' => '07.07.1975' ), array( 'name' => 'id.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$paths = wp_list_pluck( AKD_Checkout::pending(), 'path' );
+	$GLOBALS['akd_mail_fail'] = true;
+	$o3 = wc_create_order(); $o3->add_product( wc_get_product( $pistole ) ); $o3->save();
+	AKD_Checkout::order_processed( $o3 );
+	unset( $GLOBALS['akd_mail_fail'] );
+	$o3   = wc_get_order( $o3->get_id() );
+	$note = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $o3->get_id() ) ), 'content' ) );
+	$t( 'Mailfehler: Datei gelöscht, Kunde muss neu hochladen', ! array_filter( array_map( 'is_file', $paths ) ) && false !== strpos( $note, 'NICHT übermittelt' ) && 'later' === $o3->get_meta( '_akd_choice' ) );
+
+	// Angemeldeter Kunde mit grüner Prüfung.
+	$uid = username_exists( 'gruen' ) ?: wp_create_user( 'gruen', 'pw', 'gruen@example.com' );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Waffenerwerbsschein Gruen.pdf' ) );
+	wp_set_current_user( $uid );
+	$html = AKD_Checkout::panel();
+	$t( 'grün: nur Hinweis «Deine Dokumente liegen vor»', false !== strpos( $html, 'Deine Dokumente liegen vor' ) && false === strpos( $html, 'class="akd-send"' ), substr( strip_tags( $html ), 0, 200 ) );
+	$t( 'grün: keine Sperre', '' === AKD_Checkout::error( false ) );
+	$o4 = wc_create_order( array( 'customer_id' => $uid ) ); $o4->add_product( wc_get_product( $pistole ) ); $o4->save();
+	AKD_Checkout::order_processed( $o4 );
+	$o4->payment_complete();
+	$t( 'grün: nach Zahlung «In Bearbeitung»', 'processing' === wc_get_order( $o4->get_id() )->get_status() );
+
+	// Angemeldet, nur Ausweis vorhanden (Munition): nur Nachweis offen.
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf' ) );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni );
+	$st = AKD_Checkout::state();
+	$t( 'Ausweis vorhanden: nur Nachweis offen', array( 'nachweis' ) === $st['open'] && isset( $st['have']['ausweis'] ) );
+
+	// Aufräumen.
+	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
+	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );
+	AKD_Checkout::cleanup();
+	$t( 'Aufräumen: alt weg, neu bleibt', ! is_file( $old ) && is_file( $new ) );
+	@unlink( $new );
+	$t( 'Aufräum-Cron geplant', (bool) wp_next_scheduled( AKD_Checkout::CLEANUP_HOOK ) );
+
+	// Ausgeschaltet: kein Kasten.
+	update_option( 'akd_checkout_upload', 'no' );
+	echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
+}
+akd_co_test();

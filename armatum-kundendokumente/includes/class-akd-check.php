@@ -167,6 +167,14 @@ class AKD_Check {
 			}
 		}
 
+		// Von Hand geprüft (Status «Dokumente geprüft», 1.9.0): bleibt grün.
+		$checked = $order->get_meta( '_akd_checked' );
+		if ( is_array( $checked ) && ! empty( $checked['time'] ) && 'warten' !== $result['status'] ) {
+			$result['status']  = 'ok';
+			$result['checked'] = $checked;
+			$result['note']    = trim( ( $result['note'] ?? '' ) . ' Von Hand geprüft durch ' . ( $checked['user'] ?? '' ) . ' am ' . wp_date( 'd.m.Y', (int) $checked['time'] ) . '.' );
+		}
+
 		$order->update_meta_data( self::META_RESULT, $result );
 		$order->save();
 

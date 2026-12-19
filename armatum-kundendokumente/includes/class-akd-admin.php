@@ -13,6 +13,7 @@ class AKD_Admin {
 		add_action( 'admin_post_akd_recheck', array( __CLASS__, 'recheck' ) );
 		add_action( 'admin_post_akd_remind', array( __CLASS__, 'remind' ) );
 		add_action( 'admin_post_akd_refresh', array( __CLASS__, 'refresh_index' ) );
+		add_action( 'admin_post_akd_checkout_toggle', array( __CLASS__, 'checkout_toggle' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 60 );
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
 
@@ -116,6 +117,18 @@ class AKD_Admin {
 			}
 		}
 
+		$choice = (string) $order->get_meta( AKD_Checkout::META_CHOICE );
+		if ( $choice ) {
+			$cl = array( 'ok' => 'Dokumente lagen vor', 'upload' => 'im Checkout hochgeladen', 'later' => 'reicht innert 30 Tagen nach', 'pickup' => 'zeigt Originale bei Abholung' );
+			echo '<p><strong>Checkout:</strong> ' . esc_html( $cl[ $choice ] ?? $choice ) . '</p>';
+		}
+		$chk = $order->get_meta( AKD_Checkout::META_CHECKED );
+		if ( is_array( $chk ) && ! empty( $chk['time'] ) ) {
+			echo '<p><strong>Von Hand geprüft:</strong> ' . esc_html( ( $chk['user'] ?? '' ) . ', ' . wp_date( 'd.m.Y H:i', (int) $chk['time'] ) ) . '</p>';
+		} elseif ( AKD_Checkout::needs_hold( $order ) ) {
+			echo '<p class="description">Nach der Prüfung Status «Dokumente geprüft» wählen und speichern: die Bestellung geht danach in ihren alten Status zurück und darf versendet werden.</p>';
+		}
+
 		$url = admin_url( 'admin-post.php' );
 		echo '<p><a class="button" href="' . esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'akd_recheck', 'order' => $order->get_id() ), $url ), 'akd_recheck_' . $order->get_id() ) ) . '">Jetzt prüfen</a></p>';
 
@@ -184,6 +197,19 @@ class AKD_Admin {
 
 	public static function menu() {
 		add_submenu_page( 'woocommerce', 'Kundendokumente', 'Kundendokumente', 'manage_woocommerce', self::PAGE, array( __CLASS__, 'page' ) );
+	}
+
+	/** Pflicht-Upload im Checkout ein- oder ausschalten (1.9.0). */
+	public static function checkout_toggle() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Keine Berechtigung.' );
+		}
+		check_admin_referer( 'akd_checkout_toggle' );
+		$on = ! empty( $_POST['on'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		update_option( 'akd_checkout_upload', $on ? 'yes' : 'no', true );
+		akd_log( 'info', sprintf( 'Pflicht-Upload im Checkout %s durch %s.', $on ? 'eingeschaltet' : 'ausgeschaltet', wp_get_current_user()->display_name ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '#akd-checkout' ) );
+		exit;
 	}
 
 	public static function refresh_index() {
@@ -293,6 +319,12 @@ class AKD_Admin {
 		$labels = AKD_Docs::labels() + array( 'unbekannt' => 'Art nicht erkannt' );
 		echo '<div class="wrap"><h1>Kundendokumente (bexio)</h1>';
 		echo '<p>Bei Bestellungen mit Erwerbsbedingung wird anhand der Dateien beim bexio-Kontakt geprüft: <strong>Ausweiskopie gültig</strong> und <strong>Waffenerwerbsschein max. 2 Jahre</strong> oder <strong>Strafregisterauszug max. 3 Monate</strong>. Das Ergebnis steht in der Bestellung (Kasten «Kundendokumente») und in der Bestellliste (Spalte «Dokumente»).</p>';
+		$co = 'yes' === get_option( 'akd_checkout_upload', 'no' );
+		echo '<h2 id="akd-checkout">Pflicht-Upload im Checkout</h2>';
+		echo '<p>Status: <strong>' . ( $co ? 'eingeschaltet' : 'ausgeschaltet' ) . '</strong>. Eingeschaltet erscheint bei Artikeln mit Erwerbsbedingung über der Kasse der Kasten «Deine Dokumente»: hochladen, «innert 30 Tagen nachreichen» oder «bei Abholung zeigen». Bezahlte Bestellungen ohne grüne Prüfung erhalten den Status «Dokumente fehlen», bis jemand «Dokumente geprüft» setzt.</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="akd_checkout_toggle"><input type="hidden" name="on" value="' . ( $co ? '' : '1' ) . '">';
+		wp_nonce_field( 'akd_checkout_toggle' );
+		echo '<button class="button' . ( $co ? '' : ' button-primary' ) . '">' . ( $co ? 'Pflicht-Upload ausschalten' : 'Pflicht-Upload einschalten' ) . '</button></form>';
 		echo '<h2>Dateinamen in bexio</h2><ul style="list-style:disc;margin-left:20px">';
 		echo '<li>Die Art wird aus dem Dateinamen erkannt: <code>Ausweis</code>, <code>ID</code>, <code>Pass</code>, <code>Identitätskarte</code>, <code>Ausländerausweis</code> · <code>WES</code>, <code>Waffenerwerbsschein</code>, <code>Sammler</code>, <code>Ausnahmebewilligung</code> (neuestes zählt) · <code>Strafregister</code> · <code>Jagdschein</code>.</li>';
 		echo '<li>Ausweis: ein Datum im Namen gilt als <strong>gültig bis</strong>, z.B. <code>Ausweis bis 31.05.2031.pdf</code>. Ohne Datum: «bitte prüfen».</li>';

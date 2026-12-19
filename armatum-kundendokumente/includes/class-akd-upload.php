@@ -136,6 +136,113 @@ class AKD_Upload {
 		return gmmktime( 0, 0, 0, (int) $mo, (int) $d, $y );
 	}
 
+	/** Erlaubte Dateiarten auf der Upload-Seite und im Konto (Endung => MIME). */
+	public static function mimes() {
+		return array( 'pdf' => 'application/pdf', 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'heic' => 'image/heic' );
+	}
+
+	/**
+	 * Angaben und Datei prüfen (ohne zu senden).
+	 *
+	 * @param string $type  Art.
+	 * @param string $date  Datum TT.MM.JJJJ.
+	 * @param array  $file  Eintrag aus $_FILES.
+	 * @param string $birth Geburtsdatum (bei «gültig bis»).
+	 * @param array  $opt   max (Bytes), mimes, types (erlaubte Arten).
+	 * @return array [ok, Meldung, Daten: type, ts, bts, ext]
+	 */
+	public static function validate_doc( $type, $date, array $file, $birth = '', array $opt = array() ) {
+		$types = self::types();
+		$max   = (int) ( $opt['max'] ?? self::MAX_BYTES );
+		$mimes = $opt['mimes'] ?? self::mimes();
+		if ( ! isset( $types[ $type ] ) || ( ! empty( $opt['types'] ) && ! in_array( $type, $opt['types'], true ) ) ) {
+			return array( false, 'Bitte die Art des Dokuments wählen.', array() );
+		}
+		$q  = $types[ $type ][2];
+		$ts = self::input_date( $date, false );
+		if ( ! $ts ) {
+			return array( false, '' === trim( (string) $date )
+				? 'Bitte das Datum angeben (' . $q . ', z.B. 31.05.2031).'
+				: sprintf( 'Das Datum «%s» (%s) können wir nicht lesen. Bitte so eingeben: 31.05.2031.', trim( (string) $date ), $q ), array() );
+		}
+		$bts = 0;
+		if ( 'gültig bis' === $q ) {
+			$bts = self::input_date( $birth, true );
+			if ( ! $bts ) {
+				return array( false, '' === trim( (string) $birth )
+					? 'Bitte dein Geburtsdatum angeben (z.B. 07.07.1975).'
+					: sprintf( 'Das Geburtsdatum «%s» können wir nicht lesen. Bitte so eingeben: 07.07.1975.', trim( (string) $birth ) ), array() );
+			}
+			if ( $bts > time() && $ts < time() ) {
+				return array( false, 'Geburtsdatum und Ablaufdatum scheinen vertauscht. Bitte prüfen.', array() );
+			}
+			if ( $bts > time() ) {
+				return array( false, sprintf( 'Das Geburtsdatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $bts ) ), array() );
+			}
+		}
+		if ( 'gültig bis' === $q && $ts < time() - DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Der Ausweis ist laut deiner Angabe am %s abgelaufen. Bitte das Ablaufdatum prüfen oder einen gültigen Ausweis hochladen.', gmdate( 'd.m.Y', $ts ) ), array() );
+		}
+		if ( 'ausgestellt am' === $q && $ts > time() + DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Das Ausstelldatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $ts ) ), array() );
+		}
+		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) || ! akd_is_uploaded_file( $file['tmp_name'] ) ) {
+			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.', array() );
+		}
+		if ( (int) $file['size'] > $max ) {
+			return array( false, sprintf( 'Die Datei ist zu gross (max. %d MB).', (int) round( $max / 1048576 ) ), array() );
+		}
+		$check = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], $mimes );
+		if ( empty( $check['ext'] ) ) {
+			return array( false, isset( $mimes['heic'] ) ? 'Bitte ein PDF oder Foto (JPG, PNG, HEIC) hochladen.' : 'Bitte ein PDF oder Foto (JPG oder PNG) hochladen.', array() );
+		}
+		return array( true, '', array( 'type' => $type, 'ts' => $ts, 'bts' => $bts, 'ext' => strtolower( $check['ext'] ) ) );
+	}
+
+	/**
+	 * Geprüftes Dokument an den bexio-Posteingang senden. Die Datei $src wird danach gelöscht.
+	 *
+	 * @param array  $d   Daten aus validate_doc().
+	 * @param string $src Pfad der Datei.
+	 * @param array  $who name, email, ref, contact.
+	 * @param bool   $keep_src Quelle nicht löschen (Upload aus $_FILES löscht PHP selbst).
+	 * @return array [ok, Meldung, Dateiname, Geburtsdatum JJJJ-MM-TT]
+	 */
+	public static function mail_doc( array $d, $src, array $who, $keep_src = false ) {
+		$types = self::types();
+		$type  = $d['type'];
+		$name  = self::file_name( $type, $d['ts'], $who['name'], $d['ext'] );
+		$dir   = trailingslashit( get_temp_dir() ) . 'akd-' . wp_generate_password( 12, false );
+		wp_mkdir_p( $dir );
+		$path = $dir . '/' . $name;
+		$sent = false;
+		if ( @copy( $src, $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$subject = sprintf( 'Kundendokument %s – %s – %s', $types[ $type ][0], $who['ref'], $who['name'] );
+			$body    = sprintf(
+				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s%s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
+				$types[ $type ][1],
+				ucfirst( $types[ $type ][2] ),
+				gmdate( 'd.m.Y', $d['ts'] ),
+				$d['bts'] ? "\nGeburtsdatum: " . gmdate( 'd.m.Y', $d['bts'] ) : '',
+				$who['name'],
+				$who['email'],
+				$who['ref'],
+				! empty( $who['contact'] ) ? ' (bexio-Kontakt-ID ' . (int) $who['contact'] . ')' : ''
+			);
+			$sent = wp_mail( self::inbox(), $subject, $body, array(), array( $path ) );
+		}
+		@unlink( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		@rmdir( $dir );   // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		if ( ! $keep_src ) {
+			@unlink( $src ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+		if ( ! $sent ) {
+			akd_log( 'error', sprintf( '%s: Kundendokument konnte nicht an bexio gesendet werden.', $who['ref'] ) );
+			return array( false, 'Das Dokument konnte gerade nicht übermittelt werden. Bitte später nochmals versuchen oder per E-Mail schicken.', '', '' );
+		}
+		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.', $name, $d['bts'] ? gmdate( 'Y-m-d', $d['bts'] ) : '' );
+	}
+
 	/**
 	 * Prüft und versendet ein Dokument an den bexio-Posteingang.
 	 *
@@ -146,76 +253,11 @@ class AKD_Upload {
 	 * @return array [ok, Meldung, Dateiname]
 	 */
 	public static function send_doc( $type, $date, array $file, array $who, $birth = '' ) {
-		$types = self::types();
-		if ( ! isset( $types[ $type ] ) ) {
-			return array( false, 'Bitte die Art des Dokuments wählen.', '' );
+		$v = self::validate_doc( $type, $date, $file, $birth );
+		if ( ! $v[0] ) {
+			return array( false, $v[1], '' );
 		}
-		$q  = $types[ $type ][2];
-		$ts = self::input_date( $date, false );
-		if ( ! $ts ) {
-			return array( false, '' === trim( (string) $date )
-				? 'Bitte das Datum angeben (' . $q . ', z.B. 31.05.2031).'
-				: sprintf( 'Das Datum «%s» (%s) können wir nicht lesen. Bitte so eingeben: 31.05.2031.', trim( (string) $date ), $q ), '' );
-		}
-		$bts = 0;
-		if ( 'gültig bis' === $q ) {
-			$bts = self::input_date( $birth, true );
-			if ( ! $bts ) {
-				return array( false, '' === trim( (string) $birth )
-					? 'Bitte dein Geburtsdatum angeben (z.B. 07.07.1975).'
-					: sprintf( 'Das Geburtsdatum «%s» können wir nicht lesen. Bitte so eingeben: 07.07.1975.', trim( (string) $birth ) ), '' );
-			}
-			if ( $bts > time() && $ts < time() ) {
-				return array( false, 'Geburtsdatum und Ablaufdatum scheinen vertauscht. Bitte prüfen.', '' );
-			}
-			if ( $bts > time() ) {
-				return array( false, sprintf( 'Das Geburtsdatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $bts ) ), '' );
-			}
-		}
-		if ( 'gültig bis' === $q && $ts < time() - DAY_IN_SECONDS ) {
-			return array( false, sprintf( 'Der Ausweis ist laut deiner Angabe am %s abgelaufen. Bitte das Ablaufdatum prüfen oder einen gültigen Ausweis hochladen.', gmdate( 'd.m.Y', $ts ) ), '' );
-		}
-		if ( 'ausgestellt am' === $q && $ts > time() + DAY_IN_SECONDS ) {
-			return array( false, sprintf( 'Das Ausstelldatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $ts ) ), '' );
-		}
-		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) || ! akd_is_uploaded_file( $file['tmp_name'] ) ) {
-			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.', '' );
-		}
-		if ( (int) $file['size'] > self::MAX_BYTES ) {
-			return array( false, 'Die Datei ist zu gross (max. 12 MB).', '' );
-		}
-		$check = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], array( 'pdf' => 'application/pdf', 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'heic' => 'image/heic' ) );
-		if ( empty( $check['ext'] ) ) {
-			return array( false, 'Bitte ein PDF oder Foto (JPG, PNG, HEIC) hochladen.', '' );
-		}
-
-		$name = self::file_name( $type, $ts, $who['name'], $check['ext'] );
-		$dir  = trailingslashit( get_temp_dir() ) . 'akd-' . wp_generate_password( 12, false );
-		wp_mkdir_p( $dir );
-		$path = $dir . '/' . $name;
-		$sent = false;
-		if ( @copy( $file['tmp_name'], $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
-			$subject = sprintf( 'Kundendokument %s – %s – %s', $types[ $type ][0], $who['ref'], $who['name'] );
-			$body    = sprintf(
-				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s%s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
-				$types[ $type ][1],
-				ucfirst( $types[ $type ][2] ),
-				gmdate( 'd.m.Y', $ts ),
-				$bts ? "\nGeburtsdatum: " . gmdate( 'd.m.Y', $bts ) : '',
-				$who['name'],
-				$who['email'],
-				$who['ref'],
-				! empty( $who['contact'] ) ? ' (bexio-Kontakt-ID ' . (int) $who['contact'] . ')' : ''
-			);
-			$sent = wp_mail( self::inbox(), $subject, $body, array(), array( $path ) );
-		}
-		@unlink( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		@rmdir( $dir );   // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		if ( ! $sent ) {
-			akd_log( 'error', sprintf( '%s: Kundendokument konnte nicht an bexio gesendet werden.', $who['ref'] ) );
-			return array( false, 'Das Dokument konnte gerade nicht übermittelt werden. Bitte später nochmals versuchen oder per E-Mail schicken.', '' );
-		}
-		return array( true, $types[ $type ][1] . ' erhalten, vielen Dank.', $name, $bts ? gmdate( 'Y-m-d', $bts ) : '' );
+		return self::mail_doc( $v[2], $file['tmp_name'], $who, true );
 	}
 
 	/**
