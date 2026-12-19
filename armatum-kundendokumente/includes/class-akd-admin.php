@@ -90,7 +90,7 @@ class AKD_Admin {
 		if ( ! is_array( $r ) ) {
 			echo '<p>' . ( AKD_Check::relevant_items( $order ) ? 'Noch nicht geprüft.' : 'Keine Artikel mit Erwerbsbedingung – keine Prüfung nötig.' ) . '</p>';
 		} else {
-			echo '<p>' . self::badge( $r['status'] ) . ' <span class="description">geprüft ' . esc_html( wp_date( 'd.m.Y H:i', $r['time'] ) ) . ( $r['contact'] ? ', bexio-Kontakt ' . (int) $r['contact'] : '' ) . '</span></p>'; // phpcs:ignore
+			echo '<p>' . self::badge( $r['status'] ) . ' <span class="description">geprüft ' . esc_html( wp_date( 'd.m.Y H:i', $r['time'] ) ) . ( ! empty( $r['contact'] ) ? ', bexio-Kontakt ' . (int) $r['contact'] : '' ) . '</span></p>'; // phpcs:ignore
 			if ( ! empty( $r['docs'] ) ) {
 				echo '<ul style="margin:0 0 8px 0">';
 				foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ) as $t ) {

@@ -75,3 +75,9 @@ Auftrag Viktor 14.12.2026, Regeln Julia 14.12./18.12., Status Salome 14.12. Erst
 - N3: Von Hand «Abgeschlossen», «In Bearbeitung» oder «Beim Lieferanten bestellt» aus «Dokumente fehlen» wird zurückgenommen (Hinweis im Backend). Automatisch (bexio-Auftrag erledigt) bleibt es, mit Warnnotiz. Filter `akd_guarded_statuses`.
 - N4: Bestellungen aus dem Checkout mit Erwerbsbedingung ohne Kasten-Wahl (z.B. TWINT Express) gehen nach der Zahlung ebenfalls auf «Dokumente fehlen», ausser die Prüfung ist schon grün. Live-Test TWINT Express vor dem Einschalten bleibt nötig.
 - N5: Mail an den bexio-Posteingang ohne E-Mail-Adresse und Geburtsdatum (Geburtsdatum geht weiterhin über die Schnittstelle in den Kontakt).
+
+## Korrekturen nach zweitem Abnahmetest (1.9.2)
+
+- N6: «Dokumente fehlen» von Hand auf «Abgeschlossen», «In Bearbeitung» oder «Beim Lieferanten bestellt» wird schon vor dem Speichern zurückgenommen (`woocommerce_before_order_object_save`, wie Snippet 234). Es läuft kein Statuswechsel, also auch keine Abschlussmail.
+- N7: Nach «Dokumente geprüft» geht die Bestellung immer in den Status vor der Sperre zurück (In Bearbeitung), nicht in den abgelehnten Status.
+- N8: Keine PHP-Warnung mehr im Bestell-Editor bei Ergebnis «warten» ohne bexio-Kontakt.

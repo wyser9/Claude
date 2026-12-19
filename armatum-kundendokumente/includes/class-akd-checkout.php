@@ -38,6 +38,7 @@ class AKD_Checkout {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_changed' ), 5, 4 );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'after_status_changed' ), 999, 4 );
 		add_action( 'woocommerce_order_status_' . self::ST_CHECKED, array( __CLASS__, 'on_checked' ), 10, 2 );
+		add_action( 'woocommerce_before_order_object_save', array( __CLASS__, 'guard_save' ), 6 );
 		add_action( 'admin_notices', array( __CLASS__, 'admin_notice' ) );
 		// Aufräumen immer (Ivo N2), auch wenn der Pflicht-Upload aus ist.
 		add_action( self::CLEANUP_HOOK, array( __CLASS__, 'cleanup' ) );
@@ -176,15 +177,39 @@ class AKD_Checkout {
 			return;
 		}
 		if ( self::ST_MISSING === $from && in_array( $to, self::guarded_targets(), true ) ) {
-			if ( get_current_user_id() && ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) ) {
-				$order->update_meta_data( self::META_PREV, $to );
-				$order->save();
-				$order->update_status( self::ST_MISSING, sprintf( 'Status «%s» nicht gesetzt: Dokumente noch nicht geprüft. Zuerst «Dokumente geprüft» wählen.', wc_get_order_status_name( $to ) ) );
-				set_transient( 'akd_guard_' . get_current_user_id(), $order->get_order_number(), 60 );
-			} else {
-				$order->add_order_note( sprintf( 'Achtung: Status «%s» ohne Dokumentprüfung gesetzt (automatisch, z.B. bexio-Auftrag erledigt). Bitte Dokumente in bexio kontrollieren.', wc_get_order_status_name( $to ) ) );
-			}
+			// Von Hand wird schon vor dem Speichern gesperrt (guard_save). Hier landen nur automatische Wechsel.
+			$order->add_order_note( sprintf( 'Achtung: Status «%s» ohne Dokumentprüfung gesetzt (automatisch, z.B. bexio-Auftrag erledigt). Bitte Dokumente in bexio kontrollieren.', wc_get_order_status_name( $to ) ) );
 		}
+	}
+
+	/** Wechsel von Hand im Backend (Editor, Liste, REST, AJAX)? */
+	private static function by_hand() {
+		return get_current_user_id() && ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) );
+	}
+
+	/**
+	 * 1.9.2 (Ivo N6/N7): «Dokumente fehlen» von Hand auf «Abgeschlossen», «In Bearbeitung» oder «Beim Lieferanten bestellt»
+	 * schon vor dem Speichern zurücknehmen, ohne Statuswechsel-Aktionen (keine Abschlussmail), wie Snippet 234.
+	 */
+	public static function guard_save( $order ) {
+		if ( ! $order instanceof WC_Order || ! $order->get_id() ) {
+			return;
+		}
+		$changes = $order->get_changes();
+		if ( ! isset( $changes['status'] ) || ! in_array( $changes['status'], self::guarded_targets(), true ) ) {
+			return;
+		}
+		$data = $order->get_data();
+		if ( self::ST_MISSING !== ( $data['status'] ?? '' ) || ! self::needs_hold( $order ) || ! self::by_hand() ) {
+			return;
+		}
+		$to = $changes['status'];
+		$order->set_status( self::ST_MISSING );
+		\Closure::bind( function () {
+			$this->status_transition = false;
+		}, $order, WC_Order::class )();
+		$order->add_order_note( sprintf( 'Status «%s» nicht gesetzt: Dokumente noch nicht geprüft. Zuerst in bexio prüfen und «Dokumente geprüft» wählen.', wc_get_order_status_name( $to ) ) );
+		set_transient( 'akd_guard_' . get_current_user_id(), $order->get_order_number(), 60 );
 	}
 
 	/** Bestellung auf «Dokumente fehlen» setzen und Prüfung einplanen. */
@@ -193,7 +218,7 @@ class AKD_Checkout {
 		$r = $order->get_meta( AKD_Check::META_RESULT );
 		if ( ! is_array( $r ) || empty( $r['status'] ) ) {
 			// Snippet 234 sperrt «Beim Lieferanten bestellt», solange die Prüfung nicht grün ist (Ivo B2).
-			$order->update_meta_data( AKD_Check::META_RESULT, array( 'time' => time(), 'status' => 'warten', 'note' => 'Prüfung eingeplant.', 'docs' => array(), 'missing' => array() ) );
+			$order->update_meta_data( AKD_Check::META_RESULT, array( 'time' => time(), 'contact' => 0, 'status' => 'warten', 'note' => 'Prüfung eingeplant.', 'docs' => array(), 'missing' => array() ) );
 		}
 		$order->save();
 		$order->update_status( self::ST_MISSING, 'Kundendokumente noch nicht geprüft: Versand und Übergabe gesperrt, bis «Dokumente geprüft» gesetzt ist.' );

@@ -143,8 +143,11 @@ function akd_co_test() {
 	$t( 'Status in der Liste', isset( wc_get_order_statuses()['wc-dok-fehlen'], wc_get_order_statuses()['wc-dok-geprueft'] ) );
 	// Von Hand abschliessen ohne Prüfung (Ivo N3).
 	wp_set_current_user( 1 ); add_filter( 'wp_doing_ajax', '__return_true' );
+	$mails = array();
 	$order->update_status( 'completed' );
 	$t( 'Abschliessen ohne Prüfung von Hand gesperrt', 'dok-fehlen' === wc_get_order( $order->get_id() )->get_status() );
+	$t( 'keine Abschlussmail bei Sperre (Ivo N6)', ! $mails, wp_json_encode( wp_list_pluck( $mails, 'subject' ) ) );
+	$t( 'Hinweis im Backend', (bool) get_transient( 'akd_guard_1' ) );
 	$order = wc_get_order( $order->get_id() ); $order->update_status( 'lief-bestellt' );
 	$t( '«Beim Lieferanten bestellt» ohne Prüfung gesperrt', 'dok-fehlen' === wc_get_order( $order->get_id() )->get_status() );
 	remove_all_filters( 'wp_doing_ajax' ); wp_set_current_user( 0 );
@@ -160,7 +163,8 @@ function akd_co_test() {
 	wp_set_current_user( 1 );
 	$order->update_status( 'dok-geprueft' );
 	$order = wc_get_order( $order->get_id() );
-	$t( 'nach «Dokumente geprüft» wieder «In Bearbeitung»', 'processing' === $order->get_status(), $order->get_status() );
+	$t( 'nach «Dokumente geprüft» wieder «In Bearbeitung», nicht «Abgeschlossen» (Ivo N7)', 'processing' === $order->get_status(), $order->get_status() );
+	ob_start(); AKD_Admin::render_box( $o_warn = wc_get_order( $order->get_id() ) ); ob_end_clean();
 	$t( 'Prüfung grün mit Name', 'ok' === $order->get_meta( '_akd_result' )['status'] && 'admin' === $order->get_meta( '_akd_checked' )['user'] );
 	AKD_Check::run( $order, true );
 	$order = wc_get_order( $order->get_id() );
