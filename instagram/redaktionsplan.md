@@ -1357,8 +1357,9 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 2026-12-18 18:08 | Story Neuheit Acheron LTX-Serie 7.62 mm (110-047-430/-230/-100), ohne Preis, Newsletter-Hinweis. Story 18004271091022911. | gepostet |
 | Do 14.01.2027 18:30 | RESERVIERT (Mark 18.12.): Klassiker-Feed «Glückwunsch Schweizer Schützenmuseum Bern» (nominiert European Museum of the Year 2027). Frage: «Welches Stück Schweizer Schützengeschichte gehört ins Museum?» Ohne Preis, ohne Kaufaufruf, Stufe 3 (Carla+Julia, Viktor). Markierung @schuetzenmuseum (geprüft 18.12.: Bio «Sport und Geschichte im Visier», Linktree Schuetzenmuseum). Collab nur mit Zustimmung Museum, sonst eigenes Foto Pascal (K31 oder P210 aus dem Laden). Plan marketing/kooperationen/schuetzenmuseum-bern-vorschlag.md. Inventur-Story 4 am gleichen Abend bleibt (Story). Mail ans Museum von Pascal gesendet 19.12. 19:08 (info@). @schuetzenmuseum NUR markieren, wenn das Museum zustimmt. Ohne Antwort bis 29.12.: Nachfass-DM als Entwurf über Viktor (06:30-Liste), nicht selbst senden. Datum ggf. nach Antwort des Museums verschieben. | reserviert, Mail gesendet |
 | 2026-12-19 12:03 | Story Neuheit Stoeger Picatinny-Schiene M3000 (Y135GAM17), Hinweis Benelli-Schiene im Plan, ohne Preis. Story 18108032570452455. | gepostet |
-| Di 22.12.2026 18:30 | #37 Wiederladen (.338 Lapua), Feed-Karussell + FB | freigegeben 19.12. (Julia/Carla/Viktor), grafiken/37-wiederladen-werkstatt |
-| So 27.12.2026 18:30 | #38a Quiz Hahnflinte Burgsmüller, Feed-Karussell + FB | freigegeben 19.12., grafiken/38-quiz-burgsmueller |
-| Di 29.12.2026 18:30 | #38a Auflösung Story (Laufinschrift) | freigegeben |
-| Mi 06.01.2027 18:30 | #38b Quiz Repetierbüchse Burgsmüller, Feed-Karussell + FB | freigegeben 19.12. |
-| Fr 08.01.2027 18:30 | #38b Auflösung Story (Achtkant-Inschrift) | freigegeben |
+| So 20.12.2026 11:00 (vorgezogen Viktor 19.12.) | #37 Wiederladen (.338 Lapua), Feed-Karussell + FB | freigegeben 19.12. (Julia/Carla/Viktor), grafiken/37-wiederladen-werkstatt |
+| So 20.12.2026 18:20 (vorgezogen Viktor 19.12.) | #38a Quiz Hahnflinte Burgsmüller, Feed-Karussell + FB | freigegeben 19.12., grafiken/38-quiz-burgsmueller |
+| Di 22.12.2026 18:30 | #38a Auflösung Story (Laufinschrift) | freigegeben |
+| Mi 23.12.2026 18:30 (vorgezogen) | #38b Quiz Repetierbüchse Burgsmüller, Feed-Karussell + FB | freigegeben 19.12. |
+| Sa 26.12.2026 18:30 | #38b Auflösung Story (Achtkant-Inschrift) | freigegeben |
+| 20.–24.12.2026 | Gutschein-Storys (Marks Vorgabe jede 2. Story): So 20.12. 12:00 story.jpg, Mo 21.12. 18:30 02.jpg, Di 22.12. 12:00 03.jpg, Mi 23.12. 12:00 story.jpg, Do 24.12. 09:00 02.jpg (alle grafiken/35-gutschein, Commit fe73bd7) | geplant |
