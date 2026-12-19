@@ -60,3 +60,8 @@ Auflösung (Story Fr 08.01.2027, Bild q2-03-aufloesung-achtkant.jpg):
 - q3 nur mit Julias ausdrücklichem OK.
 - Vor Upload alle Bilder bei 100 % auf lesbare Nummern prüfen.
 - Kommentare «verkaufst du die?»: neutral auf Laden/Kontakt verweisen, ohne Preis.
+
+## Freigaben 19.12.2026: FREIGEGEBEN
+- Julia OK (nur Detailbilder). q3-aufloesung-beide.jpg auf Meta NICHT verwenden (weder Feed noch Story), später ok für Shop/Newsletter/Aushang. Keinen Namen, Ort oder Familie der verstorbenen Person nennen. Kommentar «gibt es die zu kaufen?» -> «Schreib uns an info@armatum.ch», ohne Preis, ohne Shop-Link.
+- Carla OK, schwarzes Logo unten rechts auf q1-01 und q2-01 ergänzt. Auflösungs-Storys im üblichen Layout (Anthrazit, Kicker #a7a7a7, Logo).
+- Viktor OK (Stufe 3). Nummern bei 100 % geprüft: unkenntlich.
