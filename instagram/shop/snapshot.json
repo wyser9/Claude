@@ -1726,7 +1726,7 @@
 "price": "62900",
 "regular": "73650",
 "short": "Set: Die Ruger American Rimfire Standard «Swiss Edition» in .22 LR inklusive Alot Zielfernrohr 4×32 und Montage 1″ Weaver . Kleinkalibergewehr mit Edelstahl-Lauf, einstellbarem Abzug und ergonomischem Schaft für Jagd, Sport und Training.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/ruger-american-rimfire-standard-swiss-edition/"
 },
 "14093": {
@@ -2445,7 +2445,7 @@
 "price": "8075",
 "regular": "9090",
 "short": "Das SIG Sauer Magazin STGW90 ist ein 20-Schuss-Magazin mit Nocken für das Sturmgewehr 90. Langlebig, leicht und zuverlässig – ideal für taktische Anwendungen. Passend zu: STGW90, SG 550, SG551, SG552, SG553",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-magazin-stgw90/"
 },
 "14532": {
@@ -10479,7 +10479,7 @@
 "price": "282900",
 "regular": "282900",
 "short": "Die Ruger Precision Rifle ist ein modular aufgebautes Präzisionsgewehr mit verstellbarem Schaft, Marksman Adjustable Abzug und wirkungsvoller Mündungsbremse. Erhältlich in mehreren Kalibern, ideal für Wettkampf und Long-Range.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/ruger-precision-rifle-praezisionsgewehr/"
 },
 "19421": {
@@ -10493,7 +10493,7 @@
 "price": "282900",
 "regular": "282900",
 "short": "Die Ruger Precision Rifle ist ein modular aufgebautes Präzisionsgewehr mit verstellbarem Schaft, Marksman Adjustable Abzug und wirkungsvoller Mündungsbremse. Erhältlich in mehreren Kalibern, ideal für Wettkampf und Long-Range.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/ruger-precision-rifle-308-winchester-creedmoor-smoked-bronze/"
 },
 "19422": {
@@ -10507,7 +10507,7 @@
 "price": "362900",
 "regular": "362900",
 "short": "Die Ruger Precision Rifle ist ein modular aufgebautes Präzisionsgewehr mit verstellbarem Schaft, Marksman Adjustable Abzug und wirkungsvoller Mündungsbremse. Erhältlich in mehreren Kalibern, ideal für Wettkampf und Long-Range.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/ruger-precision-rifle-338-lapua-magnum-smoked-bronze/"
 },
 "19423": {
@@ -10521,7 +10521,7 @@
 "price": "366900",
 "regular": "366900",
 "short": "Die Ruger Precision Rifle ist ein modular aufgebautes Präzisionsgewehr mit verstellbarem Schaft, Marksman Adjustable Abzug und wirkungsvoller Mündungsbremse. Erhältlich in mehreren Kalibern, ideal für Wettkampf und Long-Range.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/ruger-precision-rifle-6mm-creedmoor-stealth-gray/"
 },
 "19427": {
@@ -10535,7 +10535,7 @@
 "price": "366900",
 "regular": "366900",
 "short": "Die Ruger Precision Rifle ist ein modular aufgebautes Präzisionsgewehr mit verstellbarem Schaft, Marksman Adjustable Abzug und wirkungsvoller Mündungsbremse. Erhältlich in mehreren Kalibern, ideal für Wettkampf und Long-Range.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/ruger-precision-rifle-6-5mm-creedmoor-stealth-gray-kopie/"
 },
 "19431": {
@@ -11750,7 +11750,7 @@
 "price": "5990",
 "regular": "5990",
 "short": "Hornady BTHP Match Geschoss im Kaliber 6.5mm (.264″) mit 140gr, Hohlspitze, Sekanten-Ogive, AMP-Mantel und Boat-Tail-Heck. 100 Stk für Matchladungen beim Wiederladen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-6-5mm-bthp-140gr-match-geschoss/"
 },
 "20038": {
@@ -116245,5 +116245,32 @@
 "short": "Voll ausgebauter 7.62-Schalldämpfer aus 3D-gedrucktem Inconel 718 mit wechselbaren Endkappen (RF38) und HUB-Anschluss. 323 g leicht, 150 mm lang, in der Schweiz gefertigt. HUB-Adapter erforderlich.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/acheron-ltx-schalldaempfer-7-62-mm/"
+},
+"44680": {
+"cats": [
+"Montagen"
+],
+"images": 1,
+"name": "Stoeger Picatinny-Schiene für M3000, M3500 und M3K",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Original Stoeger Picatinny-Schiene zur Montage von Rotpunktvisier und Optik auf den Halbautomaten M3000, M3500 und M3K im Kaliber 12.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-picatinny-schiene-fuer-m3000-m3500-und-m3k/"
+},
+"44681": {
+"cats": [
+"Benelli",
+"Montagen"
+],
+"images": 1,
+"name": "Benelli Picatinny-Schiene für M1, M2, M3, Nova und SuperNova, inkl. 4 Schrauben",
+"on_sale": false,
+"price": "8990",
+"regular": "8990",
+"short": "Original Benelli Picatinny-Schiene für M1, M2, M3, Nova und SuperNova, im Set mit den 4 passenden Benelli-Montageschrauben.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/benelli-picatinny-schiene-fuer-m1-m2-m3-nova-und-supernova-inkl-4-schrauben/"
 }
 }
