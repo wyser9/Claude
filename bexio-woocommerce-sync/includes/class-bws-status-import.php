@@ -95,16 +95,13 @@ class BWS_Status_Import {
 		$orders = wc_get_orders(
 			array(
 				'status'       => self::open_statuses(),
-				'limit'        => 200,
+				'limit'        => 500,
 				'orderby'      => 'date',
 				'order'        => 'DESC',
 				'date_created' => '>' . ( time() - 180 * DAY_IN_SECONDS ),
-				'meta_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-					array(
-						'key'     => BWS_Order_Sync::META_ORDER_ID,
-						'compare' => 'EXISTS',
-					),
-				),
+				// Kein meta_query: Der Beitrags-Datenspeicher (ohne HPOS) unterstützt ihn in wc_get_orders
+				// nicht und meldet stündlich eine Notice. Bestellungen ohne bexio-Auftrag überspringt die
+				// Schleife unten.
 			)
 		);
 
