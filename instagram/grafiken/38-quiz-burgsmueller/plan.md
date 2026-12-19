@@ -10,7 +10,7 @@ Stufe 3 (Waffe sichtbar): Carla (CI), Julia (Recht/Meta), Viktor (Freigabe).
 - Keine Jagd-Hashtags (Kundschaft Sportschützen), Gravur nur als Handwerk erwähnen.
 - q3-aufloesung-beide.jpg (beide Waffen komplett) NUR, wenn Julia es erlaubt; sonst nicht verwenden.
 
-## Quiz 1: Doppelflinte (Feed-Karussell, So 27.12.2026 18:30, Facebook spiegeln)
+## Quiz 1: Doppelflinte (Feed-Karussell, So 20.12.2026 18:20, Facebook spiegeln)
 Bilder: q1-01-schloss.jpg, q1-02-haehne.jpg
 Caption:
 Quiz: Wer weiss, was das ist? 🔍
@@ -28,27 +28,27 @@ Mehr Geschichten aus der Werkstatt im Newsletter: armatum.ch/newsletter/
 
 #armatum #fulenbach #waffengeschichte #quiz #handgravur #büchsenmacher #sammler #doppelflinte #werkstatt #swissshooting
 
-Auflösung (Story Di 29.12.2026, Bild q1-03-aufloesung-laufinschrift.jpg, Text im Bild):
+Auflösung (Story Di 22.12.2026, Bild q1-03-aufloesung-laufinschrift.jpg, Text im Bild):
 «Auflösung: Doppelflinte mit aussenliegenden Hähnen (Hahnflinte) von H. Burgsmüller & Söhne, Kreiensen (Niedersachsen), vermutlich um 1900. Die Firma baute Waffen und unter dem Namen «Jagdrad» auch Fahrräder.»
 
-## Quiz 2: Repetierbüchse (Feed-Karussell, Mi 06.01.2027 18:30, Facebook spiegeln)
+## Quiz 2: Repetierbüchse (Feed-Karussell, Mi 23.12.2026 18:30, Facebook spiegeln)
 Bilder: q2-01-schaft-stecher.jpg, q2-02-verschluss.jpg
 Caption:
 Quiz Nr. 2: Wer weiss, was das ist? 🔍
 
-Gleicher Nachlass, gleicher Hersteller wie unser Quiz im Dezember. Diesmal eine Repetierbüchse mit Achtkantlauf, zwei Abzügen und Fischhaut am Griff.
+Gleicher Nachlass, gleicher Hersteller wie unser Quiz vom Sonntag. Diesmal eine Repetierbüchse mit Achtkantlauf, zwei Abzügen und Fischhaut am Griff.
 
 1. Welches Verschlusssystem steckt drin?
 2. Wofür sind die zwei Abzüge?
 3. Was steht wohl auf dem Lauf?
 
-Auflösung am Freitag in der Story.
+Auflösung am Samstag in der Story.
 
 Mehr Geschichten aus der Werkstatt im Newsletter: armatum.ch/newsletter/
 
 #armatum #fulenbach #waffengeschichte #quiz #repetierer #mauser98 #achtkantlauf #büchsenmacher #sammler #werkstatt
 
-Auflösung (Story Fr 08.01.2027, Bild q2-03-aufloesung-achtkant.jpg):
+Auflösung (Story Sa 26.12.2026, Bild q2-03-aufloesung-achtkant.jpg):
 «Auflösung: Repetierbüchse auf System Mauser 98, mit Rückstecher (zwei Abzüge: der hintere «sticht» den vorderen ein, dann löst er sehr leicht aus). Laufinschrift: H. Burgsmüller & Söhne, Hoflieferanten, Kreiensen.»
 
 ## Quellen
