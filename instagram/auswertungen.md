@@ -303,3 +303,6 @@ Reel: seit 13.12. archiviert, Insights über die API nicht abrufbar. Ältere Sto
 ## Konfigurator-Reel wieder im Profil (18.12.2026, 20:50)
 Pascal hat das Reel «Konfigurator gegen echt» (gepostet 12.12.) aus dem Archiv geholt. Stand 18.12.: Reichweite 337, Aufrufe 475, Likes 9, Kommentare 0, Shares 0, Saves 1, Interaktionen 10. Ab jetzt wieder in der Auswertung (Montags-KPI).
 Facebook-Seitenkategorie 18.12. laut Graph API noch «Handel und Industrie» (Commercial & Industrial), nicht «Waffengeschäft».
+
+## Reichweite-Stand 19.12.2026 (Anfrage Pascal)
+Follower 2504 (29.11.: 2514, 13.12.: 2509). Tägliche Reichweite (Summe Tageswerte, Account-Insights): 21.11.–18.12. = 8755 (Ø 313/Tag), 24.10.–20.11. = 12'337 (Ø 441/Tag), also −29 %. Spitzen: 02.12. 583 (Klassiker P225), 12.12. 572 (Konfigurator-Reel), 21.11. 600 (Custom-Gear-Holster). Vormonat getragen von Rebel (06.11.) und Phoenix (08.11. 1452).
