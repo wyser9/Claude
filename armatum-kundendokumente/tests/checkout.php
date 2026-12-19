@@ -14,6 +14,7 @@ function akd_co_test() {
 	}, 10, 2 );
 	add_filter( 'pre_http_request', function ( $pre, $args, $url ) { return false !== strpos( $url, 'bexio' ) ? new WP_Error( 'x', 'offline' ) : $pre; }, 10, 3 );
 	update_option( 'akd_checkout_upload', 'yes' );
+	add_filter( 'wc_order_statuses', function ( $l ) { $l['wc-lief-bestellt'] = 'Beim Lieferanten bestellt'; return $l; } );
 
 	if ( ! taxonomy_exists( 'pa_erwerbsbedingungen' ) ) register_taxonomy( 'pa_erwerbsbedingungen', 'product' );
 	$term = function ( $name ) { $x = term_exists( $name, 'pa_erwerbsbedingungen' ); return $x ? (int) $x['term_id'] : (int) wp_insert_term( $name, 'pa_erwerbsbedingungen' )['term_id']; };
@@ -106,28 +107,48 @@ function akd_co_test() {
 	AKD_Checkout::validate_classic( array( 'shipping_method' => array( 'flat_rate:1' ) ), $errs );
 	$t( 'klassischer Checkout ok mit beiden Dateien', ! $errs->has_errors() );
 
-	// Bestellung angelegt.
+	// Bestellung angelegt (noch nicht bezahlt, z.B. TWINT): Dateien warten.
 	$paths = wp_list_pluck( AKD_Checkout::pending(), 'path' );
-	$order = wc_create_order(); $order->add_product( wc_get_product( $pistole ) );
+	$order = wc_create_order( array( 'created_via' => 'store-api' ) ); $order->add_product( wc_get_product( $pistole ) );
 	$order->set_billing_first_name( 'Eva' ); $order->set_billing_last_name( 'Test' ); $order->set_billing_email( 'eva@example.com' ); $order->save();
 	$mails = array();
 	AKD_Checkout::order_processed( $order );
 	$order = wc_get_order( $order->get_id() );
-	$t( 'zwei Mails an bexio-Posteingang', 2 === count( $mails ) && 'upload.Armatum@bexiofiles.com' === $mails[0]['to'] && $mails[0]['exists'] === array( true ), wp_json_encode( wp_list_pluck( $mails, 'to' ) ) );
-	$t( 'keine Kopie an Menschen', ! array_filter( $mails, function ( $m ) { return ! empty( $m['headers'] ); } ) );
-	$t( 'Dateinamen nach Schema', in_array( '31.05.2031 Ausweis Eva Test.pdf', (array) $order->get_meta( '_akd_uploads' ), true ) && in_array( '01.03.2026 Waffenerwerbsschein Eva Test.png', (array) $order->get_meta( '_akd_uploads' ), true ) );
-	$t( 'Zwischendateien gelöscht', ! array_filter( array_map( 'is_file', $paths ) ) );
+	$t( 'vor der Zahlung nichts an bexio', ! $mails && 2 === count( (array) $order->get_meta( '_akd_pending_files' ) ) && array_filter( array_map( 'is_file', $paths ) ) );
 	$t( 'Sitzung geleert', ! AKD_Checkout::pending() && 'upload' === AKD_Checkout::choice() );
 	$t( 'Wahl und Prüfpflicht gemerkt', 'upload' === $order->get_meta( '_akd_choice' ) && 'yes' === $order->get_meta( '_akd_need_check' ) );
-	$t( 'Geburtsdatum gemerkt', '1975-07-07' === $order->get_meta( AKD_Check::META_BIRTH ) );
 
-	// Zahlung: Status «Dokumente fehlen».
+	// Zahlung (TWINT/Karte): zuerst «In Bearbeitung» mit Mails und bexio, dann «Dokumente fehlen» (Ivo B1/B2).
+	$seen = array();
+	$spy  = function ( $id, $from, $to ) use ( &$seen ) { $seen[] = $from . '>' . $to; };
+	add_action( 'woocommerce_order_status_changed', $spy, 20, 3 );
+	wp_clear_scheduled_hook( AKD_Check::HOOK, array( $order->get_id() ) );
 	$order->payment_complete( 'TX1' );
+	remove_action( 'woocommerce_order_status_changed', $spy, 20 );
 	$order = wc_get_order( $order->get_id() );
+	$bex   = array_values( array_filter( $mails, function ( $m ) { return 'upload.Armatum@bexiofiles.com' === $m['to']; } ) );
+	$other = array_values( array_filter( $mails, function ( $m ) { return 'upload.Armatum@bexiofiles.com' !== $m['to']; } ) );
+	$t( 'Zahlung läuft über «In Bearbeitung» (bexio-Übertragung)', in_array( 'pending>processing', $seen, true ) && in_array( 'processing>dok-fehlen', $seen, true ), implode( ',', $seen ) );
+	$t( 'Bestellmails gehen raus', count( $other ) >= 1, wp_json_encode( wp_list_pluck( $mails, 'subject' ) ) );
+	$t( 'nach Zahlung zwei Mails an bexio-Posteingang', 2 === count( $bex ) && $bex[0]['exists'] === array( true ) );
+	$t( 'keine Kopie an Menschen', ! array_filter( $bex, function ( $m ) { return ! empty( $m['headers'] ); } ) );
+	$t( 'bexio-Mail ohne E-Mail-Adresse und Geburtsdatum', false === strpos( $bex[0]['message'], '@' ) && false === strpos( $bex[0]['message'], 'Geburtsdatum' ) );
+	$t( 'Dateinamen nach Schema', in_array( '31.05.2031 Ausweis Eva Test.pdf', (array) $order->get_meta( '_akd_uploads' ), true ) && in_array( '01.03.2026 Waffenerwerbsschein Eva Test.png', (array) $order->get_meta( '_akd_uploads' ), true ) );
+	$t( 'Zwischendateien gelöscht', ! array_filter( array_map( 'is_file', $paths ) ) && ! $order->get_meta( '_akd_pending_files' ) );
+	$t( 'Geburtsdatum gemerkt', '1975-07-07' === $order->get_meta( AKD_Check::META_BIRTH ) );
 	$t( 'nach Zahlung «Dokumente fehlen»', 'dok-fehlen' === $order->get_status(), $order->get_status() );
+	$t( 'Prüfung eingeplant, Ergebnis gesetzt (Snippet 234 sperrt)', (bool) wp_next_scheduled( AKD_Check::HOOK, array( $order->get_id() ) ) && 'warten' === ( $order->get_meta( '_akd_result' )['status'] ?? '' ) );
 	$t( 'gilt als bezahlt (kein bexio-Hin-und-her)', $order->is_paid() );
 	$t( 'bleibt offen für bexio-Abgleich', in_array( 'dok-fehlen', apply_filters( 'bws_open_order_statuses', array( 'processing' ) ), true ) && in_array( 'wc-dok-fehlen', AKD_Check::open_statuses(), true ) );
 	$t( 'Status in der Liste', isset( wc_get_order_statuses()['wc-dok-fehlen'], wc_get_order_statuses()['wc-dok-geprueft'] ) );
+	// Von Hand abschliessen ohne Prüfung (Ivo N3).
+	wp_set_current_user( 1 ); add_filter( 'wp_doing_ajax', '__return_true' );
+	$order->update_status( 'completed' );
+	$t( 'Abschliessen ohne Prüfung von Hand gesperrt', 'dok-fehlen' === wc_get_order( $order->get_id() )->get_status() );
+	$order = wc_get_order( $order->get_id() ); $order->update_status( 'lief-bestellt' );
+	$t( '«Beim Lieferanten bestellt» ohne Prüfung gesperrt', 'dok-fehlen' === wc_get_order( $order->get_id() )->get_status() );
+	remove_all_filters( 'wp_doing_ajax' ); wp_set_current_user( 0 );
+	$order = wc_get_order( $order->get_id() );
 	$order->update_status( 'processing' );
 	$order = wc_get_order( $order->get_id() );
 	$t( 'zurück auf «In Bearbeitung» geht nicht ohne Prüfung', 'dok-fehlen' === $order->get_status(), $order->get_status() );
@@ -143,7 +164,7 @@ function akd_co_test() {
 	$t( 'Prüfung grün mit Name', 'ok' === $order->get_meta( '_akd_result' )['status'] && 'admin' === $order->get_meta( '_akd_checked' )['user'] );
 	AKD_Check::run( $order, true );
 	$order = wc_get_order( $order->get_id() );
-	$t( 'neue Prüfung bleibt grün', 'ok' === $order->get_meta( '_akd_result' )['status'] );
+	$t( 'neue Prüfung bleibt grün (auch ohne bexio-Kontakt, Ivo N1)', 'ok' === $order->get_meta( '_akd_result' )['status'] );
 	$order->update_status( 'on-hold' ); $order->update_status( 'processing' );
 	$t( 'kein erneutes Sperren', 'processing' === wc_get_order( $order->get_id() )->get_status() );
 	ob_start(); AKD_Admin::render_box( $order ); $html = ob_get_clean();
@@ -168,6 +189,7 @@ function akd_co_test() {
 	$GLOBALS['akd_mail_fail'] = true;
 	$o3 = wc_create_order(); $o3->add_product( wc_get_product( $pistole ) ); $o3->save();
 	AKD_Checkout::order_processed( $o3 );
+	wc_get_order( $o3->get_id() )->update_status( 'on-hold' ); // Vorauskasse: Bestellung bestätigt, Dateien gehen an bexio.
 	unset( $GLOBALS['akd_mail_fail'] );
 	$o3   = wc_get_order( $o3->get_id() );
 	$note = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $o3->get_id() ) ), 'content' ) );
@@ -190,6 +212,25 @@ function akd_co_test() {
 	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni );
 	$st = AKD_Checkout::state();
 	$t( 'Ausweis vorhanden: nur Nachweis offen', array( 'nachweis' ) === $st['open'] && isset( $st['have']['ausweis'] ) );
+
+	// Bestellung ohne Kasten (z.B. TWINT Express, Ivo N4): nach Zahlung trotzdem «Dokumente fehlen».
+	wp_set_current_user( 0 );
+	$o5 = wc_create_order( array( 'created_via' => 'checkout' ) ); $o5->add_product( wc_get_product( $pistole ) ); $o5->save();
+	$o5->payment_complete( 'TWX' );
+	$o5 = wc_get_order( $o5->get_id() );
+	$t( 'Express ohne Kasten: «Dokumente fehlen»', 'dok-fehlen' === $o5->get_status() && 'ohne' === $o5->get_meta( '_akd_choice' ), $o5->get_status() );
+	$o6 = wc_create_order( array( 'created_via' => 'admin' ) ); $o6->add_product( wc_get_product( $pistole ) ); $o6->save();
+	$o6->payment_complete();
+	$t( 'von Hand erfasste Bestellung unverändert', 'processing' === wc_get_order( $o6->get_id() )->get_status() );
+	// Storno vor Zahlung: Dateien gelöscht, nichts an bexio.
+	$ajax( 'ajax_upload', array( 'group' => 'ausweis', 'type' => 'ausweis', 'date' => '31.05.2031', 'birth' => '07.07.1975' ), array( 'name' => 'id.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'wes', 'date' => '01.03.2026' ), array( 'name' => 'w.png', 'tmp_name' => $png, 'error' => 0, 'size' => filesize( $png ) ) );
+	$paths = wp_list_pluck( AKD_Checkout::pending(), 'path' );
+	$o7 = wc_create_order( array( 'created_via' => 'store-api' ) ); $o7->add_product( wc_get_product( $pistole ) ); $o7->save();
+	AKD_Checkout::order_processed( $o7 );
+	$mails = array();
+	wc_get_order( $o7->get_id() )->update_status( 'cancelled' );
+	$t( 'Storno vor Zahlung: Dateien gelöscht, nichts an bexio', 2 === count( $paths ) && ! array_filter( array_map( 'is_file', $paths ) ) && ! array_filter( $mails, function ( $m ) { return 'upload.Armatum@bexiofiles.com' === $m['to']; } ) );
 
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );

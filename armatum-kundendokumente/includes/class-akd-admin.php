@@ -207,6 +207,9 @@ class AKD_Admin {
 		check_admin_referer( 'akd_checkout_toggle' );
 		$on = ! empty( $_POST['on'] ); // phpcs:ignore WordPress.Security.NonceVerification
 		update_option( 'akd_checkout_upload', $on ? 'yes' : 'no', true );
+		if ( ! $on ) {
+			AKD_Checkout::cleanup( 0 ); // Zwischendateien sofort löschen (Ivo N2).
+		}
 		akd_log( 'info', sprintf( 'Pflicht-Upload im Checkout %s durch %s.', $on ? 'eingeschaltet' : 'ausgeschaltet', wp_get_current_user()->display_name ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '#akd-checkout' ) );
 		exit;

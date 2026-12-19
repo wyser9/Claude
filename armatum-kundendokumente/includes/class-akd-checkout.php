@@ -26,17 +26,24 @@ class AKD_Checkout {
 	const TMP_HOURS     = 6;
 	const CLEANUP_HOOK  = 'akd_checkout_cleanup';
 
+	const META_FILES    = '_akd_pending_files';
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register_statuses' ) );
 		add_filter( 'wc_order_statuses', array( __CLASS__, 'order_statuses' ) );
 		add_filter( 'woocommerce_order_is_paid_statuses', array( __CLASS__, 'paid_statuses' ) );
 		add_filter( 'bws_open_order_statuses', array( __CLASS__, 'add_open' ) );
 		add_filter( 'akd_open_order_statuses', array( __CLASS__, 'add_open' ) );
-		add_filter( 'woocommerce_payment_complete_order_status', array( __CLASS__, 'payment_status' ), 20, 3 );
-		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'on_processing' ), 5, 2 );
+		// 1.9.1 (Ivo B1/B2): Zahlung läuft normal über «In Bearbeitung» (Mails, bexio, Prüfung), erst danach «Dokumente fehlen».
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_changed' ), 5, 4 );
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'after_status_changed' ), 999, 4 );
 		add_action( 'woocommerce_order_status_' . self::ST_CHECKED, array( __CLASS__, 'on_checked' ), 10, 2 );
+		add_action( 'admin_notices', array( __CLASS__, 'admin_notice' ) );
+		// Aufräumen immer (Ivo N2), auch wenn der Pflicht-Upload aus ist.
+		add_action( self::CLEANUP_HOOK, array( __CLASS__, 'cleanup' ) );
+		add_action( 'init', array( __CLASS__, 'schedule_cleanup' ), 20 );
 
-		if ( ! apply_filters( 'akd_checkout_upload_enabled', 'yes' === get_option( 'akd_checkout_upload', 'no' ) ) ) {
+		if ( ! self::enabled() ) {
 			return; // Pflicht-Upload erst nach Freigabe (Einstellung), Status gelten immer.
 		}
 		add_filter( 'render_block_woocommerce/checkout', array( __CLASS__, 'render_block' ), 10, 2 );
@@ -48,10 +55,22 @@ class AKD_Checkout {
 		add_action( 'woocommerce_after_checkout_validation', array( __CLASS__, 'validate_classic' ), 20, 2 );
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( __CLASS__, 'order_processed' ), 5 );
 		add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'order_processed_classic' ), 5, 3 );
-		add_action( self::CLEANUP_HOOK, array( __CLASS__, 'cleanup' ) );
+	}
+
+	public static function enabled() {
+		return (bool) apply_filters( 'akd_checkout_upload_enabled', 'yes' === get_option( 'akd_checkout_upload', 'no' ) );
+	}
+
+	public static function schedule_cleanup() {
 		if ( ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', self::CLEANUP_HOOK );
 		}
+	}
+
+	/** Beim Deaktivieren: Zwischendateien löschen, Termin entfernen (Ivo H4). */
+	public static function deactivate() {
+		self::cleanup( 0 );
+		wp_clear_scheduled_hook( self::CLEANUP_HOOK );
 	}
 
 	/* ---------------------------------------------------------------- Status */
@@ -111,24 +130,82 @@ class AKD_Checkout {
 		return 'yes' === $order->get_meta( self::META_NEED ) && ! $order->get_meta( self::META_CHECKED );
 	}
 
-	/** Zahlung eingegangen: gleich «Dokumente fehlen» statt «In Bearbeitung». */
-	public static function payment_status( $status, $order_id, $order = null ) {
-		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
-		if ( $order && 'processing' === $status && self::needs_hold( $order ) ) {
-			$order->update_meta_data( self::META_PREV, 'processing' );
-			return self::ST_MISSING;
-		}
-		return $status;
+	/** Status, die «Dokumente fehlen» nicht ohne Prüfung verlassen darf (von Hand). */
+	public static function guarded_targets() {
+		return (array) apply_filters( 'akd_guarded_statuses', array( 'processing', 'completed', 'lief-bestellt' ) );
 	}
 
-	/** Von Hand oder durch bexio auf «In Bearbeitung» gesetzt: zurück auf «Dokumente fehlen», solange nicht geprüft. */
-	public static function on_processing( $order_id, $order = null ) {
+	/**
+	 * Früh bei jedem Statuswechsel (Priorität 5): Dateien nach Zahlung/Bestätigung an bexio senden (Ivo H7),
+	 * Bestellungen ohne Kasten (z.B. TWINT Express, Ivo N4) markieren.
+	 */
+	public static function on_status_changed( $order_id, $from, $to, $order = null ) {
+		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
+		if ( ! $order ) {
+			return;
+		}
+		if ( in_array( $to, array( 'processing', 'on-hold', 'completed', self::ST_MISSING ), true ) ) {
+			self::send_pending( $order );
+		}
+		if ( in_array( $to, array( 'cancelled', 'failed', 'refunded' ), true ) ) {
+			self::drop_pending( $order, 'Bestellung ' . $to . ': hochgeladene Dateien gelöscht, nicht an bexio gesendet.' );
+		}
+		if ( 'processing' === $to && self::enabled() && ! $order->get_meta( self::META_CHOICE ) && ! $order->get_meta( self::META_CHECKED )
+			&& in_array( $order->get_created_via(), array( 'checkout', 'store-api' ), true ) && AKD_Check::relevant_items( $order ) ) {
+			$r = $order->get_meta( AKD_Check::META_RESULT );
+			if ( ! is_array( $r ) || 'ok' !== ( $r['status'] ?? '' ) ) {
+				$order->update_meta_data( self::META_CHOICE, 'ohne' );
+				$order->update_meta_data( self::META_NEED, 'yes' );
+				$order->add_order_note( 'Bestellung mit Erwerbsbedingung ohne Dokumente-Kasten abgeschlossen (z.B. TWINT Express): Dokumente fehlen, Kunde erhält den Upload-Link in der Bestellbestätigung.' );
+				$order->save();
+			}
+		}
+	}
+
+	/**
+	 * Spät bei jedem Statuswechsel (Priorität 999, nach Mails und bexio-Übertragung):
+	 * «In Bearbeitung» → «Dokumente fehlen», solange nicht geprüft; von Hand Abschliessen ohne Prüfung zurücknehmen (Ivo N3).
+	 */
+	public static function after_status_changed( $order_id, $from, $to, $order = null ) {
 		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
 		if ( ! $order || ! self::needs_hold( $order ) ) {
 			return;
 		}
-		$order->update_meta_data( self::META_PREV, 'processing' );
+		if ( 'processing' === $to ) {
+			self::hold( $order, 'processing' );
+			return;
+		}
+		if ( self::ST_MISSING === $from && in_array( $to, self::guarded_targets(), true ) ) {
+			if ( get_current_user_id() && ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) ) {
+				$order->update_meta_data( self::META_PREV, $to );
+				$order->save();
+				$order->update_status( self::ST_MISSING, sprintf( 'Status «%s» nicht gesetzt: Dokumente noch nicht geprüft. Zuerst «Dokumente geprüft» wählen.', wc_get_order_status_name( $to ) ) );
+				set_transient( 'akd_guard_' . get_current_user_id(), $order->get_order_number(), 60 );
+			} else {
+				$order->add_order_note( sprintf( 'Achtung: Status «%s» ohne Dokumentprüfung gesetzt (automatisch, z.B. bexio-Auftrag erledigt). Bitte Dokumente in bexio kontrollieren.', wc_get_order_status_name( $to ) ) );
+			}
+		}
+	}
+
+	/** Bestellung auf «Dokumente fehlen» setzen und Prüfung einplanen. */
+	public static function hold( WC_Order $order, $prev ) {
+		$order->update_meta_data( self::META_PREV, $prev );
+		$r = $order->get_meta( AKD_Check::META_RESULT );
+		if ( ! is_array( $r ) || empty( $r['status'] ) ) {
+			// Snippet 234 sperrt «Beim Lieferanten bestellt», solange die Prüfung nicht grün ist (Ivo B2).
+			$order->update_meta_data( AKD_Check::META_RESULT, array( 'time' => time(), 'status' => 'warten', 'note' => 'Prüfung eingeplant.', 'docs' => array(), 'missing' => array() ) );
+		}
+		$order->save();
 		$order->update_status( self::ST_MISSING, 'Kundendokumente noch nicht geprüft: Versand und Übergabe gesperrt, bis «Dokumente geprüft» gesetzt ist.' );
+		AKD_Check::queue( $order->get_id() );
+	}
+
+	public static function admin_notice() {
+		$n = get_transient( 'akd_guard_' . get_current_user_id() );
+		if ( $n ) {
+			delete_transient( 'akd_guard_' . get_current_user_id() );
+			echo '<div class="notice notice-error"><p>' . esc_html( sprintf( 'Bestellung %s: Status nicht geändert, die Dokumente sind noch nicht geprüft. Zuerst in bexio prüfen und «Dokumente geprüft» setzen.', $n ) ) . '</p></div>';
+		}
 	}
 
 	/** «Dokumente geprüft»: merken, wer und wann, Prüfung auf grün, alten Status wiederherstellen. */
@@ -504,7 +581,10 @@ class AKD_Checkout {
 		self::order_processed( $order instanceof WC_Order ? $order : wc_get_order( $order_id ) );
 	}
 
-	/** Bestellung angelegt: Dateien an bexio, Wahl und Status merken. */
+	/**
+	 * Bestellung angelegt: Wahl und Prüfpflicht merken. Die Dateien bleiben im Zwischenordner und gehen erst an bexio,
+	 * wenn die Bestellung bezahlt oder bestätigt ist (Ivo H7: keine Ausweiskopien von abgebrochenen Zahlungen in bexio).
+	 */
 	public static function order_processed( $order ) {
 		if ( ! $order instanceof WC_Order || $order->get_meta( self::META_CHOICE ) ) {
 			return;
@@ -520,32 +600,10 @@ class AKD_Checkout {
 			return;
 		}
 		$choice = $st['choice'];
-		$who    = array(
-			'name'    => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
-			'email'   => $order->get_billing_email(),
-			'ref'     => 'Bestellung ' . $order->get_order_number(),
-			'contact' => AKD_Check::contact_id( $order ),
-		);
-		$sent = array();
-		$fail = array();
+		$files  = array();
 		if ( 'upload' === $choice ) {
 			foreach ( $st['pending'] as $p ) {
-				$r = AKD_Upload::mail_doc( $p, $p['path'], $who );
-				if ( $r[0] ) {
-					$sent[] = $r[2];
-					AKD_Upload::remember( $order, $r[2] );
-					if ( $order->get_customer_id() ) {
-						AKD_Upload::remember_for_user( $order->get_customer_id(), $r[2] );
-					}
-					if ( ! empty( $r[3] ) ) {
-						$order->update_meta_data( AKD_Check::META_BIRTH, $r[3] );
-						if ( $order->get_customer_id() ) {
-							update_user_meta( $order->get_customer_id(), AKD_Check::META_BIRTH, $r[3] );
-						}
-					}
-				} else {
-					$fail[] = $p['label'];
-				}
+				$files[] = array_intersect_key( $p, array_flip( array( 'type', 'ts', 'bts', 'ext', 'path', 'label' ) ) );
 			}
 		} else {
 			foreach ( $st['pending'] as $p ) {
@@ -553,25 +611,87 @@ class AKD_Checkout {
 			}
 		}
 		$labels = array( 'upload' => 'im Checkout hochgeladen', 'later' => 'reicht innert 30 Tagen nach (AGB 8.3)', 'pickup' => 'zeigt die Dokumente bei der Abholung' );
-		$order->update_meta_data( self::META_CHOICE, $fail ? 'later' : $choice );
+		$order->update_meta_data( self::META_CHOICE, $choice );
 		$order->update_meta_data( self::META_NEED, 'yes' );
+		if ( $files ) {
+			$order->update_meta_data( self::META_FILES, $files );
+		}
 		$order->save();
-		$note = 'Checkout Kundendokumente: Kunde ' . $labels[ $choice ] . '.';
+		$order->add_order_note( 'Checkout Kundendokumente: Kunde ' . $labels[ $choice ] . '.'
+			. ( $files ? ' ' . count( $files ) . ' Datei(en) gehen an den bexio-Posteingang, sobald die Bestellung bezahlt oder bestätigt ist.' : '' )
+			. ' Nach Zahlung Status «Dokumente fehlen», bis «Dokumente geprüft» gesetzt ist.' );
+		self::save_session( array( 'files' => array(), 'choice' => 'upload' ) );
+		if ( in_array( $order->get_status(), array( 'processing', 'on-hold' ), true ) ) {
+			self::send_pending( $order );
+		}
+	}
+
+	/** Wartende Dateien einer Bestellung an bexio senden und löschen. */
+	public static function send_pending( WC_Order $order ) {
+		$files = $order->get_meta( self::META_FILES );
+		if ( ! is_array( $files ) || ! $files ) {
+			return;
+		}
+		$order->delete_meta_data( self::META_FILES );
+		$order->save();
+		$who  = array(
+			'name'    => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+			'email'   => $order->get_billing_email(),
+			'ref'     => 'Bestellung ' . $order->get_order_number(),
+			'contact' => AKD_Check::contact_id( $order ),
+		);
+		$sent = array();
+		$fail = array();
+		foreach ( $files as $p ) {
+			if ( empty( $p['path'] ) || ! is_file( $p['path'] ) ) {
+				$fail[] = $p['label'] ?? 'Datei';
+				continue;
+			}
+			$r = AKD_Upload::mail_doc( $p, $p['path'], $who );
+			if ( ! $r[0] ) {
+				$fail[] = $p['label'];
+				continue;
+			}
+			$sent[] = $r[2];
+			AKD_Upload::remember( $order, $r[2] );
+			if ( $order->get_customer_id() ) {
+				AKD_Upload::remember_for_user( $order->get_customer_id(), $r[2] );
+			}
+			if ( ! empty( $r[3] ) ) {
+				$order->update_meta_data( AKD_Check::META_BIRTH, $r[3] );
+				if ( $order->get_customer_id() ) {
+					update_user_meta( $order->get_customer_id(), AKD_Check::META_BIRTH, $r[3] );
+				}
+			}
+		}
+		$note = '';
 		if ( $sent ) {
-			$note .= ' An den bexio-Posteingang (' . AKD_Upload::inbox() . ') gesendet: «' . implode( '», «', $sent ) . '». Bitte in bexio dem Kontakt zuordnen.';
+			$note .= 'An den bexio-Posteingang (' . AKD_Upload::inbox() . ') gesendet: «' . implode( '», «', $sent ) . '». Bitte in bexio dem Kontakt zuordnen.';
 		}
 		if ( $fail ) {
-			$note .= ' NICHT übermittelt (Datei gelöscht, Kunde muss neu hochladen): ' . implode( ', ', $fail ) . '.';
+			$order->update_meta_data( self::META_CHOICE, 'later' );
+			$note .= ' NICHT übermittelt (Datei gelöscht, Kunde muss über den Upload-Link neu hochladen): ' . implode( ', ', $fail ) . '.';
 		}
-		$note .= ' Nach Zahlung Status «Dokumente fehlen», bis «Dokumente geprüft» gesetzt ist.';
+		$order->save();
+		if ( $note ) {
+			$order->add_order_note( trim( $note ) );
+		}
+	}
+
+	/** Wartende Dateien löschen (Bestellung storniert/fehlgeschlagen). */
+	public static function drop_pending( WC_Order $order, $note ) {
+		$files = $order->get_meta( self::META_FILES );
+		if ( ! is_array( $files ) || ! $files ) {
+			return;
+		}
+		foreach ( $files as $p ) {
+			if ( ! empty( $p['path'] ) ) {
+				@unlink( $p['path'] ); // phpcs:ignore
+			}
+		}
+		$order->delete_meta_data( self::META_FILES );
+		$order->save();
 		$order->add_order_note( $note );
-		if ( $fail && function_exists( 'wc_add_notice' ) ) {
-			wc_add_notice( 'Ein Dokument konnte nicht übermittelt werden. Bitte lade es über den Link in der Bestellbestätigung nochmals hoch.', 'notice' );
-		}
-		self::save_session( array( 'files' => array(), 'choice' => 'upload' ) );
-		if ( $order->get_status() === 'processing' ) {
-			self::on_processing( $order->get_id(), $order );
-		}
 	}
 
 	/* ---------------------------------------------------------------- Anzeige */

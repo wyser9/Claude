@@ -197,7 +197,7 @@ function akd_test() {
 	$t( 'nicht doppelt eingetragen', 1 === count( $GLOBALS['akd_contact_posts'] ) );
 	$t( 'bexio-Abweichung wird nicht überschrieben', 'different' === AKD_Upload::bexio_birthday( 30, '1990-07-07' ) && 1 === count( $GLOBALS['akd_contact_posts'] ) );
 	$m = $mails[1] ?? array();
-	$t( 'Mail an bexio nennt Geburtsdatum', false !== strpos( $m['message'] ?? '', 'Geburtsdatum: 07.07.1990' ) );
+	$t( 'Mail an bexio ohne Geburtsdatum und E-Mail (1.9.1)', ! empty( $m['message'] ) && false === strpos( $m['message'], 'Geburtsdatum' ) && false === strpos( $m['message'] ?? '', '@' ) );
 	$t( 'an bexio-Posteingang mit Anhang', 'upload.Armatum@bexiofiles.com' === ( $m['to'] ?? '' ) && 1 === count( $m['attachments'] ) && '30.06.2030 Ausländerausweis Roy Hilfiker.jpg' === basename( $m['attachments'][0] ) && false !== strpos( $m['subject'], 'Roy Hilfiker' ), print_r( $m, true ) );
 	$t( 'Datei danach gelöscht', ! file_exists( $m['attachments'][0] ) );
 	$o6 = wc_get_order( $o6->get_id() );

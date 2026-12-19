@@ -218,14 +218,13 @@ class AKD_Upload {
 		$sent = false;
 		if ( @copy( $src, $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			$subject = sprintf( 'Kundendokument %s – %s – %s', $types[ $type ][0], $who['ref'], $who['name'] );
+			// 1.9.1 (Ivo N5): nur was für die Zuordnung in bexio nötig ist, ohne E-Mail-Adresse und Geburtsdatum.
 			$body    = sprintf(
-				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s%s\nKunde: %s, %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
+				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s\nKunde: %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
 				$types[ $type ][1],
 				ucfirst( $types[ $type ][2] ),
 				gmdate( 'd.m.Y', $d['ts'] ),
-				$d['bts'] ? "\nGeburtsdatum: " . gmdate( 'd.m.Y', $d['bts'] ) : '',
 				$who['name'],
-				$who['email'],
 				$who['ref'],
 				! empty( $who['contact'] ) ? ' (bexio-Kontakt-ID ' . (int) $who['contact'] . ')' : ''
 			);

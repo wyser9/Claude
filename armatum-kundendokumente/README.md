@@ -18,6 +18,8 @@ Einstellungsseite: WooCommerce → Kundendokumente (Verzeichnisstand, Kontakt te
 ## Tests
 - `php tests/test-docs.php` (ohne WordPress)
 - `wp eval-file wp-content/plugins/armatum-kundendokumente/tests/integration.php` (nur Testinstallation)
+- `tests/checkout.php` (Pflicht-Upload und Status, nur Testinstallation)
+- Die Tests liegen nur im Repository, nicht in der ZIP für den Shop.
 - Ist alles vorhanden, schreibt das Plugin einmal einen internen Kommentar «Kundendokumente vorhanden …» in den bexio-Auftrag (über BWS_Order_Events::comment).
 
 ## Userscript (ab 1.4.0)
@@ -63,3 +65,13 @@ Auftrag Viktor 14.12.2026, Regeln Julia 14.12./18.12., Status Salome 14.12. Erst
 - Dateien liegen bis zur Bestellung im geschützten Ordner `uploads/akd-tmp` (ohne Endung, max. 6 Std., stündliches Aufräumen), gehen mit der Bestellung an den bexio-Posteingang und werden gelöscht. Mailfehler: Datei gelöscht, Notiz, Kunde lädt über den Link neu hoch.
 - Status «Dokumente fehlen» (`wc-dok-fehlen`): bezahlte Bestellungen ohne grüne Prüfung, gilt als bezahlt und offen (bexio-Abgleich, Filter `bws_open_order_statuses`). «In Bearbeitung» wird zurückgesetzt, solange nicht geprüft. Vorauskasse/Rechnung (wartend) bleibt wartend bis zur Zahlung.
 - «Dokumente geprüft» (`wc-dok-geprueft`) setzen: Prüfer und Zeit gemerkt, Prüfung grün (Snippet 234 erlaubt «Beim Lieferanten bestellt»), Bestellung zurück in den alten Status.
+
+## Korrekturen nach Abnahmetest Ivo (1.9.1)
+
+- B1/B2: Zahlung läuft normal über «In Bearbeitung» (Bestellmails, bexio-Übertragung, Prüfung eingeplant), erst danach (Priorität 999) «Dokumente fehlen». Kein Filter auf den Zahlungsstatus mehr. Beim Umstellen wird ein Prüfergebnis «warten» gesetzt, damit Snippet 234 «Beim Lieferanten bestellt» sperrt.
+- H7: Dateien gehen erst an bexio, wenn die Bestellung bezahlt oder bestätigt ist (In Bearbeitung, Wartend, Abgeschlossen). Bei Storno/Fehlschlag werden sie gelöscht.
+- N1: «Von Hand geprüft» bleibt immer grün, auch ohne bexio-Kontakt.
+- N2/H4: Aufräumen läuft immer, beim Ausschalten und Deaktivieren werden Zwischendateien sofort gelöscht.
+- N3: Von Hand «Abgeschlossen», «In Bearbeitung» oder «Beim Lieferanten bestellt» aus «Dokumente fehlen» wird zurückgenommen (Hinweis im Backend). Automatisch (bexio-Auftrag erledigt) bleibt es, mit Warnnotiz. Filter `akd_guarded_statuses`.
+- N4: Bestellungen aus dem Checkout mit Erwerbsbedingung ohne Kasten-Wahl (z.B. TWINT Express) gehen nach der Zahlung ebenfalls auf «Dokumente fehlen», ausser die Prüfung ist schon grün. Live-Test TWINT Express vor dem Einschalten bleibt nötig.
+- N5: Mail an den bexio-Posteingang ohne E-Mail-Adresse und Geburtsdatum (Geburtsdatum geht weiterhin über die Schnittstelle in den Kontakt).
