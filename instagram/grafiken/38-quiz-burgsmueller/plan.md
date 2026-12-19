@@ -29,7 +29,7 @@ Mehr Geschichten aus der Werkstatt im Newsletter: armatum.ch/newsletter/
 #armatum #fulenbach #waffengeschichte #quiz #handgravur #büchsenmacher #sammler #doppelflinte #werkstatt #swissshooting
 
 Auflösung (Story Di 29.12.2026, Bild q1-03-aufloesung-laufinschrift.jpg, Text im Bild):
-«Auflösung: Doppelflinte mit aussenliegenden Hähnen (Hahnflinte) von H. Burgsmüller & Söhne, Kreiensen (Niedersachsen), um 1900. Die Firma baute Waffen und unter dem Namen «Jagdrad» auch Fahrräder.»
+«Auflösung: Doppelflinte mit aussenliegenden Hähnen (Hahnflinte) von H. Burgsmüller & Söhne, Kreiensen (Niedersachsen), vermutlich um 1900. Die Firma baute Waffen und unter dem Namen «Jagdrad» auch Fahrräder.»
 
 ## Quiz 2: Repetierbüchse (Feed-Karussell, Mi 06.01.2027 18:30, Facebook spiegeln)
 Bilder: q2-01-schaft-stecher.jpg, q2-02-verschluss.jpg
@@ -54,3 +54,9 @@ Auflösung (Story Fr 08.01.2027, Bild q2-03-aufloesung-achtkant.jpg):
 ## Quellen
 - Stadtmuseum Einbeck, Steuerkopfschild «Jagdrad», Deutsche Waffen- & Fahrrad-Fabriken H. Burgsmüller & Söhne (Kreiensen): https://kulturerbe.niedersachsen.de/objekt/record_kuniweb_2533716/
 - Datierung «um 1900» ist eine Schätzung (Hahnflinte mit Zentralfeuer, Kreiensen-Stempel); Mauser 98 = ab 1898. Pascal bitte korrigieren, falls er mehr weiss.
+
+## Freigabe Viktor 19.12.2026 (Stufe 3, unter Bedingungen)
+- Erst posten, wenn Julia UND Carla schriftlich OK gegeben haben.
+- q3 nur mit Julias ausdrücklichem OK.
+- Vor Upload alle Bilder bei 100 % auf lesbare Nummern prüfen.
+- Kommentare «verkaufst du die?»: neutral auf Laden/Kontakt verweisen, ohne Preis.
