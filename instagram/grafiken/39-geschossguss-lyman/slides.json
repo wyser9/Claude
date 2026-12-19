@@ -1,0 +1,7 @@
+{"slides":[
+ {"type":"split","theme":"dunkel","image":"p-4fach.jpg","photoH":760,"tag":"Lyman","title":"Geschosse selber giessen","body":"Was die Zahlen auf einer Giessform bedeuten. Swipe →"},
+ {"type":"zahl","theme":"hell","kicker":"Die Nummer","zahl":"358429","size":200,"text":"**.358\"** ist der Geschossdurchmesser in Zoll (9.09 mm), passend für .38 Special und .357 Magnum. Die letzten drei Ziffern sind die Formnummer von Lyman."},
+ {"type":"liste","theme":"oliv","kicker":"1-fach, 2-fach, 4-fach","title":"So viele Geschosse pro Guss","items":["**1-fach:** ein Geschoss, z. B. .45 mit rund 475 gr (457671)","**2-fach:** zwei auf einmal, z. B. 9mm mit rund 120 gr (356402)","**4-fach:** vier auf einmal, z. B. .38/.357 mit rund 170 gr (358429)","Griffe gibt es separat"]},
+ {"type":"split","theme":"hell","image":"p-2fach.jpg","photoH":760,"tag":"Nach dem Guss","title":"Kalibrieren und fetten","body":"Die Lyman-Formen passen zu den Kalibriermatrizen und Oberstempeln für den Lyman 4500 Lube Sizer."},
+ {"type":"liste","theme":"dunkel","kicker":"Wichtig","title":"Sicher an der Werkbank","items":["Beim Giessen gut lüften, danach Hände waschen","Ladedaten nur aus aktuellen Herstellertabellen","Fragen? Komm vorbei in Fulenbach","Armatum News: armatum.ch/newsletter"]}
+]}
