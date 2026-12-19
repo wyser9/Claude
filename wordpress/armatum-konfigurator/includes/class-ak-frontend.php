@@ -373,7 +373,7 @@ class AK_Frontend {
 		if ( ! AK_Data::orderable( $id ) ) {
 			return; // 1.0.20 (Ivo F2): nicht lieferbar (outofstock): kein Knopf in den Konfigurator.
 		}
-		if ( ! $product->is_purchasable() || '' === (string) $product->get_price() ) {
+		if ( ! AK_Data::sellable( $id ) ) {
 			return; // 1.0.23: ohne Preis kein Kaufknopf, dann auch kein Konfigurator-Knopf (Pascal 15.12., EC9409BFC-U).
 		}
 		if ( 'waffe' === $role ) {
@@ -714,6 +714,8 @@ class AK_Frontend {
 	public static function build_picker( $part_id, $placeholders = false ) {
 		// 1.0.20 (Ivo F2): nicht lieferbare Waffen (outofstock) nicht anbieten. Direktaufruf ?waffe= zeigt den Hinweis.
 		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
+		// 1.0.24 (H9): Waffen ohne Preis bzw. nicht kaufbar nicht anbieten (wie der Knopf auf der Produktseite).
+		$weapons = array_values( array_filter( $weapons, array( 'AK_Data', 'sellable' ) ) );
 		$part    = $part_id ? wc_get_product( $part_id ) : null;
 		if ( $part ) {
 			$weapons = self::weapons_for_part( $weapons, $part_id );

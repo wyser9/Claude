@@ -169,6 +169,41 @@ class AK_Data {
 		self::schedule_warm();
 	}
 
+	/** Ab 1.0.24 (H11): Seiten-Cache der Konfigurator-Seite wird am Ende der Anfrage geleert (einmal je Anfrage). */
+	private static $page_purge_pending = false;
+
+	/**
+	 * Ab 1.0.24 (H11): Preis oder Kaufbarkeit einer Waffe hat sich geändert (Feld _price, Status). Die gespeicherte
+	 * Waffenauswahl (ak_picker_gen) und die Seite im Cache von WP Super Cache (Konfigurator-Seite, Option ak_page_id,
+	 * live 32961) gelten nicht mehr: sonst bleibt eine Waffe ohne Preis in der Auswahl (H9) oder eine wieder kaufbare fehlt.
+	 * Bei Massenänderungen (bexio-Abgleich, Import) wird die Seite nur einmal am Ende der Anfrage geleert.
+	 */
+	public static function weapon_sale_changed() {
+		self::bump_picker();
+		if ( ! self::$page_purge_pending ) {
+			self::$page_purge_pending = true;
+			add_action( 'shutdown', array( __CLASS__, 'purge_page_cache' ) );
+		}
+	}
+
+	/** Ab 1.0.24 (H11): Konfigurator-Seite aus dem Cache von WP Super Cache nehmen (falls das Plugin aktiv ist). */
+	public static function purge_page_cache() {
+		self::$page_purge_pending = false;
+		$page_id = (int) get_option( 'ak_page_id' );
+		if ( ! $page_id ) {
+			return false;
+		}
+		if ( function_exists( 'wpsc_delete_post_cache' ) ) {
+			wpsc_delete_post_cache( $page_id );
+		} elseif ( function_exists( 'wp_cache_post_change' ) ) {
+			wp_cache_post_change( $page_id );
+		} else {
+			return false;
+		}
+		do_action( 'ak_page_cache_purged', $page_id );
+		return true;
+	}
+
 	/** Ab 1.0.21: Ausstehendes schreiben (am Ende der Anfrage und vor dem Lesen des Zählers). */
 	public static function bump_picker_late() {
 		if ( self::$picker_pending ) {
@@ -327,6 +362,9 @@ class AK_Data {
 		$role = self::role( $product_id );
 		if ( '' === $role ) {
 			return; // Kein Konfigurator-Produkt: Auswahl unverändert.
+		}
+		if ( 'waffe' === $role && in_array( $what, array( '_price', 'status' ), true ) ) {
+			self::weapon_sale_changed(); // 1.0.24 (H11): Preis oder Kaufbarkeit einer Waffe.
 		}
 		if ( in_array( $what, self::STOCK_PRICE_KEYS, true ) ) {
 			// 1.0.20 (Ivo F1): Lager und Preis ändern die passenden Teile nicht (siehe STOCK_PRICE_KEYS).
@@ -1959,6 +1997,15 @@ class AK_Data {
 	 */
 	public static function orderable( $product_id ) {
 		return 'outofstock' !== get_post_meta( (int) $product_id, '_stock_status', true );
+	}
+
+	/**
+	 * Ab 1.0.24 (H9): Hat die Waffe einen Preis und ist sie kaufbar? Gleiche Regel wie der Knopf auf der Produktseite
+	 * (1.0.23): ohne Preis kein Kaufknopf, dann auch kein Eintrag in der Waffenauswahl.
+	 */
+	public static function sellable( $product_id ) {
+		$p = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $product_id ) : null;
+		return $p && $p->is_purchasable() && '' !== (string) $p->get_price();
 	}
 
 	/**

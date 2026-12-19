@@ -41,6 +41,21 @@
 	}
 
 	/**
+	 * 1.0.24: Adapterplatte (Montage-Art footprint) als flache Platte statt Foto? Auf der Pistole immer (die Platte sitzt
+	 * im Optik-Schnitt des Schlittens, Produktfotos sind Schräg- oder Explosionsbilder), sonst nur als Platzhalter.
+	 * Liefert Breite und Höhe in mm, sonst null. Höhe = Achshöhe von Hand (_ak_achshoehe); ohne sie die aus dem Bild
+	 * gemessene, auf der Pistole aber nur bis PLATE_MAX (sonst misst das Foto die Schrägansicht), sonst PLATE_H.
+	 * Breite = Länge der Platte, sonst PLATE_W.
+	 */
+	var PLATE_H = 3, PLATE_MAX = 10, PLATE_W = 40;
+	function plateBox(mount, pistol) {
+		if (!mount || mount.mountType !== 'footprint' || !(pistol || mount.ph)) { return null; }
+		var h = mount.axis > 0 ? mount.axis : mount.axisHeight;
+		if (!(h > 0) || (pistol && !(mount.axis > 0) && h > PLATE_MAX)) { h = PLATE_H; }
+		return { w: mount.length > 0 ? mount.length : PLATE_W, h: h };
+	}
+
+	/**
 	 * Rechteck eines Bildes in Millimetern, wenn sein Punkt p auf (x, y) liegen soll.
 	 * Platzhalter (Teil hat nur eine Schrägansicht): Lage wie der Punkt im Bild liegt
 	 * (Punkt hinten = Teil ragt nach vorne, Punkt unten = Teil steht darauf, sonst mittig).
@@ -1138,10 +1153,21 @@
 				bo = [(bt[0] - ba[0]) * b.mmPerPx, (bt[1] - ba[1]) * b.mmPerPx];
 			}
 		}
+		var pistol = this.isPistol();
 		var mounted = function (item, mount, x, z) {
 			x += bo[0];
 			if (!mount) {
 				list.push($.extend(place(item, item.anchor, x, bo[1]), { z: z }));
+				return;
+			}
+			// 1.0.24 (Viktor): Adapterplatte auf der Pistole bzw. als Platzhalter als flache Platte zeichnen, Optik auf
+			// deren Oberseite. Vorher lag die Optik auf der eingetragenen Achshöhe (_ak_achshoehe, meist 3 mm), gezeichnet
+			// wurde aber das Produktfoto (Schrägansicht, Teile daneben) bis zur gemessenen Höhe (26–41 mm): Optik schwebte
+			// über dem Schlitten, das Foto hing schräg daneben oder war kaum zu sehen.
+			var flat = plateBox(mount, pistol);
+			if (flat) {
+				list.push($.extend(place(item, item.anchor, x, bo[1] - flat.h), { z: z, autocut: !item.cutout && !item.ph }));
+				list.push({ plate: !mount.ph, ph: !!mount.ph, item: mount, left: x - flat.w / 2, top: bo[1] - flat.h, w: flat.w, h: flat.h, z: z - 1 });
 				return;
 			}
 			var a = pt(mount, mount.anchor);
@@ -1235,6 +1261,11 @@
 					clip = '-webkit-clip-path:' + clip + ';clip-path:' + clip + ';';
 				}
 				html += '<div class="ak-mask' + (l.werks ? ' ak-mask-werks' : '') + (l.griff ? ' ak-mask-griff' : '') + '" style="' + box + 'height:' + (l.h * k).toFixed(1) + 'px;' + clip + 'z-index:' + l.z + '"></div>';
+				return;
+			}
+			if (l.plate) {
+				// 1.0.24: Adapterplatte als flache Platte (siehe plateBox), mindestens 2 px hoch.
+				html += '<div class="ak-plate" title="' + esc(l.item.name) + '" style="' + box + 'height:' + Math.max(2, l.h * k).toFixed(1) + 'px;z-index:' + l.z + '"></div>';
 				return;
 			}
 			if (l.ph) {
