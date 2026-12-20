@@ -1366,3 +1366,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | Do 24.12.2026 11:00 | #41 Wintercheck Pflege, Feed-Karussell + FB | freigegeben 20.12. (Carla/Julia/Viktor, Herstellerbilder nach Pascal-Karte 20.12.) |
 | Sa 26.12.2026 11:00 | #40 Gehörschutz-Vergleich, Feed-Karussell + FB | freigegeben 20.12., Lager der 3 Modelle vorher prüfen |
 | So 27.12.2026 18:30 | #39 Geschossguss Lyman, Feed-Karussell + FB | freigegeben 20.12. |
+| 2026-12-20 10:56 | #37 Wiederladen veröffentlicht: https://www.instagram.com/p/DhKoXoZlWEo/ (Media 17927995581221003), FB-Foto-Post 130239823495660_122331031154032290 (Bild 1, Newsletter-Link mit UTM) | gepostet |
