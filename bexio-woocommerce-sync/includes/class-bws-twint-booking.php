@@ -26,7 +26,6 @@ class BWS_Twint_Booking {
 	const OPT_FEES_SINCE = 'bws_twint_fees_since';
 	const OPT_FEES       = 'bws_twint_fees_booked';
 	const OPT_FEES_ERROR = 'bws_twint_fees_error';
-	const FEE_ACCOUNT_NO = array( '6840', '6842' ); // Kommissionen, erstes vorhandenes. Kein 6800: das ist im Kontenplan Armatum «Abschreibungen» (20.12.2026).
 	const STATUS_OPEN    = array( 8, 31 ); // bexio kb_item_status: 8 = offen, 31 = unbezahlt/fällig.
 	const STATUS_PAID    = 9;
 	const UNCLEAR        = 'Ausgang unklar'; // Ivo H12: bexio kann trotz Fehler gebucht haben.
@@ -193,26 +192,19 @@ class BWS_Twint_Booking {
 	}
 
 	/**
-	 * Aufwandkonto für die TWINT-Kommission: gesetzt per REST, sonst 6840 / 6842 aus dem Kontenplan (nie 6800 = Abschreibungen).
+	 * Aufwandkonto für die TWINT-Kommission: nur das per REST fest gesetzte Konto (Ivo B5). Keine Ersatzsuche:
+	 * der Kontenplan Armatum hat kein 6840, und 6800 ist dort «Abschreibungen» (20.12.2026).
 	 *
 	 * @return array|null Konto (id, account_no, name).
 	 */
 	public static function fee_account() {
 		$configured = (int) get_option( self::OPT_FEE_ACCT, 0 );
-		$accounts   = BWS_Lookup::accounts();
-		foreach ( $accounts as $acc ) {
-			if ( $configured && isset( $acc['id'] ) && (int) $acc['id'] === $configured ) {
-				return $acc;
-			}
-		}
-		if ( $configured ) {
+		if ( ! $configured ) {
 			return null;
 		}
-		foreach ( self::FEE_ACCOUNT_NO as $no ) {
-			foreach ( $accounts as $acc ) {
-				if ( isset( $acc['account_no'], $acc['id'] ) && $no === (string) $acc['account_no'] ) {
-					return $acc;
-				}
+		foreach ( BWS_Lookup::accounts() as $acc ) {
+			if ( isset( $acc['id'] ) && (int) $acc['id'] === $configured ) {
+				return $acc;
 			}
 		}
 		return null;
@@ -515,7 +507,7 @@ class BWS_Twint_Booking {
 				throw new BWS_Exception( 'In bexio ist kein eindeutiges Bankkonto «TWINT» mit Buchhaltungskonto vorhanden.' );
 			}
 			if ( ! $fee ) {
-				throw new BWS_Exception( 'Aufwandkonto für die TWINT-Kommission (6840) nicht gefunden.' );
+				throw new BWS_Exception( 'Kein Aufwandkonto für die TWINT-Kommission gesetzt (REST fee_account_id) oder Konto in bexio nicht gefunden.' );
 			}
 			foreach ( $due as $d ) {
 				$amount = abs( $d['fee'] );
@@ -693,6 +685,9 @@ class BWS_Twint_Booking {
 		$fee_error = '';
 		try {
 			$fee = self::fee_account();
+			if ( ! $fee ) {
+				$fee_error = (int) get_option( self::OPT_FEE_ACCT, 0 ) ? 'Gesetztes Aufwandkonto gibt es in bexio nicht.' : 'Kein Aufwandkonto gesetzt (POST fee_account_id).'; // Ivo H31.
+			}
 		} catch ( BWS_Exception $e ) {
 			$fee_error = $e->getMessage(); // z. B. Scope «accounting» fehlt: Zahlungen gehen trotzdem.
 		}
@@ -775,15 +770,17 @@ class BWS_Twint_Booking {
 			return new WP_Error( 'bws_invalid', 'fee_resolved muss ein Objekt {"JJJJ-MM-TT": ID} sein.', array( 'status' => 400 ) );
 		}
 		if ( ! $dry_run ) {
-			// Ivo H27: Nachbuchen bei ausgeschalteter Zahlungsbuchung vor dem Speichern ablehnen.
-			$pay_on = isset( $p['enable_payments'] ) ? filter_var( $p['enable_payments'], FILTER_VALIDATE_BOOLEAN ) : self::payments_enabled();
+			// Ivo H27/H32: Nachbuchen bei ausgeschalteter Zahlungsbuchung (inkl. TWINT-Rechnung) vor dem Speichern ablehnen.
+			$pay_on = ( isset( $p['enable_payments'] ) ? filter_var( $p['enable_payments'], FILTER_VALIDATE_BOOLEAN ) : BWS_Settings::enabled( 'twint_payment' ) ) && BWS_Settings::enabled( 'twint_invoice' );
 			if ( isset( $p['since'] ) && ! $pay_on ) {
-				return new WP_Error( 'bws_disabled', 'TWINT-Zahlungsbuchung ist ausgeschaltet (enable_payments).', array( 'status' => 409 ) );
+				return new WP_Error( 'bws_disabled', 'TWINT-Zahlungsbuchung ist ausgeschaltet (enable_payments bzw. TWINT-Rechnung).', array( 'status' => 409 ) );
 			}
-			// Kommission nur mit fest eingestelltem Aufwandkonto einschalten (Kontenplan Armatum hat kein 6840).
-			if ( ! empty( $p['enable_fees'] ) && filter_var( $p['enable_fees'], FILTER_VALIDATE_BOOLEAN ) && ! ( $save[ self::OPT_FEE_ACCT ] ?? (int) get_option( self::OPT_FEE_ACCT, 0 ) ) ) {
-				return new WP_Error( 'bws_invalid', 'Zuerst fee_account_id (Aufwandkonto der TWINT-Kommission) setzen, dann enable_fees.', array( 'status' => 400 ) );
-			}
+		}
+		// Kommission nur mit fest eingestelltem Aufwandkonto (Ivo B5, H30: auch im Probelauf).
+		$fees_on   = isset( $p['enable_fees'] ) ? filter_var( $p['enable_fees'], FILTER_VALIDATE_BOOLEAN ) : BWS_Settings::enabled( 'twint_fees' );
+		$fee_after = array_key_exists( self::OPT_FEE_ACCT, $save ) ? $save[ self::OPT_FEE_ACCT ] : (int) get_option( self::OPT_FEE_ACCT, 0 );
+		if ( $fees_on && ! $fee_after ) {
+			return new WP_Error( 'bws_invalid', 'Kommission ist ohne festes Aufwandkonto nicht möglich: zuerst fee_account_id setzen (bzw. nicht auf 0 setzen, solange die Kommission eingeschaltet ist).', array( 'status' => 400 ) );
 		}
 		// Ivo H17: fee_resolved/fee_ack ändern den Stand nur unter der Sperre des Kommissionslaufs.
 		$fee_lock = false;

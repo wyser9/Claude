@@ -1420,7 +1420,7 @@ t( 'Lager: Speicher beim Start knapp -> Abbruch mit Meldung', false === get_opti
 // --- 1.16.0: TWINT-Zahlung und Kommission in bexio verbuchen (Pascal 20.12.) ---
 t( 'TWINT-Zahlung: Standard aus (Ivo H5)', 'no' === BWS_Settings::defaults()['twint_payment'] && 'no' === BWS_Settings::defaults()['twint_fees'] );
 BWS_Settings::save( array( 'twint_invoice' => 'yes', 'twint_payment' => 'yes', 'twint_fees' => 'yes' ) );
-BWS_Lookup::flush();
+BWS_Lookup::flush(); update_option( BWS_Twint_Booking::OPT_FEE_ACCT, 68 );
 $payreq = function () { return array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && ( preg_match( '#/payment$#', $r[1] ) || 'accounting' === substr( $r[1], 4, 10 ) ); } ) ); };
 t( 'TWINT-Konto: eindeutiges Bankkonto «TWINT» gefunden', 5 === (int) ( BWS_Twint_Booking::bank_account()['id'] ?? 0 ) && 68 === (int) ( BWS_Twint_Booking::fee_account()['id'] ?? 0 ) );
 $tp = $mkinv( 960 );
@@ -1625,7 +1625,7 @@ t( 'Konten nur zusammen gespeichert (Ivo H20)', is_wp_error( BWS_Twint_Booking::
 update_option( BWS_Twint_Booking::OPT_FEES_SINCE, '2026-11-05' ); delete_option( BWS_Twint_Booking::OPT_FEES ); delete_option( BWS_Twint_Booking::OPT_FEES_ERROR );
 update_option( BWS_Twint_Booking::OPT_FEE_ACCT, 4242 ); $GLOBALS['bws_requests'] = array();
 BWS_Twint_Booking::run_fees();
-delete_option( BWS_Twint_Booking::OPT_FEE_ACCT );
+update_option( BWS_Twint_Booking::OPT_FEE_ACCT, 68 );
 t( 'Kommission ohne Aufwandkonto: Befund bleibt (Ivo B4)', ! $payreq() && false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'Kommission nicht gebucht' ) && ! get_option( BWS_Twint_Booking::OPT_FEES ) );
 // Ivo B4: unklarer Ausgang bei Buchung -> nur pending-Befund.
 delete_option( BWS_Twint_Booking::OPT_FEES_ERROR ); $GLOBALS['bws_fee_fail'] = 504;
@@ -1644,14 +1644,30 @@ t( 'enable_fees ohne fee_account_id abgelehnt', is_wp_error( BWS_Twint_Booking::
 $rq->set_body( wp_json_encode( array( 'enable_fees' => true, 'fee_account_id' => 68, 'dry_run' => false ) ) );
 $rf = BWS_Twint_Booking::rest_run( $rq );
 t( 'enable_fees mit fee_account_id', ! is_wp_error( $rf ) && BWS_Settings::enabled( 'twint_fees' ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ) );
-delete_option( BWS_Twint_Booking::OPT_FEE_ACCT ); BWS_Settings::save( array( 'twint_fees' => $fe0 ) );
+update_option( BWS_Twint_Booking::OPT_FEE_ACCT, 68 ); BWS_Settings::save( array( 'twint_fees' => $fe0 ) );
 // Ivo H27: since bei ausgeschalteter Zahlung -> 409 vor dem Speichern.
 BWS_Settings::save( array( 'twint_payment' => 'no' ) ); delete_option( BWS_Twint_Booking::OPT_BANK );
 $rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'since' => '2026-12-07', 'dry_run' => false ) ) );
 $r27 = BWS_Twint_Booking::rest_run( $rq );
 t( 'since bei ausgeschalteter Zahlung: nichts gespeichert (Ivo H27)', is_wp_error( $r27 ) && 409 === $r27->get_error_data()['status'] && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
 BWS_Settings::save( array( 'twint_payment' => 'yes' ) );
-t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && ! get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
+// Ivo B5: keine Ersatzsuche (6840 im Kontenplan wird ohne festes Konto nicht genommen).
+delete_option( BWS_Twint_Booking::OPT_FEE_ACCT );
+t( 'Aufwandkonto nur fest gesetzt (Ivo B5)', null === BWS_Twint_Booking::fee_account() );
+$st5 = BWS_Twint_Booking::rest_status( new WP_REST_Request( 'GET', '/bws/v1/twint-payments' ) )->get_data();
+t( 'GET ohne Konto: Hinweis (Ivo H31)', null === $st5['fee_account'] && false !== strpos( (string) $st5['fee_account_error'], 'Kein Aufwandkonto' ) );
+$rq->set_body( wp_json_encode( array( 'enable_fees' => true ) ) );
+t( 'Probelauf enable_fees ohne Konto: 400 (Ivo H30)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) );
+update_option( BWS_Twint_Booking::OPT_FEE_ACCT, 68 ); BWS_Settings::save( array( 'twint_fees' => 'yes' ) );
+$rq->set_body( wp_json_encode( array( 'fee_account_id' => 0, 'dry_run' => false ) ) );
+t( 'fee_account_id 0 bei eingeschalteter Kommission abgelehnt (Ivo B5)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ) );
+// Ivo H32: TWINT-Rechnung aus -> since 409 vor dem Speichern.
+BWS_Settings::save( array( 'twint_invoice' => 'no' ) ); delete_option( BWS_Twint_Booking::OPT_BANK );
+$rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'enable_payments' => true, 'since' => '2026-12-07', 'dry_run' => false ) ) );
+$r32 = BWS_Twint_Booking::rest_run( $rq );
+t( 'TWINT-Rechnung aus: nichts gespeichert (Ivo H32)', is_wp_error( $r32 ) && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
+BWS_Settings::save( array( 'twint_invoice' => 'yes' ) );
+t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );
 
