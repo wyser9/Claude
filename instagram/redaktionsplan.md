@@ -1368,3 +1368,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | So 27.12.2026 18:30 | #39 Geschossguss Lyman, Feed-Karussell + FB | freigegeben 20.12. |
 | 2026-12-20 10:56 | #37 Wiederladen veröffentlicht: https://www.instagram.com/p/DhKoXoZlWEo/ (Media 17927995581221003), FB-Foto-Post 130239823495660_122331031154032290 (Bild 1, Newsletter-Link mit UTM) | gepostet |
 | 20.12.2026 12:04 | Story | Gutschein-Story story.jpg (35-gutschein, Commit fe73bd7) gepostet, Story-ID 17974224705077705. Gutschein-Produkt vorher geprüft: veröffentlicht, kaufbar, an Lager. Kein FB-Spiegel. | gepostet |
+| 20.12.2026 18:21 | Feed + FB | #38a Quiz Hahnflinte gepostet: https://www.instagram.com/p/DhLbTo1FGb7/ (2 Bilder q1-01/q1-02, Caption aus plan.md; Hashtag #doppelflinte durch #handwerk ersetzt, verriet die Antwort). FB 130239823495660_122331068444032290 (Newsletter-Link mit UTM 38a-quiz). Auflösung Story Di 22.12. | gepostet |
