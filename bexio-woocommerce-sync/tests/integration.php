@@ -80,6 +80,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 		if ( isset( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] ) ) { $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['kb_item_status_id'] = 9; $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['total_remaining_payments'] = '0.00'; }
 		return resp( array_merge( $body, array( 'id' => 600 + (int) $mm[1] % 100 ) ) );
 	}
+	if ( 'POST' === $m && '3.0/accounting/manual_entries' === $path && ! empty( $GLOBALS['bws_fee_fail'] ) ) return resp( array( 'message' => 'Fehler' ), (int) $GLOBALS['bws_fee_fail'] );
 	if ( 'POST' === $m && '3.0/accounting/manual_entries' === $path ) return resp( array_merge( $body, array( 'id' => ++$GLOBALS['bws_next_id'] ) ) );
 	return resp( array( 'message' => 'not mocked ' . $m . ' ' . $path ), 404 );
 }, 10, 3 );
@@ -1416,6 +1417,7 @@ t( 'Lager: Speicher beim Start knapp -> Abbruch mit Meldung', false === get_opti
 
 
 // --- 1.16.0: TWINT-Zahlung und Kommission in bexio verbuchen (Pascal 20.12.) ---
+t( 'TWINT-Zahlung: Standard aus (Ivo H5)', 'no' === BWS_Settings::defaults()['twint_payment'] && 'no' === BWS_Settings::defaults()['twint_fees'] );
 BWS_Settings::save( array( 'twint_invoice' => 'yes', 'twint_payment' => 'yes', 'twint_fees' => 'yes' ) );
 BWS_Lookup::flush();
 $payreq = function () { return array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && ( preg_match( '#/payment$#', $r[1] ) || 'accounting' === substr( $r[1], 4, 10 ) ); } ) ); };
@@ -1477,6 +1479,8 @@ $GLOBALS['bws_pay_fail'] = true; $GLOBALS['bws_requests'] = array();
 as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT );
 BWS_Twint_Booking::run_payment_job( $tn->get_id() );
 unset( $GLOBALS['bws_pay_fail'] );
+$attempts = count( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && preg_match( '#/payment$#', $r[1] ); } ) );
+t( 'TWINT-Zahlung: bei 5xx keine Wiederholung im Client (Ivo B1)', 1 === $attempts, (string) $attempts );
 t( 'TWINT-Zahlung: Serverfehler -> später erneut', ! wc_get_order( $tn->get_id() )->get_meta( '_bws_payment_id' ) && false !== as_next_scheduled_action( BWS_Twint_Booking::HOOK_PAYMENT, array( $tn->get_id() ), BWS_AS_GROUP ) );
 as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT );
 // Nachbuchen per REST: Probelauf bucht nichts, echter Lauf bucht die offenen.
@@ -1507,6 +1511,47 @@ t( 'TWINT-Kommission: Buchung 6840 an TWINT-Konto', count( $due ) === count( $pr
 $GLOBALS['bws_requests'] = array();
 BWS_Twint_Booking::run_fees();
 t( 'TWINT-Kommission: nicht doppelt', ! $payreq() && isset( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09'] ) );
+// Ivo H8: Nachtrag zu gebuchtem Tag -> Befund.
+$bk = get_option( BWS_Twint_Booking::OPT_FEES ); $bk['2026-11-09']['fee'] = 20.00; update_option( BWS_Twint_Booking::OPT_FEES, $bk );
+t( 'TWINT-Kommission: Nachtrag zu gebuchtem Tag gemeldet (Ivo H8)', false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'gebucht 20.00, laut TWINT-Protokoll jetzt 26.68' ) );
+// Ivo B2: unklarer Ausgang (5xx) -> Tag bleibt «pending», kein zweites Buchen, Befund.
+delete_option( BWS_Twint_Booking::OPT_FEES ); delete_option( BWS_Twint_Booking::OPT_FEES_ERROR );
+$GLOBALS['bws_fee_fail'] = 504; $GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_fees();
+$n1 = count( $payreq() );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_fees();
+t( 'TWINT-Kommission: 504 -> 1 Versuch, danach kein neues Buchen (Ivo B2)', 1 === $n1 && ! in_array( '2026-11-09', array_map( function ( $r ) { return $r[2]['date'] ?? ''; }, $payreq() ), true ) && ! empty( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['pending'] ), (string) $n1 );
+t( 'TWINT-Kommission: unklarer Ausgang als Befund', false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'Ausgang unklar' ) );
+unset( $GLOBALS['bws_fee_fail'] );
+$rq = new WP_REST_Request( 'POST', '/bws/v1/twint-payments' ); $rq->set_header( 'content-type', 'application/json' );
+$rq->set_body( wp_json_encode( array( 'fee_resolved' => array( '2026-11-09' => 0 ), 'dry_run' => false ) ) );
+BWS_Twint_Booking::rest_run( $rq );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_fees();
+t( 'TWINT-Kommission: nach Kontrolle freigegeben -> neu gebucht', 1 <= count( $payreq() ) && ! empty( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['id'] ) );
+// Klarer Fehler (403) gibt den Tag frei.
+delete_option( BWS_Twint_Booking::OPT_FEES );
+$GLOBALS['bws_fee_fail'] = 403;
+BWS_Twint_Booking::run_fees();
+unset( $GLOBALS['bws_fee_fail'] );
+t( 'TWINT-Kommission: 403 -> Tag frei, Fehler gemeldet', ! isset( get_option( BWS_Twint_Booking::OPT_FEES, array() )['2026-11-09'] ) && false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'Kommission nicht gebucht' ) );
+// Ivo H4: unbekannte Konto-ID abgelehnt.
+$rq->set_body( wp_json_encode( array( 'bank_account_id' => 999, 'dry_run' => false ) ) );
+$r4 = BWS_Twint_Booking::rest_run( $rq );
+t( 'TWINT-REST: unbekanntes Bankkonto abgelehnt (Ivo H4)', is_wp_error( $r4 ) && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
+// Einschalten per REST.
+BWS_Settings::save( array( 'twint_payment' => 'no' ) );
+$rq->set_body( wp_json_encode( array( 'enable_payments' => true, 'dry_run' => false ) ) );
+BWS_Twint_Booking::rest_run( $rq );
+t( 'TWINT-REST: Zahlungsbuchung einschalten', BWS_Twint_Booking::payments_enabled() );
+// Ivo H1: Sperre gegen parallele Buchung.
+$tl = $mkinv( 967 ); $tl->update_meta_data( '_bws_invoice_id', 7967 ); $tl->save();
+$GLOBALS['bws_inv_state'][7967] = array( 'id' => 7967, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+set_transient( 'bws_twint_pay_lock_' . $tl->get_id(), 1, 60 ); $GLOBALS['bws_requests'] = array();
+$r1 = BWS_Twint_Booking::book( $tl );
+delete_transient( 'bws_twint_pay_lock_' . $tl->get_id() );
+t( 'TWINT-Zahlung: gesperrt -> keine zweite Buchung (Ivo H1)', 'skip' === $r1['action'] && ! $payreq() );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );
 

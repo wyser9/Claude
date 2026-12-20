@@ -204,7 +204,9 @@ Entscheid Pascal 20.12.2026 (ersetzt «nur Rechnung» vom 23.11.).
 - **Kommission:** Täglich 10:30 pro TWINT-Gutschrift eine Buchung Konto 6840 an TWINT-Konto (Betrag aus dem Protokoll des TWINT-Plugins), ab dem Startdatum `fees_since`.
 - **Gutschrift auf der Bank:** kommt über den Bankimport in bexio und wird dort dem TWINT-Konto zugewiesen (Netto). Danach steht das TWINT-Konto auf 0.
 - **REST** `bws/v1/twint-payments` (nur Admins): GET zeigt Konten, offene TWINT-Rechnungen und fällige/gebuchte Kommissionen. POST mit `bank_account_id`, `fee_account_id`, `fees_since`, `since` (offene Zahlungen ab Datum nachbuchen), `fees` (true = fällige Kommissionen buchen) und `dry_run` (Standard true, erst Probelauf).
-- Einstellungen: *TWINT: Zahlung automatisch verbuchen*, *TWINT: Kommission buchen*.
+- Einstellungen: *TWINT: Zahlung automatisch verbuchen*, *TWINT: Kommission buchen*. Beide sind standardmässig **aus** und werden erst nach der Kontrolle der Konten eingeschaltet (Admin-Seite oder REST `enable_payments` / `enable_fees`).
+- **Keine Doppelbuchung (Ivo B1/B2/H1):** Zahlungen und Kommissionen gehen ohne automatische Wiederholung im Client an bexio. Eine Zahlung wird nur über den nächsten Job wiederholt, und der liest vorher den Stand der Rechnung. Ein Kommissionstag wird vor dem Buchen als «pending» vermerkt. Bleibt der Ausgang unklar (Timeout, 5xx), wird nicht neu gebucht. Stattdessen erscheint ein Befund «in bexio prüfen», der danach mit `fee_resolved` aufgelöst wird. Eine Sperre pro Bestellung verhindert parallele Zahlungen aus Job und REST. Beträge werden in Rappen verglichen.
+- Ändert sich die Kommission eines schon gebuchten Tages nachträglich, zum Beispiel durch eine Rückerstattung, gibt es einen Befund mit der Differenz.
 
 ### Bestellung nach der Übertragung geändert (ab 1.16.0)
 Der Sync passt Auftrag und Rechnung in bexio nach der Übertragung nicht mehr an. Ändert sich das Bestelltotal danach (z. B. Versand von Hand ergänzt), schreibt das Plugin eine Notiz an die Bestellung und meldet sie 14 Tage lang in der täglichen Prüfung.

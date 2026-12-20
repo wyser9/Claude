@@ -136,6 +136,9 @@ class BWS_Invoice {
 				$order->delete_meta_data( self::META_ERROR );
 				$order->add_order_note( sprintf( 'bexio: Rechnung %s zum Auftrag %s ist schon vorhanden, keine neue erstellt.', $nr, $kb_nr ) );
 				$order->save();
+				if ( BWS_Twint_Booking::eligible( $order ) ) {
+					BWS_Twint_Booking::enqueue( $order->get_id() );
+				}
 				return (int) $first['id'];
 			}
 
