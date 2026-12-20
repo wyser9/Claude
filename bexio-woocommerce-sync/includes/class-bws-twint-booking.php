@@ -272,8 +272,8 @@ class BWS_Twint_Booking {
 		} catch ( BWS_Exception $e ) {
 			$next = BWS_Retry::later( self::HOOK_PAYMENT, $args, $e );
 			if ( $next ) {
-				if ( 0 === strpos( $e->getMessage(), self::UNCLEAR ) ) {
-					// Ivo H22: unklarer Ausgang schon beim ersten Mal an der Bestellung sichtbar.
+				if ( 0 === strpos( $e->getMessage(), self::UNCLEAR ) && 1 === BWS_Retry::attempts( self::HOOK_PAYMENT, $args ) ) {
+					// Ivo H22/H24: unklarer Ausgang beim ersten Mal an der Bestellung sichtbar, nur einmal.
 					$order->add_order_note( 'bexio: TWINT-Zahlung ' . $e->getMessage() . ' Neuer Versuch um ' . wp_date( 'H:i', $next ) . ', er liest zuerst den Stand der Rechnung.' );
 				}
 				bws_log( 'warning', sprintf( 'TWINT-Zahlung Bestellung #%s: %s – neuer Versuch um %s.', $order->get_order_number(), $e->getMessage(), wp_date( 'H:i', $next ) ) );
@@ -507,6 +507,7 @@ class BWS_Twint_Booking {
 			}
 			return $result;
 		}
+		$pending_date = '';
 		try {
 			$bank = self::bank_account();
 			$fee  = self::fee_account();
@@ -539,6 +540,7 @@ class BWS_Twint_Booking {
 						'pending' => time(),
 					);
 					update_option( self::OPT_FEES, $booked, false );
+					$pending_date = $d['date'];
 					try {
 						$res = self::post_once(
 							'3.0/accounting/manual_entries',
@@ -554,6 +556,7 @@ class BWS_Twint_Booking {
 							$booked = self::fees_booked();
 							unset( $booked[ $d['date'] ] );
 							update_option( self::OPT_FEES, $booked, false );
+							$pending_date = '';
 						}
 						throw $e;
 					}
@@ -566,6 +569,7 @@ class BWS_Twint_Booking {
 						'fee' => $d['fee'],
 					);
 					update_option( self::OPT_FEES, $booked, false );
+					$pending_date = '';
 					bws_log( 'info', sprintf( 'TWINT-Kommission %s für Gutschrift %s gebucht.', $d['fee'], $d['date'] ) );
 				}
 				$result['entries'][] = $d;
@@ -575,8 +579,10 @@ class BWS_Twint_Booking {
 			}
 		} catch ( BWS_Exception $e ) {
 			$result['error'] = $e->getMessage();
-			if ( ! $dry_run && self::is_ambiguous( $e ) ) {
-				// Ivo H19: der Tag steht als «pending» und erscheint dort als Befund, nicht doppelt.
+			$pending_now = $pending_date && ! empty( self::fees_booked()[ $pending_date ]['pending'] );
+			if ( ! $dry_run && $pending_now ) {
+				// Ivo H19/B4: nur wenn der Tag wirklich «pending» steht, erscheint er dort als Befund, nicht doppelt.
+				// Fehlende Konten oder Lesefehler bleiben ein eigener Befund.
 				delete_option( self::OPT_FEES_ERROR );
 				bws_log( 'error', 'TWINT-Kommission: ' . $e->getMessage() );
 			} elseif ( ! $dry_run ) {
@@ -761,6 +767,38 @@ class BWS_Twint_Booking {
 				$out[ $key ]     = (int) $p[ $key ];
 			}
 		}
+		// Ivo H21: falsches Format nicht still ignorieren.
+		if ( isset( $p['fee_ack'] ) && ! is_array( $p['fee_ack'] ) ) {
+			return new WP_Error( 'bws_invalid', 'fee_ack muss eine Liste von Tagen sein, z. B. ["2026-12-08"].', array( 'status' => 400 ) );
+		}
+		if ( isset( $p['fee_resolved'] ) && ! is_array( $p['fee_resolved'] ) ) {
+			return new WP_Error( 'bws_invalid', 'fee_resolved muss ein Objekt {"JJJJ-MM-TT": ID} sein.', array( 'status' => 400 ) );
+		}
+		// Ivo H17: fee_resolved/fee_ack ändern den Stand nur unter der Sperre des Kommissionslaufs.
+		$fee_lock = false;
+		if ( ! $dry_run && ( isset( $p['fee_resolved'] ) || isset( $p['fee_ack'] ) ) ) {
+			if ( ! self::lock( 'twint_fees', 15 * MINUTE_IN_SECONDS ) ) {
+				return new WP_Error( 'bws_busy', 'Kommissionsbuchung läuft gerade, bitte in einigen Minuten erneut senden.', array( 'status' => 409 ) );
+			}
+			$fee_lock = true;
+		}
+		// Ivo H23: alles prüfen, bevor etwas gespeichert wird.
+		foreach ( array( 'fees_since', 'since' ) as $k ) {
+			if ( isset( $p[ $k ] ) && ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p[ $k ] ) ) {
+				if ( $fee_lock ) {
+					self::unlock( 'twint_fees' );
+				}
+				return new WP_Error( 'bws_invalid', $k . ' ungültig (JJJJ-MM-TT).', array( 'status' => 400 ) );
+			}
+		}
+		$check = array();
+		$err   = self::apply_fee_corrections( $p, true, $check );
+		if ( is_wp_error( $err ) ) {
+			if ( $fee_lock ) {
+				self::unlock( 'twint_fees' );
+			}
+			return $err;
+		}
 		// Ivo H20: erst speichern, wenn beide Konten gültig sind.
 		if ( ! $dry_run ) {
 			foreach ( $save as $option => $id ) {
@@ -777,21 +815,6 @@ class BWS_Twint_Booking {
 				}
 				$out[ $key ] = $on;
 			}
-		}
-		// Ivo H21: falsches Format nicht still ignorieren.
-		if ( isset( $p['fee_ack'] ) && ! is_array( $p['fee_ack'] ) ) {
-			return new WP_Error( 'bws_invalid', 'fee_ack muss eine Liste von Tagen sein, z. B. ["2026-12-08"].', array( 'status' => 400 ) );
-		}
-		if ( isset( $p['fee_resolved'] ) && ! is_array( $p['fee_resolved'] ) ) {
-			return new WP_Error( 'bws_invalid', 'fee_resolved muss ein Objekt {"JJJJ-MM-TT": ID} sein.', array( 'status' => 400 ) );
-		}
-		// Ivo H17: fee_resolved/fee_ack ändern den Stand nur unter der Sperre des Kommissionslaufs.
-		$fee_lock = false;
-		if ( ! $dry_run && ( isset( $p['fee_resolved'] ) || isset( $p['fee_ack'] ) ) ) {
-			if ( ! self::lock( 'twint_fees', 15 * MINUTE_IN_SECONDS ) ) {
-				return new WP_Error( 'bws_busy', 'Kommissionsbuchung läuft gerade, bitte in einigen Minuten erneut senden.', array( 'status' => 409 ) );
-			}
-			$fee_lock = true;
 		}
 		try {
 			$err = self::apply_fee_corrections( $p, $dry_run, $out );
