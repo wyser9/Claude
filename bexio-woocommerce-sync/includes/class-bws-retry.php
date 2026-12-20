@@ -46,10 +46,35 @@ class BWS_Retry {
 		}
 		$when = time() + self::DELAYS[ $attempt ];
 		set_transient( self::key( $hook, $args ), $attempt + 1, 2 * DAY_IN_SECONDS );
-		if ( ! as_has_scheduled_action( $hook, $args, BWS_AS_GROUP ) ) {
+		if ( ! self::pending( $hook, $args ) ) {
 			as_schedule_single_action( $when, $hook, $args, BWS_AS_GROUP );
 		}
 		return $when;
+	}
+
+	/**
+	 * Ist der Job schon wartend eingeplant? Nur Status «pending» zählt (Ivo B3): as_has_scheduled_action()
+	 * zählt auch die gerade laufende Aktion mit, aus der heraus wir neu einplanen wollen.
+	 *
+	 * @param string $hook Hook.
+	 * @param array  $args Argumente.
+	 * @return bool
+	 */
+	public static function pending( $hook, array $args ) {
+		if ( ! function_exists( 'as_get_scheduled_actions' ) ) {
+			return false;
+		}
+		$ids = as_get_scheduled_actions(
+			array(
+				'hook'     => $hook,
+				'args'     => $args,
+				'group'    => BWS_AS_GROUP,
+				'status'   => ActionScheduler_Store::STATUS_PENDING,
+				'per_page' => 1,
+			),
+			'ids'
+		);
+		return ! empty( $ids );
 	}
 
 	/**

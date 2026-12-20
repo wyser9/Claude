@@ -1595,6 +1595,32 @@ $GLOBALS['bws_pay_noid'] = true;
 try { BWS_Twint_Booking::book( $tu ); $e12 = ''; } catch ( BWS_Exception $e ) { $e12 = $e->getMessage(); }
 unset( $GLOBALS['bws_pay_noid'] );
 t( 'Zahlung ohne ID: Ausgang unklar (Ivo H12)', 0 === strpos( $e12, 'Ausgang unklar' ) && ! wc_get_order( $tu->get_id() )->get_meta( '_bws_payment_id' ), $e12 );
+// Ivo B3: laufende Aktion zählt nicht als eingeplant.
+as_unschedule_all_actions( 'bws_test_b3' );
+$aid = as_schedule_single_action( time() - 10, 'bws_test_b3', array( 1 ), BWS_AS_GROUP );
+$b3a = BWS_Retry::pending( 'bws_test_b3', array( 1 ) );
+ActionScheduler_Store::instance()->log_execution( $aid );
+t( 'Retry: laufende Aktion blockiert neues Einplanen nicht (Ivo B3)', $b3a && ! BWS_Retry::pending( 'bws_test_b3', array( 1 ) ) && as_has_scheduled_action( 'bws_test_b3', array( 1 ), BWS_AS_GROUP ) );
+ActionScheduler_Store::instance()->mark_complete( $aid );
+// Ivo H17: fee_resolved bei laufendem Kommissionslauf -> 409.
+update_option( BWS_Twint_Booking::OPT_FEES, array( '2026-11-09' => array( 'id' => 0, 'fee' => 26.68, 'pending' => time() ) ) );
+BWS_Twint_Booking::lock( 'twint_fees', 60 );
+$rq->set_body( wp_json_encode( array( 'fee_resolved' => array( '2026-11-09' => 0 ), 'dry_run' => false ) ) );
+$r17 = BWS_Twint_Booking::rest_run( $rq );
+BWS_Twint_Booking::unlock( 'twint_fees' );
+t( 'fee_resolved während Kommissionslauf abgelehnt (Ivo H17)', is_wp_error( $r17 ) && 'bws_busy' === $r17->get_error_code() && ! empty( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['pending'] ) );
+// Ivo H18: fremde Sperre wird nicht freigegeben.
+global $wpdb; $wpdb->replace( $wpdb->options, array( 'option_name' => 'bws_lock_twint_y', 'option_value' => ( time() + 60 ) . '|fremd', 'autoload' => 'no' ) );
+BWS_Twint_Booking::unlock( 'twint_y' );
+t( 'Fremde Sperre bleibt (Ivo H18)', ! BWS_Twint_Booking::lock( 'twint_y', 60 ) ); $wpdb->delete( $wpdb->options, array( 'option_name' => 'bws_lock_twint_y' ) );
+// Ivo H21: fee_ack als Text abgelehnt.
+$rq->set_body( wp_json_encode( array( 'fee_ack' => '2026-11-09', 'dry_run' => false ) ) );
+t( 'fee_ack als Text abgelehnt (Ivo H21)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) );
+delete_option( BWS_Twint_Booking::OPT_FEES );
+// Ivo H20: Bankkonto nicht gespeichert, wenn fee_account_id ungültig.
+delete_option( BWS_Twint_Booking::OPT_BANK );
+$rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'fee_account_id' => 105, 'dry_run' => false ) ) );
+t( 'Konten nur zusammen gespeichert (Ivo H20)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
 t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && ! get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );
