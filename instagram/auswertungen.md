@@ -306,3 +306,10 @@ Facebook-Seitenkategorie 18.12. laut Graph API noch «Handel und Industrie» (Co
 
 ## Reichweite-Stand 19.12.2026 (Anfrage Pascal)
 Follower 2504 (29.11.: 2514, 13.12.: 2509). Tägliche Reichweite (Summe Tageswerte, Account-Insights): 21.11.–18.12. = 8755 (Ø 313/Tag), 24.10.–20.11. = 12'337 (Ø 441/Tag), also −29 %. Spitzen: 02.12. 583 (Klassiker P225), 12.12. 572 (Konfigurator-Reel), 21.11. 600 (Custom-Gear-Holster). Vormonat getragen von Rebel (06.11.) und Phoenix (08.11. 1452).
+
+## Wochenauswertung KW 51 (Stand So 20.12.2026)
+
+- Follower 2505 (19.12.: 2504, 15.12.: 2509). Wachstum weiter flach.
+- Tagesreichweite 12.–18.12.: 260, 285, 260, 221, 250, 375, 260 = 1911 (Ø 273/Tag; Vormonat Ø 313). Spitze 17.12. (375).
+- Neu diese Woche: #37 Wiederladen-Werkstatt (20.12., erstes Karussell mit Pascals Werkbankfotos), Quiz #38a heute 18:20, Gutschein-Story 12:04, CMMG-Occasion-Story heute 18:30.
+- KW 52: 4 Feed-Beiträge geplant (#38b Quiz 23.12., #41 Wintercheck 24.12., #40 Gehörschutz 26.12., #39 Geschossguss 27.12.) plus Gutschein-Storys bis 24.12. Messen: Reichweite pro Beitrag nach 48 h, Follows, Kommentare beim Quiz.
