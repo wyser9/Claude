@@ -14,7 +14,7 @@ Termin: Mi 06.01.2027, 18:30, Feed-Karussell + Facebook. Quelle: Tinas Trend des
 ## Folien (Entwurf)
 1. Detail Hebel/Gehäuse OD Green (Quelle Bild 70924, nur Ausschnitt). Titel «Ein Kaliber, zwei Patronen».
 2. Detail Holzschaft/Gehäuse (Quelle Bild 70410, nur Ausschnitt). «Holz oder OD Green?»
-3. .38 Special neben .357 Magnum: Hülsenlänge 29,3 mm vs. 33,0 mm. «.38 Special passt in Waffen für .357 Magnum, umgekehrt nicht.»
+3. .38 Special neben .357 Magnum: Hülsenlänge 29,3 mm vs. 32,8 mm (1.155" vs. 1.290", vor Rendern nach SAAMI/C.I.P. gegenprüfen). «.38 Special passt in Waffen für .357 Magnum, umgekehrt nicht.»
 4. Messinghülsen .357 Magnum (Quelle Bild 2318139): «Für Wiederlader: eine Hülse, zwei Möglichkeiten.» Ohne Bezugsquelle.
 5. Frage + Newsletter: «Unterhebel oder Revolver: Was schiesst du in .357?» armatum.ch/newsletter/
 
