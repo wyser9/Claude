@@ -10,7 +10,7 @@
 "on_sale": true,
 "price": "490",
 "regular": "990",
-"short": "Patch Schweizerkreuz von Armatum.ch 5 x 5 cm",
+"short": "Gewebter Klettpatch mit Schweizerkreuz in Schwarz und Weiss, 5 x 5 cm. Die Klett-Hakenseite ist fest vernäht, das Gegenstück liegt nicht bei.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/klettpatch-schweizerkreuz/"
 },
@@ -24,7 +24,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Hochwertige Mechanix Specialty 0.5mm Covert Handschuhe: Taktische Präzision und taktiles Feedback Der flache Verschluss aus Thermal Plastic Rubber (TPR) sorgt für eine gute Passform am Handgelenk. Leichtes TrekDry® passt sich dem Handrücken an, um Hitzestau und Schwitzen zu reduzieren. Anatomisch ge",
+"short": "Mechanix Specialty 0.5mm Covert Gen II in Schwarz: dünner Schiesshandschuh mit 0.5mm AX-Suede an der Handfläche, atmungsaktivem TrekDry am Handrücken und flexiblen Biegegelenken am Abzugsfinger. Grössen S bis 2XL.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-specialty-0-5mm-covert/"
 },
@@ -195,7 +195,7 @@
 "on_sale": false,
 "price": "2595",
 "regular": "2595",
-"short": "Hochwertige Mechanix The Original Handschuhe: Unvergleichliche Leistung und Schutz Die Mechanix The Original Handschuhe sind die unangefochtene Wahl für Profis und Enthusiasten gleichermassen. Mit ihrer herausragenden Konstruktion, ihrem robusten Material und ihrer unübertroffenen Leistung setzen di",
+"short": "Einsatzhandschuhe von Mechanix Wear im Muster MultiCam. Touchscreenfähiges Kunstleder, atmungsaktive TrekDry-Oberseite und verstellbarer TPR-Verschluss für Stand, Werkstatt und Einsatz.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-the-original-multicam/"
 },
@@ -427,7 +427,7 @@
 "on_sale": false,
 "price": "1450",
 "regular": "1450",
-"short": "MOTOREX Gun Care Spray 300 ml reinigt, schmiert und konserviert die Metallteile aller gängigen Waffen. Es löst Pulverrückstände, verdrängt Feuchtigkeit und schützt vor Korrosion.",
+"short": "Motorex Gun Care Spray 300 ml: reinigt, schmiert und konserviert die Metallteile aller gängigen Waffen. Löst Pulverrückstände, verdrängt Feuchtigkeit und schützt vor Korrosion.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/gun-care-spray-waffenpflege/"
 },
@@ -455,7 +455,7 @@
 "on_sale": false,
 "price": "2900",
 "regular": "2900",
-"short": "Das Real Avid Prime 9 Handgun Cleaning Kit ist ein umfassendes Reinigungsset für 9mm-Handfeuerwaffen. Es enthält alle notwendigen Werkzeuge für eine gründliche Reinigung und Pflege deiner Waffe, verpackt in einem kompakten, tragbaren Gehäuse. Ideal für Schützen, die Wert auf Präzision und Zuverlässi",
+"short": "Kompaktes Reinigungsset Real Avid Prime 9 für Pistolen und Revolver in 9mm, .357 und .38: Laufbürsten, Laufwischer, Picks, Jag und Patches in einem flach aufklappbaren Etui mit festen Plätzen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/real-avid-prime-9-9mm-cleaning-kit/"
 },
@@ -469,7 +469,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Das Real Avid Gun Boss Pro AR15 Cleaning Kit ist das ultimative Reinigungsset für AR15-Waffen. Mit hochwertigen Werkzeugen für eine gründliche Reinigung und einem robusten Tragekoffer ist dieses Kit unverzichtbar für jeden AR15-Besitzer. Features: Stabile Box Aufnahme für Steckbrett 6 Stern förmige ",
+"short": "Reinigungsset Real Avid Gun Boss Pro AR15 für .223 Rem / 5.56x45mm: 73cm Stange, Multifunktionsgriff, Kupfer-, Lager- und Verschlussbürste, Kupferkratzer und 50 Pads in einer aufstellbaren Box.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/real-avid-gun-boss-pro-ar15-cleaning-kit/"
 },
@@ -543,7 +543,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Holosun Lens-Cleaning-Pen – deine Lösung für klare Sicht Der Holosun Lens-Cleaning-Pen ist ein unverzichtbares Werkzeug für die Reinigung deiner Optik. Mit seiner kompakten Bauweise und einfachen Handhabung bietet dieser Reinigungsstift eine effektive Möglichkeit, um deine Optiken stets in einwandfr",
+"short": "Reinigungsstift von Holosun mit weicher Bürste und Reinigungsspitze. Für die Linsen von Rotpunktvisieren, Zielfernrohren und anderen Optiken, klein genug für jede Tasche.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-lens-cleaning-pen/"
 },
@@ -646,7 +646,7 @@
 "on_sale": true,
 "price": "2190",
 "regular": "2450",
-"short": "Slug-Patronen für Flinte. Präzise, leistungsstark und ideal für jagdliche Einsätze.",
+"short": "Fiocchi Slug Cervo: Flintenpatrone mit Slug im Kaliber 12/67.5, Geschossgewicht 28g / 432gr, V0 445 m/s.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fiocchi-slug-cervo-12-67-5-28g/"
 },
@@ -817,7 +817,7 @@
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
-"short": "Ultimativer Schutz mit dem Guardian Angel 3: Sicherheit in Ihrer Hand Der Guardian Angel 3 ist der ultimative Begleiter für Ihre Sicherheit. Mit seinem kompakten Design und seinen leistungsstarken Funktionen bietet er Schutz und Sicherheit in jeder Situation. Ob beim Joggen, Wandern, Radfahren oder ",
+"short": "Piexon Guardian Angel 3: kompaktes Abwehrgerät mit patentiertem Antrieb und Wirkstoff Piexol 400kS, 5 g pro Ladung, Reichweite 4 m, 120 g geladen, einsetzbar von -20 °C bis +80 °C.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/guardian-angel-3/"
 },
@@ -973,7 +973,7 @@
 "on_sale": true,
 "price": "7990",
 "regular": "8990",
-"short": "MTM CASE-GARD Munitionsboxen 4-CAN AMMO CRATE 30 CAL AC4C – Robuste und Vielseitige Aufbewahrungslösung Die MTM CASE-GARD Munitionsboxen 4-CAN AMMO CRATE 30 CAL AC4C bieten eine praktische und robuste Lösung zur Aufbewahrung und zum Transport deiner Munition. Mit Platz für vier 30 Kaliber Munitionsb",
+"short": "Munitionskiste MTM Case-Gard 4-CAN (AC4C) in Coyote mit vier einzeln entnehmbaren 30-Cal-Boxen à 7.5 Liter, O-Ring-Dichtung, Vorhängeschloss-Laschen und zwei Griffen bis 15kg. Stapelbar, 59.7 x 28.7 x 19cm.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mtm-case-gard-4-can/"
 },
@@ -1072,7 +1072,7 @@
 "on_sale": false,
 "price": "550",
 "regular": "550",
-"short": "Die GECO Rifle .22lr 40gr ist eine präzise Randfeuerpatrone mit 2.6g Geschossgewicht – ideal für Sportschützen, Training und Freizeit.",
+"short": "Geco Rifle .22lr mit 2.6g/40gr Bleirundkopfgeschoss: Trainingspatrone für Kleinkalibergewehre mit V0 330 m/s und E0 142 Joule, laut Geco zuverlässig in Selbstladebüchsen. 50 Patronen pro Packung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/geco-rifle-22lr-40gr-randfeuerpatrone-fuer-training-sport/"
 },
@@ -1184,7 +1184,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Peltor Hygienesatz Gel Ring zu SportTac Der Peltor Hygienesatz Gel Ring zu SportTac ist das ideale Zubehör, um den Komfort und die Hygiene deiner Peltor SportTac Gehörschützer zu maximieren. Diese Gel-Ohrpolster bieten eine hervorragende Abdichtung und sind besonders bequem, selbst bei längerem Trag",
+"short": "3M Peltor Hygienesatz mit gelgefüllten Dichtungsringen für den elektronischen Gehörschutz Peltor SportTac. Zum Ersetzen verbrauchter Dichtungsringe, in Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/peltor-hygienesatz-gel-ring-zu-sporttac/"
 },
@@ -1271,7 +1271,7 @@
 "on_sale": false,
 "price": "2700",
 "regular": "2700",
-"short": "Die Fiocchi 12/70 Slug Patrone bietet herausragende Durchschlagskraft und Präzision. Ideal für Jagd und Sportschiessen, zeichnet sich diese Schrotpatrone durch ihre konstante Leistung und exzellente Ballistik aus. Vertraue auf die Qualität und Erfahrung von Fiocchi für optimale Schiessergebnisse.",
+"short": "Fiocchi 12/70 Slug: Flintenlaufgeschoss mit hoher Energie, Geschossgewicht 28g / 432gr, V0 435 m/s, Packung mit 25 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fiocchi-12-70-slug/"
 },
@@ -1466,7 +1466,7 @@
 "on_sale": false,
 "price": "239900",
 "regular": "239900",
-"short": "Der Vaultek ViSN RS800i ist ein Waffenschrank aus Karbonstahl für bis zu 8 Langwaffen, Kurzwaffen und Zubehör. Zugang per Fingerabdruck, beleuchteter Tastatur oder Notschlüssel. Hinweis: Die WLAN-App der ViSN-Version funktioniert nur in den USA, in der Schweiz nutzt du den Safe im Essential-Modus oh",
+"short": "Der Vaultek ViSN RS800i ist ein Waffenschrank aus 14-Gauge-Stahl für 8 und mehr Langwaffen, Kurzwaffen und Zubehör, mit vier Stahlriegeln und LED-Innenlicht. Zugang per Fingerabdruck, beleuchteter Tastatur, Nano Key oder Notschlüssel. Hinweis: Die WLAN-App der ViSN-Version funktioniert nur in den US",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-waffenschrank-visn-rs800i-bk-sicherer-waffenschrank-mit-smart-access/"
 },
@@ -1711,7 +1711,7 @@
 "on_sale": false,
 "price": "179900",
 "regular": "179900",
-"short": "Die Beretta PMXs ist eine moderne Maschinenpistole, die durch fortschrittliche Technologie, robuste Bauweise und herausragende Präzision überzeugt. Ideal für professionelle Einsatzkräfte und Sicherheitsbehörden, bietet sie Zuverlässigkeit und Vielseitigkeit in einer kompakten Plattform.",
+"short": "Die Beretta PMXs ist ein halbautomatischer Karabiner (zivile Version der PMX) im Kaliber 9x19mm mit robuster Bauweise, ausklappbarem Schaft und Picatinny-Schiene. Magazin mit 30 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-pmxs/"
 },
@@ -2134,7 +2134,7 @@
 "on_sale": false,
 "price": "24900",
 "regular": "24900",
-"short": "Elektronischer Gehörschutz Sordin Supreme Pro-X mit Kopfbügel in Schwarz: verstärkt Umgebungsgeräusche, begrenzt Schussknall auf 82 dB(A) und bietet vier Klangprofile für Schiessstand und Jagd. Auslaufmodell: Sordin stellt dieses Modell nicht mehr her. Nach deiner Bestellung prüfen wir, ob es noch e",
+"short": "Elektronischer Gehörschutz Sordin Supreme Pro-X mit Kopfbügel in Schwarz: verstärkt Umgebungsgeräusche, begrenzt Schussknall auf 82 dB(A), SNR 25 dB, vier Klangprofile und AUX-Eingang. Auslaufmodell: Sordin stellt dieses Modell nicht mehr her. Nach deiner Bestellung prüfen wir, ob es noch erhältlich",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sordin-supreme-pro-x-headband-pvc-schwarz/"
 },
@@ -2584,7 +2584,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Der Strike Industries Overmolded Ultimate Dust Cover schützt Ihre AR-15 vor Schmutz und Staubablagerungen. Leicht zu installieren und mit widerstandsfähigem Design für optimalen Schutz und leisen Betrieb.",
+"short": "Der Strike Industries Overmolded Ultimate Dust Cover schützt deine AR-15 vor Schmutz und Staubablagerungen. Leicht zu installieren und mit widerstandsfähigem Design für optimalen Schutz und leisen Betrieb.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-overmolded-ultimate-dust-cover-ar15-staubschutz/"
 },
@@ -2598,7 +2598,7 @@
 "on_sale": false,
 "price": "3390",
 "regular": "3390",
-"short": "Der Strike Industries Stamped Dust Cover bietet einen leichten und widerstandsfähigen Schutz für Ihre AR-15. Mit einfacher Montage und robustem Design schützt er vor Schmutz und Staubablagerungen.",
+"short": "Der Strike Industries Stamped Dust Cover bietet einen leichten und widerstandsfähigen Schutz für deine AR-15. Mit einfacher Montage und robustem Design schützt er vor Schmutz und Staubablagerungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-stamped-dust-cover-robuster-ar15-staubschutz/"
 },
@@ -2626,7 +2626,7 @@
 "on_sale": false,
 "price": "2040",
 "regular": "2040",
-"short": "Der Strike Industries Ultimate Dust Cover Capsule schützt Ihre AR15 zuverlässig vor Schmutz und Staub. Leicht, robust und werkzeuglos montierbar – ideal für den Einsatz unter widrigen Bedingungen.",
+"short": "Der Strike Industries Ultimate Dust Cover Capsule schützt deine AR15 zuverlässig vor Schmutz und Staub. Leicht, robust und werkzeuglos montierbar – ideal für den Einsatz unter widrigen Bedingungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ultimate-dust-cover-capsule-werkzeuglose-staubschutzklappe-fuer-ar15/"
 },
@@ -3034,7 +3034,7 @@
 "on_sale": false,
 "price": "6240",
 "regular": "6240",
-"short": "Der Strike Industries AR Modular Bolt Catch ist ein robuster, modularer Bolt Catch für AR15. Er verbessert die Nachladeeffizienz und ist einfach zu installieren und anzupassen.",
+"short": "Strike Industries AR15 Modular Bolt Catch: Verschlussfanghebel aus Aluminium mit modularer Bauweise für Mil-Spec-Lower der AR-15-Plattform. Schwarz, 56g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ar15-modular-bolt-catch-optimierter-bolt-catch-fuer-ar-plattformen/"
 },
@@ -3062,7 +3062,7 @@
 "on_sale": false,
 "price": "6510",
 "regular": "6510",
-"short": "Der Strike Industries AR Modular Bolt Catch ist ein robuster, modularer Bolt Catch für AR15 und AR10. Er verbessert die Nachladeeffizienz und ist einfach zu installieren und anzupassen.",
+"short": "Strike Industries AR Ambi Magazine Release: beidseitig bedienbarer Magazinauslöser für die AR-15-Plattform, damit du das Magazin von links und rechts auslösen kannst.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-ar-modular-bolt-catch-optimierter-bolt-catch-fuer-ar-plattformen/"
 },
@@ -3090,7 +3090,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Der Strike Industries Cobra Billet Aluminum Trigger Guard Black ist ein robuster Abzugsbügel aus Billet-Aluminium, ideal für AR-15-Plattformen. Er bietet mehr Platz um den Abzug und eine verbesserte Ergonomie, perfekt für den taktischen Einsatz oder den Schiessstand.",
+"short": "Strike Industries Cobra Billet Aluminum Trigger Guard für AR-15: Abzugsbügel aus schwarz eloxiertem Aluminium mit erweitertem vorderen Bereich für mehr Platz am Abzug, auch mit Handschuhen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-cobra-billet-aluminum-trigger-guard-black-hochwertiger-abzugsbuegel-fuer-ar-15/"
 },
@@ -3162,7 +3162,7 @@
 "on_sale": false,
 "price": "2170",
 "regular": "2170",
-"short": "Die Strike Industries Antiwalk/Antirotation Trigger/Hammer Pins AR verhindern das Lösen und Drehen von Trigger- und Hammerpins bei AR-Plattformen. Hergestellt aus strapazierfähigem Stahl, sorgen sie für eine sichere und zuverlässige Funktion Ihrer Waffe.",
+"short": "Die Strike Industries Antiwalk/Antirotation Trigger/Hammer Pins AR verhindern das Lösen und Drehen von Trigger- und Hammerpins bei AR-Plattformen. Hergestellt aus strapazierfähigem Stahl, sorgen sie für eine sichere und zuverlässige Funktion deiner Waffe.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-antiwalk-antirotation-trigger-hammer-pins-ar-sicherer-halt-fuer-ar-plattformen/"
 },
@@ -3302,7 +3302,7 @@
 "on_sale": false,
 "price": "7590",
 "regular": "7590",
-"short": "Der Strike Industries Blast Shield Standard für das Strike Modular Chassis reduziert seitliche Druckwellen und Mündungsfeuer. Hergestellt aus langlebigem Stahl, verbessert er die Kontrolle und Präzision Ihrer Waffe.",
+"short": "Der Strike Industries Blast Shield Standard für das Strike Modular Chassis reduziert seitliche Druckwellen und Mündungsfeuer. Hergestellt aus langlebigem Stahl, verbessert er die Kontrolle und Präzision deiner Waffe.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-blast-shield-standard-fuer-strike-modular-chassis-optimaler-schutz-und-kontrolle/"
 },
@@ -3345,7 +3345,7 @@
 "on_sale": false,
 "price": "7050",
 "regular": "7050",
-"short": "Die Strike Industries Iron Sights P320 – Suppressor Height sind langlebige Eisenvisiere für die Sig Sauer P320. Sie bieten eine erhöhte Sichtlinie für optimale Zielerfassung mit Schalldämpfern und verbessern Ihre Schussgenauigkeit.",
+"short": "Die Strike Industries Iron Sights P320 – Suppressor Height sind langlebige Eisenvisiere für die Sig Sauer P320. Sie bieten eine erhöhte Sichtlinie für optimale Zielerfassung mit Schalldämpfern und verbessern deine Schussgenauigkeit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-iron-sights-p320-suppressor-height-zuverlaessige-eisenvisiere-fuer-optimale-sicht/"
 },
@@ -3359,7 +3359,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Die Strike Industries Magazine Extension +5 P320 erhöht die Kapazität Ihrer Sig Sauer P320 um fünf Patronen. Robustes Polymer, einfache Montage und zuverlässige Zuführung für mehr Schussbereitschaft.",
+"short": "Die Strike Industries Magazine Extension +5 P320 erhöht die Kapazität deiner Sig Sauer P320 um fünf Patronen. Robustes Polymer, einfache Montage und zuverlässige Zuführung für mehr Schussbereitschaft.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-magazine-extension-5-p320-kapazitaetserweiterung-fuer-ihre-sig-sauer-p320/"
 },
@@ -3373,7 +3373,7 @@
 "on_sale": false,
 "price": "7590",
 "regular": "7590",
-"short": "Der Strike Industries Spare Magazine Holder P320 ist ein strapazierfähiger und praktischer Halter für Ersatzmagazine der Sig Sauer P320. Er bietet sicheren Halt und schnellen Zugriff für optimale Einsatzbereitschaft.",
+"short": "Strike Industries Spare Magazine Holder P320: leichter Halter aus Polymer für ein Ersatzmagazin der SIG Sauer P320, mit stabilem Halt und schneller Entnahme.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-spare-magazine-holder-p320-sicherer-und-praktischer-magazine-holder-fuer-ihre-sig-sauer-p320/"
 },
@@ -3401,7 +3401,7 @@
 "on_sale": false,
 "price": "7590",
 "regular": "7590",
-"short": "Der Strike Industries Ambidextrous Side Charging Handle für SIG P320 ist ein ergonomischer, beidhändiger Ladegriff, der das Laden und Entladen erleichtert. Hergestellt aus leichtem Aluminium, verbessert er die Bedienbarkeit und Sicherheit der Waffe.",
+"short": "Strike Industries P320 Ladehebel: beidseitig bedienbarer Ladegriff aus Aluminium für den Schlitten der SIG Sauer P320, für Rechts- und Linkshänder.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ambidextrous-side-charging-handle-fuer-sig-p320-beidhaendiger-ladegriff/"
 },
@@ -3444,7 +3444,7 @@
 "on_sale": false,
 "price": "9890",
 "regular": "9890",
-"short": "Das Blackhawk Omnivore Multifit Holster ist ein universelles Holster für über 150 Pistolenmodelle. Es bietet sicheren Halt durch ein Level-2-Retention-System und ermöglicht schnellen Zugriff. Perfekt für Dienst- und Outdoor-Einsätze.",
+"short": "Gürtelholster Blackhawk Omnivore Multifit mit Level-2-Sicherung für über 150 Pistolen mit Zubehörschiene, mit Gürtelschlaufe und Paddle, wahlweise für Streamlight TLR-1/TLR-2 oder SureFire X300.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/blackhawk-omnivore-multifit-holster-universelles-holster-fuer-ueber-150-pistolenmodelle/"
 },
@@ -3487,7 +3487,7 @@
 "on_sale": false,
 "price": "2690",
 "regular": "2690",
-"short": "Die MTM Ammo Can 50T ist eine langlebige und wasserdichte Munitionsbox aus robustem Kunststoff. Sie bietet Platz für bis zu 1000 Schuss und schützt Ihre Munition sicher vor Feuchtigkeit und Staub. Ideal für Transport und Lagerung.",
+"short": "Munitionskiste MTM Ammo Can 50T in Schwarz aus Polypropylen im Format der Kaliber-.50-Kiste, mit O-Ring-Dichtung, zwei Verschlüssen, Laschen für Vorhängeschlösser und Stapelrippen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-ammo-can-50t-robuste-und-wasserdichte-munitionsbox/"
 },
@@ -3515,7 +3515,7 @@
 "on_sale": false,
 "price": "25990",
 "regular": "25990",
-"short": "Die Vaultek LifePod 2.0 ist ein tragbarer, wasserdichter Safe mit Bluetooth-Funktion und robustem Design. Perfekt für den Schutz von Wertsachen bei Outdoor-Aktivitäten oder auf Reisen. LIFEPOD 2.0 herausnehmbare Innenablage 3-teiliger hochwertiger Schaumstoff 120cm Stahlkabel Klettbänder 2 Ersatzsch",
+"short": "Die Vaultek LifePod 2.0 ist ein tragbarer Safe aus schlagfestem Polymer mit Tastatur (Code 4 bis 8 Stellen), zwei Ersatzschlüsseln, Schaumstoffeinlage und 120cm Stahlkabel. Betrieb mit einer 9-Volt-Batterie, laut Vaultek bis zu einem Jahr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-lifepod-2-0-tragbarer-safe-mit-wasserdichtem-schutz-und-bluetooth/"
 },
@@ -3529,7 +3529,7 @@
 "on_sale": false,
 "price": "1290",
 "regular": "1290",
-"short": "Die MTM Patronenbox 100x Clear Blue ist eine transparente Aufbewahrungsbox für bis zu 100 Patronen, die Ihre Munition sicher vor Feuchtigkeit und Stössen schützt.",
+"short": "Die MTM Patronenbox 100x Clear Blue ist eine transparente Aufbewahrungsbox für bis zu 100 Patronen, die deine Munition sicher vor Feuchtigkeit und Stössen schützt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-patronenbox-100x-clear-blue-robuste-aufbewahrung-fuer-ihre-munition/"
 },
@@ -3557,7 +3557,7 @@
 "on_sale": false,
 "price": "18995",
 "regular": "18995",
-"short": "Der Vaultek Barikade Series 1 Waffensafe bietet eine kompakte, sichere Lösung für die Aufbewahrung von Kurzwaffen, mit digitalem Tastencode und verstärktem Stahlgehäuse. Lieferumfang: BARIKADE SERIES 1 vorinstallierter Deckel-Organizer 2 Ersatzschlüssel 120cm Stahlkabel Befestigungsmaterial",
+"short": "Kompakter Kurzwaffentresor Vaultek Barikade Series 1 aus 18-Gauge-Stahl für eine Pistole, mit beleuchtetem Tastenfeld, Notschlüssel, Innenlicht und Stahlkabel zur Sicherung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-barikade-series-1-waffensafe-kompakte-und-sichere-loesung-fuer-kurzwaffen/"
 },
@@ -3585,7 +3585,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Der Pistolenständer 4 Slot von Armatum bietet sicheren Halt für bis zu vier Pistolen, schützt vor Kratzern und sorgt für Übersichtlichkeit im Waffenschrank.",
+"short": "Armatum Pistolenständer mit 4 Slots für den Waffenschrank: hält bis zu vier Pistolen getrennt, übersichtlich und einzeln griffbereit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/pistolenstaender-4-slot-sicherer-und-kompakter-stand-fuer-4-pistolen/"
 },
@@ -3599,7 +3599,7 @@
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Der Pistolenständer 6 Slot von Armatum bietet sicheren Halt für bis zu vier Pistolen, schützt vor Kratzern und sorgt für Übersichtlichkeit im Waffenschrank.",
+"short": "Armatum Pistolenständer mit 6 Slots für den Waffenschrank: hält bis zu sechs Pistolen getrennt, übersichtlich und einzeln griffbereit.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-pistolenstaender-6-slot-kopie/"
 },
@@ -3753,7 +3753,7 @@
 "on_sale": false,
 "price": "3500",
 "regular": "3500",
-"short": "Das Springfield Armory Echelon Magazine 17 Schuss ist ein robustes Ersatzmagazin mit korrosionsbeständiger Beschichtung und zuverlässiger Patronenzufuhr. Perfekt für Ihre Echelon-Pistole.",
+"short": "Das Springfield Armory Echelon Magazine 17 Schuss ist ein robustes Ersatzmagazin mit korrosionsbeständiger Beschichtung und zuverlässiger Patronenzufuhr. Perfekt für deine Echelon-Pistole.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-magazine-17-schuss-hochwertiges-9mm-magazin/"
 },
@@ -3781,7 +3781,7 @@
 "on_sale": false,
 "price": "23490",
 "regular": "23490",
-"short": "Der Urbino Pistol Grip Stock für Beretta 1301 bietet exzellente Ergonomie, robuste Bauweise und optimale Kontrolle. Ein Upgrade für taktische Präzision und Komfort.",
+"short": "Pistolengriffschaft Urbino von Mesa Tactical Products für die Beretta 1301 im Kaliber 12. Glasfaserverstärktes Nylon, Griff mit Urethan-Gummi, feste Länge, Montagematerial im Lieferumfang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/urbino-pistol-grip-stock-fuer-beretta-1301-taktischer-schaft-fuer-optimale-kontrolle/"
 },
@@ -3921,7 +3921,7 @@
 "on_sale": false,
 "price": "19890",
 "regular": "19890",
-"short": "Der 3M Peltor Gehörschutz SportTac in Orange/Grün-Camo bietet erstklassigen Lärmschutz und klare Geräuschwahrnehmung für Jäger und Sportschützen.",
+"short": "Elektronischer Gehörschutz 3M Peltor SportTac mit schallpegelabhängiger Funktion, SNR 26 dB, rund 600 Stunden Betriebsdauer, Audioeingang und Wechselschalen in Orange-Camo und Grün-Camo.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-orange-gruen-camo-fuer-jagd-sportschiessen/"
 },
@@ -4803,7 +4803,7 @@
 "on_sale": false,
 "price": "2190",
 "regular": "2190",
-"short": "Der G-Code RTI Hanger ermöglicht eine sichere Verbindung von Blackhawk SERPA Holstern mit dem G-Code RTI-System. Robust, flexibel und ideal für vielseitige Einsätze.",
+"short": "Adapter von G-Code, mit dem du ein Blackhawk SERPA Holster an das RTI-System anschliesst. Für Gürtel und Plattformen mit RTI Wheel, in Schwarz oder Brushed Aluminium.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-hanger-fuer-blackhawk-serpa-holster-flexibel-und-robust/"
 },
@@ -4831,7 +4831,7 @@
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
-"short": "Der G-Code RTI Rotating Tactical Belt Mount ist ein drehbares Befestigungssystem für Holster, kompatibel mit dem G-Code RTI-System. Flexibel, robust und vielseitig.",
+"short": "Drehbare Gürtelaufnahme G-Code RTI Rotating Tactical Belt Mount für Holster und Taschen mit RTI-Hanger, für Gürtel bis 50mm, 88g, in vier Farben.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-rotating-tactical-belt-mount-flexibel-und-robust/"
 },
@@ -4845,7 +4845,7 @@
 "on_sale": false,
 "price": "3500",
 "regular": "3500",
-"short": "Das G-Code RTI Wheel ist eine flexible Befestigungsplattform für RTI-kompatible Holster und Zubehör. Ideal für schnelle Anpassungen und sicheren Halt.",
+"short": "RTI-Aufnahme G-Code RTI Wheel für Holster und Taschen mit RTI-Hanger, Winkel stufenlos über 30 Grad einstellbar, geliefert ohne Montagematerial.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-wheel-flexibilitaet-fuer-ihre-ausruestung/"
 },
@@ -4859,7 +4859,7 @@
 "on_sale": false,
 "price": "3200",
 "regular": "3200",
-"short": "Der G-Code Universal RTI Hanger ist die perfekte Verbindungslösung für Safariland- und Blackhawk-Holster, kompatibel mit dem G-Code RTI-System. Robust und vielseitig.",
+"short": "Adapter G-Code Universal RTI Hanger aus Aluminium für Holster von Safariland und Blackhawk, zum Einsetzen in ein G-Code RTI Wheel. In Black Anodized oder Brushed Aluminium.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-universal-rti-hanger/"
 },
@@ -5013,7 +5013,7 @@
 "on_sale": false,
 "price": "7900",
 "regular": "7900",
-"short": "Das GSG MP40 Magazin Kal. 9mm Para, 25 Schuss ist robust, zuverlässig und speziell für Ihre GSG MP40 entwickelt. Ideal für Sportschützen und Sammler.",
+"short": "Das GSG MP40 Magazin Kal. 9mm Para, 25 Schuss ist robust, zuverlässig und speziell für deine GSG MP40 entwickelt. Ideal für Sportschützen und Sammler.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gsg-mp40-magazin-kal-9mm-para-25-schuss-kapazitaet/"
 },
@@ -5069,7 +5069,7 @@
 "on_sale": false,
 "price": "3500",
 "regular": "3500",
-"short": "Das Springfield Armory Echelon 4″ Compact 15 Schuss Magazin bietet Zuverlässigkeit, Präzision und 15-Schuss-Kapazität für Ihre Echelon Compact Pistole.",
+"short": "Das Springfield Armory Echelon 4″ Compact 15 Schuss Magazin bietet Zuverlässigkeit, Präzision und 15-Schuss-Kapazität für deine Echelon Compact Pistole.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-4-compact-15-schuss-magazin-9mm-praezision/"
 },
@@ -5083,7 +5083,7 @@
 "on_sale": false,
 "price": "3900",
 "regular": "3900",
-"short": "Das Springfield Armory Echelon Compact 18 Schuss Magazin bietet Zuverlässigkeit, Präzision und 15-Schuss-Kapazität für Ihre Echelon Compact Pistole.",
+"short": "Das Springfield Armory Echelon Compact 18 Schuss Magazin bietet Zuverlässigkeit, Präzision und 15-Schuss-Kapazität für deine Echelon Compact Pistole.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-compact-18-schuss-magazin-kopie/"
 },
@@ -5223,9 +5223,9 @@
 "on_sale": false,
 "price": "1500",
 "regular": "1500",
-"short": "Die Fiocchi Rubber Buck cal. 12/70 Schrotpatronen sind ideal für nicht-tödliche Einsätze und Trainingssituationen – sicher und effektiv.",
+"short": "Fiocchi Rubber Buck cal. 12/70: Schrotpatrone mit Gummigeschossen, Kal. 12, Geschossgewicht 8.75g / 135gr, Packung mit 10 Patronen.",
 "stock": "in-stock",
-"url": "https://armatum.ch/produkt/fiocchi-rubber-buck-cal-12-70-nicht-toedliche-schrotmunition/"
+"url": "https://armatum.ch/produkt/fiocchi-rubber-buck-schrotpatrone-kal-12/"
 },
 "16271": {
 "cats": [
@@ -5237,7 +5237,7 @@
 "on_sale": false,
 "price": "1800",
 "regular": "1800",
-"short": "Die Fiocchi Rubber Baton cal. 12/70 Schrotpatronen bieten eine effektive und nicht-tödliche Lösung für Sicherheitskräfte, Crowd-Control und Training.",
+"short": "Fiocchi Rubber Baton cal. 12/70: Schrotpatrone mit Gummigeschoss, Kal. 12, Packung mit 10 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fiocchi-rubber-baton-cal-12-70-zuverlaessige-gummigeschoss-patronen/"
 },
@@ -5279,7 +5279,7 @@
 "on_sale": false,
 "price": "11995",
 "regular": "11995",
-"short": "Der Pitchfork Shooting Tripod Rifle Saddle sorgt für sicheren Halt und schützt Ihr Gewehr bei Schiessübungen und Jagdausflügen. Robust und vielseitig.",
+"short": "Gewehrauflage Pitchfork Shooting Tripod Rifle Saddle für dein Stativ, mit verstellbaren und gepolsterten Klemmbacken, die dein Gewehr halten und die Oberfläche schonen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/pitchfork-shooting-tripod-rifle-saddle-praezision-und-stabilitaet-fuer-ihr-gewehr/"
 },
@@ -5756,7 +5756,7 @@
 "on_sale": false,
 "price": "6890",
 "regular": "6890",
-"short": "Die Helikon-Tex Patriot Jacket Double Fleece Black kombiniert Wärmeisolierung, Funktionalität und Strapazierfähigkeit – ideal für Outdoor und taktische Einsätze.",
+"short": "Schwere Fleecejacke Helikon-Tex Patriot in Schwarz aus 380 g/m² Polyester-Fleece, mit Kapuze, sechs YKK-Taschen, Achselbelüftung und Zwei-Wege-Reissverschluss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/helikon-tex-patriot-jacket-double-fleece-black-waerme-und-funktionalitaet/"
 },
@@ -5888,7 +5888,7 @@
 "on_sale": false,
 "price": "6000",
 "regular": "6000",
-"short": "Das Springfield Armory Prodigy Compact Magazin mit 15 Schuss in 9×19 bietet zuverlässige Leistung und robuste Bauweise für Ihre Prodigy 1911 DS Compact. Perfekt für Sport und Training.",
+"short": "Das Springfield Armory Prodigy Compact Magazin mit 15 Schuss in 9×19 bietet zuverlässige Leistung und robuste Bauweise für deine Prodigy 1911 DS Compact. Perfekt für Sport und Training.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-prodigy-compact-magazin-15-schuss-9x19/"
 },
@@ -6060,7 +6060,7 @@
 "price": "159900",
 "regular": "177900",
 "short": "Die Tikka T3x Ace Target 23.7″ bietet maximale Präzision & Anpassungsfähigkeit für Long-Range-Schützen. Hochwertige Verarbeitung & ergonomisches Design.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-t3x-ace-target-23-7-praezisionsgewehr-kal-6-5-creedmoor/"
 },
 "16937": {
@@ -6550,7 +6550,7 @@
 "on_sale": true,
 "price": "6400",
 "regular": "6800",
-"short": "Ein leistungsstarkes und zuverlässiges Pulver , das speziell für gleichmässige und präzise Wiederladungen entwickelt wurde! Das RS20 ist ein poröses, extrudiertes Blättchenpulver auf Basis Nitrocellulose.",
+"short": "Reload Swiss RS20 in der 500g-Dose: poröses, extrudiertes Blättchenpulver auf Nitrocellulose-Basis für Pistolenkaliber wie 9mm Luger, .38 Special und .40 S&W. Schüttdichte ca. 670 g/l.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs20-500g-hochwertiges-treibladungspulver-fuer-kurzwaffen/"
 },
@@ -7186,7 +7186,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Nine Reloaded Adapter in sieben Varianten für Glock, SIG, CZ und mehr. Ideal zur Erweiterung des Nine Reloaded Loaders für 9mm Magazine.",
+"short": "Magazinadapter für den Nine Reloaded Loader in sieben Varianten, passend für 9mm-Magazine von Glock, HK, CZ, SIG Sauer, Walther, S&W, Canik und Beretta. Werkzeuglos wechselbar.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/nine-reloaded-adapter-alpha-bis-golf-fuer-verschiedene-magazintypen/"
 },
@@ -7534,7 +7534,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Das Tikka Ace Rear Stock Weight Pair sorgt für perfekte Balance und Rückstosskontrolle bei Tikka PRS-Gewehren – ideal für sportliches Präzisionsschiessen.",
+"short": "Ein Paar Schaftgewichte mit zusammen 140g für den Hinterschaft des Tikka Ace. Bis zu drei Paare passen in einen Hinterschaft, damit du Balance und Rückstossverhalten deines Gewehrs abstimmst.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-ace-schaftgewicht-stock-weight-pair-fuer-perfekte-balance/"
 },
@@ -7548,7 +7548,7 @@
 "on_sale": false,
 "price": "10490",
 "regular": "10490",
-"short": "Zwei Zusatzgewichte mit zusammen 200g für den Handschutz des Tikka Ace. Sie verlagern den Schwerpunkt nach vorne, damit deine Büchse beim Zielen und im Schuss ruhiger liegt.",
+"short": "Zwei Zusatzgewichte mit zusammen 200g für den Handschutz des Tikka Ace. Sie werden innen im Handschutz montiert, lassen die ARCA-Schiene frei und verlagern den Schwerpunkt nach vorne.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-ace-handguard-gewicht-gewichtspaar-fuer-optimale-frontbalance/"
 },
@@ -7632,7 +7632,7 @@
 "on_sale": false,
 "price": "960",
 "regular": "960",
-"short": "Der Tikka Ace Thumb Rest bietet eine ergonomische Daumenauflage für das Tikka Ace Chassis – für optimale Kontrolle und maximale Präzision.",
+"short": "Tikka Ace Thumb Rest: Daumenauflage aus CNC-gefrästem, eloxiertem Aluminium in Schwarz für das Tikka ACE Chassis, für eine entspannte und gleichbleibende Handposition.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-ace-thumb-rest-ergonomische-daumenauflage-fuer-mehr-praezision/"
 },
@@ -8240,7 +8240,7 @@
 "on_sale": false,
 "price": "1800",
 "regular": "1800",
-"short": "Robuste Gummikappe für den Ladehebel des Stgw90. Erhöht Komfort, schützt vor Verletzungen & dämpft Geräusche. Schnell & werkzeuglos montiert.",
+"short": "Ersatz-Gummikappe für den Ladehebel des Stgw90 und der SG55X-Familie. Wird ohne Werkzeug aufgeschoben und ist in Feldgrün, Oliv und Schwarz erhältlich.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/gummikappe-ladehebel-stgw90-komfort-schutz-fuer-dein-sturmgewehr/"
 },
@@ -9095,7 +9095,7 @@
 "on_sale": false,
 "price": "890",
 "regular": "890",
-"short": "SureFire CR123A Lithium-Batterie 2er-Pack – leistungsstark, langlebig und zuverlässig für Taschenlampen und taktisches Zubehör.",
+"short": "Zwei Lithium-Batterien CR123A von SureFire für Taschenlampen, Waffenlichter und Optiken, die dieses Format brauchen. Praktisch als Reserve in der Schiesstasche.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/surefire-cr123a-batterie-2er-pack-hochleistungs-lithiumbatterien/"
 },
@@ -9631,7 +9631,7 @@
 "on_sale": false,
 "price": "5990",
 "regular": "5990",
-"short": "G-Code RTI Duty Kydex Holster (GCA30) – langlebiges, modulares Holster mit einstellbarer Retention und RTI-Adapter für schnellen Systemwechsel.",
+"short": "G-Code RTI Gurtsteg GCA30 in Schwarz: Gurtbefestigung mit RTI-Schnittstelle für Gürtel bis 50mm, an der du kompatible Holster und Träger mit RTI-Adapter schnell wechselst.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-duty-kydex-holster-gca30-gurtsteg/"
 },
@@ -9661,7 +9661,7 @@
 "price": "32900",
 "regular": "32900",
 "short": "MAK Promont Blockmontage: Picatinny-Fixmontage für 30mm und 34mm Zielfernrohre, in verschiedenen Bauhöhen und mit 0 oder 20 MOA Vorneigung. CNC-gefräst aus 7075-T6-Aluminium.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mak-promont-blockmontage-picatinny-fixmontage/"
 },
 "18999": {
@@ -9702,7 +9702,7 @@
 "on_sale": false,
 "price": "16800",
 "regular": "16800",
-"short": "Ergonomisches Strike Industries SMC Bravo Griffmodul für SIG Sauer P320 – verbessert Halt, Kontrolle und Magazinwechsel; robustes, leichtes Polymer-Upgrade.",
+"short": "Griffchassis Strike Industries SMC Bravo für die SIG Sauer P320 aus Polymer Extreme: nimmt FCU und Schlitten auf, mit strukturiertem Griff, angeformtem Magazintrichter, Gas Pedal, Picatinny-Schiene und QD-Aufnahmen. Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-smc-bravo-p320-griffupgrade-bessere-ergonomie/"
 },
@@ -9716,7 +9716,7 @@
 "on_sale": false,
 "price": "4800",
 "regular": "4800",
-"short": "T-Bone Charging Handle – ergonomischer, CNC-gefräster Ladedgriff für AR-15. Bessere Griffbarkeit, robuste Verarbeitung und einfache Montage. Ideal für Wettkampf und Einsatz.",
+"short": "Strike Industries T-Bone Charging Handle für AR-15: Ladegriff aus CNC-gefrästem, harteloxiertem Aluminium mit vergrösserter Griffläche, auch mit Handschuhen gut bedienbar. In Schwarz oder FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/t-bone-charging-handle-strike-industries-ar-15-ladedgriff/"
 },
@@ -10323,7 +10323,7 @@
 "on_sale": true,
 "price": "22900",
 "regular": "22990",
-"short": "Die Streamlight TLR-7 X ist eine kompakte taktische Waffenlampe mit 500 Lumen, CR123A Batterie, beidseitiger Bedienung und Safe-Off-Funktion für maximale Sicherheit.",
+"short": "Kompakte Waffenlampe Streamlight TLR-7X mit 500 Lumen und 5000 Candela für Pistolen mit Picatinny-Schiene. Beidseitige Schalter, Safe-Off-Funktion, Aluminiumgehäuse, 1x CR123A, in Schwarz oder FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7-x-taktische-waffenlampe-mit-500-lumen-und-cr123a-batterie/"
 },
@@ -10589,7 +10589,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Robuste M-LOK-Montageplatte von Magpul für Surefire ST-Schalter. Bietet sicheren Halt, optimiertes Kabelmanagement und verbessert die Bedienbarkeit deines Waffenlichts.",
+"short": "Montageplatte von Magpul für den ST-Druckschalter von SureFire Waffenlampen. Wird an der M-LOK-Schiene montiert und hält Schalter und Kabel am Handschutz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-m-lok-tape-plate-montageplatte-fuer-surefire-st/"
 },
@@ -11227,7 +11227,7 @@
 "on_sale": false,
 "price": "9900",
 "regular": "9900",
-"short": "Der Negrini Gewehrkoffer aus Polypropylen bietet sicheren Schutz für eine Flinte oder ein Gewehr bis 103 cm. Mit Schaumstoffeinlage und vier Push&Pull-Verschlüssen.",
+"short": "Negrini Gewehrkoffer aus Polypropylen für eine Langwaffe bis 103cm, mit genoppter Schaumstoffeinlage und vier Push&Pull-Verschlüssen. Aussenmasse 105 x 37 x 12cm, schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/negrini-gewehrkoffer-aus-polypropylen-bis-103-cm/"
 },
@@ -11470,7 +11470,7 @@
 "price": "18900",
 "regular": "22490",
 "short": "Stabile Harris Zweibeinstütze mit direkter M-LOK-Montage, gekerbten Beinen und Drehfunktion für maximale Kontrolle und Präzision.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/harris-bipod-m-lok-zweibeinstuetze-mit-gekerbten-beinen/"
 },
 "19898": {
@@ -23144,7 +23144,7 @@
 "on_sale": false,
 "price": "17990",
 "regular": "17990",
-"short": "Mündungsfeuerdämpfer mit kompensierender Wirkung von SureFire für .223 Rem / 5.56×45 mit Gewinde 1/2×28 UNEF. Reduziert Mündungsfeuer und Mündungshub, aus Stahl.",
+"short": "Mündungsfeuerdämpfer SureFire WarComp CTN für .223 Rem / 5.56×45 mit Gewinde 1/2×28 UNEF: Edelstahl mit DLC, 60 mm, 76.5 g, zugleich Aufnahme für SureFire SOCOM Fast-Attach-Dämpfer.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-warcomp-ctn-5-56-flash-hider-1-2-28-unef-fuer-223-rem/"
 },
@@ -23770,7 +23770,7 @@
 "on_sale": false,
 "price": "4490",
 "regular": "4490",
-"short": "A-ZOOM Pufferpatronen im Kaliber .308 Winchester. Ideal für realistisches Trockentraining und zur Schonung des Schlagbolzens.",
+"short": "A-Zoom Pufferpatronen .308 Win im 10er-Pack: blaue Snap Caps aus Aluminium für Trockentraining, Lade- und Funktionsübungen, die den Schlagbolzen schonen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/a-zoom-308-winchester-pufferpatronen-snap-caps-fuer-sicheres-training/"
 },
@@ -34512,7 +34512,7 @@
 "price": "179900",
 "regular": "179900",
 "short": "Präzises AR10 Gewehr in .308 Win mit M-LOK Handschutz und hoher Reichweite.",
-"stock": "in-stock",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/diamondback-db10-sniper-kaufen-308-win-ar10-fde/"
 },
 "23701": {
@@ -38712,7 +38712,7 @@
 "on_sale": false,
 "price": "35990",
 "regular": "35990",
-"short": "Arken Optics EPL-4 6-24×50 mit beleuchtetem VHR-Absehen in der ersten Bildebene, MRAD-Verstellung und 30mm Mittelrohr. Verstellbereich 25 MRAD Höhe und 17 MRAD Seite, 700g.",
+"short": "Arken Optics EPL-4 6-24×50 mit beleuchtetem VHR-Absehen in der ersten Bildebene, 0.1-MRAD-Klicks, Zero Stop, Seitenfokus und 30mm Mittelrohr. Verstellbereich 25 MRAD Höhe und 17 MRAD Seite, IP67, 700g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-epl-4-6-24x50-ffp-vhr-mil/"
 },
@@ -38951,7 +38951,7 @@
 "on_sale": true,
 "price": "59990",
 "regular": "69900",
-"short": "Vaultek ViSN MXi: elektronischer Waffensafe aus Stahl für Kurzwaffen und Wertsachen, 380 x 292 x 295mm und 14.5kg, in der Farbe Covert.",
+"short": "Vaultek ViSN MXi: elektronischer Waffensafe aus Stahl für bis zu 8 Pistolen und Wertsachen, mit Fingerabdruckscanner, Tastatur, Nano Key, LED-Innenlicht und ausziehbarem Tablar. 380 x 292 x 295mm, 14.5kg, Farbe Covert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-visn-mxi-moderner-waffensafe/"
 },
@@ -39008,7 +39008,7 @@
 "on_sale": false,
 "price": "10900",
 "regular": "10900",
-"short": "Kompakter Tactical Rucksack in Moonlight mit MOLLE-System, intelligenter Organisation und hoher Belastbarkeit für Alltag, Outdoor und Einsatz.",
+"short": "Rucksack 5.11 Tactical RUSH 12 2.0 in Moonlight mit 24 Litern: gepolstertes Laptopfach, Organisationsfach, MOLLE an Front, Seiten und Gurten, Fach für Trinkblase bis 1.5 Liter, 1050D-Nylon.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rush-12-2-0-5-11-tactical-rucksack-moonlight/"
 },
@@ -40109,7 +40109,7 @@
 "on_sale": false,
 "price": "6590",
 "regular": "6590",
-"short": "Robuste Top-Mount Zusatzmontage in Schwarz für MRDS-Optiken auf FAST LPVO 30mm Zielfernrohrsystemen.",
+"short": "Unity Tactical MRDS Top Ring für die FAST LPVO Montage mit 30mm Mittelrohr: trägt eine Mini-Red-Dot in 12-Uhr-Position über dem Zielfernrohr. Aus 7075-T6 Aluminium, Type III harteloxiert, in Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/unity-tactical-mrds-top-ring-for-fast-lpvo-30mm-black/"
 },
@@ -41844,7 +41844,7 @@
 "on_sale": false,
 "price": "5990",
 "regular": "5990",
-"short": "Der B&T Magazintrichter für APC9, APC45, SPC9 und GHM9 ermöglicht schnellere und sicherer59e Magazinwechsel. Die vergrösserte Magazinaufnahme unterstützt dynamische Schiessdisziplinen und erhöht die Bediengeschwindigkeit spürbar.",
+"short": "B&T Magazintrichter für APC9, APC45, SPC9 und GHM9: Die vergrösserte Einführöffnung am Magazinschacht erleichtert schnelle und sichere Magazinwechsel im Training und Wettkampf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-magazintrichter-fuer-apc9-spc9-und-ghm9/"
 },
@@ -42208,7 +42208,7 @@
 "on_sale": false,
 "price": "46990",
 "regular": "46990",
-"short": "Klappschaftadapter von LAW Tactical für AR-15 und AR-10. Wird zwischen Lower Receiver und Buffer Tube montiert und macht den Schaft seitlich klappbar, aus Stahl und Aluminium.",
+"short": "Klappschaftadapter LAW Tactical GEN-S für AR-Plattformen: wird zwischen Lower Receiver und Buffer Tube montiert und macht den Schaft seitlich klappbar. Gehäuse aus 17-4-Stahl mit DLC, rund 210 g, inklusive Verschlussträger-Verlängerung und Montagewerkzeug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/law-tactical-gen-s-ar-folding-stock-adapter/"
 },
@@ -45542,7 +45542,7 @@
 "on_sale": false,
 "price": "20990",
 "regular": "20990",
-"short": "Der B&T Blast Deflector für den M.A.R.S. QD Anschluss reduziert die seitliche Druckbelastung durch gezielte Gasumlenkung nach vorne. Die robuste Konstruktion und das Schnellwechselsystem machen ihn zur idealen Ergänzung für kompatible B&T-Waffenplattformen.",
+"short": "Blast Deflector von B&T für M.A.R.S.-kompatible Feuerdämpfer und Kompensatoren in .223/5.56mm und .308/7.62mm. Leitet die Mündungsgase nach vorne, wiegt 195g und ist in unter fünf Sekunden montiert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-blast-deflector-m-a-r-s-qd-anschluss/"
 },
@@ -46118,7 +46118,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Der Strike Industries M-LOK Angled Vertical Grip Short in Schwarz ist ein kompakter, angewinkelter Vordergriff zur direkten Montage an M-LOK-Handschutzen. Die kurze Bauweise unterstützt eine ergonomische und reproduzierbare Griffposition bei geringem Platzbedarf.",
+"short": "Der Strike Industries M-LOK Angled Vertical Grip Short in Schwarz ist ein kompakter, angewinkelter Vordergriff zur direkten Montage an M-LOK-Handschutzen. Die kurze Bauweise gibt dir eine ergonomische, reproduzierbare Griffposition bei wenig Platzbedarf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-m-lok-vertical-grip-kurz-schwarz/"
 },
@@ -46174,7 +46174,7 @@
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
-"short": "Der Strike Industries Strike Bipod Grip Picatinny in Schwarz kombiniert einen vertikalen Vordergriff mit einem integrierten, ausklappbaren Zweibein. Die kompakte 2-in-1-Lösung wird direkt an einer kompatiblen Picatinny-Schiene montiert.",
+"short": "Der Strike Industries Bipod Grip in Schwarz kombiniert einen vertikalen Vordergriff mit einem integrierten, ausklappbaren Zweibein. Die kompakte 2-in-1-Lösung montierst du direkt an einer Picatinny-Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-bipod-grip-picatinny-zweibeingriff-schwarz/"
 },
@@ -56098,7 +56098,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Revolver Snap Cap im Kaliber .38 Special für Sicherheitstraining, Funktionstests und Abzugstraining. 6 Stück aus massivem, hart eloxiertem Aluminium.",
+"short": "A-Zoom Pufferpatrone .38 Special im 6er-Pack für Trockentraining, Funktionskontrollen und Abzugstraining am Revolver. CNC-gefräst aus massivem Aluminium, hart eloxiert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/a-zoom-pufferpatrone-38-special-6-stueck/"
 },
@@ -59907,7 +59907,7 @@
 "on_sale": false,
 "price": "3390",
 "regular": "3390",
-"short": "Das Leatherman Bit Kit von Leatherman erweitert die Kapazität Ihres Bithalters um 21 beidseitige Bits, also insgesamt 42 Werkzeuge.",
+"short": "Das Leatherman Bit Kit von Leatherman erweitert die Kapazität deines Bithalters um 21 beidseitige Bits, also insgesamt 42 Werkzeuge.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/leatherman-bit-kit/"
 },
@@ -60061,7 +60061,7 @@
 "on_sale": false,
 "price": "3790",
 "regular": "3790",
-"short": "Das EXFIL SOLAS Reflective Kit von Team Wendy verbessert die Sichtbarkeit Ihres Helms mit Reflexband und Patches.",
+"short": "Das EXFIL SOLAS Reflective Kit von Team Wendy verbessert die Sichtbarkeit deines Helms mit Reflexband und Patches.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/team-wendy-exfil-solas-reflective-kit/"
 },
@@ -61021,7 +61021,7 @@
 "on_sale": false,
 "price": "3290",
 "regular": "3290",
-"short": "HKS Speedloader 586-A im Kaliber .38/.357 Magnum für S&W 586, 686, 581, 681 und Ruger GP100.",
+"short": "Speedloader HKS 586-A für sechs Patronen .38 Special oder .357 Magnum, passend für S&W 586, 686, 581, 681 und Ruger GP100.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hks-speedloader-586-a-38-357-mag-fuer-sw-586-686-581-681-ruger-gp100/"
 },
@@ -61105,7 +61105,7 @@
 "on_sale": false,
 "price": "3290",
 "regular": "3290",
-"short": "HKS Speedloader 10-A im Kaliber .38 Special für S&W 10-67, Taurus und Rossi.",
+"short": "Speedloader HKS 10-A für sechs Patronen, passend für Revolver mit S&W K-Rahmen wie 10 bis 67 sowie Modelle von Taurus und Rossi.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hks-speedloader-10-a-38-special-fuer-sw-10-67-taurus-rossi/"
 },
@@ -62188,7 +62188,7 @@
 "on_sale": false,
 "price": "35990",
 "regular": "35990",
-"short": "LPVO 1-8×28 von Arken Optics mit beleuchtetem KLGrid-Absehen in der ersten Bildebene, 34-mm-Mittelrohr und MRAD-Verstellung. Mit Montage.",
+"short": "LPVO 1-8×28 von Arken Optics mit beleuchtetem KLGrid-Absehen in der ersten Bildebene, 34-mm-Mittelrohr, 0.1-MRAD-Verstellung, integriertem Throw Lever und IP67. Mit Montage.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-ep-8-1-8x28-ffp-lpvo-klgrid-zielfernrohr-mit-montage/"
 },
@@ -63242,7 +63242,7 @@
 "on_sale": true,
 "price": "5930",
 "regular": "6590",
-"short": "Klappmesser mit satinierter D2-Klinge, schwarzem G10-Griff und Clip aus poliertem Edelstahl.",
+"short": "Black Fox Spectrum BF-782 OR: Klappmesser mit satinierter D2-Klinge (59–61 HRC), Griff und Spacer aus schwarzem G10 und Clip aus poliertem Edelstahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/black-fox-spectrum-bf-782-or-klappmesser-d2-g10/"
 },
@@ -63365,7 +63365,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Magazin mit 22 Schuss im Kaliber 9mm Para für die Pistolen HS Produkt XDM und SF19 Elite. Erwerb nur mit kleiner Ausnahmebewilligung für Sportschützen.",
+"short": "Magazin mit 22 Schuss im Kaliber 9mm Para für die Pistolen HS Produkt XDM und SF19 Elite. Erwerb mit kantonaler Ausnahmebewilligung für Sportschützen oder Sammler und Ausweiskopie.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hs-produkt-xdm-sf19-elite-magazin-22-schuss-9mm-para/"
 },
@@ -63421,7 +63421,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Feuerscheindämpfer von B&T mit Gewinde 5/8×24. Er dämpft das Mündungsfeuer und dient als Aufnahme für B&T M.A.R.S. QD Schalldämpfer, die Sie ohne Werkzeug in wenigen Sekunden montieren.",
+"short": "Feuerscheindämpfer von B&T mit Gewinde 5/8×24. Er dämpft das Mündungsfeuer und dient als Aufnahme für B&T M.A.R.S. QD Schalldämpfer, die du ohne Werkzeug in wenigen Sekunden montierst.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-feuerscheindaempfer-fuer-m-a-r-s-qd-sd/"
 },
@@ -64094,7 +64094,7 @@
 "on_sale": false,
 "price": "26990",
 "regular": "26990",
-"short": "Lange Optik-Montageschiene aus eloxiertem Aluminium für die SIG Sturmgewehre 550, 551, 552 und 553 sowie deren zivile Varianten. Picatinny-Schnittstelle für Zielfernrohre und Rotpunktvisiere.",
+"short": "Lange Picatinny-Montage aus eloxiertem Aluminium von RAD Solutions für die SIG Sturmgewehre 550, 551, 552 und 553 sowie deren zivile Varianten (Stgw 90). Für Zielfernrohre und Rotpunktvisiere.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rad-solutions-sg55x-picatinny-montage-fuer-optik-lang/"
 },
@@ -75361,7 +75361,7 @@
 "on_sale": false,
 "price": "42900",
 "regular": "42900",
-"short": "Aluminium-Griffmodul von Sharps Bros. für die Springfield Echelon, Midnight Bronze Cerakote mit schwarzen Aluminium-Griffschalen.",
+"short": "Griffmodul aus 7075-T6-Aluminium von Sharps Bros. für die Springfield Echelon, Midnight Bronze Cerakote mit schwarzen Aluminium-Griffschalen, Griffwinkel ca. 13°, erweitertem Magazinschacht und Picatinny-Schiene. Fire Control Unit nicht enthalten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sharps-bros-echelon-griffmodul-aluminium-midnight-bronze-griffschalen-schwarz/"
 },
@@ -115465,20 +115465,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sk-22-lr-high-velocity-match-2-59g-40gr/"
 },
-"43994": {
-"cats": [
-"Ladehilfe / Speedloader",
-"Nine Reloader"
-],
-"images": 1,
-"name": "Nine Reloaded Set2",
-"on_sale": false,
-"price": "9990",
-"regular": "9990",
-"short": "Set von Nine Reloaded für das schnelle und kraftsparende Laden von 9mm Pistolenmagazinen.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/nine-reloaded-set2/"
-},
 "43995": {
 "cats": [
 "Heckler & Koch",
@@ -116189,20 +116175,6 @@
 "short": "ERATAC Picatinny Schiene für Marlin 1895, 336 und 444 sowie verschiedene Henry-Unterhebler. 136 mm lang, Bauhöhe 7.5 mm, 0 MOA, Schrauben im Lieferumfang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eratac-picatinny-schiene-fuer-marlin-1895-336-444/"
-},
-"44619": {
-"cats": [
-".460 S&W Magnum",
-"Armatum"
-],
-"images": 1,
-"name": "Armatum .460 S&W Magnum 250 gr TC 10 Stück, handgeladen, neue Hornady-Hülsen",
-"on_sale": false,
-"price": "2200",
-"regular": "2200",
-"short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Hornady-Hülsen. .460 S&W Magnum mit 250 gr Flachkopf-Geschoss (TC, verkupfert) für Training und Sport, 10 Stück.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/armatum-460-sw-magnum-250-gr-tc-10-stueck-handgeladen-neue-hornady-huelsen/"
 },
 "44646": {
 "cats": [
