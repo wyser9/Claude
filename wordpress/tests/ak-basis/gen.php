@@ -74,6 +74,7 @@ class AK_Data {
 		);
 	}
 	public static function item_payload( $id ) { return $GLOBALS['items'][ $id ]; }
+	public static function sellable( $id ) { return true; } // 1.0.24 (H14): Waffe mit Preis
 	public static function weapon_slot( $w, $slot ) { return null; }
 	public static function split( $s ) { return array(); }
 	public static function meta( $id, $k, $d = '' ) { return ''; }

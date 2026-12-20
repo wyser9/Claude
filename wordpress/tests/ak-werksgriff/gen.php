@@ -113,6 +113,7 @@ class AK_Data {
 			'parts' => array( 'griff' => array( 201 ) ), 'slots' => array( 201 => 'griff' ), 'adapters' => array() );
 	}
 	public static function item_payload( $id ) { return $GLOBALS['items'][ $id ]; }
+	public static function sellable( $id ) { return true; } // 1.0.24 (H14): Waffe mit Preis
 	public static function weapon_slot( $w, $slot ) { return 'griff' === $slot ? array( 'anchor' => self::$w['g'], 'interfaces' => array( '1911-griff' ) ) : null; }
 	public static function split( $s ) { return array(); }
 	public static function meta( $id, $k, $d = '' ) { return ''; }

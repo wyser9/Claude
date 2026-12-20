@@ -363,8 +363,10 @@ class AK_Data {
 		if ( '' === $role ) {
 			return; // Kein Konfigurator-Produkt: Auswahl unverändert.
 		}
-		if ( 'waffe' === $role && in_array( $what, array( '_price', 'status' ), true ) ) {
-			self::weapon_sale_changed(); // 1.0.24 (H11): Preis oder Kaufbarkeit einer Waffe.
+		if ( 'waffe' === $role && in_array( $what, array( '_price', 'status', '_stock_status', 'stock' ), true ) ) {
+			// 1.0.24 (H11): Preis oder Kaufbarkeit einer Waffe. Ivo H13: auch Lagerstatus (nicht lieferbare Waffe fällt
+			// aus der Auswahl, «an Lager» bestimmt die Reihenfolge), sonst zeigt die Seite im Cache sie weiter.
+			self::weapon_sale_changed();
 		}
 		if ( in_array( $what, self::STOCK_PRICE_KEYS, true ) ) {
 			// 1.0.20 (Ivo F1): Lager und Preis ändern die passenden Teile nicht (siehe STOCK_PRICE_KEYS).
@@ -2004,7 +2006,26 @@ class AK_Data {
 	 * (1.0.23): ohne Preis kein Kaufknopf, dann auch kein Eintrag in der Waffenauswahl.
 	 */
 	public static function sellable( $product_id ) {
-		$p = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $product_id ) : null;
+		$id   = (int) $product_id;
+		$post = $id ? get_post( $id ) : null;
+		if ( ! $post ) {
+			return false;
+		}
+		// 1.0.24 (Ivo H12): schneller Weg ohne WC-Objekt (wc_get_product kostete beim Neubau der Waffenauswahl rund
+		// 7 Abfragen je Waffe). Gleiche Regel wie WC_Product::is_purchasable() für einfache und variable Produkte:
+		// veröffentlicht (oder Bearbeiter) und Preis nicht leer. Bei variablen Produkten hält WooCommerce _price am
+		// Hauptprodukt mit den Preisen der sichtbaren Varianten nach (sync_price), ohne Variante mit Preis fehlt es,
+		// genau das liest auch get_price(). Andere Typen (gruppiert, extern: nie kaufbar), Varianten und ein fremder
+		// Filter woocommerce_is_purchasable gehen über das WC-Objekt. Begriffe und Felder sind beim Neubau vorab geladen.
+		if ( 'product' === $post->post_type && ! has_filter( 'woocommerce_is_purchasable' ) ) {
+			$types = get_the_terms( $id, 'product_type' );
+			$type  = ( $types && ! is_wp_error( $types ) ) ? (string) reset( $types )->slug : 'simple';
+			if ( in_array( $type, array( 'simple', 'variable' ), true ) ) {
+				$viewable = 'publish' === $post->post_status || current_user_can( 'edit_post', $id );
+				return $viewable && '' !== (string) get_post_meta( $id, '_price', true );
+			}
+		}
+		$p = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
 		return $p && $p->is_purchasable() && '' !== (string) $p->get_price();
 	}
 

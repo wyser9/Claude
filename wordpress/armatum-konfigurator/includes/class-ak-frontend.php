@@ -715,6 +715,10 @@ class AK_Frontend {
 		// 1.0.20 (Ivo F2): nicht lieferbare Waffen (outofstock) nicht anbieten. Direktaufruf ?waffe= zeigt den Hinweis.
 		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
 		// 1.0.24 (H9): Waffen ohne Preis bzw. nicht kaufbar nicht anbieten (wie der Knopf auf der Produktseite).
+		// Ivo H12: Begriffe (Produkttyp) vorher gesammelt laden, Felder sind über weapons() geladen: keine Abfrage je Waffe.
+		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $weapons, 'product' );
+		}
 		$weapons = array_values( array_filter( $weapons, array( 'AK_Data', 'sellable' ) ) );
 		$part    = $part_id ? wc_get_product( $part_id ) : null;
 		if ( $part ) {
@@ -1014,6 +1018,11 @@ class AK_Frontend {
 		$bases      = array_map( array( 'AK_Data', 'item_payload' ), isset( $options['bases'] ) ? (array) $options['bases'] : array() );
 
 		$weapon          = AK_Data::item_payload( $weapon_id );
+		if ( ! AK_Data::sellable( $weapon_id ) ) {
+			// 1.0.24 (Ivo H14): Direktaufruf ?waffe= einer Waffe ohne Preis bzw. nicht kaufbar (alte Links, Newsletter,
+			// Merkliste) wie «Zurzeit nicht lieferbar»: Hinweis im Kopf, Paket-Knopf gesperrt mit Grund.
+			$weapon['lager'] = 'outofstock';
+		}
 		$weapon['slots'] = array();
 		foreach ( array_keys( AK_Data::SLOTS ) as $slot ) {
 			$data = AK_Data::weapon_slot( $weapon_id, $slot );

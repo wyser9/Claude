@@ -243,6 +243,11 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
   - Test (neu): `tests/ak-adapterplatte/` (Pixel: kein Plattenfoto, kein Weiss zwischen Optik und Schlitten, Lücke = Plattenhöhe, auch gespiegelt; mit 1.0.23 rot).
 - **H9:** Waffen ohne Preis bzw. nicht kaufbar fehlen in der Waffenauswahl (`AK_Data::sellable()`, gleiche Regel wie der Knopf auf der Produktseite seit 1.0.23).
 - **H11:** Ändert sich Preis (`_price`) oder Status einer Waffe, wird die gespeicherte Waffenauswahl ungültig (`ak_picker_gen`) und die Konfigurator-Seite (`ak_page_id`, live 32961) am Ende der Anfrage einmal aus dem Cache von WP Super Cache genommen (`wpsc_delete_post_cache`, sonst `wp_cache_post_change`; Hook `ak_page_cache_purged`). Test (neu): `tests/ak-preis-test.php`.
+- **Nachbesserung nach Ivos Test (H12–H14):**
+  - **H12:** Der Neubau der Waffenauswahl war rund 15× langsamer, weil `sellable()` je Waffe `wc_get_product()` aufrief. Jetzt prüft `sellable()` einfache und variable Produkte direkt über Status und Feld `_price` (gleiche Regel wie `is_purchasable()`; bei variablen Produkten hält WooCommerce `_price` am Hauptprodukt mit den Preisen der sichtbaren Varianten nach). Andere Typen, Varianten und ein fremder Filter `woocommerce_is_purchasable` gehen weiter über das WC-Objekt. `build_picker()` lädt die Begriffe vor dem Filter gesammelt. Lokal (702 Waffen, SQLite): Neubau 1,4–1,6 s / 760 Abfragen → 0,49–0,57 s / 14 Abfragen, gleich wie 1.0.23, Ausgabe bytegleich.
+  - **H13:** Auch eine Änderung des Lagerstatus einer Waffe (`_stock_status`, Haken `woocommerce_product_set_stock_status`) macht die Waffenauswahl ungültig und nimmt die Konfigurator-Seite aus dem Seiten-Cache (einmal je Anfrage).
+  - **H14:** Direktaufruf `?waffe=` einer Waffe ohne Preis bzw. nicht kaufbar: wie «Zurzeit nicht lieferbar» (Hinweis im Kopf, Paket-Knopf gesperrt mit Grund).
+  - Test `ak-preis-test.php` erweitert (25 Prüfungen), Testseiten (`gen.php`) mit `sellable()`.
 
 ## Neu in 1.0.23
 
