@@ -15,3 +15,5 @@ Wie pflegst du im Winter? 👇
 📰 Armatum News: armatum.ch/newsletter/
 
 #armatum #fulenbach #waffenpflege #wintercheck #motorex #werkstatt #sportschiessen #swissshooting
+
+- 20.12.2026: Carla OK (Korrekturen umgesetzt), Julia OK, Viktor-Plan freigegeben -> FREIGEGEBEN.

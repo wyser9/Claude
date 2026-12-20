@@ -4,7 +4,7 @@ Walker's Razor (BIGWPRSEM / BIGWPRSEMFDE), 3M Peltor SportTac (640-7100004420), 
 Caption:
 Gehörschutz: Welcher passt zu dir? 🎧
 
-Drei elektronische Modelle, die du bei uns in Fulenbach probetragen kannst: Walker's Razor, 3M Peltor SportTac und Sordin Supreme X2 GEL.
+Drei elektronische Modelle im Vergleich: Walker's Razor, 3M Peltor SportTac und Sordin Supreme X2 GEL.
 
 👉 Swipe für den Vergleich und unsere Tipps.
 
@@ -13,3 +13,6 @@ Welchen trägst du am Stand? 👇
 📰 Armatum News: armatum.ch/newsletter/
 
 #armatum #fulenbach #gehörschutz #sportschiessen #sordin #peltor #walkers #schiessstand #swissshooting
+
+- 20.12.2026: Carla OK (Korrekturen umgesetzt), Julia OK, Viktor-Plan freigegeben -> FREIGEGEBEN.
+- Julia-Auflage #40: «Probetragen im Laden» nur, wenn am 26.12. alle drei Modelle im Laden sind (BIGWPRSEM, 640-7100004420, 301004-10G), sonst Folie 5 Punkt 4 «Komm vorbei und lass dich beraten». Keine US-NRR-Werte. Razor «schallaktiv» statt «aktive Geräuschunterdrückung».

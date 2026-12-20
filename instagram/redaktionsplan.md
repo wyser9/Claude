@@ -1363,3 +1363,6 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | Mi 23.12.2026 18:30 (vorgezogen) | #38b Quiz Repetierbüchse Burgsmüller, Feed-Karussell + FB | freigegeben 19.12. |
 | Sa 26.12.2026 18:30 | #38b Auflösung Story (Achtkant-Inschrift) | freigegeben |
 | 20.–24.12.2026 | Gutschein-Storys (Marks Vorgabe jede 2. Story): So 20.12. 12:00 story.jpg, Mo 21.12. 18:30 02.jpg, Di 22.12. 12:00 03.jpg, Mi 23.12. 12:00 story.jpg, Do 24.12. 09:00 02.jpg (alle grafiken/35-gutschein, Commit fe73bd7) | geplant |
+| Do 24.12.2026 11:00 | #41 Wintercheck Pflege, Feed-Karussell + FB | freigegeben 20.12. (Carla/Julia/Viktor, Herstellerbilder nach Pascal-Karte 20.12.) |
+| Sa 26.12.2026 11:00 | #40 Gehörschutz-Vergleich, Feed-Karussell + FB | freigegeben 20.12., Lager der 3 Modelle vorher prüfen |
+| So 27.12.2026 18:30 | #39 Geschossguss Lyman, Feed-Karussell + FB | freigegeben 20.12. |

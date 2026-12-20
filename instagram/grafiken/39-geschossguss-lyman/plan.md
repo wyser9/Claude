@@ -16,3 +16,5 @@ Giesst du selber, oder kaufst du Geschosse? 👇
 📰 Armatum News: armatum.ch/newsletter/
 
 #armatum #fulenbach #wiederladen #geschossguss #lyman #reloading #werkstatt #swissshooting
+
+- 20.12.2026: Carla OK (Korrekturen umgesetzt), Julia OK, Viktor-Plan freigegeben -> FREIGEGEBEN.
