@@ -1637,6 +1637,20 @@ delete_option( BWS_Twint_Booking::OPT_FEES ); delete_option( BWS_Twint_Booking::
 delete_option( BWS_Twint_Booking::OPT_BANK ); $fe_before = BWS_Settings::get( 'twint_fees' );
 $rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'enable_fees' => 'yes' !== $fe_before, 'fee_ack' => array( '2026-01-01' ), 'dry_run' => false ) ) );
 t( 'Ungültige Korrektur: nichts gespeichert (Ivo H23)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) && ! get_option( BWS_Twint_Booking::OPT_BANK ) && BWS_Settings::get( 'twint_fees' ) === $fe_before );
+// 1.16.4: Kommission nur mit festem Aufwandkonto einschalten.
+delete_option( BWS_Twint_Booking::OPT_FEE_ACCT ); $fe0 = BWS_Settings::get( 'twint_fees' ); BWS_Settings::save( array( 'twint_fees' => 'no' ) );
+$rq->set_body( wp_json_encode( array( 'enable_fees' => true, 'dry_run' => false ) ) );
+t( 'enable_fees ohne fee_account_id abgelehnt', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) && ! BWS_Settings::enabled( 'twint_fees' ) );
+$rq->set_body( wp_json_encode( array( 'enable_fees' => true, 'fee_account_id' => 68, 'dry_run' => false ) ) );
+$rf = BWS_Twint_Booking::rest_run( $rq );
+t( 'enable_fees mit fee_account_id', ! is_wp_error( $rf ) && BWS_Settings::enabled( 'twint_fees' ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ) );
+delete_option( BWS_Twint_Booking::OPT_FEE_ACCT ); BWS_Settings::save( array( 'twint_fees' => $fe0 ) );
+// Ivo H27: since bei ausgeschalteter Zahlung -> 409 vor dem Speichern.
+BWS_Settings::save( array( 'twint_payment' => 'no' ) ); delete_option( BWS_Twint_Booking::OPT_BANK );
+$rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'since' => '2026-12-07', 'dry_run' => false ) ) );
+$r27 = BWS_Twint_Booking::rest_run( $rq );
+t( 'since bei ausgeschalteter Zahlung: nichts gespeichert (Ivo H27)', is_wp_error( $r27 ) && 409 === $r27->get_error_data()['status'] && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
+BWS_Settings::save( array( 'twint_payment' => 'yes' ) );
 t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && ! get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );

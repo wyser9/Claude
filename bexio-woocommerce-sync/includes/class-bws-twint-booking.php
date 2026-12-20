@@ -26,7 +26,7 @@ class BWS_Twint_Booking {
 	const OPT_FEES_SINCE = 'bws_twint_fees_since';
 	const OPT_FEES       = 'bws_twint_fees_booked';
 	const OPT_FEES_ERROR = 'bws_twint_fees_error';
-	const FEE_ACCOUNT_NO = array( '6840', '6842', '6800' ); // Kommissionen/Bankspesen (KMU-Kontenrahmen), erstes vorhandenes.
+	const FEE_ACCOUNT_NO = array( '6840', '6842' ); // Kommissionen, erstes vorhandenes. Kein 6800: das ist im Kontenplan Armatum «Abschreibungen» (20.12.2026).
 	const STATUS_OPEN    = array( 8, 31 ); // bexio kb_item_status: 8 = offen, 31 = unbezahlt/fällig.
 	const STATUS_PAID    = 9;
 	const UNCLEAR        = 'Ausgang unklar'; // Ivo H12: bexio kann trotz Fehler gebucht haben.
@@ -193,7 +193,7 @@ class BWS_Twint_Booking {
 	}
 
 	/**
-	 * Aufwandkonto für die TWINT-Kommission: gesetzt per REST, sonst 6840 / 6842 / 6800 aus dem Kontenplan.
+	 * Aufwandkonto für die TWINT-Kommission: gesetzt per REST, sonst 6840 / 6842 aus dem Kontenplan (nie 6800 = Abschreibungen).
 	 *
 	 * @return array|null Konto (id, account_no, name).
 	 */
@@ -774,6 +774,17 @@ class BWS_Twint_Booking {
 		if ( isset( $p['fee_resolved'] ) && ! is_array( $p['fee_resolved'] ) ) {
 			return new WP_Error( 'bws_invalid', 'fee_resolved muss ein Objekt {"JJJJ-MM-TT": ID} sein.', array( 'status' => 400 ) );
 		}
+		if ( ! $dry_run ) {
+			// Ivo H27: Nachbuchen bei ausgeschalteter Zahlungsbuchung vor dem Speichern ablehnen.
+			$pay_on = isset( $p['enable_payments'] ) ? filter_var( $p['enable_payments'], FILTER_VALIDATE_BOOLEAN ) : self::payments_enabled();
+			if ( isset( $p['since'] ) && ! $pay_on ) {
+				return new WP_Error( 'bws_disabled', 'TWINT-Zahlungsbuchung ist ausgeschaltet (enable_payments).', array( 'status' => 409 ) );
+			}
+			// Kommission nur mit fest eingestelltem Aufwandkonto einschalten (Kontenplan Armatum hat kein 6840).
+			if ( ! empty( $p['enable_fees'] ) && filter_var( $p['enable_fees'], FILTER_VALIDATE_BOOLEAN ) && ! ( $save[ self::OPT_FEE_ACCT ] ?? (int) get_option( self::OPT_FEE_ACCT, 0 ) ) ) {
+				return new WP_Error( 'bws_invalid', 'Zuerst fee_account_id (Aufwandkonto der TWINT-Kommission) setzen, dann enable_fees.', array( 'status' => 400 ) );
+			}
+		}
 		// Ivo H17: fee_resolved/fee_ack ändern den Stand nur unter der Sperre des Kommissionslaufs.
 		$fee_lock = false;
 		if ( ! $dry_run && ( isset( $p['fee_resolved'] ) || isset( $p['fee_ack'] ) ) ) {
@@ -799,24 +810,24 @@ class BWS_Twint_Booking {
 			}
 			return $err;
 		}
-		// Ivo H20: erst speichern, wenn beide Konten gültig sind.
-		if ( ! $dry_run ) {
-			foreach ( $save as $option => $id ) {
-				$id ? update_option( $option, $id, false ) : delete_option( $option );
-			}
-		}
-		// Einschalten per REST (Ivo H5: Standard aus, erst nach Kontrolle der Konten einschalten).
-		foreach ( array( 'enable_payments' => 'twint_payment', 'enable_fees' => 'twint_fees' ) as $key => $setting ) {
-			if ( isset( $p[ $key ] ) ) {
-				$on = filter_var( $p[ $key ], FILTER_VALIDATE_BOOLEAN );
-				if ( ! $dry_run ) {
-					BWS_Settings::save( array( $setting => $on ? 'yes' : 'no' ) );
-					self::ensure_schedule();
-				}
-				$out[ $key ] = $on;
-			}
-		}
 		try {
+			// Ivo H20: erst speichern, wenn beide Konten gültig sind. Ivo H28: innerhalb try/finally, damit die Sperre frei wird.
+			if ( ! $dry_run ) {
+				foreach ( $save as $option => $id ) {
+					$id ? update_option( $option, $id, false ) : delete_option( $option );
+				}
+			}
+			// Einschalten per REST (Ivo H5: Standard aus, erst nach Kontrolle der Konten einschalten).
+			foreach ( array( 'enable_payments' => 'twint_payment', 'enable_fees' => 'twint_fees' ) as $key => $setting ) {
+				if ( isset( $p[ $key ] ) ) {
+					$on = filter_var( $p[ $key ], FILTER_VALIDATE_BOOLEAN );
+					if ( ! $dry_run ) {
+						BWS_Settings::save( array( $setting => $on ? 'yes' : 'no' ) );
+						self::ensure_schedule();
+					}
+					$out[ $key ] = $on;
+				}
+			}
 			$err = self::apply_fee_corrections( $p, $dry_run, $out );
 		} finally {
 			if ( $fee_lock ) {
