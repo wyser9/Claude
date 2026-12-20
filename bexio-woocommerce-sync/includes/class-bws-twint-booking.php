@@ -29,6 +29,7 @@ class BWS_Twint_Booking {
 	const FEE_ACCOUNT_NO = array( '6840', '6842', '6800' ); // Kommissionen/Bankspesen (KMU-Kontenrahmen), erstes vorhandenes.
 	const STATUS_OPEN    = array( 8, 31 ); // bexio kb_item_status: 8 = offen, 31 = unbezahlt/fällig.
 	const STATUS_PAID    = 9;
+	const UNCLEAR        = 'Ausgang unklar'; // Ivo H12: bexio kann trotz Fehler gebucht haben.
 
 	public static function init() {
 		add_action( self::HOOK_PAYMENT, array( __CLASS__, 'run_payment_job' ), 10, 1 );
@@ -70,6 +71,36 @@ class BWS_Twint_Booking {
 	/** Betrag in Rappen (Ivo H2: Vergleich ohne Float-Rundung). */
 	private static function rp( $amount ) {
 		return (int) round( (float) $amount * 100 );
+	}
+
+	/**
+	 * Atomare Sperre über eine eigene Zeile in wp_options (Ivo H13): INSERT IGNORE gelingt nur einem Prozess.
+	 * Abgelaufene Sperren (Prozess abgestürzt) werden vorher entfernt.
+	 *
+	 * @param string $name Name.
+	 * @param int    $ttl  Gültigkeit in Sekunden.
+	 * @return bool Sperre erhalten.
+	 */
+	public static function lock( $name, $ttl ) {
+		global $wpdb;
+		$key   = 'bws_lock_' . $name;
+		$until = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $key ) );
+		if ( null !== $until && (int) $until < time() ) {
+			$wpdb->delete( $wpdb->options, array( 'option_name' => $key, 'option_value' => $until ) );
+		}
+		$ok = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $key, (string) ( time() + (int) $ttl ) ) );
+		return 1 === (int) $ok;
+	}
+
+	public static function unlock( $name ) {
+		global $wpdb;
+		$wpdb->delete( $wpdb->options, array( 'option_name' => 'bws_lock_' . $name ) );
+	}
+
+	/** Gebuchte Kommissionen frisch aus der Datenbank (nicht aus dem Objekt-Cache eines anderen Prozesses). */
+	private static function fees_booked() {
+		wp_cache_delete( self::OPT_FEES, 'options' );
+		return (array) get_option( self::OPT_FEES, array() );
 	}
 
 	public static function payments_enabled() {
@@ -213,6 +244,13 @@ class BWS_Twint_Booking {
 			if ( 'error' === $result['action'] ) {
 				return; // Fachlicher Grund (Betrag, Status): steht an der Bestellung, kein erneuter Versuch.
 			}
+			if ( 'locked' === $result['action'] ) {
+				// Ivo H13: Ein anderer Prozess bucht gerade. Später nachsehen (liest dann zuerst den Stand in bexio).
+				if ( function_exists( 'as_schedule_single_action' ) && ! as_has_scheduled_action( self::HOOK_PAYMENT, $args, BWS_AS_GROUP ) ) {
+					as_schedule_single_action( time() + 6 * MINUTE_IN_SECONDS, self::HOOK_PAYMENT, $args, BWS_AS_GROUP );
+				}
+				return;
+			}
 			BWS_Retry::reset( self::HOOK_PAYMENT, $args );
 		} catch ( BWS_Exception $e ) {
 			$next = BWS_Retry::later( self::HOOK_PAYMENT, $args, $e );
@@ -227,7 +265,7 @@ class BWS_Twint_Booking {
 
 	private static function fail( WC_Order $order, $message ) {
 		$order->update_meta_data( self::META_ERROR, $message );
-		$order->add_order_note( 'bexio: TWINT-Zahlung nicht verbucht: ' . $message );
+		$order->add_order_note( 0 === strpos( $message, self::UNCLEAR ) ? 'bexio: TWINT-Zahlung ' . $message : 'bexio: TWINT-Zahlung nicht verbucht: ' . $message );
 		$order->save();
 		bws_log( 'error', sprintf( 'TWINT-Zahlung Bestellung #%s: %s', $order->get_order_number(), $message ) );
 	}
@@ -276,18 +314,15 @@ class BWS_Twint_Booking {
 			return $skip( 'error', 'Bestellung vollständig rückerstattet.' );
 		}
 
-		$lock = 'bws_twint_pay_lock_' . $order->get_id();
-		if ( ! $dry_run ) {
-			if ( get_transient( $lock ) ) {
-				return $skip( 'skip', 'Buchung läuft bereits' );
-			}
-			set_transient( $lock, 1, 5 * MINUTE_IN_SECONDS );
+		$lock = 'twint_pay_' . $order->get_id();
+		if ( ! $dry_run && ! self::lock( $lock, 5 * MINUTE_IN_SECONDS ) ) {
+			return $skip( 'locked', 'Buchung läuft bereits' );
 		}
 		try {
 			return self::book_locked( $order, $dry_run, $inv_id, $amount, $date, $bank, $out, $skip );
 		} finally {
 			if ( ! $dry_run ) {
-				delete_transient( $lock );
+				self::unlock( $lock );
 			}
 		}
 	}
@@ -320,16 +355,24 @@ class BWS_Twint_Booking {
 			return $out;
 		}
 
-		$payment = self::post_once(
-			'2.0/kb_invoice/' . $inv_id . '/payment',
-			array(
-				'date'            => $date,
-				'value'           => number_format( $remaining, 2, '.', '' ),
-				'bank_account_id' => (int) $bank['id'],
-			)
-		);
+		try {
+			$payment = self::post_once(
+				'2.0/kb_invoice/' . $inv_id . '/payment',
+				array(
+					'date'            => $date,
+					'value'           => number_format( $remaining, 2, '.', '' ),
+					'bank_account_id' => (int) $bank['id'],
+				)
+			);
+		} catch ( BWS_Exception $e ) {
+			if ( self::is_ambiguous( $e ) ) {
+				throw new BWS_Exception( self::UNCLEAR . ', bitte in bexio prüfen, ob die Zahlung auf Rechnung ' . $out['invoice'] . ' verbucht ist (' . $e->getMessage() . ').', $e->getCode(), $e->response_body, $e->is_temporary() );
+			}
+			throw $e;
+		}
 		if ( ! is_array( $payment ) || empty( $payment['id'] ) ) {
-			throw new BWS_Exception( 'Unerwartete Antwort von bexio beim Verbuchen der Zahlung.' );
+			// Ivo H12: bexio kann gebucht haben. Ein neuer Versuch liest zuerst die Rechnung (bezahlt = nicht nochmals).
+			throw new BWS_Exception( self::UNCLEAR . ', bexio-Antwort ohne Zahlungs-ID: bitte in bexio prüfen, ob die Zahlung auf Rechnung ' . $out['invoice'] . ' verbucht ist.', 0, $payment, true );
 		}
 		$order->update_meta_data( self::META_PAYMENT, (int) $payment['id'] );
 		$order->delete_meta_data( self::META_ERROR );
@@ -420,6 +463,22 @@ class BWS_Twint_Booking {
 			$result['error'] = 'Kommissionsbuchung ist ausgeschaltet.';
 			return $result;
 		}
+		// Ivo H11: Tageslauf und REST nie gleichzeitig. Fällige Tage und Stand erst innerhalb der Sperre lesen.
+		if ( ! $dry_run && ! self::lock( 'twint_fees', 15 * MINUTE_IN_SECONDS ) ) {
+			$result['error'] = 'Kommissionsbuchung läuft bereits, bitte später erneut versuchen.';
+			return $result;
+		}
+		try {
+			return self::run_fees_locked( $dry_run, $result );
+		} finally {
+			if ( ! $dry_run ) {
+				self::unlock( 'twint_fees' );
+			}
+		}
+	}
+
+	private static function run_fees_locked( $dry_run, array $result ) {
+		wp_cache_delete( self::OPT_FEES, 'options' );
 		$due = self::due_fees();
 		if ( ! $due ) {
 			if ( ! $dry_run ) {
@@ -436,7 +495,6 @@ class BWS_Twint_Booking {
 			if ( ! $fee ) {
 				throw new BWS_Exception( 'Aufwandkonto für die TWINT-Kommission (6840) nicht gefunden.' );
 			}
-			$booked = (array) get_option( self::OPT_FEES, array() );
 			foreach ( $due as $d ) {
 				$amount = abs( $d['fee'] );
 				$entry  = array(
@@ -450,6 +508,10 @@ class BWS_Twint_Booking {
 					// Ivo B2: Tag VOR dem Buchen als «pending» vermerken. Bleibt der Ausgang unklar (Timeout, 5xx,
 					// Antwort ohne ID), bleibt der Tag so stehen und wird nie automatisch erneut gebucht, sondern
 					// als Befund «in bexio prüfen» gemeldet. Nur ein klarer Fehler (4xx) gibt den Tag wieder frei.
+					$booked                 = self::fees_booked();
+					if ( isset( $booked[ $d['date'] ] ) ) {
+						continue; // Inzwischen von einem anderen Lauf gebucht oder vermerkt.
+					}
 					$booked[ $d['date'] ] = array(
 						'id'      => 0,
 						'fee'     => $d['fee'],
@@ -468,6 +530,7 @@ class BWS_Twint_Booking {
 						);
 					} catch ( BWS_Exception $e ) {
 						if ( ! self::is_ambiguous( $e ) ) {
+							$booked = self::fees_booked();
 							unset( $booked[ $d['date'] ] );
 							update_option( self::OPT_FEES, $booked, false );
 						}
@@ -476,6 +539,7 @@ class BWS_Twint_Booking {
 					if ( ! is_array( $res ) || empty( $res['id'] ) ) {
 						throw new BWS_Exception( 'Unerwartete Antwort von bexio beim Buchen der TWINT-Kommission (Gutschrift ' . $d['date'] . '), bitte in bexio prüfen.' );
 					}
+					$booked               = self::fees_booked();
 					$booked[ $d['date'] ] = array(
 						'id'  => (int) $res['id'],
 						'fee' => $d['fee'],
@@ -532,14 +596,14 @@ class BWS_Twint_Booking {
 			}
 		}
 		if ( $errors ) {
-			$out[] = sprintf( "%d TWINT-Zahlung(en) nicht in bexio verbucht:\n  %s", count( $errors ), implode( "\n  ", array_slice( $errors, 0, 10 ) ) );
+			$out[] = sprintf( "%d TWINT-Zahlung(en) nicht oder nicht sicher in bexio verbucht:\n  %s", count( $errors ), implode( "\n  ", array_slice( $errors, 0, 10 ) ) );
 		}
 		$expected = self::fees_enabled() ? BWS_Twint::expected( 60 ) : array();
 		foreach ( (array) get_option( self::OPT_FEES, array() ) as $date => $b ) {
 			if ( ! empty( $b['pending'] ) ) {
 				$out[] = sprintf( 'TWINT-Kommission Gutschrift %s (%s): Ausgang unklar, bitte in bexio prüfen, ob sie gebucht ist (wird nicht automatisch wiederholt).', $date, number_format( (float) $b['fee'], 2, '.', '' ) );
-			} elseif ( isset( $expected[ $date ] ) && self::rp( $expected[ $date ]['fee'] ) !== self::rp( $b['fee'] ) ) {
-				$out[] = sprintf( 'TWINT-Kommission Gutschrift %s: gebucht %s, laut TWINT-Protokoll jetzt %s (Nachtrag, z. B. Rückerstattung) – Differenz von Hand buchen.', $date, number_format( (float) $b['fee'], 2, '.', '' ), number_format( (float) $expected[ $date ]['fee'], 2, '.', '' ) );
+			} elseif ( isset( $expected[ $date ] ) && self::rp( $expected[ $date ]['fee'] ) !== self::rp( $b['fee_ack'] ?? $b['fee'] ) ) {
+				$out[] = sprintf( 'TWINT-Kommission Gutschrift %s: gebucht %s, laut TWINT-Protokoll jetzt %s (Nachtrag, z. B. Rückerstattung) – Differenz von Hand buchen, danach per REST fee_ack quittieren.', $date, number_format( (float) $b['fee'], 2, '.', '' ), number_format( (float) $expected[ $date ]['fee'], 2, '.', '' ) );
 			}
 		}
 		$fee_error = get_option( self::OPT_FEES_ERROR );
@@ -655,6 +719,17 @@ class BWS_Twint_Booking {
 					if ( ! in_array( (int) $p[ $key ], array_map( 'intval', wp_list_pluck( $list, 'id' ) ), true ) ) {
 						return new WP_Error( 'bws_invalid', $key . ' ' . (int) $p[ $key ] . ' gibt es in bexio nicht.', array( 'status' => 400 ) );
 					}
+					// Ivo H16: Aufwandkonto darf kein Bankkonto (z. B. das TWINT-Konto) sein.
+					if ( 'fee_account_id' === $key ) {
+						try {
+							$bank_ids = array_map( 'intval', wp_list_pluck( self::bank_accounts(), 'account_id' ) );
+						} catch ( BWS_Exception $e ) {
+							return new WP_Error( 'bws_bexio', $e->getMessage(), array( 'status' => 502 ) );
+						}
+						if ( in_array( (int) $p[ $key ], $bank_ids, true ) ) {
+							return new WP_Error( 'bws_invalid', 'fee_account_id ist ein Bankkonto, nicht ein Aufwandkonto.', array( 'status' => 400 ) );
+						}
+					}
 				}
 				if ( ! $dry_run ) {
 					(int) $p[ $key ] ? update_option( $option, (int) $p[ $key ], false ) : delete_option( $option );
@@ -676,10 +751,11 @@ class BWS_Twint_Booking {
 		// Unklare Kommissionsbuchung nach Kontrolle in bexio auflösen: {"fee_resolved":{"2026-12-08":1234}} = gebucht
 		// (ID), 0 = nicht gebucht (wird beim nächsten Lauf neu gebucht).
 		if ( isset( $p['fee_resolved'] ) && is_array( $p['fee_resolved'] ) ) {
-			$booked = (array) get_option( self::OPT_FEES, array() );
+			$booked = self::fees_booked();
 			foreach ( $p['fee_resolved'] as $date => $id ) {
-				if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $date ) || ! isset( $booked[ $date ] ) || ! is_numeric( $id ) ) {
-					return new WP_Error( 'bws_invalid', 'fee_resolved: ' . $date . ' unbekannt oder ID ungültig.', array( 'status' => 400 ) );
+				// Ivo H14: nur unklare (pending) Tage, ID ganzzahlig und nicht negativ.
+				if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $date ) || ! isset( $booked[ $date ] ) || empty( $booked[ $date ]['pending'] ) || ! is_numeric( $id ) || (int) $id < 0 || (string) (int) $id !== (string) $id ) {
+					return new WP_Error( 'bws_invalid', 'fee_resolved: ' . $date . ' ist nicht unklar (pending) oder die ID ist ungültig.', array( 'status' => 400 ) );
 				}
 				if ( (int) $id ) {
 					$booked[ $date ] = array( 'id' => (int) $id, 'fee' => $booked[ $date ]['fee'] );
@@ -691,6 +767,21 @@ class BWS_Twint_Booking {
 				update_option( self::OPT_FEES, $booked, false );
 			}
 			$out['fee_resolved'] = $p['fee_resolved'];
+		}
+		// Ivo H15: Nachtrag zu gebuchtem Tag quittieren, nachdem die Differenz von Hand gebucht ist: {"fee_ack":["2026-12-08"]}.
+		if ( isset( $p['fee_ack'] ) && is_array( $p['fee_ack'] ) ) {
+			$booked   = self::fees_booked();
+			$expected = BWS_Twint::expected( 60 );
+			foreach ( $p['fee_ack'] as $date ) {
+				if ( ! is_string( $date ) || ! isset( $booked[ $date ], $expected[ $date ] ) || ! empty( $booked[ $date ]['pending'] ) ) {
+					return new WP_Error( 'bws_invalid', 'fee_ack: ' . ( is_string( $date ) ? $date : '?' ) . ' ist kein gebuchter Tag.', array( 'status' => 400 ) );
+				}
+				$booked[ $date ]['fee_ack'] = round( (float) $expected[ $date ]['fee'], 2 );
+			}
+			if ( ! $dry_run ) {
+				update_option( self::OPT_FEES, $booked, false );
+			}
+			$out['fee_ack'] = array_values( $p['fee_ack'] );
 		}
 		if ( isset( $p['fees_since'] ) ) {
 			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['fees_since'] ) ) {

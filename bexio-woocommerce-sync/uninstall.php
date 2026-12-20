@@ -13,6 +13,8 @@ foreach ( array( 'bws_twint_bank_account_id', 'bws_twint_fee_account_id', 'bws_t
 	delete_option( $opt );
 }
 delete_transient( 'bws_lookup_bank_accounts' );
+global $wpdb;
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'bws\\_lock\\_%'" );
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'bws_import_stock' );
 }

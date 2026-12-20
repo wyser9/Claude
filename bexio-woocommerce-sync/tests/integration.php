@@ -20,7 +20,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( ! empty( $GLOBALS['bws_maintenance'] ) ) return resp( array( 'error_code' => 403, 'message' => 'Scheduled maintenance in progress.' ), 403 );
 	if ( 'GET' === $m && '3.0/users/me' === $path ) return resp( array( 'id' => 7, 'firstname' => 'Max', 'lastname' => 'Muster', 'email' => 'm@x.ch' ) );
 	if ( 'GET' === $m && '3.0/taxes' === $path && false !== strpos( $url, 'pre_tax' ) ) return resp( array( array( 'id' => 21, 'code' => 'VM81', 'name' => 'VM81', 'value' => 8.1 ), array( 'id' => 22, 'code' => 'VM26', 'name' => 'VM26', 'value' => 2.6 ) ) );
-	if ( 'GET' === $m && '3.0/accounts' === $path ) return resp( array( array( 'id' => 43, 'account_no' => '3200', 'name' => 'Handelserlös' ), array( 'id' => 42, 'account_no' => '4200', 'name' => 'Einkauf Handelsware' ), array( 'id' => 68, 'account_no' => '6840', 'name' => 'Kommissionen' ) ) );
+	if ( 'GET' === $m && '3.0/accounts' === $path ) return resp( array( array( 'id' => 43, 'account_no' => '3200', 'name' => 'Handelserlös' ), array( 'id' => 42, 'account_no' => '4200', 'name' => 'Einkauf Handelsware' ), array( 'id' => 68, 'account_no' => '6840', 'name' => 'Kommissionen' ), array( 'id' => 105, 'account_no' => '1091', 'name' => 'TWINT' ) ) );
 	if ( 'GET' === $m && '3.0/taxes' === $path ) return resp( array( array( 'id' => 11, 'value' => 8.1, 'name' => 'UN81' ), array( 'id' => 12, 'value' => 2.6, 'name' => 'UR26' ), array( 'id' => 14, 'value' => 0, 'name' => 'UN00' ) ) );
 	if ( 'GET' === $m && '2.0/country' === $path ) return resp( array( array( 'id' => 1, 'name' => 'Schweiz', 'name_short' => 'CH', 'iso3166_alpha2' => 'CH' ), array( 'id' => 2, 'name' => 'Deutschland', 'name_short' => 'DE', 'iso3166_alpha2' => 'DE' ) ) );
 	if ( 'GET' === $m && '3.0/currencies' === $path ) return resp( array( array( 'id' => 1, 'name' => 'CHF' ), array( 'id' => 2, 'name' => 'EUR' ) ) );
@@ -77,6 +77,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( 'GET' === $m && preg_match( '#^2\.0/kb_invoice/(\d+)$#', $path, $mm ) && isset( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] ) ) return resp( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] );
 	if ( 'POST' === $m && preg_match( '#^2\.0/kb_invoice/(\d+)/payment$#', $path, $mm ) ) {
 		if ( ! empty( $GLOBALS['bws_pay_fail'] ) ) return resp( array( 'message' => 'Serverfehler' ), 500 );
+		if ( ! empty( $GLOBALS['bws_pay_noid'] ) ) return resp( array( 'ok' => true ) );
 		if ( isset( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] ) ) { $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['kb_item_status_id'] = 9; $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['total_remaining_payments'] = '0.00'; }
 		return resp( array_merge( $body, array( 'id' => 600 + (int) $mm[1] % 100 ) ) );
 	}
@@ -1548,10 +1549,53 @@ t( 'TWINT-REST: Zahlungsbuchung einschalten', BWS_Twint_Booking::payments_enable
 // Ivo H1: Sperre gegen parallele Buchung.
 $tl = $mkinv( 967 ); $tl->update_meta_data( '_bws_invoice_id', 7967 ); $tl->save();
 $GLOBALS['bws_inv_state'][7967] = array( 'id' => 7967, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
-set_transient( 'bws_twint_pay_lock_' . $tl->get_id(), 1, 60 ); $GLOBALS['bws_requests'] = array();
+t( 'Sperre atomar: zweiter Versuch scheitert (Ivo H13)', BWS_Twint_Booking::lock( 'twint_pay_' . $tl->get_id(), 60 ) && ! BWS_Twint_Booking::lock( 'twint_pay_' . $tl->get_id(), 60 ) );
+$GLOBALS['bws_requests'] = array();
 $r1 = BWS_Twint_Booking::book( $tl );
-delete_transient( 'bws_twint_pay_lock_' . $tl->get_id() );
-t( 'TWINT-Zahlung: gesperrt -> keine zweite Buchung (Ivo H1)', 'skip' === $r1['action'] && ! $payreq() );
+t( 'TWINT-Zahlung: gesperrt -> keine zweite Buchung (Ivo H1)', 'locked' === $r1['action'] && ! $payreq() );
+if ( function_exists( 'as_unschedule_all_actions' ) ) { as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT, array( $tl->get_id() ), BWS_AS_GROUP ); }
+BWS_Twint_Booking::run_payment_job( $tl->get_id() );
+t( 'TWINT-Zahlung: gesperrt -> neuer Versuch geplant (Ivo H13)', ! $payreq() && as_has_scheduled_action( BWS_Twint_Booking::HOOK_PAYMENT, array( $tl->get_id() ), BWS_AS_GROUP ) );
+BWS_Twint_Booking::unlock( 'twint_pay_' . $tl->get_id() );
+global $wpdb; $wpdb->replace( $wpdb->options, array( 'option_name' => 'bws_lock_twint_x', 'option_value' => (string) ( time() - 5 ), 'autoload' => 'no' ) );
+t( 'Sperre: abgelaufene Sperre wird übernommen', BWS_Twint_Booking::lock( 'twint_x', 60 ) ); BWS_Twint_Booking::unlock( 'twint_x' );
+// Ivo H11: Kommissionslauf gesperrt -> keine Buchung.
+update_option( BWS_Twint_Booking::OPT_FEES_SINCE, '2026-11-05' ); delete_option( BWS_Twint_Booking::OPT_FEES );
+BWS_Twint_Booking::lock( 'twint_fees', 60 ); $GLOBALS['bws_requests'] = array();
+$fl = BWS_Twint_Booking::run_fees();
+t( 'TWINT-Kommission: zweiter Lauf gleichzeitig bucht nicht (Ivo H11)', ! $payreq() && false !== strpos( $fl['error'], 'läuft bereits' ) && ! get_option( BWS_Twint_Booking::OPT_FEES ), wp_json_encode( $fl ) );
+BWS_Twint_Booking::unlock( 'twint_fees' );
+// Ivo H11: Stand wird pro Tag frisch gelesen: vom anderen Lauf schon vermerkter Tag wird übersprungen.
+$GLOBALS['bws_requests'] = array();
+update_option( BWS_Twint_Booking::OPT_FEES, array( '2026-11-09' => array( 'id' => 555, 'fee' => 26.68 ) ) );
+BWS_Twint_Booking::run_fees();
+t( 'TWINT-Kommission: gebuchter Tag nicht nochmals', ! in_array( '2026-11-09', array_map( function ( $r ) { return $r[2]['date'] ?? ''; }, $payreq() ), true ) && 555 === get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['id'] );
+// Ivo H14: fee_resolved nur für unklare Tage, keine negativen IDs.
+$rq->set_body( wp_json_encode( array( 'fee_resolved' => array( '2026-11-09' => 0 ), 'dry_run' => false ) ) );
+$r14 = BWS_Twint_Booking::rest_run( $rq );
+t( 'fee_resolved: gebuchter Tag abgelehnt (Ivo H14)', is_wp_error( $r14 ) && 555 === get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['id'] );
+update_option( BWS_Twint_Booking::OPT_FEES, array( '2026-11-09' => array( 'id' => 0, 'fee' => 26.68, 'pending' => time() ) ) );
+$rq->set_body( wp_json_encode( array( 'fee_resolved' => array( '2026-11-09' => -5 ), 'dry_run' => false ) ) );
+t( 'fee_resolved: negative ID abgelehnt (Ivo H14)', is_wp_error( BWS_Twint_Booking::rest_run( $rq ) ) && ! empty( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09']['pending'] ) );
+// Ivo H15: Nachtrag quittieren.
+update_option( BWS_Twint_Booking::OPT_FEES, array( '2026-11-09' => array( 'id' => 555, 'fee' => 20.00 ) ) );
+$had = false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'gebucht 20.00' );
+$rq->set_body( wp_json_encode( array( 'fee_ack' => array( '2026-11-09' ), 'dry_run' => false ) ) );
+BWS_Twint_Booking::rest_run( $rq );
+t( 'Nachtrag quittiert -> kein Befund mehr (Ivo H15)', $had && false === strpos( implode( ' ', BWS_Twint_Booking::findings() ), 'gebucht 20.00' ) );
+delete_option( BWS_Twint_Booking::OPT_FEES );
+// Ivo H16: Bankkonto als Aufwandkonto abgelehnt.
+$bank_acc = (int) BWS_Twint_Booking::bank_account()['account_id'];
+$rq->set_body( wp_json_encode( array( 'fee_account_id' => $bank_acc, 'dry_run' => false ) ) );
+$r16 = BWS_Twint_Booking::rest_run( $rq );
+// Ivo H12: Antwort ohne ID -> «Ausgang unklar», nicht «nicht verbucht».
+$tu = $mkinv( 972 ); $tu->update_meta_data( '_bws_invoice_id', 7972 ); $tu->save();
+$GLOBALS['bws_inv_state'][7972] = array( 'id' => 7972, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+$GLOBALS['bws_pay_noid'] = true;
+try { BWS_Twint_Booking::book( $tu ); $e12 = ''; } catch ( BWS_Exception $e ) { $e12 = $e->getMessage(); }
+unset( $GLOBALS['bws_pay_noid'] );
+t( 'Zahlung ohne ID: Ausgang unklar (Ivo H12)', 0 === strpos( $e12, 'Ausgang unklar' ) && ! wc_get_order( $tu->get_id() )->get_meta( '_bws_payment_id' ), $e12 );
+t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && ! get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );
 
