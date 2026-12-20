@@ -196,7 +196,33 @@ class BWS_Health {
 			$findings[] = sprintf( '%d Produkt(e) lassen sich nicht nach bexio übertragen, z. B. %s', $products['count'], implode( '; ', $products['examples'] ) );
 		}
 
+		// 7. TWINT-Zahlungen/Kommission nicht verbucht.
+		foreach ( BWS_Twint_Booking::findings() as $f ) {
+			$findings[] = $f;
+		}
+
+		// 8. Bestellungen, deren Total nach der Übertragung geändert wurde (bexio nicht angepasst).
+		$changed = self::orders_changed_after_sync();
+		if ( $changed ) {
+			$findings[] = sprintf( '%d Bestellung(en) nach der Übertragung geändert, bexio-Auftrag/Rechnung prüfen: %s', count( $changed ), implode( ', ', $changed ) );
+		}
+
 		return $findings;
+	}
+
+	/**
+	 * Bestellungen der letzten 14 Tage, deren Total nach der Übertragung geändert wurde.
+	 *
+	 * @return string[] «#Nr (alt → neu)».
+	 */
+	public static function orders_changed_after_sync() {
+		$out = array();
+		foreach ( wc_get_orders( array( 'limit' => 300, 'date_modified' => '>' . ( time() - 14 * DAY_IN_SECONDS ) ) ) as $o ) {
+			if ( $o instanceof WC_Order && '' !== (string) $o->get_meta( BWS_Order_Sync::META_CHANGED ) && abs( (float) $o->get_total() - (float) $o->get_meta( BWS_Order_Sync::META_TOTAL ) ) >= 0.01 ) {
+				$out[] = sprintf( '#%s (%s → %s)', $o->get_order_number(), $o->get_meta( BWS_Order_Sync::META_TOTAL ), number_format( (float) $o->get_total(), 2, '.', '' ) );
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -261,6 +287,8 @@ class BWS_Health {
 			BWS_Backfill::HOOK_CHUNK    => 'Nachrüsten (Schreiben)',
 			BWS_Order_Events::HOOK_COMMENT  => 'Kommentar im bexio-Auftrag',
 			BWS_Order_Events::HOOK_REMINDER => 'Zahlungshinweis',
+			BWS_Twint_Booking::HOOK_PAYMENT => 'TWINT-Zahlung in bexio verbuchen',
+			BWS_Twint_Booking::HOOK_FEES    => 'TWINT-Kommission buchen',
 		);
 		return $labels[ $hook ] ?? $hook;
 	}

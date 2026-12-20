@@ -31,7 +31,7 @@ class BWS_Lookup {
 	 * Löscht alle zwischengespeicherten Stammdaten.
 	 */
 	public static function flush() {
-		foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages', 'article_groups' ) as $key ) {
+		foreach ( array( 'me', 'taxes', 'pre_taxes', 'countries', 'currencies', 'units', 'stocks', 'stock_places', 'accounts', 'contact_groups', 'languages', 'article_groups', 'bank_accounts' ) as $key ) {
 			delete_transient( self::CACHE_PREFIX . $key );
 		}
 	}

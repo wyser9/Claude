@@ -9,6 +9,10 @@ delete_option( 'bws_article_group_map' );
 delete_transient( 'bws_learned_article_groups' );
 delete_option( 'bws_stock_import_scheduled' );
 delete_option( 'bws_customer_reminder_since' );
+foreach ( array( 'bws_twint_bank_account_id', 'bws_twint_fee_account_id', 'bws_twint_fees_since', 'bws_twint_fees_booked', 'bws_twint_fees_error' ) as $opt ) {
+	delete_option( $opt );
+}
+delete_transient( 'bws_lookup_bank_accounts' );
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'bws_import_stock' );
 }

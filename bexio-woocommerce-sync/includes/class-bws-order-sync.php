@@ -22,6 +22,8 @@ class BWS_Order_Sync {
 	const META_ORDER_NR  = '_bws_order_nr';
 	const META_ERROR     = '_bws_last_error';
 	const META_CONTACT   = '_bws_contact_id';
+	const META_TOTAL     = '_bws_synced_total';
+	const META_CHANGED   = '_bws_total_changed';
 
 	/** @var string[] Hinweise beim Aufbau der Positionen (z.B. Artikel nicht verknüpfbar). */
 	private static $warnings = array();
@@ -29,6 +31,40 @@ class BWS_Order_Sync {
 	public static function init() {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_changed' ), 20, 3 );
 		add_action( 'bws_sync_order', array( __CLASS__, 'run_job' ), 10, 1 );
+		add_action( 'woocommerce_after_order_object_save', array( __CLASS__, 'on_order_saved' ), 20, 1 );
+	}
+
+	/**
+	 * Ändert sich das Total einer schon übertragenen Bestellung (z. B. Versand von Hand ergänzt), passt der Sync
+	 * Auftrag und Rechnung in bexio nicht an. Darum: Notiz an der Bestellung und Befund in der täglichen Prüfung.
+	 * Rückerstattungen zählen nicht (das Total bleibt, sie laufen über «Rückerstattung melden»).
+	 *
+	 * @param WC_Order $order Bestellung.
+	 */
+	public static function on_order_saved( $order ) {
+		if ( ! $order instanceof WC_Order || ! (int) $order->get_meta( self::META_ORDER_ID ) ) {
+			return;
+		}
+		$synced = $order->get_meta( self::META_TOTAL );
+		if ( '' === (string) $synced ) {
+			return;
+		}
+		$total = round( (float) $order->get_total(), 2 );
+		if ( abs( $total - (float) $synced ) < 0.01 || (string) $total === (string) $order->get_meta( self::META_CHANGED ) ) {
+			return;
+		}
+		$order->update_meta_data( self::META_CHANGED, (string) $total );
+		$order->save_meta_data();
+		$order->add_order_note(
+			sprintf(
+				'bexio: Das Bestelltotal wurde nach der Übertragung geändert (%s → %s). Auftrag %s%s in bexio werden nicht automatisch angepasst – bitte dort prüfen.',
+				number_format( (float) $synced, 2, '.', '\'' ),
+				number_format( $total, 2, '.', '\'' ),
+				$order->get_meta( self::META_ORDER_NR ),
+				$order->get_meta( BWS_Invoice::META_NR ) ? ' und Rechnung ' . $order->get_meta( BWS_Invoice::META_NR ) : ''
+			)
+		);
+		bws_log( 'warning', sprintf( 'Bestellung #%s: Total nach Übertragung geändert (%s -> %s).', $order->get_order_number(), $synced, $total ) );
 	}
 
 	public static function on_status_changed( $order_id, $old_status, $new_status ) {
@@ -143,6 +179,7 @@ class BWS_Order_Sync {
 		$order->update_meta_data( self::META_ORDER_ID, $bexio_id );
 		$order->update_meta_data( self::META_ORDER_NR, $nr );
 		$order->update_meta_data( self::META_CONTACT, $contact_id );
+		$order->update_meta_data( self::META_TOTAL, (string) round( (float) $order->get_total(), 2 ) );
 		$order->delete_meta_data( self::META_ERROR );
 
 		$note = sprintf( 'An bexio übertragen: Auftrag %s (Kontakt-ID %d).', $nr, $contact_id );

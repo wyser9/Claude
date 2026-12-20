@@ -126,7 +126,9 @@ class BWS_Admin {
 					self::checkbox( 'tracking_to_bexio', 'Sendungsnummer nach bexio', 'Wird mit „Armatum Post Label“ ein Label erstellt (nicht im Testmodus), steht die Sendungsnummer mit Tracking-Link als interner Kommentar im bexio-Auftrag.', $s );
 					self::checkbox( 'health_mail', 'Warn-Mail bei Problemen', 'Die Prüfung läuft täglich um ' . BWS_Health::CHECK_TIME . ' Uhr immer. Mit Haken geht bei Befund zusätzlich eine E-Mail an „Hinweise an“, sonst ist das Ergebnis über REST bws/v1/health abrufbar. Geprüft werden: fehlgeschlagene Hintergrundaufgaben, Lager- oder Statusabgleich nicht gelaufen, Bestellungen ohne bexio-Auftrag, Produkte mit Übertragungsfehler.', $s );
 					self::checkbox( 'twint_payout_mail', 'TWINT-Gutschrift per Mail', 'Am Morgen jedes Gutschriftstags (' . BWS_Twint::MAIL_TIME . ' Uhr) eine Mail mit den Bestellungen, der Kommission und dem Netto-Betrag der TWINT-Sammelgutschrift – ohne Login im TWINT-Portal. Details unter WooCommerce &rarr; TWINT-Abrechnung.', $s );
-					self::checkbox( 'twint_invoice', 'TWINT: Rechnung automatisch', 'Bei mit TWINT bezahlten Bestellungen wird in bexio aus dem Auftrag sofort die Rechnung erstellt und ausgestellt. Die Zahlung verbuchst du wie gewohnt in bexio (Bankabgleich der TWINT-Gutschrift). Gilt für Bestellungen, die ab dem Einschalten übertragen werden.', $s );
+					self::checkbox( 'twint_invoice', 'TWINT: Rechnung automatisch', 'Bei mit TWINT bezahlten Bestellungen wird in bexio aus dem Auftrag sofort die Rechnung erstellt und ausgestellt. Gilt für Bestellungen, die ab dem Einschalten übertragen werden.', $s );
+					self::checkbox( 'twint_payment', 'TWINT: Zahlung automatisch verbuchen', 'Nach dem Ausstellen der TWINT-Rechnung wird der Bestellbetrag als Zahlung auf das bexio-Bankkonto mit «TWINT» im Namen verbucht (Rechnung &rarr; Bezahlt). Gebucht wird nur, wenn die Rechnung offen ist und der Restbetrag zum Bestellbetrag passt; sonst Notiz an der Bestellung und Befund in der täglichen Prüfung. Die Bankgutschrift von TWINT weist du in bexio dem TWINT-Konto zu.', $s );
+					self::checkbox( 'twint_fees', 'TWINT: Kommission buchen', 'Täglich um ' . BWS_Twint_Booking::FEES_TIME . ' Uhr: pro TWINT-Gutschrift eine Buchung Kommission (Konto 6840) an TWINT-Konto, Betrag aus dem Protokoll des TWINT-Plugins. Startdatum und Konten über REST bws/v1/twint-payments.', $s );
 					self::checkbox( 'cancel_to_bexio', 'Storno melden', 'Wird eine übertragene Bestellung im Shop storniert, erhält der bexio-Auftrag einen Kommentar und du eine E-Mail, den Auftrag in bexio zu stornieren (die bexio-Schnittstelle kann Aufträge nicht selbst stornieren).', $s );
 					self::checkbox( 'refund_to_bexio', 'Rückerstattung melden', 'Wird für eine übertragene Bestellung im Shop eine Rückerstattung erfasst (ganz oder teilweise, z. B. über TWINT), erhält der bexio-Auftrag einen Kommentar mit Betrag und Grund und du eine E-Mail, in bexio zu stornieren bzw. eine Gutschrift zu erstellen.', $s );
 					?>
@@ -414,7 +416,7 @@ class BWS_Admin {
 		check_admin_referer( 'bws_save' );
 
 		$values = array();
-		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets', 'sales_import', 'sales_offers', 'auto_article_group' ) as $key ) {
+		foreach ( array( 'sync_products', 'sync_orders', 'status_from_bexio', 'tracking_to_bexio', 'cancel_to_bexio', 'refund_to_bexio', 'serial_to_order', 'health_mail', 'twint_payout_mail', 'twint_invoice', 'twint_payment', 'twint_fees', 'sku_fallback', 'update_contacts', 'new_article_stock', 'description_bullets', 'sales_import', 'sales_offers', 'auto_article_group' ) as $key ) {
 			$values[ $key ] = isset( $_POST[ $key ] ) ? 'yes' : 'no';
 		}
 		$token        = isset( $_POST['api_token'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['api_token'] ) ) ) : '';
@@ -463,6 +465,7 @@ class BWS_Admin {
 		BWS_Order_Events::ensure_schedule();
 		BWS_Health::ensure_schedule();
 		BWS_Twint::ensure_schedule();
+		BWS_Twint_Booking::ensure_schedule();
 		self::redirect( 'Einstellungen gespeichert.' . ( $token_notice ? ' ' . $token_notice : '' ) );
 	}
 

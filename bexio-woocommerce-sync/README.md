@@ -190,12 +190,27 @@ Das Plugin prüft jeden Morgen und schickt **nur bei einem Befund** eine E-Mail 
 Sofort prüfen: Knopf **„Jetzt prüfen (Warn-Mail)“** oder `wp bexio health`. Abschalten: Einstellung *Warn-Mail bei Problemen*.
 
 ### TWINT: Rechnung automatisch (ab 1.13.0)
-Bei Bestellungen, die mit TWINT bezahlt sind, erstellt das Plugin in bexio direkt nach dem Auftrag die **Rechnung aus dem Auftrag** (alle Positionen) und **stellt sie aus** (Status „Offen“). Die Zahlung verbuchst du wie bisher in bexio, z. B. beim Bankabgleich der TWINT-Sammelgutschrift. Das Plugin bucht weder Zahlungen noch Kommissionen.
+Bei Bestellungen, die mit TWINT bezahlt sind, erstellt das Plugin in bexio direkt nach dem Auftrag die **Rechnung aus dem Auftrag** (alle Positionen) und **stellt sie aus** (Status „Offen“). Ab 1.16.0 verbucht das Plugin danach auch die Zahlung (siehe unten).
 - Nur für Bestellungen, die ab dem Update übertragen werden. Ältere Bestellungen und von Hand verknüpfte Aufträge bleiben unverändert.
 - **Keine Doppel-Rechnungen:** Gibt es zum Auftrag schon eine Rechnung (gleiche Suche wie beim Statusabgleich), wird sie nur verknüpft. Die Rechnungs-ID steht in der Bestellnotiz.
 - Lässt sich die Rechnung nicht ausstellen, bleibt sie in bexio als Entwurf, und die Bestellnotiz sagt das. Scheitert das Erstellen, versucht es das Plugin bei bexio-Störungen später erneut. Sonst steht der Fehler in der Bestellnotiz, und die Warn-Mail meldet den fehlgeschlagenen Job.
 - Einstellung: *TWINT: Rechnung automatisch*.
 - **Fix 1.13.1:** bexio verlangt bei jeder Artikel- und Eigenposition die Menge (`amount`). 1.13.0 hat sie nicht mitgeschickt, deshalb scheiterte jede Rechnung mit Fehler 422 «amount Pflichtfeld». Jetzt wird die volle Menge aus dem Auftrag übernommen.
+
+### TWINT: Zahlung und Kommission verbuchen (ab 1.16.0)
+Entscheid Pascal 20.12.2026 (ersetzt «nur Rechnung» vom 23.11.).
+- **Zahlung:** Nach dem Ausstellen der TWINT-Rechnung bucht das Plugin den Bestellbetrag (abzüglich Rückerstattungen) mit dem Zahldatum als Zahlung auf das bexio-Bankkonto mit «TWINT» im Namen. Die Rechnung steht dann auf «Bezahlt».
+- **Sicherheit:** Gebucht wird nur, wenn die Rechnung offen ist und ihr Restbetrag zum Bestellbetrag passt (±0.05). Sonst keine Buchung, Notiz an der Bestellung und Befund in der täglichen Prüfung. Ist die Rechnung schon bezahlt, wird das nur vermerkt.
+- **Kommission:** Täglich 10:30 pro TWINT-Gutschrift eine Buchung Konto 6840 an TWINT-Konto (Betrag aus dem Protokoll des TWINT-Plugins), ab dem Startdatum `fees_since`.
+- **Gutschrift auf der Bank:** kommt über den Bankimport in bexio und wird dort dem TWINT-Konto zugewiesen (Netto). Danach steht das TWINT-Konto auf 0.
+- **REST** `bws/v1/twint-payments` (nur Admins): GET zeigt Konten, offene TWINT-Rechnungen und fällige/gebuchte Kommissionen. POST mit `bank_account_id`, `fee_account_id`, `fees_since`, `since` (offene Zahlungen ab Datum nachbuchen), `fees` (true = fällige Kommissionen buchen) und `dry_run` (Standard true, erst Probelauf).
+- Einstellungen: *TWINT: Zahlung automatisch verbuchen*, *TWINT: Kommission buchen*.
+
+### Bestellung nach der Übertragung geändert (ab 1.16.0)
+Der Sync passt Auftrag und Rechnung in bexio nach der Übertragung nicht mehr an. Ändert sich das Bestelltotal danach (z. B. Versand von Hand ergänzt), schreibt das Plugin eine Notiz an die Bestellung und meldet sie 14 Tage lang in der täglichen Prüfung.
+
+### Statusabgleich ohne HPOS (1.16.0)
+Der stündliche Abgleich fragt die offenen Bestellungen ohne `meta_query` ab. Der Beitrags-Datenspeicher unterstützt ihn nicht und schrieb stündlich eine Notice ins Log.
 
 ### TWINT-Abrechnung (Sammelgutschrift → Bestellungen)
 **Ohne TWINT-Portal:** Das TWINT-Plugin protokolliert jede Zahlung samt der Kommission, die TWINT meldet. Daraus berechnet das Plugin die Sammelgutschriften selbst. TWINT überweist am nächsten Werktag, Wochenend-Zahlungen kommen am Montag. Rückerstattungen werden abgezogen, ihre Kommission wird zurückgerechnet.

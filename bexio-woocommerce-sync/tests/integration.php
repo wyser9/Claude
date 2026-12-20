@@ -20,7 +20,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( ! empty( $GLOBALS['bws_maintenance'] ) ) return resp( array( 'error_code' => 403, 'message' => 'Scheduled maintenance in progress.' ), 403 );
 	if ( 'GET' === $m && '3.0/users/me' === $path ) return resp( array( 'id' => 7, 'firstname' => 'Max', 'lastname' => 'Muster', 'email' => 'm@x.ch' ) );
 	if ( 'GET' === $m && '3.0/taxes' === $path && false !== strpos( $url, 'pre_tax' ) ) return resp( array( array( 'id' => 21, 'code' => 'VM81', 'name' => 'VM81', 'value' => 8.1 ), array( 'id' => 22, 'code' => 'VM26', 'name' => 'VM26', 'value' => 2.6 ) ) );
-	if ( 'GET' === $m && '3.0/accounts' === $path ) return resp( array( array( 'id' => 43, 'account_no' => '3200', 'name' => 'Handelserlös' ), array( 'id' => 42, 'account_no' => '4200', 'name' => 'Einkauf Handelsware' ) ) );
+	if ( 'GET' === $m && '3.0/accounts' === $path ) return resp( array( array( 'id' => 43, 'account_no' => '3200', 'name' => 'Handelserlös' ), array( 'id' => 42, 'account_no' => '4200', 'name' => 'Einkauf Handelsware' ), array( 'id' => 68, 'account_no' => '6840', 'name' => 'Kommissionen' ) ) );
 	if ( 'GET' === $m && '3.0/taxes' === $path ) return resp( array( array( 'id' => 11, 'value' => 8.1, 'name' => 'UN81' ), array( 'id' => 12, 'value' => 2.6, 'name' => 'UR26' ), array( 'id' => 14, 'value' => 0, 'name' => 'UN00' ) ) );
 	if ( 'GET' === $m && '2.0/country' === $path ) return resp( array( array( 'id' => 1, 'name' => 'Schweiz', 'name_short' => 'CH', 'iso3166_alpha2' => 'CH' ), array( 'id' => 2, 'name' => 'Deutschland', 'name_short' => 'DE', 'iso3166_alpha2' => 'DE' ) ) );
 	if ( 'GET' === $m && '3.0/currencies' === $path ) return resp( array( array( 'id' => 1, 'name' => 'CHF' ), array( 'id' => 2, 'name' => 'EUR' ) ) );
@@ -73,6 +73,14 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	}
 	if ( 'POST' === $m && preg_match( '#^2\.0/kb_order/(\d+)/invoice$#', $path, $mm ) ) return resp( array( 'id' => 7000 + (int) $mm[1], 'document_nr' => 'RE-' . $mm[1], 'kb_item_status_id' => 7, 'total' => $GLOBALS['bws_kb'][ (int) $mm[1] ]['total'] ?? '0' ) );
 	if ( 'POST' === $m && preg_match( '#^2\.0/kb_invoice/(\d+)/issue$#', $path ) ) return ! empty( $GLOBALS['bws_issue_fail'] ) ? resp( array( 'message' => 'Rechnung kann nicht ausgestellt werden' ), 422 ) : resp( array( 'success' => true ) );
+	if ( 'GET' === $m && '3.0/banking/accounts' === $path ) return resp( $GLOBALS['bws_banks'] ?? array( array( 'id' => 3, 'name' => 'Raiffeisen', 'account_id' => 101 ), array( 'id' => 5, 'name' => 'TWINT Durchlauf', 'account_id' => 105 ) ) );
+	if ( 'GET' === $m && preg_match( '#^2\.0/kb_invoice/(\d+)$#', $path, $mm ) && isset( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] ) ) return resp( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] );
+	if ( 'POST' === $m && preg_match( '#^2\.0/kb_invoice/(\d+)/payment$#', $path, $mm ) ) {
+		if ( ! empty( $GLOBALS['bws_pay_fail'] ) ) return resp( array( 'message' => 'Serverfehler' ), 500 );
+		if ( isset( $GLOBALS['bws_inv_state'][ (int) $mm[1] ] ) ) { $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['kb_item_status_id'] = 9; $GLOBALS['bws_inv_state'][ (int) $mm[1] ]['total_remaining_payments'] = '0.00'; }
+		return resp( array_merge( $body, array( 'id' => 600 + (int) $mm[1] % 100 ) ) );
+	}
+	if ( 'POST' === $m && '3.0/accounting/manual_entries' === $path ) return resp( array_merge( $body, array( 'id' => ++$GLOBALS['bws_next_id'] ) ) );
 	return resp( array( 'message' => 'not mocked ' . $m . ' ' . $path ), 404 );
 }, 10, 3 );
 
@@ -1405,5 +1413,114 @@ for ( $k = 0; $k < 5; $k++ ) { BWS_Stock_Import::run_step(); }
 remove_filter( 'bws_memory_tight', $tight_all );
 $last = get_option( BWS_Stock_Import::OPTION_LAST );
 t( 'Lager: Speicher beim Start knapp -> Abbruch mit Meldung', false === get_option( BWS_Stock_Import::OPTION_STATE ) && false !== strpos( (string) ( $last['error'] ?? '' ), 'Speicher' ) && false === as_next_scheduled_action( BWS_Stock_Import::HOOK_STEP, array(), BWS_AS_GROUP ), wp_json_encode( $last ) );
+
+
+// --- 1.16.0: TWINT-Zahlung und Kommission in bexio verbuchen (Pascal 20.12.) ---
+BWS_Settings::save( array( 'twint_invoice' => 'yes', 'twint_payment' => 'yes', 'twint_fees' => 'yes' ) );
+BWS_Lookup::flush();
+$payreq = function () { return array_values( array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && ( preg_match( '#/payment$#', $r[1] ) || 'accounting' === substr( $r[1], 4, 10 ) ); } ) ); };
+t( 'TWINT-Konto: eindeutiges Bankkonto «TWINT» gefunden', 5 === (int) ( BWS_Twint_Booking::bank_account()['id'] ?? 0 ) && 68 === (int) ( BWS_Twint_Booking::fee_account()['id'] ?? 0 ) );
+$tp = $mkinv( 960 );
+$GLOBALS['bws_inv_state'][7960] = array( 'id' => 7960, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT );
+BWS_Invoice::run_job( $tp->get_id() );
+t( 'TWINT-Zahlung: nach Ausstellen eingeplant', as_has_scheduled_action( BWS_Twint_Booking::HOOK_PAYMENT, array( $tp->get_id() ), BWS_AS_GROUP ) );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $tp->get_id() );
+$tp = wc_get_order( $tp->get_id() ); $pr = $payreq();
+$paid_day = $tp->get_date_paid()->date_i18n( 'Y-m-d' );
+t( 'TWINT-Zahlung: auf TWINT-Konto mit Zahldatum und Betrag', 1 === count( $pr ) && '2.0/kb_invoice/7960/payment' === $pr[0][1] && '89.90' === $pr[0][2]['value'] && 5 === $pr[0][2]['bank_account_id'] && $paid_day === $pr[0][2]['date'], wp_json_encode( $pr ) );
+$notes = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $tp->get_id() ) ), 'content' ) );
+t( 'TWINT-Zahlung: Notiz und ID an der Bestellung', (int) $tp->get_meta( '_bws_payment_id' ) > 0 && false !== strpos( $notes, 'TWINT-Zahlung CHF 89.90' ) && false !== strpos( $notes, 'Die Zahlung wird automatisch verbucht' ), $notes );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $tp->get_id() );
+t( 'TWINT-Zahlung: kein zweites Mal', ! $payreq() );
+// Restbetrag passt nicht (z. B. Versand nachträglich ergänzt) -> keine Buchung, Notiz, Befund.
+$tx = $mkinv( 961 ); $tx->update_meta_data( '_bws_invoice_id', 7961 ); $tx->update_meta_data( '_bws_invoice_nr', 'RE-961' ); $tx->save();
+$GLOBALS['bws_inv_state'][7961] = array( 'id' => 7961, 'kb_item_status_id' => 8, 'total' => '84.10', 'total_remaining_payments' => '84.10' );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $tx->get_id() );
+$tx = wc_get_order( $tx->get_id() );
+t( 'TWINT-Zahlung: Betrag weicht ab -> nichts gebucht, Fehler vermerkt', ! $payreq() && ! $tx->get_meta( '_bws_payment_id' ) && false !== strpos( (string) $tx->get_meta( '_bws_payment_error' ), 'passt nicht' ) );
+t( 'TWINT-Zahlung: Befund in der täglichen Prüfung', false !== strpos( implode( ' ', BWS_Twint_Booking::findings() ), '#' . $tx->get_order_number() ) );
+// Rechnung schon von Hand bezahlt -> nur vermerken.
+$th = $mkinv( 962 ); $th->update_meta_data( '_bws_invoice_id', 7962 ); $th->save();
+$GLOBALS['bws_inv_state'][7962] = array( 'id' => 7962, 'kb_item_status_id' => 9, 'total' => '89.90', 'total_remaining_payments' => '0.00' );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $th->get_id() );
+t( 'TWINT-Zahlung: schon bezahlt -> nichts gebucht, vermerkt', ! $payreq() && 'manual' === wc_get_order( $th->get_id() )->get_meta( '_bws_payment_id' ) );
+// Entwurf / storniert -> nicht buchen.
+$td = $mkinv( 963 ); $td->update_meta_data( '_bws_invoice_id', 7963 ); $td->update_meta_data( '_bws_invoice_nr', 'RE-963' ); $td->save();
+$GLOBALS['bws_inv_state'][7963] = array( 'id' => 7963, 'kb_item_status_id' => 7, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $td->get_id() );
+t( 'TWINT-Zahlung: Rechnung als Entwurf -> nicht gebucht', ! $payreq() && false !== strpos( (string) wc_get_order( $td->get_id() )->get_meta( '_bws_payment_error' ), 'nicht offen' ) );
+// Kein eindeutiges TWINT-Konto -> nicht buchen.
+$GLOBALS['bws_banks'] = array( array( 'id' => 3, 'name' => 'Raiffeisen', 'account_id' => 101 ) ); BWS_Lookup::flush();
+$tn = $mkinv( 964 ); $tn->update_meta_data( '_bws_invoice_id', 7964 ); $tn->save();
+$GLOBALS['bws_inv_state'][7964] = array( 'id' => 7964, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_payment_job( $tn->get_id() );
+t( 'TWINT-Zahlung: kein TWINT-Konto -> nicht gebucht, Meldung', ! $payreq() && false !== strpos( (string) wc_get_order( $tn->get_id() )->get_meta( '_bws_payment_error' ), 'Bankkonto «TWINT»' ) );
+update_option( BWS_Twint_Booking::OPT_BANK, 3 );
+t( 'TWINT-Konto: von Hand gesetzt hat Vorrang', 3 === (int) BWS_Twint_Booking::bank_account()['id'] );
+delete_option( BWS_Twint_Booking::OPT_BANK ); unset( $GLOBALS['bws_banks'] ); BWS_Lookup::flush();
+// Bank-Überweisung: nie.
+$tbk = $mkinv( 965, 'bacs' ); $tbk->update_meta_data( '_bws_invoice_id', 7965 ); $tbk->save();
+t( 'TWINT-Zahlung: Banküberweisung nicht', ! BWS_Twint_Booking::eligible( $tbk ) );
+// Ausgeschaltet.
+BWS_Settings::save( array( 'twint_payment' => 'no' ) );
+t( 'TWINT-Zahlung: ausgeschaltet nicht', ! BWS_Twint_Booking::eligible( $tn ) );
+BWS_Settings::save( array( 'twint_payment' => 'yes' ) );
+// Technischer Fehler -> neuer Versuch, nichts vermerkt.
+$GLOBALS['bws_pay_fail'] = true; $GLOBALS['bws_requests'] = array();
+as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT );
+BWS_Twint_Booking::run_payment_job( $tn->get_id() );
+unset( $GLOBALS['bws_pay_fail'] );
+t( 'TWINT-Zahlung: Serverfehler -> später erneut', ! wc_get_order( $tn->get_id() )->get_meta( '_bws_payment_id' ) && false !== as_next_scheduled_action( BWS_Twint_Booking::HOOK_PAYMENT, array( $tn->get_id() ), BWS_AS_GROUP ) );
+as_unschedule_all_actions( BWS_Twint_Booking::HOOK_PAYMENT );
+// Nachbuchen per REST: Probelauf bucht nichts, echter Lauf bucht die offenen.
+$tq = $mkinv( 966 ); $tq->update_meta_data( '_bws_invoice_id', 7966 ); $tq->update_meta_data( '_bws_invoice_nr', 'RE-966' ); $tq->save();
+$GLOBALS['bws_inv_state'][7966] = array( 'id' => 7966, 'kb_item_status_id' => 8, 'total' => '89.90', 'total_remaining_payments' => '89.90' );
+$rq = new WP_REST_Request( 'POST', '/bws/v1/twint-payments' ); $rq->set_header( 'content-type', 'application/json' ); $rq->set_body( wp_json_encode( array( 'since' => gmdate( 'Y-m-d', time() - DAY_IN_SECONDS ) ) ) );
+$GLOBALS['bws_requests'] = array();
+$rs = BWS_Twint_Booking::rest_run( $rq )->get_data();
+$byo = array(); foreach ( $rs['payments'] as $row ) { $byo[ $row['order'] ] = $row; }
+t( 'TWINT nachbuchen: Probelauf ohne Buchung, zeigt Aktion', $rs['dry_run'] && ! $payreq() && 'book' === $byo[ $tq->get_order_number() ]['action'] && 'error' === $byo[ $tx->get_order_number() ]['action'], wp_json_encode( $rs ) );
+$rq->set_body( wp_json_encode( array( 'since' => gmdate( 'Y-m-d', time() - DAY_IN_SECONDS ), 'dry_run' => false ) ) );
+$rs = BWS_Twint_Booking::rest_run( $rq )->get_data();
+$booked = array_values( array_filter( $rs['payments'], function ( $r ) { return 'booked' === $r['action']; } ) );
+t( 'TWINT nachbuchen: echter Lauf bucht die passenden', ! $rs['dry_run'] && 2 === count( $booked ) && 2 === count( $payreq() ), wp_json_encode( $rs ) );
+$st = BWS_Twint_Booking::rest_status( new WP_REST_Request( 'GET', '/bws/v1/twint-payments' ) )->get_data();
+t( 'TWINT-Status: Konto und offene Bestellungen', 'TWINT Durchlauf' === $st['bank_account']['name'] && '6840' === $st['fee_account']['account_no'] && in_array( $tx->get_order_number(), wp_list_pluck( $st['open_orders'], 'order' ), true ) && ! in_array( $tq->get_order_number(), wp_list_pluck( $st['open_orders'], 'order' ), true ), wp_json_encode( $st ) );
+// Kommission pro Gutschrift (Protokoll des TWINT-Plugins aus dem Test oben: 04.11. und 09.11.).
+update_option( BWS_Twint_Booking::OPT_FEES_SINCE, '2026-11-05' );
+delete_option( BWS_Twint_Booking::OPT_FEES );
+$due = BWS_Twint_Booking::due_fees();
+t( 'TWINT-Kommission: nur Gutschriften ab Startdatum', ! in_array( '2026-11-04', wp_list_pluck( $due, 'date' ), true ) && '2026-11-09' === $due[0]['date'] && abs( $due[0]['fee'] - 26.68 ) < 0.005, wp_json_encode( $due ) );
+$GLOBALS['bws_requests'] = array();
+$fr = BWS_Twint_Booking::run_fees( true );
+t( 'TWINT-Kommission: Probelauf bucht nichts', ! $payreq() && count( $due ) === count( $fr['entries'] ) && 68 === $fr['entries'][0]['entry']['debit_account_id'] && 105 === $fr['entries'][0]['entry']['credit_account_id'] );
+BWS_Twint_Booking::run_fees();
+$pr = $payreq();
+t( 'TWINT-Kommission: Buchung 6840 an TWINT-Konto', count( $due ) === count( $pr ) && '3.0/accounting/manual_entries' === $pr[0][1] && '2026-11-09' === $pr[0][2]['date'] && 26.68 === round( $pr[0][2]['entries'][0]['amount'], 2 ) && 68 === $pr[0][2]['entries'][0]['debit_account_id'] && 105 === $pr[0][2]['entries'][0]['credit_account_id'], wp_json_encode( $pr ) );
+$GLOBALS['bws_requests'] = array();
+BWS_Twint_Booking::run_fees();
+t( 'TWINT-Kommission: nicht doppelt', ! $payreq() && isset( get_option( BWS_Twint_Booking::OPT_FEES )['2026-11-09'] ) );
+delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
+t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );
+
+// --- 1.16.0: Total nach Übertragung geändert -> Notiz + Befund ---
+$tc2 = $mkinv( 970, 'bacs' ); $tc2->update_meta_data( '_bws_synced_total', '89.90' ); $tc2->save();
+$tc2->set_total( 95.70 ); $tc2->save();
+$tc2 = wc_get_order( $tc2->get_id() );
+$notes = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $tc2->get_id() ) ), 'content' ) );
+t( 'Total geändert: Notiz an der Bestellung', false !== strpos( $notes, 'nach der Übertragung geändert (89.90 → 95.70)' ) && '95.7' === $tc2->get_meta( '_bws_total_changed' ), $notes );
+$tc2->save();
+$cnt = substr_count( implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $tc2->get_id() ) ), 'content' ) ), 'nach der Übertragung geändert' );
+t( 'Total geändert: Notiz nur einmal', 1 === $cnt );
+t( 'Total geändert: Befund', in_array( '#' . $tc2->get_order_number() . ' (89.90 → 95.70)', BWS_Health::orders_changed_after_sync(), true ), wp_json_encode( BWS_Health::orders_changed_after_sync() ) );
+$tc3 = $mkinv( 971, 'bacs' ); $tc3->update_meta_data( '_bws_synced_total', '89.90' ); $tc3->save();
+t( 'Total unverändert: kein Befund', ! in_array( '#' . $tc3->get_order_number(), array_map( function ( $x ) { return strtok( $x, ' ' ); }, BWS_Health::orders_changed_after_sync() ), true ) );
 
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

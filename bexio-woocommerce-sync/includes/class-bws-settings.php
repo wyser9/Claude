@@ -30,6 +30,8 @@ class BWS_Settings {
 			'notify_email'       => '', // Empfänger der Hinweise (leer = Admin-E-Mail).
 			'health_mail'        => 'yes', // Tägliche Warn-Mail, wenn ein Abgleich nicht läuft.
 			'twint_invoice'      => 'yes', // TWINT-Bestellungen: Rechnung in bexio aus dem Auftrag erstellen und ausstellen.
+			'twint_payment'      => 'yes', // TWINT: Zahlung auf das bexio-Konto «TWINT» verbuchen (Pascal 20.12.2026).
+			'twint_fees'         => 'yes', // TWINT: Kommission pro Gutschrift als Buchung (Aufwand an TWINT-Konto).
 			'twint_payout_mail'  => 'yes', // Mail am Gutschriftstag: welche Bestellungen die TWINT-Sammelgutschrift enthält.
 			'order_statuses'     => array( 'processing', 'completed' ),
 			'price_mode'         => function_exists( 'wc_prices_include_tax' ) && wc_prices_include_tax() ? 'gross' : 'net',

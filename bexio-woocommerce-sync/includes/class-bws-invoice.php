@@ -5,8 +5,8 @@ defined( 'ABSPATH' ) || exit;
  * TWINT-Bestellungen: Rechnung in bexio automatisch aus dem Auftrag erstellen und ausstellen.
  *
  * TWINT ist beim Bestellen schon bezahlt. Sobald der Auftrag in bexio steht, erstellt das Plugin daraus die
- * Rechnung (alle Positionen) und stellt sie aus (Status „Offen“). Die Zahlung verbucht der Shop selbst in bexio
- * (Bankabgleich der TWINT-Sammelgutschrift); das Plugin bucht weder Zahlungen noch Kommissionen.
+ * Rechnung (alle Positionen) und stellt sie aus (Status „Offen“). Ab 1.16.0 bucht BWS_Twint_Booking danach die
+ * Zahlung auf das bexio-Konto «TWINT» (Einstellung „TWINT: Zahlung automatisch verbuchen“).
  *
  * Sicherheit gegen Doppel-Rechnungen: Rechnungs-ID am Auftrag gespeichert, vorhandene Rechnungen zum Auftrag
  * (gleiche Suche wie beim Statusabgleich) werden nur verknüpft, Sperre gegen parallele Läufe.
@@ -174,10 +174,12 @@ class BWS_Invoice {
 		$order->delete_meta_data( self::META_ERROR );
 		$order->save();
 
-		$note = sprintf( 'bexio: Rechnung %s aus Auftrag %s erstellt (TWINT)', $nr, $kb_nr );
+		$note   = sprintf( 'bexio: Rechnung %s aus Auftrag %s erstellt (TWINT)', $nr, $kb_nr );
+		$issued = false;
 		try {
 			$client->post( '2.0/kb_invoice/' . $inv_id . '/issue' );
-			$note .= ' und ausgestellt. Die Zahlung bitte wie gewohnt in bexio mit der TWINT-Gutschrift verbuchen.';
+			$note .= BWS_Twint_Booking::payments_enabled() ? ' und ausgestellt. Die Zahlung wird automatisch verbucht.' : ' und ausgestellt. Die Zahlung bitte wie gewohnt in bexio mit der TWINT-Gutschrift verbuchen.';
+			$issued = true;
 		} catch ( BWS_Exception $e ) {
 			$note .= ', aber nicht ausgestellt (' . $e->getMessage() . '). Sie steht in bexio als Entwurf, bitte dort ausstellen.';
 			bws_log( 'warning', sprintf( 'Rechnung %s (Bestellung #%s) nicht ausgestellt: %s', $nr, $order->get_order_number(), $e->getMessage() ) );
@@ -188,6 +190,9 @@ class BWS_Invoice {
 		$order->add_order_note( $note );
 		$order->save();
 		bws_log( 'info', sprintf( 'Bestellung #%s -> bexio Rechnung %s (ID %d)', $order->get_order_number(), $nr, $inv_id ) );
+		if ( $issued && BWS_Twint_Booking::eligible( $order ) ) {
+			BWS_Twint_Booking::enqueue( $order->get_id() );
+		}
 
 		return $inv_id;
 	}
