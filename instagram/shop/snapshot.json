@@ -268,7 +268,7 @@
 "on_sale": false,
 "price": "2590",
 "regular": "2590",
-"short": "SL-B26 ® geschützter Li-Ion-Batteriepack mit integriertem Micro-USB-Ladeport Aufladen in 5 Stunden Die integrierte Sicherheitsschaltung schützt den Batteriepack vor Überladung/Überentladung 7,0 cm; 48 g Der SL-B26 USB-Batteriepack versorgt die folgende Geräte mit Strom: PolyTac ® X USB , PolyTac 90 ",
+"short": "Der Streamlight SL-B26 ist ein geschützter, wiederaufladbarer Li-Ion Batteriepack mit integriertem Micro-USB-Ladeanschluss für Streamlight-Lampen mit Multi-Fuel-System.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/wiederaufladbare-batterie-sl-b26-li-ion/"
 },
@@ -384,7 +384,7 @@
 "on_sale": false,
 "price": "2890",
 "regular": "2890",
-"short": "Der UpLula von Maglula akzeptiert 10 Patronen Ladestreifen und einzelne Patronen um schnell und unkompliziert 10-, 20-, und 30-Schuss Magazine zu laden.",
+"short": "Ladehilfe für AR15/M4-Magazine in 5.56/.223: lädt aus 10-Schuss-Ladestreifen oder 10 losen Patronen und dient auch als Entlader. Aus verstärktem Polymer, ohne Ladestreifen geliefert.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/striplula-fuer-ar15-m16-schnelles-effizientes-laden-von-magazinen/"
 },
@@ -2372,7 +2372,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Der B&T Vordergriff mit integriertem Zweibein kombiniert ergonomischen Griff und stabiles Zweibein für präzise Schüsse. Leicht, robust und ideal für taktische Einsätze,",
+"short": "B&T Unigrip mit Zweibein im Griff: Beine ausziehbar von 128mm auf 203mm, ±15° drehbar, 246g, Schnellbefestigung ohne Werkzeug für Schienen nach STANAG 4694 (Picatinny). Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-vordergriff-mit-integriertem-zweibein/"
 },
@@ -3586,7 +3586,7 @@
 "price": "2990",
 "regular": "2990",
 "short": "Armatum Pistolenständer mit 4 Slots für den Waffenschrank: hält bis zu vier Pistolen getrennt, übersichtlich und einzeln griffbereit.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/pistolenstaender-4-slot-sicherer-und-kompakter-stand-fuer-4-pistolen/"
 },
 "15417": {
@@ -4145,7 +4145,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Die Wiley X Schutzbrille ROGUE COMM Black bietet Schutz und Komfort mit bruchsicheren Gläsern und einem schmalen, headset-kompatiblen Rahmen. Ideal für Profis und Outdoor.",
+"short": "Schutzbrille Wiley X Rogue Comm Black mit schmalen Bügeln für Gehörschutz und Headsets, bruchsicheren Polycarbonat-Gläsern, Anti-Beschlag-Beschichtung und 100 % UV-Schutz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-rogue-comm-black-perfekt-fuer-kommunikation-und-schutz/"
 },
@@ -6003,7 +6003,7 @@
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Das Vaultek Single Pistol Rack sorgt für sichere, griffbereite & rutschfeste Pistolenaufbewahrung. Ideal für Tresore, Waffenschränke & Schiessstände.",
+"short": "Vaultek Single Pistol Rack: Halter für eine Pistole oder einen Revolver mit rutschfester Schaumstoffpolsterung, für die geordnete Aufbewahrung im Vaultek RS500i und RS800i.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-single-pistol-rack-sichere-pistolenaufbewahrung/"
 },
@@ -7043,7 +7043,7 @@
 "on_sale": false,
 "price": "10500",
 "regular": "10500",
-"short": "Gepolsterte Schiessmatte mit rutschfesten Bereichen und Zubehörfächern. Ideal für präzises Schiessen im Liegen und den Outdoor Einsatz.",
+"short": "Gepolsterte Schiessmatte für den liegenden Anschlag, aus 600D Polyester mit wasserabweisender Unterseite, rutschfesten Zonen, Taschen, Dope-Card-Halter und Tragegriff. Farbe Tan.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gps-bags-tactical-shooting-pad-gepolsterte-schiessmatte/"
 },
@@ -7172,7 +7172,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Der Nine Reloaded Loader ist das Basismodul für schnelles, kraftsparendes Laden von 9mm Magazinen – Lieferung ohne Adapter.",
+"short": "Nine Reloaded Loader: Basiseinheit zum kraftsparenden Laden von 9mm-Pistolenmagazinen. Lieferung ohne Adapter, den passenden Adapter für deinen Magazintyp wählst du separat.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/nine-reloaded-loader-magazinzufuehrung-fuer-9mm-systeme/"
 },
@@ -7274,7 +7274,7 @@
 "on_sale": false,
 "price": "10490",
 "regular": "10490",
-"short": "Leichte und stabile Montageschiene für SG55X / Stgw 90. Ideal für Optiken nach MIL-STD-1913. CNC-gefräst, harteloxiert und einfach zu montieren.",
+"short": "Picatinny-Schiene von RAD Solutions für die 6-Uhr-Position (unten) am originalen Kunststoff-Handschutz der SIG SG55X / Stgw 90 und SG75X. Ideal für Frontgriffe und Zweibeine, Montage mit drei Schrauben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sg55x-picatinny-schiene-rad-solutions-0600-fuer-stgw-90/"
 },
@@ -7562,7 +7562,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Mit der Tikka Ace Middle Chassis QD Aufnahme bringst du deinen Sling ergonomisch und schnell lösbar in der Mitte des Chassis an – für perfekte Balance.",
+"short": "Tikka Ace Middle Chassis QD: QD-Aufnahme für die Mitte des Tikka ACE Chassis. Damit bringst du deinen Trageriemen mit QD-Riemenbügel schnell an und löst ihn ohne Werkzeug.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-ace-qd-aufnahme-mittige-quick-detach-loesung-fuer-das-chassis/"
 },
@@ -7618,7 +7618,7 @@
 "on_sale": false,
 "price": "2290",
 "regular": "2290",
-"short": "Das Tikka Ace M-LOK Rail Cover schützt offene Schienenbereiche, erhöht die Griffigkeit und verbessert Komfort sowie Sicherheit beim Schiessen.",
+"short": "Set mit 4 Abdeckungen aus Gummi für M-LOK-Schlitze, passend zum Tikka ACE Chassis. Jede deckt 4 Schlitze ab, lässt sich kürzen und rastet ohne Werkzeug ein. In Schwarz oder FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-ace-rail-cover-m-lok-abdeckung-fuer-besseren-grip-und-schutz/"
 },
@@ -8081,7 +8081,7 @@
 "on_sale": false,
 "price": "4490",
 "regular": "4490",
-"short": "Der Scout Stock ist ein hochwertiger AR-15 Mil-Spec Schaft mit QD-Aufnahmen, verstellbarer Länge und ergonomischem Design für taktischen Einsatz.",
+"short": "German Tactical Systems Scout Stock: werkzeuglos längenverstellbarer Polymerschaft für AR-15 mit Mil-Spec Buffertube, mit gummierter Schulterauflage und QD-Aufnahmen. Schwarz oder FDE, mit oder ohne Cheek Riser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ar-15-mil-spec-schaft-scout-stock-von-german-tactical-systems/"
 },
@@ -9407,7 +9407,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Der Walkers Razor Slim Passive Gehörschützer bietet schlankes Design, hohe Schalldämmung und maximalen Komfort für Jäger und Sportschützen.",
+"short": "Walker’s Razor Slim Passive: faltbarer Kapselgehörschutz mit sehr flachen, gummierten Kapseln und NRR 27 dB, gepolstertem Kopfbügel und ohne Batterie. In Schwarz oder FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walkers-razor-slim-passive-gehoerschuetzer-schlank-komfortabel/"
 },
@@ -9688,7 +9688,7 @@
 "on_sale": false,
 "price": "2290",
 "regular": "2290",
-"short": "Strike Industries M-LOK Handstop mit Kabelmanagement – ergonomischer Anschlagpunkt für mehr Kontrolle und integrierte Kabelführung. Robust, leicht und funktional.",
+"short": "Handstop für M-LOK-Handschutze mit integrierter Kabelführung für Waffenlicht oder Laser. Aus Polymer-Verbundmaterial, in Schwarz oder FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-m-lok-handstop-kabelmanagement-kontrolle/"
 },
@@ -9775,7 +9775,7 @@
 "on_sale": false,
 "price": "3790",
 "regular": "3790",
-"short": "Mechanix Wear Precision Pro High Dex, Coyote – taktische Handschuhe für präzises Schiessen. Bieten Schutz, Kontrolle und Komfort in robuster, atmungsaktiver Ausführung.",
+"short": "Dünner Schiesshandschuh Precision Pro High-Dexterity Grip in Coyote: Kunstleder-Handfläche mit Silikon-Grip, touchscreenfähig, nahtlose Fingerspitzen und Klettmanschette. Grössen S bis 2XL.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mechanix-wear-precision-pro-coyote/"
 },
@@ -10282,7 +10282,7 @@
 "price": "59900",
 "regular": "59900",
 "short": "Die ShotKam Gen4 ist eine kompakte 4K-Kamera für Training und Videoanalyse im Schiesssport. Sie bietet 128 GB internen Speicher, bis 15 Stunden Akkulaufzeit, Schutz nach IPX6 und eine direkte WLAN-Verbindung zu Smartphone oder Tablet.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/shotkam-gen-4-4k-waffen-jagdkamera/"
 },
 "19291": {
@@ -10548,7 +10548,7 @@
 "on_sale": true,
 "price": "1990",
 "regular": "2390",
-"short": "Der Sordin SmartEar Impulse bietet modernen, passiven Gehörschutz mit patentierter Impulsfiltertechnologie. Er reduziert Lärmspitzen bis 166 dB, erhält die natürliche Geräuschwahrnehmung und bietet hohen Tragekomfort dank hypoallergener, belüfteter Ohrstöpsel. Perfekt für Schiessen, Jagd und taktisc",
+"short": "Passive Gehörschutzstöpsel mit belüftetem Impulsfilter: Sie dämpfen Knallspitzen bis 166 dB um bis zu 33 dB und lassen dich Stimmen und Umgebung weiterhin hören. Mit Eartips in M und L und Metallbox.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sordin-smartear-impulse-premium-gehoerschutz-mit-impulsfilter/"
 },
@@ -11199,7 +11199,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Der Negrini Patronenkoffer aus Polypropylen bietet eine sichere und praktische Lösung zur Aufbewahrung von Munition. Leicht, stapelbar und mit Schlossöffnungen ausgestattet.",
+"short": "Patronenkoffer aus Polypropylen in FDE, 27 x 13 x 15cm, 600g, mit Klappverschluss, zwei Ösen für Vorhängeschlösser und stapelbarem Klappgriff.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/negrini-patronenkoffer-fde-aus-polypropylen/"
 },
@@ -11959,7 +11959,7 @@
 "on_sale": false,
 "price": "1500",
 "regular": "1500",
-"short": "CCI Zündhütchen Large Rifle 200 (Ø 5.33 mm) für das Wiederladen von Büchsenpatronen mit grosser Zündglocke, 100 Stück.",
+"short": "CCI Zündhütchen Large Rifle 200 (Ø 5.33mm) für das Wiederladen von Büchsenpatronen mit grosser Zündglocke, 100 Stück.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cci-primer-large-rifle-200/"
 },
@@ -14519,7 +14519,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Zuverlässige .223 Rem FMJ Patrone mit 63gr Geschossgewicht für präzises Training und konstante Schiessleistungen.",
+"short": "Swiss P .223 Rem DS-1 mit 63gr (4.1g) Vollmantelgeschoss (FMJ), V0 950 m/s und E0 1773 Joule. Packung zu 50 Patronen, für Training und Wettkampf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/swiss-p-223-rem-ds-1-fmj-63gr-trainingsmunition/"
 },
@@ -14561,7 +14561,7 @@
 "on_sale": false,
 "price": "1390",
 "regular": "1390",
-"short": "Universelle Pistolen-Reinigungsmatte mit Polsterung und rutschfester Unterseite. Sch?tzt Waffen und sorgt f?r Ordnung bei der Pflege.",
+"short": "Pistolen-Reinigungsmatte mit Polsterung, öl- und wasserbeständiger Oberfläche und rutschfester Unterseite. Schützt deine Waffe und hält Kleinteile bei der Pflege im Blick.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tekmat-pistolen-reinigungsmatte-universelle-waffenpflege-matte/"
 },
@@ -14771,7 +14771,7 @@
 "price": "1890",
 "regular": "1890",
 "short": "Leistungsstarke 9×19 Patrone mit 124gr Geschoss für zuverlässige Funktion und kontrollierte Wirkung.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/swiss-p-9x19-id-1-124gr-einsatz-und-verteidigungspatrone/"
 },
 "20670": {
@@ -14915,6 +14915,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-turbo-sonic-power-pro-reinigungssystem/"
 },
+"20751": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Ultimate Reloading System (230V)",
+"on_sale": false,
+"price": "135900",
+"regular": "135900",
+"short": "Das Lyman Ultimate Reloading System bietet eine komplette Lösung für ambitionierte Wiederlader.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ultimate-reloading-system-230v/"
+},
 "20753": {
 "cats": [
 "Lyman",
@@ -14942,6 +14956,34 @@
 "short": "Lyman Brass Smith Victory Reloading Kit: Wiederladeset mit der Einstationenpresse Brass Smith Victory (Gusseisen-O-Rahmen, 1″ Stössel, 5″ Öffnung, Matrizengewinde 7/8×14) und Zubehör für den Start.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-brass-smith-victory-reloading-kit-komplettset/"
+},
+"20755": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Ultrasonic Barrel/Gun Parts Lubricant (5 Gallon Can) – Industrielles Ultraschall-Waffenöl",
+"on_sale": false,
+"price": "59900",
+"regular": "59900",
+"short": "Ultraschall-Schmiermittel für Läufe und Waffenteile (5 Gallonen).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ultrasonic-barrel-gun-parts-lubricant-5-gallon-can/"
+},
+"20756": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Sonic «Power Pro» Accessory Lube Tank – Ultraschall-Zusatztank",
+"on_sale": false,
+"price": "53900",
+"regular": "53900",
+"short": "Zusatztank aus Edelstahl (2 Gallonen) zum Schmieren von Waffenteilen im Power Pro, ohne den Reinigungstank zu leeren.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-sonic-power-pro-accessory-lube-tank/"
 },
 "20758": {
 "cats": [
@@ -15111,6 +15153,34 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-4500-lube-sizer-guenstig-kaufen/"
 },
+"20773": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Power Pro 6L TurboSonic Cleaner 230V – Ultraschallreinigungsgerät",
+"on_sale": false,
+"price": "33900",
+"regular": "33900",
+"short": "Ultraschallreiniger Power Pro 6L mit Edelstahltank (203 oz), Heizung, Timer und Aufhängungen für lange Teile.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-power-pro-6l-turbosonic-cleaner-230v/"
+},
+"20774": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Pro Die Pack 9mm – Premium Matrizensatz (3-teilig)",
+"on_sale": false,
+"price": "31900",
+"regular": "31900",
+"short": "4-teiliger Edelstahl-Matrizensatz für 9mm Luger mit Karbidring, Mikrometer-Setzmatrize und Taper-Crimp-Matrize.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-die-pack-9mm/"
+},
 "20775": {
 "cats": [
 "Die / Matrizen",
@@ -15209,6 +15279,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-pro-carbide-sizing-die-300-blk/"
 },
+"20784": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Prep Xpress (230V) Euro – Hülsenbearbeitungs-Center",
+"on_sale": false,
+"price": "29900",
+"regular": "29900",
+"short": "Elektrisches Hülsenbearbeitungs-Center (230V (Europa)) mit komplettem Zubehör für 5 Arbeitsgänge gleichzeitig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-prep-xpress-230v-euro/"
+},
 "20788": {
 "cats": [
 "Die / Matrizen",
@@ -15279,6 +15363,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-2500-promag-auto-flo-tumbler-230v/"
 },
+"20794": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Sonic 2500 Case Cleaner Universal – Ultraschallreinigungsgerät",
+"on_sale": false,
+"price": "23900",
+"regular": "23900",
+"short": "Ultraschallreiniger für Hülsen (230V), verarbeitet bis zu 900 Hülsen 9mm in weniger als 15 Minuten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-sonic-2500-case-cleaner-universal/"
+},
 "20797": {
 "cats": [
 "Hülsenbearbeitung",
@@ -15335,6 +15433,20 @@
 "short": "Elektronische Pulverwaage von Lyman mit 0,1 Grain Genauigkeit bis 2’000 Grain. Mit abnehmbarem Pulvertrickler, Kalibriergewicht und universellem Netzteil, Anzeige in Grain oder Gramm.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-pulverwaage-accu-touch-2000/"
+},
+"20802": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Block 100 Hole 9mm – Patronenprüfblock",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "Munitionslehre mit 100 Löchern für 9mm Luger, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-block-100-hole-9mm/"
 },
 "20803": {
 "cats": [
@@ -15560,6 +15672,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-45-a-c-p-45-win-mag-carbide-4-die-set/"
 },
+"20820": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Ultrasonic Barrel/Gun Parts Lubricant (1 Gallon)",
+"on_sale": false,
+"price": "14900",
+"regular": "14900",
+"short": "Ultraschall-Schmiermittel für Läufe und Waffenteile (1 Gallone).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ultrasonic-barrel-gun-parts-lubricant-1-gallon/"
+},
 "20823": {
 "cats": [
 "Lyman",
@@ -15671,6 +15797,48 @@
 "short": "Lyman Carbide Deluxe Rifle 3 Die Set für 6.5 Creedmoor: Vollkalibrier-, Halskalibrier- und Setzmatrize mit frei schwimmendem Aufweitknopf aus Hartmetall, ohne Schmieren der Halsinnenseite.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-6-5-creedmoor-carbide-deluxe-rifle-3-die-set/"
+},
+"20831": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Pro-Touch 1500 Electronic Scale with Universal Adapter – Digitale Pulverwaage",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Elektronische Wiederladewaage mit grossem Touchscreen, 1500 Grain Kapazität und einer Genauigkeit von +/- 1/10 Grain.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-touch-1500-electronic-scale-with-universal-adapter/"
+},
+"20832": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Universal Press Stand – Universeller Ladepressen-Erhöhungsständer",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Stabiler Stahlständer, der deine Ladepresse um rund 23 cm anhebt. Passt auf die meisten Einstations-, Revolver- und Progressivpressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-universal-press-stand/"
+},
+"20833": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Brass Smith 500 Mechanical Metal Scale – Mechanische Pulverwaage",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Mechanische Lyman Brass Smith 500 Wiederladewaage mit 505 Grain Kapazität, magnetischer Dämpfung und einer Genauigkeit von +/- 1/10 Grain.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-500-mechanical-metal-scale/"
 },
 "20834": {
 "cats": [
@@ -15910,6 +16078,48 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-huelsentrimmer-set-accutrimmer-mit-9-pilot-multi-pack/"
 },
+"20852": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman TurboSonic Steel Cleaning Solution (1 Gallon) – Ultraschall-Reinigungskonzentrat",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Reinigungslösung für Stahl- und Edelstahlteile, 1 Gallone.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbosonic-steel-cleaning-solution-1-gallon/"
+},
+"20853": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Brass Smith Powder Measure – Präzisions-Pulverfüllgerät",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Pulverfüllgerät mit CNC-gefrästem Stahlzylinder, mikrometerverstellbar, mit Pulverbaffle und zwei Fallrohren.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-powder-measure/"
+},
+"20855": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo 1500 Pro Tumbler (230V, EU) – Vibrations-Hülsenreiniger",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Vibrations-Hülsenreiniger für 230 V mit Spiral-Rührrippen und dichtem Klarsichtdeckel. Reinigt bis zu 500 Hülsen 9 mm oder 200 Hülsen .223 pro Durchgang.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-1500-pro-tumbler-230v-eu/"
+},
 "20859": {
 "cats": [
 "Die / Matrizen",
@@ -15938,6 +16148,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-accu-prime-manual-bench-priming-tool/"
 },
+"20861": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Universal Case Prep Accessory Set – Zubehörset für die Hülsenbearbeitung",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Zubehörset für die Hülsenvorbereitung im Etui: Reiniger, Räumer, Uniformer und Entgratwerkzeuge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-universal-case-prep-accessory-set/"
+},
 "20863": {
 "cats": [
 "Die / Matrizen",
@@ -15951,6 +16175,20 @@
 "short": "Lyman 3 Die Set für .50-70 Government: Kalibriermatrize, zweistufige Aufweitmatrize (M-Die) und Setzmatrize für zylindrische Büchsenhülsen, für Mantel- und Bleigeschosse. Gewinde 7/8×14.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-50-70-government-rifle-3-die-sets/"
+},
+"20864": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Powder Handling Starter Set – Pulver-Einsteiger-Set",
+"on_sale": false,
+"price": "9890",
+"regular": "9890",
+"short": "Alles für das Abwiegen von Pulver: Digitalwaage Pocket Touch 1500, Pulvertröpfler E-ZEE Flo und Ladeblock in einem Set.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-powder-handling-starter-set/"
 },
 "20865": {
 "cats": [
@@ -16008,6 +16246,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-5-7-x-28mm-fn-specialty-3-die-set/"
 },
+"20869": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Micro-Touch 1500 Electronic Scale (115V/230V) – Digitale Kompaktwaage",
+"on_sale": false,
+"price": "8990",
+"regular": "8990",
+"short": "Kompakte elektronische Wiederladewaage mit Touchscreen, 1500 Grain Kapazität und einer Genauigkeit von 1/10 Grain.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-micro-touch-1500-electronic-scale-115v-230v/"
+},
 "20870": {
 "cats": [
 "Cleaner & Tumbler / Hülsenreinigung",
@@ -16022,6 +16274,62 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-stainless-steel-media-edelstahlpins-5-lbs/"
 },
+"20871": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Carbide Cutter Accessory – Hartmetall-Ersatzschneidkopf für Hülsentrimmer",
+"on_sale": false,
+"price": "8390",
+"regular": "8390",
+"short": "Hartmetall-Schneidkopf für Lyman-Hülsentrimmer. Bleibt lange scharf und eignet sich für grosse Stückzahlen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-carbide-cutter-accessory/"
+},
+"20872": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman All-American 8 / Victory Press Roller Handle – Ergonomischer Rollengriff",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Presshebel mit Aluminium-Rollengriff für die Presse All-American 8 Turret und Victory, mehr Komfort, weniger Ermüdung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-all-american-8-victory-press-roller-handle/"
+},
+"20873": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Roller Handle für RCBS Rock Chucker – Ergonomischer Rollengriff",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Presshebel mit Aluminium-Rollengriff für die Presse RCBS Rock Chucker, mehr Komfort, weniger Ermüdung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-rock-chucker-press-roller-handle/"
+},
+"20874": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Roller Handle für RCBS Rock Chucker Supreme – Ergonomischer Rollengriff",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Presshebel mit Aluminium-Rollengriff für die Presse RCBS Rock Chucker Supreme, mehr Komfort, weniger Ermüdung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-rock-chucker-supreme-press-roller-handle/"
+},
 "20875": {
 "cats": [
 "Die / Matrizen",
@@ -16035,6 +16343,48 @@
 "short": "Lyman Shellholder Set mit 12 Hülsenhaltern für die Ladepresse. Damit hast du für mehrere Kaliber den passenden Halter zur Hand.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-shellholder-set-12x-shellholders/"
+},
+"20876": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Aluminum Loading Block .388 – Premium Ladebrett aus Aluminium",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Lyman Deluxe Ladebrett .388 aus CNC-gefrästem Aluminium für 50 Patronen, mit Gummifüssen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-aluminum-loading-block-388/"
+},
+"20877": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Aluminum Loading Block .485 – Premium Ladebrett aus Aluminium",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Lyman Deluxe Ladebrett .485 aus CNC-gefrästem Aluminium für 50 Patronen, mit Gummifüssen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-aluminum-loading-block-485/"
+},
+"20878": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Aluminum Loading Block .565 – Premium Ladebrett aus Aluminium",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Lyman Deluxe Ladebrett .565 aus CNC-gefrästem Aluminium für 50 Patronen, mit Gummifüssen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-aluminum-loading-block-565/"
 },
 "20879": {
 "cats": [
@@ -16358,6 +16708,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-9-3mm-x-62-rifle-2-die-set/"
 },
+"20902": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Scale Weight Check Set – Kontrollgewichte-Set für Pulverwaagen",
+"on_sale": false,
+"price": "7790",
+"regular": "7790",
+"short": "Deluxe-Set mit 10 Kontrollgewichten (210.5 Grain gesamt) zum Prüfen der Genauigkeit von Wiederladewaagen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-scale-weight-check-set/"
+},
 "20903": {
 "cats": [
 "Lyman",
@@ -16372,6 +16736,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-e-zee-prime-hand-priming-tool/"
 },
+"20904": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker (Large Rifle) – Patronenprüflehre für Langwaffenkaliber",
+"on_sale": false,
+"price": "7590",
+"regular": "7590",
+"short": "Mehrkaliber-Munitionslehre aus Aluminium für 243 Win., 270 Win., 30-30 Win., 308 Win., 30-06 und 300 WSM.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-large-rifle/"
+},
 "20905": {
 "cats": [
 "Lyman",
@@ -16385,6 +16763,34 @@
 "short": "Lyman Turret Stand: Pressenständer aus Stahl, der deine Wiederladepresse höher setzt, für eine bessere Arbeitshaltung und mehr Platz unter dem Pressenkopf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-pressenstaender-turret-stand/"
+},
+"20906": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker (Small Rifle) – Patronenprüflehre für kleine Langwaffenkaliber",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Mehrkaliber-Munitionslehre aus Aluminium für 204 Ruger, 22 Hornet, 223 Rem., 22-250, 300 AAC Blackout und 7.62x39mm.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-small-rifle/"
+},
+"20907": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Modern Sporting Rifle Ammo Checker – Patronenprüflehre für Halbautomaten",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Munitionslehre aus schwarz eloxiertem Aluminium für 223/5.56, 6.5 Grendel, 6.8 SPC, 7.62×39, 300 AAC, 450 Bushmaster, 458 SOCOM und 50 Beowulf.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-modern-sporting-rifle-ammo-checker-block/"
 },
 "20908": {
 "cats": [
@@ -16526,6 +16932,62 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-pro-trim-die-308-win/"
 },
+"20918": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker 9mm – Hochpräzise Patronenprüflehre für Kurzwaffen",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Munitionslehre mit 8 Kammern im Kaliber 9mm, aus Aluminium nach minimalen SAAMI-Kammermassen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-multiple-block-9mm/"
+},
+"20919": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker .45 ACP – Hochpräzise Patronenprüflehre für Kurzwaffen",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Munitionslehre mit 8 Kammern im Kaliber 45 ACP, aus Aluminium nach minimalen SAAMI-Kammermassen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-multiple-block-45acp/"
+},
+"20920": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker .223 Rem – Hochpräzise Patronenprüflehre für Langwaffen",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Munitionslehre mit 8 Kammern im Kaliber 223 Rem, aus Aluminium nach minimalen SAAMI-Kammermassen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-multiple-block-223/"
+},
+"20922": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Replacement Cutter (2 Pack) – Ersatzfräsköpfe für Hülsentrimmer",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "Zwei Ersatz-Fräsköpfe aus Stahl für den Lyman Universal Trimmer und den AccuTrimmer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-replacement-cutter-2-pack/"
+},
 "20923": {
 "cats": [
 "Lyman",
@@ -16539,6 +17001,20 @@
 "short": "Lyman Turbo Case/Media Separator: trennt Hülsen und Tumbler-Medium per Handkurbel, mit positionierbarem Innenkorb und staubdichtem Deckel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-media-separator-huelsen-granulat-trenner/"
+},
+"20924": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Untreated 18 lbs (Jumbo Tub) – Unbehandeltes Walnussschalen-Granulat",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "Lyman Tufnut Untreated Reinigungsgranulat aus natürlich verarbeiteten Walnussschalen, Gebinde Jumbo Tub mit ca. 18 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-jumbo-tub-tufnut-untreated-18-lbs/"
 },
 "20925": {
 "cats": [
@@ -16611,6 +17087,76 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-kontrollgewichte-shooters-check-weight-set/"
 },
+"20930": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Headspace Gauge .223 Rem – Premium Patronenprüflehre aus Edelstahl",
+"on_sale": false,
+"price": "5390",
+"regular": "5390",
+"short": "Kopfraumlehre aus Edelstahl für .223 Rem. Prüft maximalen und minimalen Kopfraum und die maximale Hülsenlänge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-headspace-gauge-223-rem/"
+},
+"20931": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Headspace Gauge .300 BLK – Premium Patronenprüflehre aus Edelstahl",
+"on_sale": false,
+"price": "5390",
+"regular": "5390",
+"short": "Kopfraumlehre aus Edelstahl für .300 BLK. Prüft maximalen und minimalen Kopfraum und die maximale Hülsenlänge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-headspace-gauge-300-blk/"
+},
+"20932": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Headspace Gauge .308 Win – Premium Patronenprüflehre aus Edelstahl",
+"on_sale": false,
+"price": "5390",
+"regular": "5390",
+"short": "Kopfraumlehre aus Edelstahl für .308 Win. Prüft maximalen und minimalen Kopfraum und die maximale Hülsenlänge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-headspace-gauge-308-win/"
+},
+"20933": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Headspace Gauge 6.5 Creedmoor – Premium Patronenprüflehre aus Edelstahl",
+"on_sale": false,
+"price": "5390",
+"regular": "5390",
+"short": "Kopfraumlehre aus Edelstahl für 6.5 Creedmoor. Prüft maximalen und minimalen Kopfraum und die maximale Hülsenlänge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-headspace-gauge-6-5-creed/"
+},
+"20934": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Headspace Gauge .30-06 Springfield – Premium Patronenprüflehre aus Edelstahl",
+"on_sale": false,
+"price": "5390",
+"regular": "5390",
+"short": "Kopfraumlehre aus Edelstahl für .30-06 Springfield. Prüft maximalen und minimalen Kopfraum und die maximale Hülsenlänge.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-headspace-gauge-30-06/"
+},
 "20935": {
 "cats": [
 "Hülsenbearbeitung",
@@ -16639,6 +17185,34 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-e-zee-trim-hand-case-trimmer-handgun-set/"
 },
+"20937": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Digi-Touch Scale 1500 – Digitale Touchscreen-Pulverwaage (1500 Grains)",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "Kompakte Digitalwaage mit internem Akku, Hartschalenetui und 1500 Grain Kapazität.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-digi-touch-scale-1500/"
+},
+"20938": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Brass Smith Precision Funnel Set – Antistatisches Premium-Pulvertrichter-Set",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "Antistatisches Pulvertrichter-Set aus Aluminium mit kaliberspezifischen Einsätzen für 22 bis 338 Kaliber und Aufbewahrungsetui.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-precision-funnel-set/"
+},
 "20939": {
 "cats": [
 "Lyman",
@@ -16652,6 +17226,62 @@
 "short": "Lyman Power Adapter für den Universal Case Trimmer: Antrieb per Akkuschrauber oder Bohrmaschine statt Kurbel. Du kürzt grössere Hülsenserien schneller und mit weniger Kraft.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/huelsentrimmer-adapter-lyman-power-adapter/"
+},
+"20940": {
+"cats": [
+"Lyman",
+"Pulverwaagen"
+],
+"images": 1,
+"name": "Lyman Pocket Touch Scale Kit 1500 – Kompaktes Digitalwaagen-Set (1500 Grains)",
+"on_sale": false,
+"price": "4790",
+"regular": "4790",
+"short": "Kompakte Digitalwaage mit Touchscreen, 1500 Grain Kapazität, Funnel Pan, Pulverschaufel und Kalibriergewicht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pocket-touch-scale-kit-1500/"
+},
+"20941": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Rotary Case Cleaning Sifter Set – Trennsiebe für Hülsen und Reinigungsmedien",
+"on_sale": false,
+"price": "4790",
+"regular": "4790",
+"short": "Lyman Dual Sifter Set: zwei Siebe trennen Hülsen und Stahlstifte in einem Schritt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-rotary-case-cleaning-sifter-set/"
+},
+"20942": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Brass Smith Powder Measure Stand – Robuster Pulverfüllgerät-Ständer",
+"on_sale": false,
+"price": "4690",
+"regular": "4690",
+"short": "Robuster Alu-Druckgussständer für Pulverfüllgeräte mit 7/8″-14 Gewinde, für Bank- oder Wandmontage.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-powder-measure-stand/"
+},
+"20943": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Prep Multi-Tool – Vielseitiges Handwerkzeug zur Hülsenbearbeitung",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Kompaktes Handwerkzeug mit allen wichtigen Zubehörteilen zur Hülsenvorbereitung in einem doppelseitigen Griff.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/lyman-case-prep-multi-tool/"
 },
 "20944": {
 "cats": [
@@ -17017,6 +17647,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-243-win-case-gauge-kaufen/"
 },
+"20971": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Length/Headspace Gauge .22-250 – Präzise Patronenprüflehre",
+"on_sale": false,
+"price": "4290",
+"regular": "4290",
+"short": "Die Lyman 22-250 Case Length/Headspace Gauge ermöglicht die schnelle Kontrolle von Hülsenlänge und Headspace für präzise Wiederladeergebnisse.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-22-250-case-length-headspace-gauge/"
+},
 "20972": {
 "cats": [
 "Lyman",
@@ -17240,6 +17884,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-e-zee-trim-hand-case-trimmer/"
 },
+"20988": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Brass Smith Adjustable Powder Trickler – Präzisions-Pulverdosierer",
+"on_sale": false,
+"price": "4090",
+"regular": "4090",
+"short": "Höhenverstellbarer Pulver-Trickler mit Stahlfuss, Aluminiumrohr und Verlängerung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-adjustable-powder-trickler/"
+},
 "20989": {
 "cats": [
 "Cleaner & Tumbler / Hülsenreinigung",
@@ -17268,6 +17926,244 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-waffenreiniger-turbo-sonic-gun-parts-cleaning-solution/"
 },
+"20991": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman E-Zee Case Gauge – Universelle Hülsenprüflehre",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Hülsenlehre aus Metall für über 70 Büchsen- und Pistolenpatronen. Zeigt dir auf einen Blick, ob eine Hülse gekürzt werden muss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-e-zee-case-gauge/"
+},
+"20992": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Maximum Cartridge Gauge, 9mm Para – Premium Patronenprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Patronenlehre aus Edelstahl für 9mm Luger. Prüft Hülsenlänge, Durchmesser und Gesamtlänge nach minimalem SAAMI-Kammermass.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-maximum-cartridge-gauge-9mm-luger/"
+},
+"20993": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Maximum Cartridge Gauge, 40 S&W – Professionelle Patronenprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Patronenlehre aus Edelstahl für 40 S&W. Prüft Hülsenlänge, Durchmesser und Gesamtlänge nach minimalem SAAMI-Kammermass.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-maximum-cartridge-gauge-40-sw/"
+},
+"20994": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Maximum Cartridge Gauge, 10mm Auto – Professionelle Patronenprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Patronenlehre aus Edelstahl für 10mm Auto. Prüft Hülsenlänge, Durchmesser und Gesamtlänge nach minimalem SAAMI-Kammermass.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-maximum-cartridge-gauge-10mm-auto/"
+},
+"20995": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Maximum Cartridge Gauge, 45 ACP – Professionelle Patronenprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Patronenlehre aus Edelstahl für 45 ACP. Prüft Hülsenlänge, Durchmesser und Gesamtlänge nach minimalem SAAMI-Kammermass.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-maximum-cartridge-gauge-45-acp/"
+},
+"20996": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Maximum Cartridge Gauge, 380 Auto – Professionelle Patronenprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Patronenlehre aus Edelstahl für 380 Auto. Prüft Hülsenlänge, Durchmesser und Gesamtlänge nach minimalem SAAMI-Kammermass.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-maximum-cartridge-gauge-380-auto/"
+},
+"20997": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Single Ammo Checker, .223 Rem – Präzise Munitionsprüflehre",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Munitionslehre aus Edelstahl für .223 Rem, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-single-ammo-checker-223-rem/"
+},
+"20998": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Single Ammo Checker, 300 BLK",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Munitionslehre aus Edelstahl für 300 BLK, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-single-ammo-checker-300-blk/"
+},
+"20999": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Single Ammo Checker, .308 Win",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Munitionslehre aus Edelstahl für 308 Win, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-single-ammo-checker-308-win/"
+},
+"21000": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Single Ammo Checker, 6.5 CREED",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Munitionslehre aus Edelstahl für 6.5 Creedmoor, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-single-ammo-checker-6-5-creed/"
+},
+"21001": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Pro Single Ammo Checker, 45-70",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Munitionslehre aus Edelstahl für 45-70, gefertigt nach minimalen SAAMI-Kammertoleranzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-pro-single-ammo-checker-45-70/"
+},
+"21002": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Stainless Steel Pin Magnet",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "Lyman Stiftmagnet aus Edelstahl zum Trennen von Hülsen und Stahlstiften.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-stainless-steel-pin-magnet/"
+},
+"21003": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Magnum Inertia Bullet Puller",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "Trägheits-Geschossabzieher für den gesamten Kaliberbereich von 5.7×28 FN bis zu den grössten Magnums.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-magnum-inertia-bullet-puller/"
+},
+"21004": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Universal Decapping Die",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Universal-Entzündungsmatrize mit einteiligem gehärtetem Stift für Kaliber .22 bis .45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-universal-decapping-die/"
+},
+"21005": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Corncob Plus Tumbling Media, Large 10 lbs.",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Lyman Corncob Plus Reinigungsgranulat aus Maiskolben mit Poliermittel, Gebinde Large mit ca. 10 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-corncob-plus-tumbling-media-large-10-lbs/"
+},
+"21006": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Plus Tumbling Media, Large 12 lbs.",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Lyman Tufnut Plus Reinigungsgranulat aus Walnussschalen mit Poliermittel, Gebinde Large mit ca. 12 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-tufnut-plus-tumbling-media-large-12-lbs/"
+},
+"21007": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Untreated Tumbling Media, Large 12 lbs.",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Lyman Tufnut Untreated Reinigungsgranulat aus natürlich verarbeiteten Walnussschalen, Gebinde Large mit ca. 12 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-tufnut-untreated-tumbling-media-large-12-lbs/"
+},
 "21008": {
 "cats": [
 "Die / Matrizen",
@@ -17295,6 +18191,104 @@
 "short": "Lyman 1200 Accessory Bowl mit Sifter Lid: Zusatz- oder Ersatzschüssel für Turbo Tumbler mit integriertem Siebdeckel zum Trennen von Hülsen und Medium.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-1200-accessory-bowl-mit-sifter-lid/"
+},
+"21010": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Brite Case Polish 20 oz",
+"on_sale": false,
+"price": "3590",
+"regular": "3590",
+"short": "Lyman Turbo Brite Brass Polish, Flasche 20 oz, Zusatz für unbehandeltes Granulat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-brite-case-polish-20-oz/"
+},
+"21011": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Uniformer Large",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Primer Pocket Uniformer (gross, nur für Gewehrhülsen) für gleichmässige Zündhütchentiefe.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-uniformer-large/"
+},
+"21012": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Uniformer Small",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Primer Pocket Uniformer (klein, für Gewehr- und Kurzwaffenhülsen) für gleichmässige Zündhütchentiefe.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-uniformer-small/"
+},
+"21013": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Uniformer, Large Pistol",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Primer Pocket Uniformer für grosse Pistolenzündhütchen. Gleichmässige Tiefe und plane Auflagefläche.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-uniformer-large-pistol/"
+},
+"21014": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Corncob Untreated Tumbling Media, Large 10 lbs.",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Lyman Natural Corncob Reinigungsgranulat aus natürlich verarbeiteten Maiskolben, Gebinde Large mit ca. 10 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-corncob-untreated-tumbling-media-large-10-lbs/"
+},
+"21015": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Deburring Tool",
+"on_sale": false,
+"price": "3290",
+"regular": "3290",
+"short": "Entgratwerkzeug für Innen- und Aussenseite des Hülsenmunds, für Kaliber .17 bis .45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-deburring-tool/"
+},
+"21016": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Lube Kit",
+"on_sale": false,
+"price": "3290",
+"regular": "3290",
+"short": "Komplettes Set zum Reinigen und Schmieren von Hülsen innen und aussen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-lube-kit/"
 },
 "21017": {
 "cats": [
@@ -17380,6 +18374,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-pilot-set-9-pilot-multi-pack/"
 },
+"21025": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman «Quick Slick» Pump Spray Case Lube (16 oz)",
+"on_sale": false,
+"price": "3290",
+"regular": "3290",
+"short": "Lyman Quick Slick Pump Spray Case Lube (16 oz) reduziert Reibung beim Kalibrieren und unterstützt einen effizienten, sauberen Wiederladeprozess.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-quick-slick-pump-spray-case-lube-16-oz/"
+},
 "21026": {
 "cats": [
 "Lyman",
@@ -17394,6 +18402,188 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-e-zee-flo-universal-powder-trickler/"
 },
+"21028": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Corncob Plus Tumbling Media, Medium 4.5 lbs.",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Lyman Corncob Plus Reinigungsgranulat aus Maiskolben mit Poliermittel, Gebinde Medium mit ca. 4.5 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-corncob-plus-tumbling-media-medium-4-5-lbs/"
+},
+"21029": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Plus Tumbling Media, Medium 5.5 lbs.",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Lyman Tufnut Plus Reinigungsgranulat aus Walnussschalen mit Poliermittel, Gebinde Medium mit ca. 5.5 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-tufnut-plus-tumbling-media-medium-5-5-lbs/"
+},
+"21030": {
+"cats": [
+"Lyman",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Lyman Essential Pistol Cleaning Kit 22cal, 9mm, 40cal, 45 ACP",
+"on_sale": false,
+"price": "3090",
+"regular": "3090",
+"short": "Kompaktes Reinigungsset für Pistolen mit Bürsten, Jags und Mops in drei Grössen, Putzstock, Öl und Patches im Kunststoffkoffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-essential-pistol-cleaning-kit-22cal-9mm-40cal-45-acp/"
+},
+"21031": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Press Dust Cover",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Staubschutzhülle für Lyman Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-press-dust-cover/"
+},
+"21032": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 12 GA",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 12 Gauge, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-12-ga/"
+},
+"21034": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 6.5 Creedmoor",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 6.5 Creedmoor, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-6-5-creedmoor/"
+},
+"21035": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 7mm Rem Mag",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 7mm Remington Magnum, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-7mm-rem-mag/"
+},
+"21036": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 300 Win Mag",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 300 Winchester Magnum, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-300-win-mag/"
+},
+"21037": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 8mm x 57 Mauser",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 8mm x 57 Mauser, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-8mm-x-57-mauser/"
+},
+"21038": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 338 Lapua Mag",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 338 Lapua Magnum, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-338-lapua-mag/"
+},
+"21039": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single 45-70 Govt.",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 45-70 Government, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-45-70-govt/"
+},
+"21040": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 223 Remington",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 223 Remington, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-223-remington/"
+},
+"21041": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 6mm Creedmoor",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 6mm Creedmoor, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-6mm-creedmoor/"
+},
 "21042": {
 "cats": [
 "Lyman",
@@ -17407,6 +18597,244 @@
 "short": "Lyman Ammo Checker 6.8 SPC: CNC-gefräste Patronenprüflehre aus Aluminium nach SAAMI-Mindestmassen, prüft deine Munition schnell auf Passform.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-ammo-checker-6-8-spc-patronenlehre/"
+},
+"21043": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 300 Blackout",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 300 Blackout, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-300-blackout/"
+},
+"21044": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber .308 Win",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 308 Winchester, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-308-win/"
+},
+"21045": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 22 Nosler",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 22 Nosler, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-22-nosler/"
+},
+"21046": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 450 Bushmaster",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 450 Bushmaster, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-450-bushmaster/"
+},
+"21047": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 458 Socom",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 458 SOCOM, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-458-socom/"
+},
+"21048": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 50 Beowulf",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 50 Beowulf, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-50-beowulf/"
+},
+"21049": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 9mm Para",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 9mm Luger, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-9mm-luger/"
+},
+"21050": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 224 Valkyrie",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 224 Valkyrie, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-224-valkyrie/"
+},
+"21051": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 22-250",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 22-250 Remington, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-22-250/"
+},
+"21052": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 243 Win",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 243 Winchester, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-243-win/"
+},
+"21053": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 6.5 Grendel",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 6.5 Grendel, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-6-5-grendel/"
+},
+"21054": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 270 Win",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 270 Winchester, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-270-win/"
+},
+"21055": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 30-06",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 30-06 Springfield, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-30-06/"
+},
+"21056": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 7.62×39",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 7.62x39mm, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-7-62x39/"
+},
+"21057": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 350 Legend",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 350 Legend, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-350-legend/"
+},
+"21058": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 38 Super",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 38 Super, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-38-super/"
+},
+"21059": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Ammo Checker Single Caliber 45 ACP",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Munitionslehre aus Aluminium für 45 ACP, gefertigt nach minimalen SAAMI-Kammertoleranzen, orange eloxiert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-ammo-checker-single-caliber-45-acp/"
 },
 "21060": {
 "cats": [
@@ -17434,6 +18862,62 @@
 "short": "Lyman Priming Arm für die Pressen T-Mag und Crusher: Zündhütchen direkt an der Presse setzen, mit stabiler Führung und gleichmässiger Setztiefe.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-priming-arm-fuer-t-mag-crusher-wiederladepressen/"
+},
+"21062": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Corncob Untreated Tumbling Media, Medium 3.5 lbs.",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Lyman Natural Corncob Reinigungsgranulat aus natürlich verarbeiteten Maiskolben, Gebinde Medium mit ca. 3.5 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-corncob-untreated-tumbling-media-medium-3-5-lbs/"
+},
+"21063": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Sonic Case Cleaning Solution (Concentrate) 16 fl oz",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Konzentrat für Messinghülsen im Ultraschallreiniger, 16 fl oz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-sonic-case-cleaning-solution-concentrate-16-fl-oz/"
+},
+"21064": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Sonic Gun Parts Cleaning Solution (Concentrate) 16 fl oz",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Konzentrat für Stahl- und Edelstahlteile wie Läufe, Trommeln und Werkzeug, 16 fl oz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-sonic-gun-parts-cleaning-solution-concentrate-16-fl-oz/"
+},
+"21066": {
+"cats": [
+"Lyman",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Lyman Lyman Universal Bore Guide Set (.17 to .416)",
+"on_sale": false,
+"price": "2690",
+"regular": "2690",
+"short": "Laufführung zum Zentrieren von Putzstock und Jag, schützt Patronenlager und Lauf, Kaliber .17 bis .416.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-lyman-universal-bore-guide-set-17-to-416/"
 },
 "21067": {
 "cats": [
@@ -17463,6 +18947,804 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-600-accessory-bowl-mit-deckel/"
 },
+"21069": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Flash Hole Uniformer",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Werkzeug zum Entfernen von Graten im Zündkanal, verstellbarer Anschlagring, Kaliber .22 bis .45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-flash-hole-uniformer/"
+},
+"21070": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman VLD Inside Chamfer Tool (Very Low Drag)",
+"on_sale": false,
+"price": "2090",
+"regular": "2090",
+"short": "VLD-Anfaswerkzeug mit 22 Grad für schonendes Setzen von Geschossen mit langem Boat-Tail.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-vld-inside-chamfer-tool-very-low-drag/"
+},
+"21071": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Outside Chamfer Tool",
+"on_sale": false,
+"price": "2090",
+"regular": "2090",
+"short": "Werkzeug zum Anfasen und Entgraten der Aussenseite des Hülsenmunds, für Kaliber .17 bis .45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-outside-chamfer-tool/"
+},
+"21072": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Primer Catcher T-Mag/Crusher",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Auffangbehälter für verbrauchte Zündhütchen, passend für die Lyman Pressen T-Mag und Crusher.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-catcher-t-mag-crusher/"
+},
+"21073": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Untreated Tumbling Media, Small 3 lbs",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Lyman Tufnut Untreated Reinigungsgranulat aus natürlich verarbeiteten Walnussschalen, Gebinde Small mit ca. 3 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-tufnut-untreated-tumbling-media-small-3-lbs/"
+},
+"21074": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Tufnut Plus Tumbling Media, Small 3 lbs",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Lyman Tufnut Plus Reinigungsgranulat aus Walnussschalen mit Poliermittel, Gebinde Small mit ca. 3 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-tufnut-plus-tumbling-media-small-3-lbs/"
+},
+"21075": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Case Cleaner 16 oz",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Flüssiger Lyman Turbo Case Cleaner, 16 fl. oz., Vorreiniger für stark verschmutzte Hülsen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-case-cleaner-16-oz/"
+},
+"21076": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Neck Dipper",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Lyman Case Neck Dipper reinigt und schmiert den Innenhals von Flaschenhalshülsen. Mit 3 Bürsten und Trockenschmiermittel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-neck-dipper/"
+},
+"21077": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Corncob Tumbling Media, Small 2 lbs",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Lyman Corncob Plus Reinigungsgranulat aus Maiskolben mit Poliermittel, Gebinde Small mit ca. 2 lbs, Körnung 12/20.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-corncob-tumbling-media-small-2-lbs/"
+},
+"21078": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Spec. T Priming Punch",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Spezialstempel zum Setzen von Zündhütchen in älteren Lyman Pressen mit J-Shellholdern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-spec-t-priming-punch/"
+},
+"21079": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman «Quick Slick» Spray Case Lube (5.5 fl oz)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Lyman Quick Slick Spray Case Lube (5.5 fl oz) reduziert Reibung beim Kalibrieren und unterstützt einen effizienten, sauberen Wiederladeprozess.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-quick-slick-spray-case-lube-5-5-fl-oz/"
+},
+"21080": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Reamer (Small)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Zündglocken-Räumer (klein) zum Entfernen von militärischen Krimpungen und rauen Kanten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-reamer-small/"
+},
+"21081": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Reamer (Large)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Zündglocken-Räumer (gross) zum Entfernen von militärischen Krimpungen und rauen Kanten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-reamer-large/"
+},
+"21082": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Cleaner (Large)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Zündglockenreiniger (gross) zum Entfernen von Rückständen am Zündglockenboden.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-cleaner-large/"
+},
+"21083": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Primer Pocket Cleaner (Small)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Zündglockenreiniger (klein) zum Entfernen von Rückständen am Zündglockenboden.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-primer-pocket-cleaner-small/"
+},
+"21084": {
+"cats": [
+"Lyman",
+"Presse"
+],
+"images": 1,
+"name": "Lyman Brass Smith Die Wrench",
+"on_sale": false,
+"price": "1590",
+"regular": "1590",
+"short": "Matrizenschlüssel für Lyman All-American und Victory Pressen, passt auch für RCBS Rock Chucker Matrizen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-brass-smith-die-wrench/"
+},
+"21085": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #1 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 1 für den Lyman Case Trim Xpress, passend für 17 Hornet, 22 Hornet.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-1-bushing/"
+},
+"21086": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #2 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 2 für den Lyman Case Trim Xpress, passend für 218 Bee.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-2-bushing/"
+},
+"21087": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #3 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 3 für den Lyman Case Trim Xpress, passend für .223 Rem, .17 Rem, .204 Ruger, .221 Fireball, .222 Rem, .222 Rem Mag, 5.56 x 45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-3-bushing/"
+},
+"21088": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #4 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 4 für den Lyman Case Trim Xpress, passend für 300 AAC, 17 Rem Fireball.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-4-bushing/"
+},
+"21089": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #5 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 5 für den Lyman Case Trim Xpress, passend für 30-30 Win, 6.8 Rem SPC, 22 Nosler, 24 Nosler, 224 Valkyrie.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-5-bushing/"
+},
+"21090": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #6 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 6 für den Lyman Case Trim Xpress, passend für 220 Swift.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-6-bushing/"
+},
+"21091": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #7 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 7 für den Lyman Case Trim Xpress, passend für 303 British, 7.62 x 39, 30-40 Krag, 6.5 Grendel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-7-bushing/"
+},
+"21092": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #8 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 8 für den Lyman Case Trim Xpress, passend für 22-250 Rem, 250 Savage, 35 Remington.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-8-bushing/"
+},
+"21093": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #9 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 9 für den Lyman Case Trim Xpress, passend für 6mm Rem, 7mm Mauser, 8mm Mauser, 257 Roberts.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-9-bushing/"
+},
+"21094": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #10 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 10 für den Lyman Case Trim Xpress, passend für 30-06, 25-06, 270 Win, .280 Rem, 35 Whelen, 6.5 Swedish.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-10-bushing/"
+},
+"21095": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #11 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 11 für den Lyman Case Trim Xpress, passend für 9.3 x 74R.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-11-bushing/"
+},
+"21096": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #12 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 12 für den Lyman Case Trim Xpress, passend für .308 Win, .243 Win, .260 Rem, 7mm-08, 338 Federal, 358 Win, 300 Savage, 9.3 x 62, 6×47 Lapua, 6 XC, 6.5×47 Lapua.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-12-bushing/"
+},
+"21097": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #13 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 13 für den Lyman Case Trim Xpress, passend für 6.5mm CDMR, 6mm CDMR, 6mm BR Norma, .22 BR, 6mm Dasher.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-13-bushing/"
+},
+"21098": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #14 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 14 für den Lyman Case Trim Xpress, passend für 375 H&H Mag.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-14-bushing/"
+},
+"21099": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #15 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 15 für den Lyman Case Trim Xpress, passend für 7.62 x 54R.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-15-bushing/"
+},
+"21100": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #16 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 16 für den Lyman Case Trim Xpress, passend für .284 Win, 6.5 x 284, 6 x 284.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-16-bushing/"
+},
+"21101": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #17 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 17 für den Lyman Case Trim Xpress, passend für 416 Rem Mag, 8mm Rem Mag.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-17-bushing/"
+},
+"21102": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #18 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 18 für den Lyman Case Trim Xpress, passend für .300 Win Mag, .264 Win Mag, 7mm Rem Mag, 7mm STW, .308 Norma Mag, .338 Win Mag.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-18-bushing/"
+},
+"21103": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #19 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 19 für den Lyman Case Trim Xpress, passend für 300 RCM, 338 RCM, 375 Ruger, 6.5 PRC, 300 PRC.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-19-bushing/"
+},
+"21104": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #20 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 20 für den Lyman Case Trim Xpress, passend für .338 Ultramag, 7mm Ultramag, .300 Ultramag, .338 Edge, 375 RUM.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-20-bushing/"
+},
+"21105": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #21 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 21 für den Lyman Case Trim Xpress, passend für 30 Nosler, 28 Nosler, 27 Nosler, 26 Nosler.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-21-bushing/"
+},
+"21106": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #22 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 22 für den Lyman Case Trim Xpress, passend für 7mm Rem SAUM, .300 Rem SAUM.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-22-bushing/"
+},
+"21107": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #23 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 23 für den Lyman Case Trim Xpress, passend für .300 WSM, .325 WSM, .270 WSM, 7mm WSM.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-23-bushing/"
+},
+"21108": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #24 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 24 für den Lyman Case Trim Xpress, passend für 338 Lapua.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-24-bushing/"
+},
+"21109": {
+"cats": [
+"Hülsenbearbeitung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Case Trim Xpress #25 Bushing",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Buchse Nr. 25 für den Lyman Case Trim Xpress, passend für 416 Rigby.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-trim-xpress-25-bushing/"
+},
+"21110": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Charger Reactivator 4 oz",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Lyman Turbo Charger Media Reactivator, 4 oz, erneuert gebrauchtes Maiskolben-Granulat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-charger-reactivator-4-oz/"
+},
+"21111": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Adapter 7/8 X 14",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Adapter zum Einsatz von 310-Matrizen in Pressen mit 7/8×14-Gewinde, montiert auch das Model 55 Pulverfüllgerät.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-adapter-7-8-x-14/"
+},
+"21112": {
+"cats": [
+"Lyman",
+"Powder Measure / Pulverfüllgerät"
+],
+"images": 1,
+"name": "Lyman Powder Measure Baffle",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Ersatz-Pulverbaffle für das Lyman Brass Smith Powder Measure.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-powder-measure-baffle/"
+},
+"21113": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 1",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X1 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-1/"
+},
+"21114": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 2",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X2 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-2/"
+},
+"21115": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 3",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X3 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-3/"
+},
+"21116": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 6",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X6 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-6/"
+},
+"21117": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 7",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X7 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-7/"
+},
+"21118": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 10",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X10 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-10/"
+},
+"21119": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 11",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X11 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-11/"
+},
+"21120": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 12",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X12 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-12/"
+},
+"21121": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 13",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X13 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-13/"
+},
+"21122": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X14B",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X14B für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x14b/"
+},
+"21123": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 15",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X15 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-15/"
+},
+"21124": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 17",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X17 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-17/"
+},
+"21125": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 22",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X22 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-22/"
+},
 "21126": {
 "cats": [
 "Lyman",
@@ -17477,6 +19759,90 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/huelsenhalter-x26-lyman-shell-holder-head/"
 },
+"21127": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 27",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X27 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-27/"
+},
+"21128": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 34",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X34 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-34/"
+},
+"21129": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman X-38 Shellholder",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Abnehmbarer Lyman Shellholder Nr. X38 für alle gängigen Wiederladepressen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-x-38-shellholder/"
+},
+"21130": {
+"cats": [
+"Lyman",
+"Shellholder / Hülsenhalter"
+],
+"images": 1,
+"name": "Lyman Shell Holder Head X 26 Extended Trimming",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Verlängerter Lyman Shellholder Nr. 26 für das Trimmen, nötig beim Umformen von 223 auf 300 Blackout.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-shell-holder-head-x-26-extended-trimming/"
+},
+"21131": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Lube Pad",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Grosses Stoff-Schmierpad im Kunststoffgehäuse für gleichmässiges Schmieren von Hülsen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-lube-pad/"
+},
+"21132": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Brite Case Polish 5 oz.",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "Lyman Turbo Brite Brass Polish, Flasche 5 oz, Zusatz für unbehandeltes Granulat.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-brite-case-polish-5-oz/"
+},
 "21133": {
 "cats": [
 "Lyman",
@@ -17490,6 +19856,104 @@
 "short": "Zündhütchensetzarm für Lyman T-Mag und Crusher Pressen. Präzise, robust und ideal zur Erweiterung der Wiederladepresse.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-priming-arm-fuer-t-mag-crusher-pressen-zuendhuetchensetzer/"
+},
+"21134": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Flash Hole Cleaner",
+"on_sale": false,
+"price": "1190",
+"regular": "1190",
+"short": "Werkzeug zum Entfernen von Granulatresten aus Zündkanälen und Zündglocken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-flash-hole-cleaner/"
+},
+"21135": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Case Lube (2 oz)",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Lyman Case Lube, 2 oz, Hülsenschmiermittel für das Kalibrieren.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-case-lube-2-oz/"
+},
+"21136": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Loading Block",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Doppel-Ladebrett aus robustem Kunststoff für 50 Hülsen von .22 bis .45 Kaliber.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-loading-block/"
+},
+"21137": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Bleacher Loading Blocks .388",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Lyman Bleacher Block .388 mit 50 Löchern und Stufendesign aus Polymer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-bleacher-loading-blocks-388/"
+},
+"21138": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Bleacher Loading Blocks .485",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Lyman Bleacher Block .485 mit 50 Löchern und Stufendesign aus Polymer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-bleacher-loading-blocks-485/"
+},
+"21139": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Bleacher Loading Blocks .565",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Lyman Bleacher Block .565 mit 50 Löchern und Stufendesign aus Polymer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-bleacher-loading-blocks-565/"
+},
+"21140": {
+"cats": [
+"Lyman",
+"Werkzeug"
+],
+"images": 1,
+"name": "Lyman Bleacher Block .445 Pistol",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Lyman Bleacher Block .445 für Kurzwaffenpatronen, 50 Löcher, Stufendesign aus Polymer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-bleacher-block-445-pistol/"
 },
 "21141": {
 "cats": [
@@ -23656,7 +26120,7 @@
 "on_sale": false,
 "price": "2090",
 "regular": "2090",
-"short": "Praktische Ladehilfe für B& T 9mm Magazine. Reduziert Kraftaufwand, beschleunigt das Laden und ist kompatibel mit MP9, APC9, GHM9, KH9 und P26.",
+"short": "Ladehilfe aus Polymer für die 9mm-Magazine von B&T MP9/TP9, APC9, KH9, GHM9 und P26. Nimmt Federdruck ab und erleichtert das Füllen der Magazine.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-ladehilfe-magazine-9mm-fuer-mp9-apc9-ghm9/"
 },
@@ -23671,7 +26135,7 @@
 "price": "77900",
 "regular": "77900",
 "short": "FFP-Zielfernrohr mit 3-18x Vergrösserung, 50-mm-Objektiv und 34-mm-Mittelrohr. Mit Zero-Stop, seitlichem Parallaxenausgleich und APR-2D-Absehen in MRAD oder MOA, für Long Range und Sportschiessen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/element-titan-3-18x50-ffp-zielfernrohr/"
 },
 "22119": {
@@ -23698,7 +26162,7 @@
 "on_sale": false,
 "price": "250",
 "regular": "250",
-"short": "Universeller Handschellenschlüssel aus Metall. Kompakt, robust und kompatibel mit gängigen Handschellen – ideal für professionelle Anwendungen.",
+"short": "Universeller Handschellenschlüssel von TCH aus Metall für Handschellen mit Standardschloss. Öffnet die Handschelle und setzt oder löst die Doppelsperre. Passt an den Schlüsselbund.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tch-handschellenschluessel-standard-universal/"
 },
@@ -23854,7 +26318,7 @@
 "on_sale": false,
 "price": "3850",
 "regular": "3850",
-"short": "Universelle Ladehilfe für Pistolenmagazine von 9mm bis .45 ACP. Schnell, kompakt und ideal für intensives Training.",
+"short": "Maglula UpLULA in Schwarz: universelle Ladehilfe für ein- und zweireihige Pistolenmagazine von 9mm Luger bis .45 ACP, lädt und entlädt ohne Einstellen. Verstärktes Polymer, 72g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/maglula-uplula-ladehilfe-9mm-bis-45acp-magazinlader/"
 },
@@ -24022,7 +26486,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Ballistische Schutzbrille mit Tungsten Mirror Gläsern, hoher Kontrastleistung und maximalem Schutz für taktische und Outdoor Anwendungen.",
+"short": "Ballistische Schutzbrille Wiley X WX JAKL in Matte Black/Tan mit CAPTIVATE Tungsten Mirror Gläsern ohne Polarisation, 100 % UV-Schutz, geprüft nach MIL-PRF-32432A und ANSI Z87.1+, Gläser wechselbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-wx-jakl-kaufen-tungsten-mirror-schutzbrille/"
 },
@@ -24106,7 +26570,7 @@
 "on_sale": false,
 "price": "1450",
 "regular": "1450",
-"short": "Verlängerter beidseitiger Verschlussfanghebel für Glock Gen5 für schnelleres und sicheres Handling.",
+"short": "Verlängerter, beidseitig bedienbarer Original-Verschlussfanghebel für Glock Gen5, ohne Slimline-Modelle. Für Rechts- und Linksschützen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-verschlussfanghebel-gen5-kaufen-beidseitig-verlaengert/"
 },
@@ -24120,7 +26584,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hochwirksamer Schalldämpfer Reiniger von SchleTek für alle Materialien und Bauarten, selbstaktiv und materialschonend.",
+"short": "SchleTek Schalldämpfer Reiniger Evolution 500ml: selbstaktive, pH-neutrale Lösung, die Schmauch und Ablagerungen in ca. 20 bis 30 Minuten löst. Materialschonend, auch für Cerakote.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/schalldaempfer-reiniger-evolution-kaufen-schletek-profi-reinigung/"
 },
@@ -26884,7 +29348,6 @@
 },
 "22678": {
 "cats": [
-".223 REM / 5.56x45 mm",
 "Exerzier-/Pufferpatronen",
 "Magpul"
 ],
@@ -34512,7 +36975,7 @@
 "price": "179900",
 "regular": "179900",
 "short": "Präzises AR10 Gewehr in .308 Win mit M-LOK Handschutz und hoher Reichweite.",
-"stock": "out-of-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/diamondback-db10-sniper-kaufen-308-win-ar10-fde/"
 },
 "23701": {
@@ -37067,7 +39530,7 @@
 "on_sale": true,
 "price": "11200",
 "regular": "11700",
-"short": "Leistungsstarkes Treibladungspulver. Ideal für präzise und energieeffiziente Wiederladungen.",
+"short": "Reload Swiss RS60 in der 1kg-Dose: extrudiertes 1-Loch Büchsenpulver von Nitrochemie Wimmis, Schüttdichte ca. 970 g/l, für leistungsstarke Laborierungen wie .30-06 Springfield.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs60-pulver-1000g/"
 },
@@ -38639,7 +41102,7 @@
 "on_sale": false,
 "price": "11900",
 "regular": "11900",
-"short": "Beidhändiger Ladehebel für AR10 und SR25 Plattformen mit leichter LT-Konstruktion und verbessertem Waffenhandling. AR10/SR25 – NICHT KOMPATIBEL mit: SIG716, Savage MSR10, Smith and Wesson M&P10 diese Modelle verwenden proprietäre Ladegriff Designs.",
+"short": "Beidseitig bedienbarer Ladehebel für AR10- und SR25-Gewehre, aus 7075 Aluminium mit faserverstärkter Polymer-Umspritzung, hart eloxiert in Schwarz. Nicht für SIG716, Savage MSR10 und Smith & Wesson M&P10.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/raptor-lt-ar10-radian-weapons-schwarz/"
 },
@@ -39051,7 +41514,7 @@
 "on_sale": false,
 "price": "11490",
 "regular": "11490",
-"short": "Robuste Low Profile Montageschiene für SIG 550/551/552/553 Plattformen zur stabilen Montage moderner Zieloptiken.",
+"short": "Niedrige NAR-Montageschiene von B&T für SIG SG 550/551/552/553, aus Aluminium und Stahl, eloxiert, 159mm lang, 16mm hoch und 72g schwer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-nar-low-profile-mount-sig-550-551-552-553/"
 },
@@ -39406,7 +41869,7 @@
 "on_sale": false,
 "price": "37990",
 "regular": "37990",
-"short": "FFP-Zielfernrohr 6-24×50 von Arken Optics mit beleuchtetem VPR-Absehen in MIL, 34-mm-Mittelrohr, 28 MRAD Höhenverstellung, Zero Stop und Seitenfokus.",
+"short": "FFP-Zielfernrohr 6-24×50 von Arken Optics mit beleuchtetem VPR-Absehen in MIL, 34-mm-Mittelrohr, 32 MRAD Höhenverstellung, Zero Stop und Seitenfokus.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-sh-4j-genii-6-24x50-ffp-illuminated/"
 },
@@ -41075,7 +43538,7 @@
 "on_sale": false,
 "price": "13900",
 "regular": "13900",
-"short": "Kompakter Single-Lead Remote-Switch mit Streamlight Anschluss und 7 Zoll Kabel für moderne taktische Waffenplattformen.",
+"short": "Der Unity Tactical AXON SL ist ein Fernschalter für ausgewählte Streamlight-Waffenlampen, mit 7 Zoll Kabel, 45 Grad angewinkelter Taste und Montage auf Picatinny.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/unity-tactical-axon-sl-streamlight-7-black/"
 },
@@ -41679,7 +44142,7 @@
 "on_sale": true,
 "price": "10925",
 "regular": "11690",
-"short": "Die SIG Sauer Wangenauflage in Schwarz verbessert die Anschlagposition und sorgt für eine konstante Kopfhaltung hinter Diopter oder Optik. Ideal für Sportschützen, die mehr Komfort und Präzision erzielen möchten.",
+"short": "Wangenauflage von SIG Sauer in Schwarz für den Kolben des Stgw 90 (SIG 550/551/552/553). Sie hebt die Auflage der Wange an, damit dein Auge hinter Diopter oder Optik richtig liegt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-wangenauflage-schwarz-fuer-stgw-90/"
 },
@@ -42917,7 +45380,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Das SureFire Sunset T-Shirt in Mint überzeugt durch hohen Tragekomfort, hochwertige Verarbeitung und ein modernes Sunset-Design. Die bequeme Passform in Grösse L macht es zur idealen Wahl für Freizeit, Schiesssport, Jagd und den täglichen Gebrauch.",
+"short": "SureFire Sunset T-Shirt in Mint, Grösse L: Rundhals-Shirt mit Sunset-Motiv für Schiessstand, Vereinsanlass und Freizeit.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-sunset-t-shirt-mint-groesse-l/"
 },
@@ -44884,7 +47347,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Der Tyrant CNC I.T.T.S. Trigger für die Springfield Armory Echelon reduziert den Vorzugsweg um rund 20 % und bietet einen klar definierten Reset. Gefertigt aus CNC-gefrästem Aluminium mit Sicherheitseinlage aus Edelstahl und schwarzer Schraube – ideal für mehr Präzision und Kontrolle.",
+"short": "Abzug Tyrant CNC I.T.T.S. für die Springfield Armory Echelon in Schwarz mit schwarzer Schraube: 20 % kürzerer Vorzugsweg, festerer Reset, Aluminium mit Sicherheitszunge aus Edelstahl, Schraube statt Spannstift.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tyrant-cnc-echelon-trigger-schwarz-mit-schwarzer-schraube/"
 },
@@ -46356,7 +48819,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Der Strike Industries LINK Mini HandStop in Schwarz kombiniert einen kompakten M-LOK-Handstop mit integriertem Cable Management. Ideal als definierter Referenzpunkt für die Unterstützungshand und zur sauberen Führung kompatibler Kabel.",
+"short": "Kompakter Handstop für M-LOK-Handschutze mit integrierter Kabelführung. Gibt der Unterstützungshand einen klaren Anschlag und hält das Kabel von Licht oder Laser am Handschutz. Farbe Schwarz.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-link-mini-handstop-m-lok-schwarz/"
 },
@@ -60867,7 +63330,7 @@
 "on_sale": false,
 "price": "2690",
 "regular": "2690",
-"short": "HKS Magazin-Speedloader GL-940 im Kaliber 9mm Para für Glock 17, 19, 22, 23, 26, 27, 33, 34 und weitere.",
+"short": "HKS Magazin-Speedloader GL-940 für doppelreihige Glock-Magazine in 9mm Para, unter anderem Glock 17, 19, 26 und 34. Der Daumenhebel drückt den Zubringer nach unten und schont Finger und Magazinlippen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hks-magazin-speedloader-gl-940-9mm-para-fuer-glock-17-19-22-23-26-27-33-34/"
 },
@@ -61950,7 +64413,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Der GSG-9 SD-Laufadapter im Kaliber 9mm Para bietet ein ½»x28 UNEF Gewinde am Lauf der GSG-9 von German Sport Guns.",
+"short": "SD-Laufadapter von German Sport Guns für die GSG-9 im Kaliber 9mm Para. Stellt am Lauf ein Gewinde ½»x28 UNEF für passende Mündungsteile bereit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gsg-9-sd-laufadapter-kal-9mm-para-1-2x28-unef/"
 },
@@ -65228,7 +67691,7 @@
 "on_sale": false,
 "price": "18500",
 "regular": "18500",
-"short": "4-Port-Mündungsbremse für Kaliber .25 bis 6.5mm Optimale Rückstoss- und Mündungshochschlagkontrolle ohne zusätzlichen Schalldruck an der Schützenposition Patentiertes HELLFIRE Self-Timing-System, kompatibel mit HELLFIRE Universal Adapters Edelstahl, Finish Black Nitride, Gewinde 5/8-24 Made in USA",
+"short": "Mündungsbremse Area 419 Hellfire Match für Kaliber .25 bis 6.5mm mit Gewinde 5/8-24: 4 einzeln abgestimmte Ports, Hellfire Self-Timing-System, Edelstahl mit Black-Nitride-Finish, hergestellt in den USA.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/area-419-hellfire-match-muendungsbremse-6-5mm-25-6-5mm-5-8-24-black-nitride/"
 },
@@ -71214,7 +73677,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Schräggriff von B&T zur Festmontage mit Inbusschraube, 111 mm hoch, 74 g, schwarz.",
+"short": "B&T Schräggriff in Schwarz zur Festmontage mit Inbusschraube: 111mm hoch, 74g leicht, für einen schräg gestellten Halt der vorderen Hand.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-schraeggriff/"
 },
@@ -75403,7 +77866,7 @@
 "on_sale": false,
 "price": "6890",
 "regular": "6890",
-"short": "Magazintrichter (Magwell) von Sharps Bros. für die Springfield Echelon.",
+"short": "Magazintrichter (Magwell) aus schwarz eloxiertem 7075-T6 Aluminium für das Sharps Bros. Griffmodul der Springfield Armory Echelon, mit Befestigungsschraube.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sharps-bros-echelon-magwell/"
 },
@@ -92702,6 +95165,34 @@
 "short": "Das SIG SG550 ALU CH ist ein halbautomatisches Gewehr der SIG Sauer AG im Kaliber 5.56×45 mit Picatinny-Schiene. Im Lieferumfang sind Magazin, Koffer und Putzzeug NATO enthalten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg550-alu-ch-mit-picatinny-schiene-5-56x45/"
+},
+"40952": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "SIG SG551 mit Picatinny-Schiene 5.56×45",
+"on_sale": false,
+"price": "418900",
+"regular": "418900",
+"short": "Das SIG SG551 ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg551-mit-picatinny-schiene-5-56x45/"
+},
+"40953": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "SIG SG551 ALU CH mit Picatinny-Schiene 5.56×45",
+"on_sale": false,
+"price": "408900",
+"regular": "408900",
+"short": "Das SIG SG551 ALU CH ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg551-alu-ch-mit-picatinny-schiene-5-56x45/"
 },
 "40954": {
 "cats": [
@@ -116258,5 +118749,61 @@
 "short": "Gebrauchtes CMMG Kleinkaliber-Kit im Kaliber .22 LR für AR-15, inklusive drei CMMG-Magazinen. Einzelstück, die Fotos zeigen genau dieses Kit.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cmmg-kleinkaliber-kit-22-lr-fuer-ar-15-mit-3-magazinen-gebraucht-occasion-mit-originalfotos/"
+},
+"45022": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "SIG SG553-R 7.62×39 12″ mit Picatinny-Schiene",
+"on_sale": false,
+"price": "373900",
+"regular": "373900",
+"short": "Das SIG SG553-R ist ein kompakter Schweizer Halbautomat der SIG SAUER AG im Kaliber 7.62×39 mit 12″-Lauf, Picatinny-Schiene und Klappschaft. Geliefert mit Magazin, Koffer und Putzzeug.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg553-r-7-62x39-12-mit-picatinny-schiene/"
+},
+"45023": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "SIG SG553-BK .300 Blackout 12″ mit Picatinny-Schiene",
+"on_sale": false,
+"price": "439900",
+"regular": "439900",
+"short": "Das SIG SG553-BK ist ein kompakter Schweizer Halbautomat der SIG SAUER AG im Kaliber .300 Blackout mit 12″-Lauf, Picatinny-Schiene und Klappschaft. Geliefert mit Magazin, Koffer und Putzzeug.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg553-bk-300-blackout-12-mit-picatinny-schiene/"
+},
+"45024": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "SIG SG553 mit Picatinny-Schiene 5.56×45",
+"on_sale": false,
+"price": "418900",
+"regular": "418900",
+"short": "Das SIG SG553 ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg553-mit-picatinny-schiene-5-56x45/"
+},
+"45025": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 3,
+"name": "SIG SG553 ALU CH mit Picatinny-Schiene 5.56×45",
+"on_sale": false,
+"price": "408900",
+"regular": "408900",
+"short": "Das SIG SG553 ALU CH ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sg553-alu-ch-mit-picatinny-schiene-5-56x45/"
 }
 }
