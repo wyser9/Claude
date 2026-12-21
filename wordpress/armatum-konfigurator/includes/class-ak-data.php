@@ -1196,7 +1196,10 @@ class AK_Data {
 		if ( '' !== $own ) {
 			return (float) str_replace( ',', '.', $own );
 		}
-		$product = wc_get_product( $product_id );
+		// 1.0.25 (Pascal 21.12., Element Titan fehlte): Eine Variante kennt nur ihre Varianten-Attribute. Ist das
+		// Mittelrohr ein festes Attribut des Hauptprodukts, dort lesen, sonst Rohr 0 und die Optik fällt still weg.
+		$parent  = self::parent_of( $product_id );
+		$product = wc_get_product( $parent ? $parent : $product_id );
 		if ( ! $product ) {
 			return 0.0;
 		}
