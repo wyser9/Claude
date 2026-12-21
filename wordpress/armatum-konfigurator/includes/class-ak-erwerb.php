@@ -62,6 +62,12 @@ class AK_Erwerb {
 		658   => self::KANTON,  // kantonale Ausnahmebewilligung
 	);
 
+	/** Sportschützen- und Sammler-Bewilligung (Attribut 12). 649 nie ohne 10794 (Julia 21.12.). */
+	const TERM_SPORT   = 649;
+	const TERM_SAMMLER = 10794;
+	/** Wortlaut der Sammler-Alternative neben 649 (Julia 21.12.: «oder Ausnahmebewilligung Sammler»). */
+	const TEXT_SAMMLER = 'Ausnahmebewilligung Sammler';
+
 	const TEXT_AUSWEIS = 'gültige Ausweiskopie (Pass/ID)';
 	const TEXT_AB      = 'Ausnahmebewilligung (Sportschützen: Kleine Ausn.-Bewilligung Sportschütze, Sammler: Ausnahmebewilligung klein)';
 	const TEXT_KANTON  = 'kantonale Ausnahmebewilligung';
@@ -162,11 +168,19 @@ class AK_Erwerb {
 				continue;
 			}
 			if ( self::AB === $s ) {
-				$alt[] = $name;
+				$alt[ $id ] = $name;
 			} else {
 				$and[ $name ] = $s;
 			}
 		}
+		// Ab 1.0.25 (Julia 21.12., T1 Frage 2): Die Sportschützen-Bewilligung (649) steht nie ohne die Sammler-Alternative,
+		// immer «… Sportschütze oder Ausnahmebewilligung Sammler», auch wenn am Produkt nur 649 hinterlegt ist.
+		if ( isset( $alt[ self::TERM_SPORT ] ) ) {
+			$sport = $alt[ self::TERM_SPORT ];
+			unset( $alt[ self::TERM_SPORT ], $alt[ self::TERM_SAMMLER ] );
+			$alt = array( self::TERM_SPORT => $sport, self::TERM_SAMMLER => self::TEXT_SAMMLER ) + $alt;
+		}
+		$alt = array_values( array_unique( $alt ) );
 		arsort( $and );
 		$parts = array_keys( $and );
 		if ( $alt ) {
@@ -718,6 +732,12 @@ class AK_Erwerb {
 	const KAUF_INFO_PFAD = '/waffenerwerb/';
 
 	/**
+	 * T1/T1b, zweiter Satz (Julia 21.12., Abschnitt A): gilt für Waffe, Schalldämpfer, Laser, Magazine usw. gleich.
+	 * Vorher «Die Waffe liefern wir nach Prüfung deiner Dokumente.» (falsch, wenn nur Zubehör bewilligungspflichtig ist).
+	 */
+	const KAUF_LIEFERUNG = 'Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente.';
+
+	/**
 	 * Liste der nötigen Dokumente für den Kauf, z. B. «WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)».
 	 * Gleiche Aussage wie der volle Satz (sentence(), nie weniger, UWG Art. 3 Abs. 1 Bst. b), nur als Liste.
 	 * '' = kein Kauf-Hinweis (gesperrt, nur Abklärung oder nichts nötig: dann gilt der bisherige Satz).
@@ -737,10 +757,10 @@ class AK_Erwerb {
 		return rtrim( substr( $satz, strlen( $prefix ) ), '.' );
 	}
 
-	/** T1: Satz beim Knopf (Seite): «Für den Kauf brauchst du: … Die Waffe liefern wir nach Prüfung deiner Dokumente.» */
+	/** T1: Satz beim Knopf (Seite): «Für den Kauf brauchst du: … Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente.» */
 	public static function kauf_satz( $r ) {
 		$liste = self::kauf_liste( $r );
-		return '' === $liste ? '' : 'Für den Kauf brauchst du: ' . $liste . '. Die Waffe liefern wir nach Prüfung deiner Dokumente.';
+		return '' === $liste ? '' : 'Für den Kauf brauchst du: ' . $liste . '. ' . self::KAUF_LIEFERUNG;
 	}
 
 	/** HTML des Kauf-Hinweises (T1) mit Link «So läuft der Kauf ab» auf den Ablauf (T2), '' = keiner. */
@@ -750,7 +770,7 @@ class AK_Erwerb {
 			return '';
 		}
 		$url = function_exists( 'home_url' ) ? home_url( self::KAUF_INFO_PFAD ) : self::KAUF_INFO_PFAD;
-		return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>' . esc_html( $liste ) . '</strong>. Die Waffe liefern wir nach Prüfung deiner Dokumente. ' .
+		return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>' . esc_html( $liste ) . '</strong>. ' . self::KAUF_LIEFERUNG . ' ' .
 			'<a class="ak-kauf-link" href="' . esc_url( $url ) . '">So läuft der Kauf ab</a></p>';
 	}
 }

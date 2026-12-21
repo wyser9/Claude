@@ -3,14 +3,15 @@
  * Ab 1.0.25: «Paket als Anfrage senden» (Viktor 21.12.).
  *
  * Zweiter, dezenter Knopf unter «Paket in den Warenkorb». Der Kunde schickt seine Zusammenstellung als Anfrage:
- * Name, E-Mail, Telefon (freiwillig), Nachricht (freiwillig), Pflicht-Häkchen Datenschutz.
+ * Name, E-Mail, Telefon (freiwillig), Nachricht (freiwillig). Kein Häkchen: unter dem Knopf ein Datenschutz-Hinweis
+ * mit Link (Julia 21.12., T7: keine Einwilligung nötig, Art. 6 Abs. 2/3 DSG; Entscheid Karl nach Julias Empfehlung).
  *
  * - Die Mail geht NUR an info@armatum.ch (fest, kein Filter, keine Kopie). Der Kunde bekommt KEINE Mail,
  *   er sieht auf der Seite «Danke, wir melden uns innert 1 Arbeitstag.»
  * - Reply-To = Kunden-Adresse, Absender wie die Shop-Mails (FluentSMTP erzwingt shop@).
  * - Spamschutz: Honeypot (website), wp_nonce (frisch geholt, weil die Seite im Cache liegen kann),
- *   höchstens 1 Anfrage pro Minute je IP (IP nur als md5 im Transient, 60 s).
- * - Gespeichert wird nichts ausser der Sperre (md5 der IP, 60 s). Kein FluentCRM.
+ *   höchstens 1 Anfrage pro Minute je IP (IP nur gesalzen gehasht im Transient, wp_hash(), 60 s).
+ * - Gespeichert wird nichts ausser der Sperre (gesalzener Hash der IP, 60 s). Kein FluentCRM.
  * Vorlage: class-ak-mail.php («Zusammenstellung per Mail», abgenommen von Julia und Carla), aber ohne Kundenmail.
  * Texte zur Prüfung bei Julia: /mnt/project-files/konfigurator/texte-1.0.25-fuer-julia.md (Stellen T4–T9).
  *
@@ -43,7 +44,7 @@ class AK_Anfrage {
 		ob_start();
 		?>
 		<details class="ak-anfrage">
-			<?php // Texte für Julia: T4 Knopf und Einleitung, T6 Felder, T7 Einwilligung. ?>
+			<?php // Texte für Julia: T4 Knopf und Einleitung, T6 Felder, T7 Datenschutz-Hinweis unter dem Knopf (ohne Häkchen, Julia 21.12.). ?>
 			<summary class="ak-anfrage-open">Paket als Anfrage senden</summary>
 			<div class="ak-anfrage-form">
 				<p class="ak-anfrage-intro">Du hast Fragen zur Zusammenstellung oder möchtest lieber persönlich bestellen? Schick uns das Paket als Anfrage, wir melden uns bei dir.</p>
@@ -56,8 +57,8 @@ class AK_Anfrage {
 				<label for="ak-anf-text">Nachricht (freiwillig)</label>
 				<textarea id="ak-anf-text" class="ak-anf-text" rows="3" maxlength="<?php echo (int) self::MAX_MSG; ?>"></textarea>
 				<input type="text" class="ak-anf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-				<label class="ak-anf-consent"><input type="checkbox" class="ak-anf-ok" required> <span>Ich bin einverstanden, dass Armatum meine Angaben und die Zusammenstellung verwendet, um meine Anfrage zu beantworten.<?php echo $ds ? ' <a href="' . esc_url( $ds ) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></label>
 				<button type="button" class="button ak-anf-send">Anfrage senden</button>
+				<p class="ak-anf-ds">Mit dem Senden verwenden wir deine Angaben und die Zusammenstellung nur, um deine Anfrage zu beantworten. Mehr in der <?php echo $ds ? '<a href="' . esc_url( $ds ) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>' : 'Datenschutzerklärung'; // phpcs:ignore WordPress.Security.EscapeOutput ?>.</p>
 				<p class="ak-anf-msg" role="status"></p>
 			</div>
 		</details>
@@ -90,6 +91,11 @@ class AK_Anfrage {
 	/** Name für Reply-To: Zeichen, die die Adressangabe sprengen könnten, entfernen. */
 	public static function header_name( $name ) {
 		return trim( str_replace( array( '"', '<', '>', ',', ';', ':', '\\', "\r", "\n" ), '', (string) $name ) );
+	}
+
+	/** Name des Transients für die Sperre: IP nur gesalzen gehasht (wp_hash(), HMAC mit den Salts der Website). */
+	public static function sperre_key( $ip ) {
+		return 'ak_anf_ip_' . wp_hash( 'ak_anfrage|' . (string) $ip );
 	}
 
 	/** Mail an info@: Betreff (T9). */
@@ -168,9 +174,6 @@ class AK_Anfrage {
 		if ( '' !== trim( (string) ( $p['phone'] ?? '' ) ) && '' === $phone ) {
 			wp_send_json_error( array( 'message' => 'Bitte die Telefonnummer nur mit Ziffern angeben (oder leer lassen).' ), 400 );
 		}
-		if ( empty( $p['consent'] ) ) {
-			wp_send_json_error( array( 'message' => 'Bitte bestätige den Datenschutz-Hinweis.' ), 400 );
-		}
 		$weapon = absint( $p['weapon'] ?? 0 );
 		$lines  = AK_Mail::lines( AK_Mail::ids( $weapon . ',' . (string) ( $p['ids'] ?? '' ) ) );
 		$url    = AK_Mail::clean_url( (string) ( $p['url'] ?? '' ), home_url( '/' ) );
@@ -182,7 +185,8 @@ class AK_Anfrage {
 			isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 			isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : ''
 		);
-		$key = 'ak_anf_ip_' . md5( $ip );
+		// Julia 21.12.: nicht md5 der IP (rückrechenbar), sondern gesalzen (wp_hash() mit den Salts aus wp-config).
+		$key = self::sperre_key( $ip );
 		if ( get_transient( $key ) ) {
 			wp_send_json_error( array( 'message' => 'Du hast gerade eine Anfrage gesendet. Bitte warte eine Minute, bevor du die nächste schickst.' ), 429 );
 		}

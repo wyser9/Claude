@@ -499,9 +499,9 @@
 		if (!name) { return err('Bitte gib deinen Namen an.', '.ak-anf-name'); }
 		if (!/^[^@\s<>,;"()]+@[^@\s<>,;"()]+\.[^@\s<>,;"()]+$/.test(email)) { return err('Bitte eine gültige E-Mail-Adresse eingeben.', '.ak-anf-email'); }
 		if (tel && !/^[0-9 +()\-\/.]{3,30}$/.test(tel)) { return err('Bitte die Telefonnummer nur mit Ziffern angeben (oder leer lassen).', '.ak-anf-tel'); }
-		if (!$box.find('.ak-anf-ok').is(':checked')) { return err('Bitte bestätige den Datenschutz-Hinweis.'); }
+		// T7 (Julia 21.12.): kein Häkchen mehr, nur der Datenschutz-Hinweis unter dem Knopf.
 		var data = {
-			name: name, email: email, phone: tel, message: $box.find('.ak-anf-text').val() || '', consent: 1,
+			name: name, email: email, phone: tel, message: $box.find('.ak-anf-text').val() || '',
 			website: $box.find('.ak-anf-hp').val(), weapon: this.cfg.weapon.id, ids: this.selectedIds().join(','), url: this.shareUrl(false)
 		};
 		var ids = this.selectedIds();

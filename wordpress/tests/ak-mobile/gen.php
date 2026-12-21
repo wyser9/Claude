@@ -121,7 +121,7 @@ class AK_Data {
 }
 class AK_Erwerb {
 	const KAUF_INFO_PFAD = '/waffenerwerb/'; // Ab 1.0.25: Kauf-Hinweis beim Knopf (Text wie AK_Erwerb::kauf_html).
-	public static function kauf_html( $r ) { return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)</strong>. Die Waffe liefern wir nach Prüfung deiner Dokumente. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>'; }
+	public static function kauf_html( $r ) { return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)</strong>. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>'; }
 	public static function for_selection() { return array(); }
 	public static function html( $r ) {
 		// Ab 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (wie AK_Erwerb::html).

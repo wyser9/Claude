@@ -132,7 +132,7 @@ check( 'Glock + Rotpunkt: keine Abklärung', $r['abklaerung'], array() );
 // 2. Schalldämpfer = kantonale AB, auch ohne Attribut; HUB frei. Hero 1 (Walter): SIG516 + HUB + Dämpfer.
 $r = run( 1, array( 103, 101 ) );
 check( 'SIG516 + Dämpfer: Stufe kantonal', $r['stufe'], AK_Erwerb::KANTON );
-check( 'SIG516 + Dämpfer: Satz nennt beide Bewilligungen', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: kantonale Ausnahmebewilligung (Schalldämpfer) + Kleine Ausn.-Bewilligung Sportschütze (Waffe) + gültige Ausweiskopie (Pass/ID).' );
+check( 'SIG516 + Dämpfer: Satz nennt beide Bewilligungen', $r['satz'], 'Für diese Zusammenstellung brauchst du mindestens: kantonale Ausnahmebewilligung (Schalldämpfer) + Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler (Waffe) + gültige Ausweiskopie (Pass/ID).' );
 check( 'SIG516 + Dämpfer: HUB keine Zeile', count( $r['zeilen'] ), 2 );
 $r = run( 2, array( 102 ) );
 check( 'Dämpfer ohne Attribut: kantonal', $r['stufe'], AK_Erwerb::KANTON );
@@ -283,7 +283,12 @@ check( 'Karte Warden ohne Attribut: frei', AK_Erwerb::product_text( 310 ), '' );
 check( 'Vorwärm-IDs', AK_Data::parse_warm_ids( '13269, 32948;13269 abc 0' ), array( 13269, 32948 ) );
 
 // 10. Texte je Teil und Terms.
-check( 'Text Sportschütze oder Sammler', AK_Erwerb::terms_text( array( 649 => AK_TEST_TERMS[649], 10794 => AK_TEST_TERMS[10794], 272 => AK_TEST_TERMS[272] ) ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung klein (Sammler)' );
+// Ab 1.0.25 (Julia 21.12., T1 Frage 2): 649 nie ohne Sammler, immer «oder Ausnahmebewilligung Sammler».
+check( 'Text Sportschütze oder Sammler', AK_Erwerb::terms_text( array( 649 => AK_TEST_TERMS[649], 10794 => AK_TEST_TERMS[10794], 272 => AK_TEST_TERMS[272] ) ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler' );
+check( 'Text nur 649: Sammler ergänzt', AK_Erwerb::terms_text( array( 649 => AK_TEST_TERMS[649], 272 => AK_TEST_TERMS[272] ) ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler' );
+check( 'Text 10794 vor 649: gleiche Reihenfolge', AK_Erwerb::terms_text( array( 10794 => AK_TEST_TERMS[10794], 649 => AK_TEST_TERMS[649] ) ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler' );
+check( 'Text nur 10794: Shop-Begriff', AK_Erwerb::terms_text( array( 10794 => AK_TEST_TERMS[10794], 272 => AK_TEST_TERMS[272] ) ), 'Ausnahmebewilligung klein (Sammler)' );
+check( 'Text 649 + WES: Sammler ergänzt', AK_Erwerb::terms_text( array( 617 => AK_TEST_TERMS[617], 649 => AK_TEST_TERMS[649] ) ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler + ' . AK_TEST_TERMS[617] );
 check( 'Text Druckluft mit Dämpfer', AK_Erwerb::terms_text( array( 658 => AK_TEST_TERMS[658], 11242 => AK_TEST_TERMS[11242], 271 => AK_TEST_TERMS[271], 272 => AK_TEST_TERMS[272] ) ), 'kantonale Ausnahmebewilligung + Auszug aus dem zentralen Strafregister (nicht älter als 3 Monate) + schriftlicher Vertrag, ab 18 Jahren' );
 check( 'Karte Dämpfer ohne Attribut', AK_Erwerb::product_text( 102 ), 'kantonale Ausnahmebewilligung + Ausweiskopie' );
 check( 'Karte Lampe ohne Laser', AK_Erwerb::product_text( 106 ), '' );
@@ -321,14 +326,18 @@ check( 'HTML: Kurzfassung sichtbar, voller Satz in Details', (bool) preg_match( 
 
 // Ab 1.0.25 (Viktor 21.12.): Kauf-Hinweis beim Paket-Knopf «Für den Kauf brauchst du: …» (Liste = voller Satz, nie weniger).
 if ( ! function_exists( 'esc_url' ) ) { function esc_url( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); } }
-check( 'Kauf Glock + Rotpunkt', AK_Erwerb::kauf_satz( run( 2, array( 202 ) ) ), 'Für den Kauf brauchst du: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID). Die Waffe liefern wir nach Prüfung deiner Dokumente.' );
+check( 'Kauf Glock + Rotpunkt', AK_Erwerb::kauf_satz( run( 2, array( 202 ) ) ), 'Für den Kauf brauchst du: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID). Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente.' );
 $r = run( 1, array( 103, 101 ) );
 check( 'Kauf SIG516 + Dämpfer = Liste aus vollem Satz', AK_Erwerb::kauf_liste( $r ) . '.', substr( $r['satz'], strlen( 'Für diese Zusammenstellung brauchst du mindestens: ' ) ) );
+check( 'Kauf SIG516 + Dämpfer: Sportschütze oder Sammler', false !== strpos( AK_Erwerb::kauf_liste( $r ), 'Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler (Waffe)' ), true );
+check( 'Kauf SIG516 + Dämpfer: zweiter Satz', AK_Erwerb::kauf_satz( $r ), 'Für den Kauf brauchst du: ' . AK_Erwerb::kauf_liste( $r ) . '. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente.' );
 check( 'Kauf SIG516 + Dämpfer nennt kantonale Ausnahmebewilligung', false !== strpos( AK_Erwerb::kauf_liste( $r ), 'kantonale Ausnahmebewilligung' ), true );
 check( 'Kauf Vertrag/Strafregister', AK_Erwerb::kauf_liste( run( 4, array( 117 ) ) ), 'schriftlicher Vertrag + Strafregisterauszug (höchstens 3 Monate alt) + Ausweiskopie, ab 18 Jahren' );
+check( 'Kauf Vertrag/Strafregister (T1b): zweiter Satz', AK_Erwerb::kauf_satz( run( 4, array( 117 ) ) ), 'Für den Kauf brauchst du: schriftlicher Vertrag + Strafregisterauszug (höchstens 3 Monate alt) + Ausweiskopie, ab 18 Jahren. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente.' );
+check( 'Kauf: nie «Die Waffe liefern wir»', false === strpos( AK_Erwerb::kauf_html( run( 1, array( 103, 101 ) ) ) . AK_Erwerb::kauf_html( run( 4, array( 117 ) ) ), 'Die Waffe liefern' ), true );
 check( 'Kauf gesperrt: kein Hinweis', AK_Erwerb::kauf_html( run( 1, array( 113 ) ) ), '' );
 $h = AK_Erwerb::kauf_html( run( 2, array( 202 ) ) );
-check( 'Kauf HTML mit Link /waffenerwerb/', (bool) preg_match( '#^<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES \(Waffenerwerbsschein\) \+ gültige Ausweiskopie \(Pass/ID\)</strong>\. Die Waffe liefern wir nach Prüfung deiner Dokumente\. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>$#', $h ), true );
+check( 'Kauf HTML mit Link /waffenerwerb/', (bool) preg_match( '#^<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES \(Waffenerwerbsschein\) \+ gültige Ausweiskopie \(Pass/ID\)</strong>\. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente\. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>$#', $h ), true );
 check( 'Kauf: Schreibweise Waffenerwerbsschein', false === stripos( $h, 'erwerbschein' ), true );
 product( 24, 'Waffe ohne Erwerbsangabe', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array(), array( 'Repetierer' ), array() );
 check( 'Kauf nur Abklärung: kein Hinweis (Satz «klären wir ab» bleibt)', AK_Erwerb::kauf_html( run( 24, array() ) ), '' );

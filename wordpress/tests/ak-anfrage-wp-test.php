@@ -66,12 +66,12 @@ $url = add_query_arg( array( 'waffe' => $weapon, 'teile' => implode( ',', $parts
 
 $nonce = call( 'ajax_nonce' )['data']['nonce'] ?? '';
 check( 'Nonce geholt', strlen( $nonce ) > 5, true );
-delete_transient( 'ak_anf_ip_' . md5( '10.9.8.7' ) );
+delete_transient( AK_Anfrage::sperre_key( '10.9.8.7' ) );
 $opts_before = (int) $GLOBALS['wpdb']->get_var( "SELECT COUNT(*) FROM {$GLOBALS['wpdb']->options}" );
 
 $post = array(
 	'nonce' => $nonce, 'name' => 'Hans Muster', 'email' => 'hans@example.ch', 'phone' => '+41 79 123 45 67', 'message' => 'Test',
-	'consent' => '1', 'website' => '', 'weapon' => (string) $weapon, 'ids' => implode( ',', $parts ), 'url' => $url,
+	'website' => '', 'weapon' => (string) $weapon, 'ids' => implode( ',', $parts ), 'url' => $url,
 );
 $r = call( 'ajax', $post );
 check( 'Erfolg', $r['success'] ?? null, true );
@@ -82,6 +82,9 @@ check( 'Reply-To Kunde', in_array( 'Reply-To: Hans Muster <hans@example.ch>', (a
 $p = wc_get_product( $weapon );
 check( 'Mail: Waffe mit Art.-Nr.', false !== strpos( $mails[0]['message'], esc_html( $p->get_name() ) ) && ( '' === $p->get_sku() || false !== strpos( $mails[0]['message'], esc_html( $p->get_sku() ) ) ), true );
 check( 'Mail: Link zur Zusammenstellung', false !== strpos( $mails[0]['message'], 'waffe=' . $weapon ), true );
+// Julia 21.12.: Sperre gesalzen (wp_hash), nicht md5 der IP.
+check( 'Sperre gesalzen gespeichert', (bool) get_transient( 'ak_anf_ip_' . wp_hash( 'ak_anfrage|10.9.8.7' ) ), true );
+check( 'keine Sperre unter md5 der IP', get_transient( 'ak_anf_ip_' . md5( '10.9.8.7' ) ), false );
 $opts_after = (int) $GLOBALS['wpdb']->get_var( "SELECT COUNT(*) FROM {$GLOBALS['wpdb']->options}" );
 check( 'gespeichert nur die Sperre (Transient + Ablauf)', $opts_after - $opts_before <= 2, true );
 
@@ -89,12 +92,12 @@ $r = call( 'ajax', array_merge( $post, array( 'email' => 'zwei@example.ch' ) ) )
 check( 'zweite Anfrage innert 1 Minute: abgelehnt', $r['success'] ?? null, false );
 check( 'zweite Anfrage: keine Mail', count( $mails ), 1 );
 
-delete_transient( 'ak_anf_ip_' . md5( '10.9.8.7' ) );
+delete_transient( AK_Anfrage::sperre_key( '10.9.8.7' ) );
 $r = call( 'ajax', array_merge( $post, array( 'website' => 'spam' ) ) );
 check( 'Honeypot: Erfolg vorgetäuscht, keine Mail', array( $r['success'] ?? null, count( $mails ) ), array( true, 1 ) );
 $r = call( 'ajax', array_merge( $post, array( 'nonce' => 'abc' ) ) );
 check( 'falsche Nonce: abgelehnt, keine Mail', array( $r['success'] ?? null, ! empty( $r['data']['nonce'] ), count( $mails ) ), array( false, true, 1 ) );
-delete_transient( 'ak_anf_ip_' . md5( '10.9.8.7' ) );
+delete_transient( AK_Anfrage::sperre_key( '10.9.8.7' ) );
 
 echo ( $fail ? "\n$fail von $n Prüfungen fehlgeschlagen\n" : "\nAlle $n Prüfungen bestanden.\n" );
 exit( $fail ? 1 : 0 );

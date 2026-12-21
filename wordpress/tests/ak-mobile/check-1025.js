@@ -11,10 +11,11 @@
 //  L5 Snippet 154 nachgebildet (#armatum-sticky-atc.is-on, body.asa-pad): nicht sichtbar, Abstand unten = Leistenhöhe.
 //  L6 body mit transform (Theme/Off-Canvas): Leiste hängt am html und steht trotzdem unten im Fenster.
 //  L7 Beim Tippen in ein Textfeld ist die Leiste weg, danach wieder da.
-//  E1 Kauf-Hinweis direkt unter dem Paket-Knopf: «Für den Kauf brauchst du: …», «nach Prüfung deiner Dokumente»,
+//  E1 Kauf-Hinweis direkt unter dem Paket-Knopf: «Für den Kauf brauchst du: …», «Bewilligungspflichtige Artikel liefern
+//     wir erst nach Prüfung deiner Dokumente.» (Julia 21.12.),
 //     Link /waffenerwerb/; Kurzfassung nicht doppelt. In der Leiste kompakt «Erwerb: …» + Link /waffenerwerb/.
 //  A1 «Paket als Anfrage senden» unter dem Paket-Knopf, dezent (kein gefüllter Knopf), ≥ 44 px, Felder ≥ 44 px,
-//     Datenschutz-Link. Pflichtfelder: ohne Name/E-Mail/Häkchen kein Aufruf.
+//     kein Häkchen, darunter Datenschutz-Hinweis mit Link (T7, Julia 21.12.). Pflichtfelder: ohne Name/E-Mail kein Aufruf.
 //  A2 Senden: Nonce frisch per GET, bei abgelaufener Nonce einmal neu holen; Daten enthalten Auswahl und Link;
 //     Bestätigung «Danke, wir melden uns innert 1 Arbeitstag.»; GA4 paket_anfrage genau einmal, ohne Name/E-Mail/Telefon.
 //  A3 Zweite Anfrage innert einer Minute: Meldung des Servers (429) sichtbar.
@@ -109,7 +110,8 @@ const ga = () => { window.__ev = []; window.gtag = (t, n, p) => window.__ev.push
 			if (!kauf) { out.fails.push('E1: Kauf-Hinweis fehlt'); return out; }
 			out.text = kauf.textContent.trim();
 			if (!/^Für den Kauf brauchst du: WES \(Waffenerwerbsschein\) \+ gültige Ausweiskopie \(Pass\/ID\)\./.test(out.text)) { out.fails.push('E1: Text: ' + out.text); }
-			if (!/Die Waffe liefern wir nach Prüfung deiner Dokumente\./.test(out.text)) { out.fails.push('E1: Satz Lieferung fehlt'); }
+			if (!/Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente\./.test(out.text)) { out.fails.push('E1: Satz Lieferung fehlt'); }
+			if (/Die Waffe liefern/.test(out.text)) { out.fails.push('E1: alter Satz «Die Waffe liefern»'); }
 			const a = kauf.querySelector('a');
 			if (!a || a.getAttribute('href') !== '/waffenerwerb/') { out.fails.push('E1: Link /waffenerwerb/ fehlt'); }
 			// Direkt beim Knopf: zwischen Knopf und Hinweis höchstens Grund/Meldung (leer), Abstand klein
@@ -228,15 +230,24 @@ const ga = () => { window.__ev = []; window.gtag = (t, n, p) => window.__ev.push
 		const a1b = await page.evaluate((mobile) => {
 			const out = { fails: [] };
 			const f = document.querySelector('.ak-anfrage-form');
-			['.ak-anf-name', '.ak-anf-email', '.ak-anf-tel', '.ak-anf-text', '.ak-anf-send', '.ak-anf-consent'].forEach(sel => {
+			['.ak-anf-name', '.ak-anf-email', '.ak-anf-tel', '.ak-anf-text', '.ak-anf-send'].forEach(sel => {
 				const el = f.querySelector(sel);
 				if (!el) { out.fails.push('A1: ' + sel + ' fehlt'); return; }
 				const r = el.getBoundingClientRect();
 				if (mobile && r.height < 43.5) { out.fails.push('A1: ' + sel + ' < 44 px (' + r.height + ')'); }
 				if (r.right > innerWidth + 0.5) { out.fails.push('A1: ' + sel + ' zu breit'); }
 			});
-			const ds = f.querySelector('.ak-anf-consent a');
-			if (!ds || !/datenschutz/.test(ds.getAttribute('href'))) { out.fails.push('A1: Datenschutz-Link fehlt'); }
+			// T7 (Julia 21.12.): kein Häkchen, Hinweis mit Link direkt unter dem Knopf.
+			if (f.querySelector('input[type=checkbox]')) { out.fails.push('A1: Häkchen noch da'); }
+			const hin = f.querySelector('.ak-anf-ds');
+			if (!hin) { out.fails.push('A1: Datenschutz-Hinweis fehlt'); return out; }
+			const txt = hin.textContent.replace(/\s+/g, ' ').trim();
+			if (txt !== 'Mit dem Senden verwenden wir deine Angaben und die Zusammenstellung nur, um deine Anfrage zu beantworten. Mehr in der Datenschutzerklärung.') { out.fails.push('A1: Hinweis-Text: ' + txt); }
+			const ds = hin.querySelector('a');
+			if (!ds || !/datenschutz/.test(ds.getAttribute('href')) || ds.textContent !== 'Datenschutzerklärung') { out.fails.push('A1: Datenschutz-Link fehlt'); }
+			const sb = f.querySelector('.ak-anf-send').getBoundingClientRect(), hb = hin.getBoundingClientRect();
+			if (hb.top < sb.bottom - 0.5 || hb.top - sb.bottom > 30) { out.fails.push('A1: Hinweis nicht direkt unter dem Knopf (' + Math.round(hb.top - sb.bottom) + ' px)'); }
+			if (hb.right > innerWidth + 0.5) { out.fails.push('A1: Hinweis zu breit'); }
 			const hp = f.querySelector('.ak-anf-hp').getBoundingClientRect();
 			if (hp.right > 0 && hp.left < innerWidth && hp.width > 2) { out.fails.push('A1: Honeypot sichtbar'); }
 			if (document.documentElement.scrollWidth > innerWidth) { out.fails.push('A1: Überbreite ' + document.documentElement.scrollWidth); }
@@ -251,15 +262,14 @@ const ga = () => { window.__ev = []; window.gtag = (t, n, p) => window.__ev.push
 		await page.waitForTimeout(150);
 		const leerMsg = await page.locator('.ak-anf-msg').textContent();
 		await page.fill('.ak-anf-name', 'Test Kunde');
-		await page.fill('.ak-anf-email', 'kunde@example.ch');
 		await page.locator('.ak-anf-send').click();
 		await page.waitForTimeout(150);
-		const ohneOk = await page.locator('.ak-anf-msg').textContent();
+		const ohneMail = await page.locator('.ak-anf-msg').textContent();
 		const calls0 = await page.evaluate(() => (window.__akAnf || []).length);
-		if (!/Namen/.test(leerMsg) || !/Datenschutz/.test(ohneOk) || calls0) { fails.push('A1: Pflichtfelder: «' + leerMsg + '» / «' + ohneOk + '» / Aufrufe ' + calls0); }
+		if (!/Namen/.test(leerMsg) || !/E-Mail/.test(ohneMail) || calls0) { fails.push('A1: Pflichtfelder: «' + leerMsg + '» / «' + ohneMail + '» / Aufrufe ' + calls0); }
+		await page.fill('.ak-anf-email', 'kunde@example.ch');
 		await page.fill('.ak-anf-tel', '079 123 45 67');
 		await page.fill('.ak-anf-text', 'Bitte Liefertermin.');
-		await page.check('.ak-anf-ok');
 		await below(page, '.ak-anf-text');
 		await page.evaluate(() => document.activeElement && document.activeElement.blur());
 		await page.waitForTimeout(150);
@@ -274,7 +284,7 @@ const ga = () => { window.__ev = []; window.gtag = (t, n, p) => window.__ev.push
 			if (calls.length !== 2 || window.__akNonce !== 2) { out.fails.push('A2: Nonce nicht neu geholt: ' + calls.length + ' Aufrufe, ' + window.__akNonce + ' Nonces'); }
 			const d = calls[calls.length - 1] || {};
 			if (d.weapon !== 1 || !/^102(,|$)/.test(d.ids) || !/waffe=1/.test(d.url) || !/teile=102/.test(d.url)) { out.fails.push('A2: Auswahl/Link fehlt: ' + JSON.stringify(d)); }
-			if (d.name !== 'Test Kunde' || d.email !== 'kunde@example.ch' || d.phone !== '079 123 45 67' || d.consent !== 1 || d.website !== '') { out.fails.push('A2: Formulardaten falsch'); }
+			if (d.name !== 'Test Kunde' || d.email !== 'kunde@example.ch' || d.phone !== '079 123 45 67' || 'consent' in d || d.website !== '') { out.fails.push('A2: Formulardaten falsch'); }
 			const danke = document.querySelector('.ak-anf-danke');
 			out.danke = danke ? danke.textContent : '';
 			if (out.danke !== 'Danke, wir melden uns innert 1 Arbeitstag.') { out.fails.push('A2: Bestätigung: ' + out.danke); }
@@ -305,7 +315,6 @@ const ga = () => { window.__ev = []; window.gtag = (t, n, p) => window.__ev.push
 			await p3.locator('.ak-anfrage > summary').click();
 			await p3.fill('.ak-anf-name', 'Test Kunde');
 			await p3.fill('.ak-anf-email', 'kunde@example.ch');
-			await p3.check('.ak-anf-ok');
 			await p3.locator('.ak-anf-send').click();
 			await p3.waitForTimeout(400);
 			const m = await p3.locator('.ak-anf-msg').textContent();

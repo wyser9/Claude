@@ -273,15 +273,15 @@
 .ak-anfrage[open] > summary.ak-anfrage-open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ak-anfrage-form { padding: .6em .75em .75em; border: 1px solid #b9bfae; border-top: 0; border-radius: 0 0 4px 4px; font-size: .9em; }
 .ak-anfrage-intro { margin: 0 0 .5em; color: #555; }
-.ak-anfrage-form label:not(.ak-anf-consent) { display: block; margin: .5em 0 .2em; font-weight: 600; }
+.ak-anfrage-form label { display: block; margin: .5em 0 .2em; font-weight: 600; }
 .ak-konfigurator .ak-anfrage-form input[type="text"], .ak-konfigurator .ak-anfrage-form input[type="email"], .ak-konfigurator .ak-anfrage-form input[type="tel"], .ak-konfigurator .ak-anfrage-form textarea {
 	display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; margin: 0;
 }
 .ak-anfrage-form .ak-anf-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; min-height: 0 !important; opacity: 0; }
-.ak-anf-consent { display: flex; gap: .5em; align-items: flex-start; min-height: 44px; margin: .7em 0 .6em; line-height: 1.4; cursor: pointer; }
-.ak-anf-consent input { flex: none; width: 22px; height: 22px; margin: .1em 0 0; accent-color: #4e5743; }
-.ak-anf-consent a { color: #4e5743; }
-.ak-konfigurator .ak-anf-send { width: 100%; background: #4e5743; border-color: #4e5743; color: #fff; }
+.ak-konfigurator .ak-anf-send { width: 100%; margin-top: .8em; background: #4e5743; border-color: #4e5743; color: #fff; }
+/* T7 (Julia 21.12.): Datenschutz-Hinweis unter dem Knopf, ohne Häkchen. */
+.ak-anf-ds { margin: .5em 0 0; color: #555; font-size: .92em; line-height: 1.4; }
+.ak-anf-ds a { color: #4e5743; text-decoration: underline; text-underline-offset: 2px; }
 .ak-konfigurator .ak-anf-send:hover, .ak-konfigurator .ak-anf-send:focus-visible { background: #3e4535; border-color: #3e4535; color: #fff; }
 .ak-anf-msg { margin: .4em 0 0; color: #202020; }
 .ak-anf-msg:empty { display: none; }

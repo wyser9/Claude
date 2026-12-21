@@ -56,6 +56,8 @@ function wp_create_nonce( $a ) { return 'N-' . $a; }
 function wp_verify_nonce( $n, $a ) { return $n === 'N-' . $a ? 1 : false; }
 function wp_list_pluck( $l, $k ) { return array_map( function ( $x ) use ( $k ) { return $x[ $k ]; }, $l ); }
 function get_privacy_policy_url() { return 'https://armatum.ch/datenschutz/'; }
+// wie WordPress: HMAC mit dem Salt der Website (hier fester Test-Salt).
+function wp_hash( $d, $scheme = 'auth' ) { return hash_hmac( 'md5', (string) $d, 'test-salt-' . $scheme ); }
 function wp_send_json_success( $d = null, $s = null ) { throw new Json_Out( true, $d, $s ?: 200 ); }
 function wp_send_json_error( $d = null, $s = null ) { throw new Json_Out( false, $d, $s ?: 400 ); }
 function wp_mail( $to, $subject, $msg, $headers = array() ) {
@@ -115,7 +117,6 @@ function anfrage( $post, $ip = '85.1.2.3', $cf = '' ) {
 			'email'   => 'hans@example.ch',
 			'phone'   => '079 123 45 67',
 			'message' => "Passt das?\nGruss",
-			'consent' => '1',
 			'website' => '',
 			'weapon'  => '10',
 			'ids'     => '20,21',
@@ -163,8 +164,10 @@ foreach ( array( 'SIG MCX Spear LT 11.5&quot;', 'MCX-LT-11B', 'CHF 3\'290.00', '
 check( 'Link ohne fremde Parameter', false === strpos( $m['msg'], 'einstieg' ), true );
 check( 'Erwerb für die gewählten Teile', AK_Erwerb::$calls[0], array( 10, array( 20, 21 ) ) );
 check( 'nichts gespeichert ausser Sperre', $GLOBALS['options_set'], array() );
-check( 'Sperre nur als md5 der IP', array_keys( $GLOBALS['transients'] ), array( 'ak_anf_ip_' . md5( '85.1.2.3' ) ) );
-check( 'Sperre 60 s', $GLOBALS['transients'][ 'ak_anf_ip_' . md5( '85.1.2.3' ) ][1] - $GLOBALS['now'], 60 );
+check( 'Sperre gesalzen (wp_hash)', array_keys( $GLOBALS['transients'] ), array( 'ak_anf_ip_' . wp_hash( 'ak_anfrage|85.1.2.3' ) ) );
+check( 'Sperre nicht als md5 der IP (Julia 21.12.)', isset( $GLOBALS['transients'][ 'ak_anf_ip_' . md5( '85.1.2.3' ) ] ), false );
+check( 'IP nicht im Schlüssel', false === strpos( implode( ',', array_keys( $GLOBALS['transients'] ) ), '85.1.2.3' ), true );
+check( 'Sperre 60 s', $GLOBALS['transients'][ AK_Anfrage::sperre_key( '85.1.2.3' ) ][1] - $GLOBALS['now'], 60 );
 check( 'keine Personendaten im Transient', false === strpos( serialize( $GLOBALS['transients'] ), 'hans' ), true );
 
 // --- Rate-Limit: 1 pro Minute je IP ---
@@ -213,7 +216,6 @@ $cases = array(
 	'E-Mail fehlt'        => array( array( 'email' => '' ), 'E-Mail' ),
 	'E-Mail umgebaut'     => array( array( 'email' => 'a@b.ch<x>' ), 'E-Mail' ),
 	'Telefon mit Text'    => array( array( 'phone' => 'ruf mich an' ), 'Telefon' ),
-	'Häkchen fehlt'       => array( array( 'consent' => '' ), 'Datenschutz' ),
 	'fremder Link'        => array( array( 'url' => 'https://evil.example/?waffe=10' ), 'Zusammenstellung' ),
 	'Teil statt Waffe'    => array( array( 'weapon' => '20', 'ids' => '21' ), 'Zusammenstellung' ),
 	'Waffe unbekannt'     => array( array( 'weapon' => '555' ), 'Zusammenstellung' ),
@@ -224,6 +226,9 @@ foreach ( $cases as $name => $c ) {
 	check( $name . ': abgelehnt', array( $r[0], $r[2], false !== strpos( $r[1], $c[1] ) ), array( false, 400, true ) );
 	check( $name . ': keine Mail', count( $GLOBALS['mails'] ), 0 );
 }
+reset_all();
+$r = anfrage( array() );
+check( 'ohne Häkchen/consent: gesendet (T7)', array( $r[0], count( $GLOBALS['mails'] ) ), array( true, 1 ) );
 reset_all();
 $r = anfrage( array( 'phone' => '', 'message' => '' ) );
 check( 'Telefon und Nachricht freiwillig', $r[0], true );
@@ -260,6 +265,10 @@ check( 'Versandfehler: Sperre frei', count( $GLOBALS['transients'] ), 0 );
 $f = AK_Anfrage::form_html();
 check( 'Formular: Knopf-Text', false !== strpos( $f, '>Paket als Anfrage senden<' ), true );
 check( 'Formular: Datenschutz-Link', false !== strpos( $f, 'href="https://armatum.ch/datenschutz/"' ), true );
+// T7 (Julia 21.12.): kein Häkchen, Hinweis unter dem Knopf.
+check( 'Formular: kein Häkchen', false === strpos( $f, 'type="checkbox"' ), true );
+check( 'Formular: Hinweis-Text', false !== strpos( $f, 'Mit dem Senden verwenden wir deine Angaben und die Zusammenstellung nur, um deine Anfrage zu beantworten. Mehr in der <a href="https://armatum.ch/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.' ), true );
+check( 'Formular: Hinweis unter dem Knopf', strpos( $f, 'ak-anf-send' ) < strpos( $f, 'ak-anf-ds' ), true );
 check( 'Formular: Honeypot', false !== strpos( $f, 'name="website" tabindex="-1"' ), true );
 check( 'Formular: Telefon freiwillig', false !== strpos( $f, 'Telefon (freiwillig)' ), true );
 check( 'Formular: keine Nonce im HTML (Seite im Cache)', false === strpos( $f, 'N-ak_anfrage' ), true );
