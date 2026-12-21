@@ -14,6 +14,8 @@ Wie pflegst du im Winter? 👇
 
 📰 Armatum News: armatum.ch/newsletter/
 
-#armatum #fulenbach #waffenpflege #wintercheck #motorex #werkstatt #sportschiessen #swissshooting
+#armatum #fulenbach #waffenpflege #wintercheck #motorex #werkstatt #sportschiessen #swissshooting #solothurn #olten
 
 - 20.12.2026: Carla OK (Korrekturen umgesetzt), Julia OK, Viktor-Plan freigegeben -> FREIGEGEBEN.
+
+- Standort-Tag (Mark 21.12.): beim Container `location_id` 109934269036447 = «Fulenbach, Switzerland» mitgeben (Story: kein Standort-Tag per API). Hashtags #solothurn #olten ergänzt.

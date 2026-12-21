@@ -46,7 +46,7 @@ Auflösung am Samstag in der Story.
 
 Mehr Geschichten aus der Werkstatt im Newsletter: armatum.ch/newsletter/
 
-#armatum #fulenbach #waffengeschichte #quiz #repetierer #mauser98 #achtkantlauf #büchsenmacher #sammler #werkstatt
+#armatum #fulenbach #waffengeschichte #quiz #repetierer #mauser98 #achtkantlauf #büchsenmacher #sammler #werkstatt #solothurn #olten
 
 Auflösung (Story Sa 26.12.2026, Bild q2-03-aufloesung-achtkant.jpg):
 «Auflösung: Repetierbüchse auf System Mauser 98, mit Rückstecher (zwei Abzüge: der hintere «sticht» den vorderen ein, dann löst er sehr leicht aus). Laufinschrift: H. Burgsmüller & Söhne, Hoflieferanten, Kreiensen.»
@@ -65,3 +65,5 @@ Auflösung (Story Sa 26.12.2026, Bild q2-03-aufloesung-achtkant.jpg):
 - Julia OK (nur Detailbilder). q3-aufloesung-beide.jpg auf Meta NICHT verwenden (weder Feed noch Story), später ok für Shop/Newsletter/Aushang. Keinen Namen, Ort oder Familie der verstorbenen Person nennen. Kommentar «gibt es die zu kaufen?» -> «Schreib uns an info@armatum.ch», ohne Preis, ohne Shop-Link.
 - Carla OK, schwarzes Logo unten rechts auf q1-01 und q2-01 ergänzt. Auflösungs-Storys im üblichen Layout (Anthrazit, Kicker #a7a7a7, Logo).
 - Viktor OK (Stufe 3). Nummern bei 100 % geprüft: unkenntlich.
+
+- Standort-Tag (Mark 21.12.): beim Container `location_id` 109934269036447 = «Fulenbach, Switzerland» mitgeben (Story: kein Standort-Tag per API). Hashtags #solothurn #olten ergänzt.
