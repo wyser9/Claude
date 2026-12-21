@@ -81,3 +81,11 @@ Auftrag Viktor 14.12.2026, Regeln Julia 14.12./18.12., Status Salome 14.12. Erst
 - N6: «Dokumente fehlen» von Hand auf «Abgeschlossen», «In Bearbeitung» oder «Beim Lieferanten bestellt» wird schon vor dem Speichern zurückgenommen (`woocommerce_before_order_object_save`, wie Snippet 234). Es läuft kein Statuswechsel, also auch keine Abschlussmail.
 - N7: Nach «Dokumente geprüft» geht die Bestellung immer in den Status vor der Sperre zurück (In Bearbeitung), nicht in den abgelehnten Status.
 - N8: Keine PHP-Warnung mehr im Bestell-Editor bei Ergebnis «warten» ohne bexio-Kontakt.
+
+## Dienstausweis ohne Datum (1.9.3)
+
+Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum mehr, nur die Dienstausweisnummer. Julia 21.12. hebt die Regel «max. 2 Jahre» auf:
+- Datum im Dateinamen beim Dienstausweis = **Ablaufdatum**. Abgelaufen = fehlt, sonst «prüfen».
+- Ohne Datum: «prüfen» (Dienstausweisnummer sichtbar, Name und Foto wie Ausweiskopie, kein Vermerk «ungültig»).
+- Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
+- Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.

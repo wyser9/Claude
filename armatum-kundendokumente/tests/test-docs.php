@@ -99,9 +99,10 @@ t( 'EFP bei Waffe: fehlt', 'fehlt' === AKD_Docs::evaluate( $f, $now )['status'] 
 t( 'EFP bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( $f, $now, true )['status'] && 'pruefen' === AKD_Docs::evaluate( $f, $now, true )['docs']['feuerwaffenpass']['status'] );
 $f[1]['name'] = '31.12.2025 Feuerwaffenpass Hans.pdf';
 t( 'EFP abgelaufen: fehlt auch bei Munition', 'fehlt' === AKD_Docs::evaluate( $f, $now, true )['status'] );
-t( 'Dienstausweis bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2026 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
-t( 'Dienstausweis ohne Datum zählt nicht', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
-t( 'Dienstausweis älter als 2 Jahre zählt nicht', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2024 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+t( 'Dienstausweis bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2028 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+t( 'Dienstausweis ohne Datum: prüfen (Julia 21.12.)', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+t( 'Dienstausweis abgelaufen zählt nicht', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2024 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+t( 'Dienstausweis gültig bis: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2030 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
 t( 'WES bleibt ok neben EFP', 'ok' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'WES 01.11.2026.pdf', 'created' => 0 ), $f[1] ), $now, true )['status'] );
 
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";

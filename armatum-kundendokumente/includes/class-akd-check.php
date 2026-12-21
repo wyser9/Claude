@@ -346,7 +346,7 @@ class AKD_Check {
 			$l[] = '  - Waffenerwerbsschein oder Ausnahmebewilligung, nicht älter als 2 Jahre (der Waffenerwerbsschein darf leer sein)';
 			$l[] = '  - Strafregisterauszug, nicht älter als 3 Monate (online bestellen unter www.strafregister.admin.ch)';
 			$l[] = '  - gültiger Jagdschein (Jagdpass)';
-			$l[] = '  - Dienstausweis der Polizei (Bund, Kanton, Gemeinde) oder des BAZG, nicht älter als 2 Jahre';
+			$l[] = '  - gültiger Dienstausweis der Polizei (Bund, Kanton, Gemeinde) oder des BAZG (ohne Ablaufdatum genügt die sichtbare Dienstausweisnummer)';
 			$l[] = '  - gültiger Europäischer Feuerwaffenpass (für die Kaliber der darin eingetragenen Waffen)';
 		}
 		if ( ! $need_id && ! $need_pr ) {

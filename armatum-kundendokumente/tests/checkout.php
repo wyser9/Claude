@@ -236,6 +236,19 @@ function akd_co_test() {
 	wc_get_order( $o7->get_id() )->update_status( 'cancelled' );
 	$t( 'Storno vor Zahlung: Dateien gelöscht, nichts an bexio', 2 === count( $paths ) && ! array_filter( array_map( 'is_file', $paths ) ) && ! array_filter( $mails, function ( $m ) { return 'upload.Armatum@bexiofiles.com' === $m['to']; } ) );
 
+	// Dienstausweis ohne Datum (Julia/Pascal 21.12.): Upload ohne Datum und ohne Geburtsdatum möglich.
+	$v = AKD_Upload::validate_doc( 'dienst', '', array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Dienstausweis ohne Datum angenommen', $v[0] && 0 === $v[2]['ts'] && ! $v[2]['bts'], $v[1] );
+	$t( 'Dateiname ohne Datum', 'Dienstausweis Hans Test.pdf' === AKD_Upload::file_name( 'dienst', 0, 'Hans Test', 'pdf' ) );
+	$v = AKD_Upload::validate_doc( 'dienst', '01.01.2020', array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Dienstausweis abgelaufen abgelehnt', ! $v[0] && false !== strpos( $v[1], 'abgelaufen' ) );
+	$v = AKD_Upload::validate_doc( 'dienst', '31.12.2030', array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Dienstausweis mit Ablaufdatum angenommen', $v[0] && $v[2]['ts'] > time() );
+	$v = AKD_Upload::validate_doc( 'wes', '', array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'WES ohne Datum weiterhin abgelehnt', ! $v[0] );
+	$dl = implode( ' ', array_filter( explode( "\n", AKD_Check::ammo_text( wc_get_order( $o2->get_id() ), array( 'missing' => array( 'x' ), 'docs' => array() ) ) ), function ( $l ) { return false !== strpos( $l, 'Dienstausweis' ); } ) );
+	$t( 'Munitionsmail: Dienstausweis ohne «2 Jahre»', '' !== $dl && false === strpos( $dl, '2 Jahre' ) && false !== strpos( $dl, 'Dienstausweisnummer' ), $dl );
+
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
 	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );

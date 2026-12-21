@@ -15,6 +15,7 @@ class AKD_Upload {
 	const OPT_UPLOADS  = 'akd_uploads';
 	const OPT_INBOX    = 'akd_bexio_inbox';
 	const DEFAULT_INBOX = 'upload.Armatum@bexiofiles.com';
+	const Q_OPTIONAL   = 'gültig bis, falls vorhanden'; // 1.9.3 (Julia/Pascal 21.12.): neue Polizeiausweise ohne Datum.
 	const MAX_BYTES    = 12582912; // 12 MB (bexio nimmt max. 14 MB)
 
 	public static function init() {
@@ -30,7 +31,7 @@ class AKD_Upload {
 			'ausnahme'     => array( 'Ausnahmebewilligung', 'Ausnahmebewilligung (z.B. Sammler, Sportschütze)', 'ausgestellt am' ),
 			'strafregister' => array( 'Strafregisterauszug', 'Strafregisterauszug', 'ausgestellt am' ),
 			'jagd'         => array( 'Jagdschein', 'Jagdschein / Jagdpass', 'ausgestellt am' ),
-			'dienst'       => array( 'Dienstausweis', 'Dienstausweis Polizei oder BAZG (nur für Munition)', 'ausgestellt am' ),
+			'dienst'       => array( 'Dienstausweis', 'Dienstausweis Polizei oder BAZG (nur für Munition)', self::Q_OPTIONAL ),
 			'efp'          => array( 'Feuerwaffenpass', 'Europäischer Feuerwaffenpass (nur für Munition)', 'gültig bis' ),
 		);
 	}
@@ -83,7 +84,7 @@ class AKD_Upload {
 	public static function file_name( $type, $date, $who, $ext ) {
 		$types = self::types();
 		$who   = preg_replace( '/[^\p{L}\p{N} .\-]/u', '', (string) $who );
-		return trim( gmdate( 'd.m.Y', $date ) . ' ' . $types[ $type ][0] . ' ' . trim( $who ) ) . '.' . strtolower( $ext );
+		return trim( ( $date ? gmdate( 'd.m.Y', $date ) . ' ' : '' ) . $types[ $type ][0] . ' ' . trim( $who ) ) . '.' . strtolower( $ext );
 	}
 
 	/** Dokumente (Dateinamen) eines Kundenkontos. */
@@ -160,7 +161,9 @@ class AKD_Upload {
 		}
 		$q  = $types[ $type ][2];
 		$ts = self::input_date( $date, false );
-		if ( ! $ts ) {
+		if ( self::Q_OPTIONAL === $q && '' === trim( (string) $date ) ) {
+			$ts = 0; // Dienstausweis ohne Datum: zählt mit sichtbarer Dienstausweisnummer (Handprüfung).
+		} elseif ( ! $ts ) {
 			return array( false, '' === trim( (string) $date )
 				? 'Bitte das Datum angeben (' . $q . ', z.B. 31.05.2031).'
 				: sprintf( 'Das Datum «%s» (%s) können wir nicht lesen. Bitte so eingeben: 31.05.2031.', trim( (string) $date ), $q ), array() );
@@ -179,6 +182,9 @@ class AKD_Upload {
 			if ( $bts > time() ) {
 				return array( false, sprintf( 'Das Geburtsdatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $bts ) ), array() );
 			}
+		}
+		if ( $ts && self::Q_OPTIONAL === $q && $ts < time() - DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Der Dienstausweis ist laut deiner Angabe am %s abgelaufen. Bitte das Datum prüfen oder einen anderen Nachweis hochladen.', gmdate( 'd.m.Y', $ts ) ), array() );
 		}
 		if ( 'gültig bis' === $q && $ts < time() - DAY_IN_SECONDS ) {
 			return array( false, sprintf( 'Der Ausweis ist laut deiner Angabe am %s abgelaufen. Bitte das Ablaufdatum prüfen oder einen gültigen Ausweis hochladen.', gmdate( 'd.m.Y', $ts ) ), array() );
@@ -223,7 +229,7 @@ class AKD_Upload {
 				"Neues Kundendokument aus dem Shop.\n\nArt: %s\n%s: %s\nKunde: %s\n%s%s\n\nBitte in bexio dem Kontakt zuordnen.\n",
 				$types[ $type ][1],
 				ucfirst( $types[ $type ][2] ),
-				gmdate( 'd.m.Y', $d['ts'] ),
+				$d['ts'] ? gmdate( 'd.m.Y', $d['ts'] ) : 'kein Datum auf dem Ausweis',
 				$who['name'],
 				$who['ref'],
 				! empty( $who['contact'] ) ? ' (bexio-Kontakt-ID ' . (int) $who['contact'] . ')' : ''
