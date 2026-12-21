@@ -81,11 +81,12 @@ class AKD_Account {
 		if ( AKD_Docs::OK === $d['status'] ) {
 			return array( 'ok', isset( $d['date'] ) && AKD_Docs::AUSWEIS !== $kind ? sprintf( 'vom %s, gültig bis %s', gmdate( 'd.m.Y', $d['date'] ), gmdate( 'd.m.Y', $d['until'] ) ) : sprintf( 'gültig bis %s', gmdate( 'd.m.Y', $d['until'] ) ) );
 		}
-		if ( ! empty( $d['until'] ) ) {
-			return array( 'err', ( AKD_Docs::AUSWEIS === $kind ? 'abgelaufen am ' : 'zu alt seit ' ) . gmdate( 'd.m.Y', $d['until'] ) );
-		}
+		// 1.9.4 (Ivo H2): «prüfen» vor «abgelaufen», sonst erscheint ein gültiger Dienstausweis rot.
 		if ( AKD_Docs::PRUEFEN === $d['status'] ) {
-			return array( 'wait', 'vorhanden, wird von uns geprüft' );
+			return array( 'wait', 'vorhanden, wird von uns geprüft' . ( ! empty( $d['until'] ) ? ' (gültig bis ' . gmdate( 'd.m.Y', $d['until'] ) . ')' : '' ) );
+		}
+		if ( ! empty( $d['until'] ) ) {
+			return array( 'err', ( in_array( $kind, array( AKD_Docs::AUSWEIS, AKD_Docs::DIENST, AKD_Docs::EFP ), true ) ? 'abgelaufen am ' : 'zu alt seit ' ) . gmdate( 'd.m.Y', $d['until'] ) );
 		}
 		return array( 'none', 'nicht vorhanden' );
 	}

@@ -102,6 +102,12 @@ t( 'EFP abgelaufen: fehlt auch bei Munition', 'fehlt' === AKD_Docs::evaluate( $f
 t( 'Dienstausweis bei Munition: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2028 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
 t( 'Dienstausweis ohne Datum: prüfen (Julia 21.12.)', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
 t( 'Dienstausweis abgelaufen zählt nicht', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2024 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
+$dl = function ( $names ) use ( $f, $now ) { return AKD_Docs::evaluate( array_merge( array( $f[0] ), array_map( function ( $n ) { return array( 'name' => $n, 'created' => 0 ); }, $names ) ), $now, true ); };
+t( 'Militärpolizei zählt nicht (Julia 21.12.)', 'fehlt' === $dl( array( 'Militärpolizei Legitimationskarte.pdf' ) )['status'] && 'fehlt' === $dl( array( 'Legitimation MP Hans.pdf' ) )['docs']['dienstausweis']['status'] );
+t( 'neuer ohne Datum schlägt alten abgelaufenen (Ivo H3)', 'pruefen' === $dl( array( '15.03.2026 Dienstausweis Paula.pdf', 'Dienstausweis Paula.pdf' ) )['status'] );
+t( 'gültiger datierter vor undatiertem', '31.12.2030' === gmdate( 'd.m.Y', $dl( array( 'Dienstausweis Paula.pdf', '31.12.2030 Dienstausweis Paula.pdf' ) )['docs']['dienstausweis']['until'] ) );
+t( 'Dienstausweis prüfen: nichts weiteres verlangt (Ivo H5)', array() === array_values( array_filter( $dl( array( 'Dienstausweis Paula.pdf' ) )['missing'], function ( $m ) { return false !== strpos( $m, 'Waffenerwerbsschein' ); } ) ) );
+t( 'Waffe mit Dienstausweis: WES weiter verlangt', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, false )['status'] );
 t( 'Dienstausweis gültig bis: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2030 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
 t( 'WES bleibt ok neben EFP', 'ok' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'WES 01.11.2026.pdf', 'created' => 0 ), $f[1] ), $now, true )['status'] );
 

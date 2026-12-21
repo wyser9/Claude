@@ -89,3 +89,11 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Ohne Datum: «prüfen» (Dienstausweisnummer sichtbar, Name und Foto wie Ausweiskopie, kein Vermerk «ungültig»).
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
+
+## Korrekturen nach Test 1.9.3 (1.9.4)
+
+- Ivo H1: Kasten im Checkout zeigt beim Dienstausweis «(ohne Datum)» bzw. «(gültig bis …)», nicht mehr 01.01.1970.
+- Ivo H2: «Meine Dokumente» zeigt Dokumente zur Handprüfung als «vorhanden, wird von uns geprüft (gültig bis …)», rot nur bei «fehlt»; Dienstausweis/EFP «abgelaufen am».
+- Ivo H3: Ein gültiger Dienstausweis (datiert oder ohne Datum) geht einem abgelaufenen vor.
+- Julia 21.12. (Ivo H4): Ausweise der Militärpolizei/Armee (Dateiname mit Militär, Armee, MP, Feldpolizei) zählen nicht, «fehlt».
+- Ivo H5: Bei Munition mit Jagdschein/Dienstausweis/EFP zur Handprüfung verlangt der Upload-Link keinen WES/Strafregisterauszug mehr; die Bestellnotiz nennt diese Dokumente.

@@ -249,6 +249,27 @@ function akd_co_test() {
 	$dl = implode( ' ', array_filter( explode( "\n", AKD_Check::ammo_text( wc_get_order( $o2->get_id() ), array( 'missing' => array( 'x' ), 'docs' => array() ) ) ), function ( $l ) { return false !== strpos( $l, 'Dienstausweis' ); } ) );
 	$t( 'Munitionsmail: Dienstausweis ohne «2 Jahre»', '' !== $dl && false === strpos( $dl, '2 Jahre' ) && false !== strpos( $dl, 'Dienstausweisnummer' ), $dl );
 
+	// 1.9.4: Kasten-Text ohne 01.01.1970 (Ivo H1), «Meine Dokumente» zeigt gültigen Dienstausweis nicht rot (Ivo H2).
+	wp_set_current_user( 0 );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni );
+	$ajax( 'ajax_choice', array( 'choice' => 'upload' ) );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'dienst', 'date' => '' ), array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Kasten: Dienstausweis «ohne Datum», kein 1970', $j['ok'] && false !== strpos( $j['html'], '(ohne Datum)' ) && false === strpos( $j['html'], '1970' ), wp_strip_all_tags( $j['html'] ) );
+	$j = $ajax( 'ajax_upload', array( 'group' => 'nachweis', 'type' => 'dienst', 'date' => '31.12.2030' ), array( 'name' => 'd.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'Kasten: Dienstausweis «gültig bis 31.12.2030»', false !== strpos( $j['html'], '(gültig bis 31.12.2030)' ) );
+	$ajax( 'ajax_remove', array( 'group' => 'nachweis' ) );
+	$line = new ReflectionMethod( 'AKD_Account', 'line' ); $line->setAccessible( true );
+	$r = AKD_Docs::evaluate( array( array( 'name' => '31.12.2030 Dienstausweis Hans.pdf', 'created' => 0 ) ), time(), true );
+	$l = $line->invoke( null, $r['docs']['dienstausweis'], 'dienstausweis' );
+	$t( 'Meine Dokumente: gültiger Dienstausweis nicht rot', 'wait' === $l[0] && false !== strpos( $l[1], 'gültig bis 31.12.2030' ), wp_json_encode( $l ) );
+	$r = AKD_Docs::evaluate( array( array( 'name' => '31.12.2020 Dienstausweis Hans.pdf', 'created' => 0 ) ), time(), true );
+	$l = $line->invoke( null, $r['docs']['dienstausweis'], 'dienstausweis' );
+	$t( 'Meine Dokumente: abgelaufener Dienstausweis «abgelaufen am»', 'err' === $l[0] && false !== strpos( $l[1], 'abgelaufen am 31.12.2020' ) );
+	$r = AKD_Docs::evaluate( array( array( 'name' => 'WES 01.01.2020.pdf', 'created' => 0 ) ), time() );
+	$t( 'Meine Dokumente: alter WES weiter «zu alt seit»', 'err' === $line->invoke( null, $r['docs']['wes'], 'wes' )[0] && false !== strpos( $line->invoke( null, $r['docs']['wes'], 'wes' )[1], 'zu alt seit' ) );
+	$note = AKD_Check::note_text( AKD_Docs::evaluate( array( array( 'name' => 'Ausweis 12.2030.pdf', 'created' => 0 ), array( 'name' => 'Dienstausweis Hans.pdf', 'created' => 0 ) ), time(), true ) + array( 'note' => '' ) );
+	$t( 'Bestellnotiz nennt Dienstausweis (Ivo H5)', false !== strpos( $note, 'Dienstausweis: ohne Datum' ) && false === strpos( $note, 'Jagdschein:' ), $note );
+
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
 	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );

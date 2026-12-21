@@ -274,7 +274,21 @@ class AKD_Docs {
 			}
 			// Dienstausweis (Julia 21.12., ersetzt 18.12.): nur Polizei (fedpol, Kanton, Gemeinde) und bewaffnetes BAZG-Personal.
 			// Datum im Namen = Ablaufdatum (abgelaufen = fehlt). Ohne Datum genügt er mit sichtbarer Dienstausweisnummer.
-			$hint = 'Nur Munition, von Hand prüfen: nur Polizei (Bund, Kanton, Gemeinde) oder bewaffnetes BAZG-Personal, Name und Foto wie Ausweiskopie, kein Vermerk «ungültig»';
+			// 1.9.4 (Julia 21.12.): Ausweise der Militärpolizei/Armee zählen nicht.
+			$mil  = function ( $x ) { return (bool) preg_match( '/milit(ä|ae|a)r|armee|\bmp\b|feldpolizei/iu', $x['name'] ); };
+			$civ  = array_values( array_filter( $list, function ( $x ) use ( $mil ) { return ! $mil( $x ); } ) );
+			if ( ! $civ ) {
+				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'note' => 'Ausweis der Militärpolizei/Armee zählt nicht: anderen Nachweis verlangen (WES, Jagdschein, Strafregisterauszug, EFP)' );
+				continue;
+			}
+			$list = $civ;
+			$best = $list[0];
+			// 1.9.4 (Ivo H3): ein gültiger (datiert oder ohne Datum) geht einem abgelaufenen vor.
+			$valid = array_values( array_filter( $list, function ( $x ) use ( $today ) { return ! $x['date'] || $x['date'] >= $today; } ) );
+			if ( $valid ) {
+				$best = $valid[0]; // datiert mit spätestem Ablauf zuerst, sonst ohne Datum (neuestes).
+			}
+			$hint = 'Nur Munition, von Hand prüfen: nur Polizei (Bund, Kanton, Gemeinde) oder bewaffnetes BAZG-Personal, nicht Armee/Militärpolizei, Name und Foto wie Ausweiskopie, kein Vermerk «ungültig»';
 			if ( $best['date'] && $best['date'] < $today ) {
 				$docs[ $type ] = array( 'status' => self::FEHLT, 'name' => $best['name'], 'until' => $best['date'], 'note' => 'abgelaufen am ' . gmdate( 'd.m.Y', $best['date'] ) );
 				continue;
@@ -303,7 +317,9 @@ class AKD_Docs {
 		if ( self::OK !== $a ) {
 			$missing[] = isset( $docs[ self::AUSWEIS ]['until'] ) ? 'eine Kopie deines gültigen Ausweises (die vorhandene Kopie ist abgelaufen)' : ( self::PRUEFEN === $a ? 'eine Kopie deines gültigen Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' : 'eine Kopie deines Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' );
 		}
-		if ( self::OK !== $proof ) {
+		// 1.9.4 (Ivo H5): Liegt bei Munition ein Jagdschein, Dienstausweis oder Feuerwaffenpass zur Handprüfung vor, nichts weiteres verlangen.
+		$alt_ok = $ammo && self::FEHLT === $w && self::FEHLT === $s && self::PRUEFEN === $proof;
+		if ( self::OK !== $proof && ! $alt_ok ) {
 			$missing[] = 'einen Waffenerwerbsschein oder eine Ausnahmebewilligung (nicht älter als 2 Jahre, der Waffenerwerbsschein darf noch leer sein) oder einen Strafregisterauszug (nicht älter als 3 Monate)';
 		}
 

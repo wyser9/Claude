@@ -234,7 +234,13 @@ class AKD_Check {
 		if ( ! empty( $r['docs'] ) ) {
 			$labels = AKD_Docs::labels();
 			$parts  = array();
-			foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF ) as $t ) {
+			foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ) as $t ) {
+				if ( ! isset( $r['docs'][ $t ] ) ) {
+					continue;
+				}
+				if ( in_array( $t, array( AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ), true ) && AKD_Docs::FEHLT === $r['docs'][ $t ]['status'] && empty( $r['docs'][ $t ]['name'] ) ) {
+					continue; // nur nennen, wenn vorhanden (Ivo H5).
+				}
 				$parts[] = $labels[ $t ] . ': ' . $r['docs'][ $t ]['note'];
 			}
 			$text .= ' ' . implode( '; ', $parts ) . '.';

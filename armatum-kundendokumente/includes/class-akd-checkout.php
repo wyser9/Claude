@@ -512,7 +512,7 @@ class AKD_Checkout {
 		$s['files'][] = $v[2] + array(
 			'group' => $group,
 			'path'  => $path,
-			'label' => $types[ $v[2]['type'] ][1] . ' (' . $types[ $v[2]['type'] ][2] . ' ' . gmdate( 'd.m.Y', $v[2]['ts'] ) . ')',
+			'label' => $types[ $v[2]['type'] ][1] . ' (' . ( $v[2]['ts'] ? ( AKD_Upload::Q_OPTIONAL === $types[ $v[2]['type'] ][2] ? 'gültig bis' : $types[ $v[2]['type'] ][2] ) . ' ' . gmdate( 'd.m.Y', $v[2]['ts'] ) : 'ohne Datum' ) . ')',
 			'time'  => time(),
 		);
 		$s['files']  = array_values( $s['files'] );
