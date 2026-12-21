@@ -16,7 +16,7 @@
 ## KW 52 (fest, freigegeben)
 - Mo–Do: Gutschein-Storys täglich bis 24.12.
 - Di 22.12.: Auflösung Quiz 1 (Story)
-- Mi 23.12. 18:30: #38b Quiz Repetierbüchse. Neu: Auf Bild 1 kommt die Frage «A) Schweiz, B) Deutschland, C) Österreich?». In der Caption steht «Antwort mit A, B oder C».
+- Mi 23.12. 18:30: #38b Quiz Repetierbüchse. Neu: Nur die Caption wird angepasst, die Bilder bleiben (Carla-OK). Darin die Frage «Aus welchem Land? A) Schweiz, B) Deutschland, C) Österreich, Antwort mit A, B oder C».
 - Do 24.12. 11:00: #41 Wintercheck Pflege
 - Sa 26.12. 11:00: #40 Gehörschutz-Vergleich (vorher Lager prüfen); Auflösung Quiz 2 (Story)
 - So 27.12. 18:30: #39 Geschossguss Lyman
