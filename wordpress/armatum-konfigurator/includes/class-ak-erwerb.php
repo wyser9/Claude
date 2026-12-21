@@ -708,4 +708,49 @@ class AK_Erwerb {
 		}
 		return $h;
 	}
+
+	// ------------------------------------------------------------------------------------------
+	// 1.0.25: Kauf-Hinweis direkt beim Paket-Knopf (Viktor 21.12., Texte zur Prüfung bei Julia:
+	// /mnt/project-files/konfigurator/texte-1.0.25-fuer-julia.md, Stellen T1–T3)
+	// ------------------------------------------------------------------------------------------
+
+	/** Seite mit dem Ablauf des Waffenkaufs (live Seite 19031). */
+	const KAUF_INFO_PFAD = '/waffenerwerb/';
+
+	/**
+	 * Liste der nötigen Dokumente für den Kauf, z. B. «WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)».
+	 * Gleiche Aussage wie der volle Satz (sentence(), nie weniger, UWG Art. 3 Abs. 1 Bst. b), nur als Liste.
+	 * '' = kein Kauf-Hinweis (gesperrt, nur Abklärung oder nichts nötig: dann gilt der bisherige Satz).
+	 */
+	public static function kauf_liste( $r ) {
+		if ( ! empty( $r['sperre'] ) ) {
+			return '';
+		}
+		if ( self::vertrag_fall( $r ) ) {
+			return 'schriftlicher Vertrag + Strafregisterauszug (höchstens 3 Monate alt) + Ausweiskopie, ab 18 Jahren'; // T1b
+		}
+		$satz   = isset( $r['satz'] ) ? (string) $r['satz'] : self::sentence( $r );
+		$prefix = 'Für diese Zusammenstellung brauchst du mindestens: ';
+		if ( 0 !== strpos( $satz, $prefix ) ) {
+			return '';
+		}
+		return rtrim( substr( $satz, strlen( $prefix ) ), '.' );
+	}
+
+	/** T1: Satz beim Knopf (Seite): «Für den Kauf brauchst du: … Die Waffe liefern wir nach Prüfung deiner Dokumente.» */
+	public static function kauf_satz( $r ) {
+		$liste = self::kauf_liste( $r );
+		return '' === $liste ? '' : 'Für den Kauf brauchst du: ' . $liste . '. Die Waffe liefern wir nach Prüfung deiner Dokumente.';
+	}
+
+	/** HTML des Kauf-Hinweises (T1) mit Link «So läuft der Kauf ab» auf den Ablauf (T2), '' = keiner. */
+	public static function kauf_html( $r ) {
+		$liste = self::kauf_liste( $r );
+		if ( '' === $liste ) {
+			return '';
+		}
+		$url = function_exists( 'home_url' ) ? home_url( self::KAUF_INFO_PFAD ) : self::KAUF_INFO_PFAD;
+		return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>' . esc_html( $liste ) . '</strong>. Die Waffe liefern wir nach Prüfung deiner Dokumente. ' .
+			'<a class="ak-kauf-link" href="' . esc_url( $url ) . '">So läuft der Kauf ab</a></p>';
+	}
 }

@@ -319,5 +319,19 @@ check( 'Leiste gesperrt = voller Satz', AK_Erwerb::bar_sentence( run( 1, array( 
 $h = AK_Erwerb::html( run( 2, array( 202 ) ) );
 check( 'HTML: Kurzfassung sichtbar, voller Satz in Details', (bool) preg_match( '#^<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES \+ Ausweiskopie">Für diese.*?</p>.*<details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: #s', $h ), true );
 
+// Ab 1.0.25 (Viktor 21.12.): Kauf-Hinweis beim Paket-Knopf «Für den Kauf brauchst du: …» (Liste = voller Satz, nie weniger).
+if ( ! function_exists( 'esc_url' ) ) { function esc_url( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); } }
+check( 'Kauf Glock + Rotpunkt', AK_Erwerb::kauf_satz( run( 2, array( 202 ) ) ), 'Für den Kauf brauchst du: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID). Die Waffe liefern wir nach Prüfung deiner Dokumente.' );
+$r = run( 1, array( 103, 101 ) );
+check( 'Kauf SIG516 + Dämpfer = Liste aus vollem Satz', AK_Erwerb::kauf_liste( $r ) . '.', substr( $r['satz'], strlen( 'Für diese Zusammenstellung brauchst du mindestens: ' ) ) );
+check( 'Kauf SIG516 + Dämpfer nennt kantonale Ausnahmebewilligung', false !== strpos( AK_Erwerb::kauf_liste( $r ), 'kantonale Ausnahmebewilligung' ), true );
+check( 'Kauf Vertrag/Strafregister', AK_Erwerb::kauf_liste( run( 4, array( 117 ) ) ), 'schriftlicher Vertrag + Strafregisterauszug (höchstens 3 Monate alt) + Ausweiskopie, ab 18 Jahren' );
+check( 'Kauf gesperrt: kein Hinweis', AK_Erwerb::kauf_html( run( 1, array( 113 ) ) ), '' );
+$h = AK_Erwerb::kauf_html( run( 2, array( 202 ) ) );
+check( 'Kauf HTML mit Link /waffenerwerb/', (bool) preg_match( '#^<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES \(Waffenerwerbsschein\) \+ gültige Ausweiskopie \(Pass/ID\)</strong>\. Die Waffe liefern wir nach Prüfung deiner Dokumente\. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>$#', $h ), true );
+check( 'Kauf: Schreibweise Waffenerwerbsschein', false === stripos( $h, 'erwerbschein' ), true );
+product( 24, 'Waffe ohne Erwerbsangabe', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array(), array( 'Repetierer' ), array() );
+check( 'Kauf nur Abklärung: kein Hinweis (Satz «klären wir ab» bleibt)', AK_Erwerb::kauf_html( run( 24, array() ) ), '' );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

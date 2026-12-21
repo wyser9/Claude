@@ -479,7 +479,7 @@ class AK_Frontend {
 		$r   = AK_Erwerb::for_selection( $weapon_id, $ids );
 		wp_send_json_success(
 			array(
-				'html'   => AK_Erwerb::html( $r ),
+				'html'   => AK_Erwerb::kauf_html( $r ) . AK_Erwerb::html( $r ), // 1.0.25: Kauf-Hinweis zuoberst
 				'satz'   => $r['satz'],
 				'kurz'   => $r['kurz'],
 				'sperre' => (bool) $r['sperre'],
@@ -1086,6 +1086,9 @@ class AK_Frontend {
 			'merkUrl'   => WC_AJAX::get_endpoint( 'ak_merkliste' ),
 			'merkPage'  => AK_Merkliste::page_url(),
 			'mailUrl'   => WC_AJAX::get_endpoint( 'ak_mail' ),
+			'anfrageUrl'   => WC_AJAX::get_endpoint( 'ak_anfrage' ), // 1.0.25
+			'anfrageNonce' => WC_AJAX::get_endpoint( 'ak_anfrage_nonce' ), // 1.0.25: Nonce frisch holen (Seite kann im Cache liegen)
+			'kaufInfoUrl'  => home_url( AK_Erwerb::KAUF_INFO_PFAD ), // 1.0.25: Link «Kaufablauf» in der Handy-Leiste
 			'cartCount' => self::cart_count(),
 			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),
 			'currency'  => get_woocommerce_currency_symbol(),
@@ -1129,10 +1132,12 @@ class AK_Frontend {
 						<ul class="ak-lines"></ul>
 						<p class="ak-total"></p>
 						<?php // 1.0.20 (Funnel 14.12.): Total → Knopf → Grund (falls gesperrt) → Erwerbshinweis (kurz, Details aufklappbar). ?>
-						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why">Paket in den Warenkorb</button>
+						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why ak-erwerb">Paket in den Warenkorb</button>
 						<p class="ak-add-why" id="ak-add-why" hidden></p>
 						<p class="ak-msg" role="status"></p>
-						<div class="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+						<?php // 1.0.25 (Viktor 21.12.): Kauf-Hinweis «Für den Kauf brauchst du: …» direkt unter dem Knopf (T1/T2), dann «Je Teil». ?>
+						<div class="ak-erwerb" id="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::kauf_html( $erwerb ) . AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+						<?php echo AK_Anfrage::form_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- 1.0.25: «Paket als Anfrage senden» ?>
 						<p class="ak-bestellung" hidden></p>
 						<p class="ak-share"><button type="button" class="button ak-share-copy">Link kopieren</button> <span class="ak-share-msg" role="status"></span></p>
 						<?php if ( AK_Merkliste::page_url() ) : ?>

@@ -90,6 +90,8 @@ class AK_Data {
 	public static function variations( $id ) { return array(); }
 }
 class AK_Erwerb {
+	const KAUF_INFO_PFAD = '/waffenerwerb/'; // Ab 1.0.25.
+	public static function kauf_html( $r ) { return ''; }
 	public static function for_selection() { return array(); }
 	public static function html( $r ) { return '<p class="ak-erwerb-kurz">Test</p>'; }
 }
@@ -104,6 +106,8 @@ function item( $id, $extra ) {
 		$extra
 	);
 }
+if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return $p; } } // Ab 1.0.25.
+require $plugin . '/includes/class-ak-anfrage.php'; // Ab 1.0.25.
 require $plugin . '/includes/class-ak-frontend.php';
 $f = function ( $n ) use ( $outdir ) { return "file://$outdir/$n.png"; };
 item( WEAPON, array( 'name' => 'Springfield M1A (Nachbildung)', 'img' => $f( 'waffe' ), 'imgW' => 2200, 'imgH' => 400, 'anchor' => array( 1000, 200 ), 'cutout' => false, 'ifs' => array( 'm1a' ) ) );

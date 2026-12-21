@@ -478,6 +478,57 @@
 		this.$root.find('.ak-share-copy').on('click', function () { self.copyLink(); });
 		this.$root.find('.ak-lines').on('click', '.ak-merk', function () { self.remember([parseInt($(this).data('id'), 10)], $(this)); });
 		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });		this.$root.find('.ak-mail-send').on('click', function () { self.mailMe($(this)); });
+		this.$root.find('.ak-anf-send').on('click', function () { self.anfrage($(this)); }); // 1.0.25
+		this.$root.find('.ak-anfrage').on('input change', 'input, textarea', function () { self.$root.find('.ak-anf-msg.ak-error').removeClass('ak-error').text(''); });
+	};
+
+	/**
+	 * 1.0.25 (Viktor 21.12.): «Paket als Anfrage senden». Geht nur an info@ (Server), der Kunde bekommt keine Mail,
+	 * nur die Bestätigung hier. Nonce wird jedes Mal frisch geholt (die Seite kann aus dem Cache kommen).
+	 * GA4 paket_anfrage ohne Personendaten.
+	 */
+	Konfigurator.prototype.anfrage = function ($btn) {
+		var self = this;
+		if (this.sendingAnfrage) { return; }
+		var $box = this.$root.find('.ak-anfrage');
+		var $msg = $box.find('.ak-anf-msg').removeClass('ak-error').text('');
+		var val = function (c) { return $.trim($box.find(c).val() || ''); };
+		var name = val('.ak-anf-name'), email = val('.ak-anf-email'), tel = val('.ak-anf-tel');
+		var err = function (t, c) { $msg.addClass('ak-error').text(t); if (c) { $box.find(c).trigger('focus'); } };
+		// T8 (Texte für Julia): Meldungen wie auf dem Server (class-ak-anfrage.php).
+		if (!name) { return err('Bitte gib deinen Namen an.', '.ak-anf-name'); }
+		if (!/^[^@\s<>,;"()]+@[^@\s<>,;"()]+\.[^@\s<>,;"()]+$/.test(email)) { return err('Bitte eine gültige E-Mail-Adresse eingeben.', '.ak-anf-email'); }
+		if (tel && !/^[0-9 +()\-\/.]{3,30}$/.test(tel)) { return err('Bitte die Telefonnummer nur mit Ziffern angeben (oder leer lassen).', '.ak-anf-tel'); }
+		if (!$box.find('.ak-anf-ok').is(':checked')) { return err('Bitte bestätige den Datenschutz-Hinweis.'); }
+		var data = {
+			name: name, email: email, phone: tel, message: $box.find('.ak-anf-text').val() || '', consent: 1,
+			website: $box.find('.ak-anf-hp').val(), weapon: this.cfg.weapon.id, ids: this.selectedIds().join(','), url: this.shareUrl(false)
+		};
+		var ids = this.selectedIds();
+		this.sendingAnfrage = true;
+		$btn.prop('disabled', true).addClass('loading');
+		var reset = function () { self.sendingAnfrage = false; $btn.prop('disabled', false).removeClass('loading'); };
+		var fail = function (xhr) {
+			$msg.addClass('ak-error').text(xhr && xhr.responseJSON && xhr.responseJSON.data ? xhr.responseJSON.data.message : 'Senden fehlgeschlagen. Bitte versuch es nochmals.');
+			reset();
+		};
+		var send = function (retry) {
+			$.ajax({ url: self.cfg.anfrageNonce, type: 'GET', cache: false, dataType: 'json' }).done(function (n) {
+				data.nonce = n && n.data ? n.data.nonce : '';
+				$.post(self.cfg.anfrageUrl, data).done(function (res) {
+					$box.find('.ak-anfrage-form').html('<p class="ak-anf-danke" role="status" tabindex="-1">' + esc(res.data.message) + '</p>');
+					$box.find('.ak-anf-danke').trigger('focus');
+					$(document.documentElement).removeClass('ak-typing');
+					track('paket_anfrage', { waffe_id: self.cfg.weapon.id, anzahl_teile: ids.length, value: self.total, currency: 'CHF' });
+					reset();
+				}).fail(function (xhr) {
+					// Nonce abgelaufen (z. B. Seite sehr lange offen): einmal neu holen und nochmals senden.
+					if (retry && xhr.status === 403 && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.nonce) { send(false); return; }
+					fail(xhr);
+				});
+			}).fail(fail);
+		};
+		send(true);
 	};
 
 	/** Ab 1.0.16: Zusammenstellung per Mail, mit Einwilligung und einer Erinnerung nach 3 Tagen. */
@@ -540,10 +591,15 @@
 			'<span class="ak-bar-total"></span>' +
 			'<button type="button" class="button alt ak-add ak-bar-add" disabled>Paket in den Warenkorb</button>' +
 			'<a class="ak-bar-cart" href="' + esc(cfg.cartUrl) + '">' + svg + '<span class="ak-bar-count">0</span></a>' +
-			'</div></div>').appendTo(document.body);
+			'</div></div>').appendTo(barParent());
 		this.$add = this.$root.find('.ak-add').add(this.$bar.find('.ak-add'));
 		this.$bar.on('click', 'button.ak-bar-hint-btn', function () { self.showErwerb(); });
 		$(document.body).addClass('ak-konfigurator-seite ak-has-bar');
+		// 1.0.25: Beim Tippen (Suche, Anfrage-Formular) Leiste ausblenden, damit sie über der Handy-Tastatur kein Feld verdeckt.
+		var TYPE = 'input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input:not([type]), textarea';
+		this.$root.on('focusin', TYPE, function () { $(document.documentElement).addClass('ak-typing'); })
+			.on('focusout', TYPE, function () { setTimeout(function () { if (!$(document.activeElement).is(TYPE)) { $(document.documentElement).removeClass('ak-typing'); } }, 50); });
+		this.checkBar();
 		var root = document.documentElement;
 		var bar = this.$bar[0];
 		var measure = function () {
@@ -561,6 +617,66 @@
 			sync();
 			if (window.MutationObserver) { new MutationObserver(sync).observe(fc, { childList: true, characterData: true, subtree: true }); }
 		}
+	};
+
+	/**
+	 * 1.0.25: Wo die Leiste hängt. position: fixed bezieht sich nur auf das Fenster, wenn kein Vorfahr transform,
+	 * filter, perspective, contain oder will-change hat. Hat der body so etwas (Theme, Plugin, Off-Canvas-Menü),
+	 * klebte die Leiste unten an der Seite statt am Bildschirm, also meist ausserhalb der Sicht. Dann ans html hängen.
+	 */
+	function makesContainingBlock(el) {
+		if (!el || !window.getComputedStyle) { return false; }
+		var cs = window.getComputedStyle(el);
+		var has = function (v) { return v && v !== 'none' && v !== 'auto' && v !== 'normal'; };
+		return has(cs.transform) || has(cs.filter) || has(cs.perspective) || has(cs.backdropFilter || cs.webkitBackdropFilter) ||
+			/paint|layout|strict|content/.test(cs.contain || '') || /transform|filter|perspective/.test(cs.willChange || '');
+	}
+	function barParent() {
+		return makesContainingBlock(document.body) ? document.documentElement : document.body;
+	}
+
+	/**
+	 * 1.0.25: Prüft auf dem Handy, ob die Leiste wirklich unten im Fenster steht und nichts darüber liegt.
+	 * Falls nicht: an html hängen bzw. nach vorne holen und einmal GA4 konfigurator_leiste_problem senden
+	 * (nur Grund und Element-Kennung, keine Personendaten), damit wir live sehen, was sie verdeckt.
+	 */
+	Konfigurator.prototype.checkBar = function () {
+		var self = this;
+		var bar = this.$bar && this.$bar[0];
+		if (!bar || !window.matchMedia) { return; }
+		var mq = window.matchMedia('(max-width: 860px)');
+		var sent = false;
+		var desc = function (el) {
+			if (!el) { return ''; }
+			return (el.tagName || '').toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + $.trim(el.className).split(/\s+/).slice(0, 2).join('.') : '');
+		};
+		var check = function () {
+			if (!mq.matches || document.documentElement.classList.contains('ak-typing')) { return; }
+			var r = bar.getBoundingClientRect();
+			var vh = window.innerHeight || document.documentElement.clientHeight;
+			var grund = '', el = null;
+			if (window.getComputedStyle(bar).display === 'none' || r.height < 40) {
+				grund = 'ausgeblendet';
+			} else if (r.bottom > vh + 2 || r.top >= vh) {
+				grund = 'ausserhalb';
+				if (bar.parentNode !== document.documentElement) { document.documentElement.appendChild(bar); }
+			} else {
+				var btn = self.$bar.find('.ak-bar-add')[0];
+				var b = btn ? btn.getBoundingClientRect() : r;
+				el = document.elementFromPoint && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+				if (el && !bar.contains(el)) {
+					grund = 'verdeckt';
+					bar.style.zIndex = '2147483000';
+				}
+			}
+			if (grund && !sent) {
+				sent = true;
+				track('konfigurator_leiste_problem', { grund: grund, element: desc(el || bar.parentNode).slice(0, 80), breite: window.innerWidth, waffe_id: self.cfg.weapon.id });
+			}
+		};
+		setTimeout(check, 1500);
+		var once = function () { $(window).off('scroll', once); setTimeout(check, 300); };
+		$(window).on('scroll', once);
 	};
 
 	/**
@@ -644,6 +760,10 @@
 		var inner = '';
 		if (text && erwerb) {
 			inner = '<button type="button" class="ak-bar-hint-btn" aria-label="' + esc(text + ' Erwerb im Detail ansehen') + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more" aria-hidden="true">Details ›</span></button>';
+			// 1.0.25 (T3): kompakter Link auf den Ablauf des Waffenkaufs, neben dem Erwerbshinweis (nicht bei Sperre).
+			if (this.cfg.kaufInfoUrl && cls !== 'ak-bar-sperre') {
+				inner = '<span class="ak-bar-hint-row">' + inner + '<a class="ak-bar-kauf" href="' + esc(this.cfg.kaufInfoUrl) + '">Kaufablauf ›</a></span>';
+			}
 		} else if (text && link) {
 			inner = '<a class="ak-bar-hint-btn" href="' + esc(link) + '"><span class="ak-bar-hint-text">' + esc(text) + '</span><span class="ak-bar-hint-more">' + esc(linkLabel || 'Zum Warenkorb') + ' ›</span></a>';
 		} else {

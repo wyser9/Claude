@@ -120,6 +120,8 @@ class AK_Data {
 	public static function group_slots( $g ) { return explode( ',', self::GROUPS[ $g ][0] ); }
 }
 class AK_Erwerb {
+	const KAUF_INFO_PFAD = '/waffenerwerb/'; // Ab 1.0.25: Kauf-Hinweis beim Knopf (Text wie AK_Erwerb::kauf_html).
+	public static function kauf_html( $r ) { return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)</strong>. Die Waffe liefern wir nach Prüfung deiner Dokumente. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>'; }
 	public static function for_selection() { return array(); }
 	public static function html( $r ) {
 		// Ab 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (wie AK_Erwerb::html).
@@ -172,8 +174,12 @@ foreach ( $parts as $id => $n ) {
 	item( $id, $n, strtok( $n, ' ' ), 89 + $id, $id % 4 ? null : 70 + $id, array( 'ph' => true, 'length' => 60, 'group' => '', 'ifs' => array( '1/2x28' ) ) );
 }
 
+if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return $p; } } // Ab 1.0.25.
+require $plugin . '/includes/class-ak-anfrage.php'; // Ab 1.0.25.
 require $plugin . '/includes/class-ak-frontend.php';
-$html  = AK_Frontend::render( 1, 0, array( 102 ) );
+// Ab 1.0.25: AK_RESTORE='' = ohne vorgewählte Teile (Zustand vor dem ersten Teil), sonst Optik 102.
+$restore = false !== getenv( 'AK_RESTORE' ) ? array_map( 'intval', array_filter( explode( ',', (string) getenv( 'AK_RESTORE' ) ) ) ) : array( 102 );
+$html    = AK_Frontend::render( 1, 0, $restore );
 
 $theme_css = $theme ? file_get_contents( __DIR__ . '/theme-sim.css' ) : '';
 $page      = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' .
@@ -182,8 +188,10 @@ $page      = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta n
 	'<div id="wcspc-area" class="wcspc-area wcspc-effect-01"></div><div id="wcspc-count" class="wcspc-count wcspc-count-bottom-left"><i class="wcspc-icon-cart1"></i><span id="wcspc-count-number">10</span></div>' .
 	'<script src="file://' . ( getenv( 'AK_JQUERY' ) ?: '/usr/share/javascript/jquery/jquery.min.js' ) . '"></script>' .
 	// Server-Antworten nachgebildet (asynchron wie echt): Erwerb und Paket in den Warenkorb.
-	'<script>(function($){var o=$.post;window.__akPosts=0;$.post=function(u){var d=$.Deferred();if(/ak_erwerb/.test(u)){setTimeout(function(){d.resolve({success:true,data:{html:' . json_encode( AK_Erwerb::html( array() ) ) . ',satz:"",sperre:false}});},30);return d.promise();}' .
-	'if(/ak_add_package/.test(u)){window.__akPosts++;setTimeout(function(){d.resolve({success:true,data:{message:"Paket liegt im Warenkorb.",count:13,package:"p1",value:3389,lines:[{id:1,name:"Waffe",price:2490,role:"waffe"},{id:102,name:"Optik",price:899,role:"optik"}]}});},80);return d.promise();}return o.apply(this,arguments);};})(jQuery);</script>' .
+	'<script>(function($){var o=$.post;window.__akPosts=0;$.post=function(u){var d=$.Deferred();if(/ak_erwerb/.test(u)){setTimeout(function(){d.resolve({success:true,data:{html:' . json_encode( AK_Erwerb::kauf_html( array() ) . AK_Erwerb::html( array() ) ) . ',satz:"",sperre:false}});},30);return d.promise();}' .
+	// Ab 1.0.25: Anfrage (Nonce per GET, dann POST; Antworten wie der Server). window.__akAnf zählt Aufrufe und hält die Daten.
+	'if(/ak_anfrage/.test(u)){var a=arguments[1]||{};window.__akAnf=(window.__akAnf||[]);window.__akAnf.push(a);setTimeout(function(){if(a.nonce!=="n1"){d.reject({status:403,responseJSON:{success:false,data:{message:"Die Seite war zu lange offen.",nonce:true}}});return;}if(window.__akAnf.length>1&&window.__akAnfLimit){d.reject({status:429,responseJSON:{success:false,data:{message:"Du hast gerade eine Anfrage gesendet. Bitte warte eine Minute, bevor du die nächste schickst."}}});return;}d.resolve({success:true,data:{message:"Danke, wir melden uns innert 1 Arbeitstag."}});},40);return d.promise();}' .
+	'if(/ak_add_package/.test(u)){window.__akPosts++;setTimeout(function(){d.resolve({success:true,data:{message:"Paket liegt im Warenkorb.",count:13,package:"p1",value:3389,lines:[{id:1,name:"Waffe",price:2490,role:"waffe"},{id:102,name:"Optik",price:899,role:"optik"}]}});},80);return d.promise();}return o.apply(this,arguments);};var oa=$.ajax;window.__akNonce=0;$.ajax=function(x){if(x&&/ak_anfrage_nonce/.test(x.url)){window.__akNonce++;var d=$.Deferred();setTimeout(function(){d.resolve({success:true,data:{nonce:window.__akNonce>1||!window.__akNonceAlt?"n1":"alt"}});},20);return d.promise();}return oa.apply(this,arguments);};})(jQuery);</script>' .
 	'<script src="file://' . $plugin . '/assets/konfigurator.js"></script></body></html>';
 file_put_contents( $out, $page );
 echo "ok\n";

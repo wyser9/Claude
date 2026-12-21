@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Armatum Konfigurator
  * Description: Waffen-Konfigurator für WooCommerce: Kunde wählt Optik, Montage, Magnifier und Zubehör (Schalldämpfer, Frontgriff, Laser, Lampe, Zweibein, Schulterstütze, Pistolengriff), sieht eine Vorschau und legt das Paket (jede Komponente als eigene Position) in den Warenkorb. Montage im Paket gratis.
- * Version: 1.0.24
+ * Version: 1.0.25
  * Author: Armatum GmbH
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AK_VERSION', '1.0.24' );
+define( 'AK_VERSION', '1.0.25' );
 define( 'AK_FILE', __FILE__ );
 define( 'AK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AK_URL', plugin_dir_url( __FILE__ ) );
@@ -25,6 +25,7 @@ require_once AK_DIR . 'includes/class-ak-frontend.php';
 require_once AK_DIR . 'includes/class-ak-cart.php';
 require_once AK_DIR . 'includes/class-ak-merkliste.php';
 require_once AK_DIR . 'includes/class-ak-mail.php';
+require_once AK_DIR . 'includes/class-ak-anfrage.php';
 require_once AK_DIR . 'includes/class-ak-settings.php';
 require_once AK_DIR . 'includes/class-ak-auto.php';
 require_once AK_DIR . 'includes/class-ak-report.php';
@@ -52,6 +53,7 @@ add_action(
 		AK_Cart::init();
 		AK_Merkliste::init();
 		AK_Mail::init();
+		AK_Anfrage::init();
 		AK_Settings::init();
 		AK_Auto::init();
 		AK_Report::init();
