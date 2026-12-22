@@ -48,7 +48,7 @@ class AK_Report {
 			wp_send_json_error( array( 'message' => 'Bitte kurz beschreiben, was nicht stimmt.' ), 400 );
 		}
 		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$limit = 'ak_rep_' . md5( $ip );
+		$limit = 'ak_rep_' . wp_hash( $ip );
 		$count = (int) get_transient( $limit );
 		if ( $count >= 5 ) {
 			wp_send_json_error( array( 'message' => 'Zu viele Meldungen. Bitte später nochmals versuchen.' ), 429 );

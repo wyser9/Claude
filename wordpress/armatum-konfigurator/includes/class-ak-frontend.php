@@ -1152,7 +1152,7 @@ class AK_Frontend {
 							<button type="button" class="button ak-mail-send">Mail senden</button>
 							<span class="ak-mail-msg" role="status"></span>
 						</details>
-						<p class="ak-legal">Die Waffe wird erst nach Prüfung der Erwerbsdokumente ausgeliefert. Im Paket montieren wir Optik und Zubehör kostenlos.</p>
+						<p class="ak-legal">Bewilligungspflichtige Artikel liefern wir erst nach Prüfung der Erwerbsdokumente aus. Im Paket montieren wir Optik und Zubehör kostenlos.</p>
 					</div>
 				</div>
 			</div>

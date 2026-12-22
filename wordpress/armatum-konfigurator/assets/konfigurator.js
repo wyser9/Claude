@@ -1571,7 +1571,7 @@
 		$.post(this.cfg.ajaxUrl, data).done(function (res) {
 			// 1.0.13: Meldung mit Warenkorb-Link und nächsten Schritten (ohne Lieferfristen, die kennt der Konfigurator nicht).
 			$msg.addClass('ak-msg-ok').html('<strong>' + esc(res.data.message) + '</strong> <a class="button ak-msg-cart" href="' + esc(self.cfg.cartUrl) + '">Zum Warenkorb</a>' +
-				'<span class="ak-msg-next">So geht es weiter: Im Warenkorb schliesst du die Bestellung ab. Die Waffe liefern wir erst nach Prüfung der Erwerbsdokumente aus. Optik und Zubehör montieren wir im Paket kostenlos.</span>');
+				'<span class="ak-msg-next">So geht es weiter: Im Warenkorb schliesst du die Bestellung ab. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung der Erwerbsdokumente aus. Optik und Zubehör montieren wir im Paket kostenlos.</span>');
 			if (typeof res.data.count === 'number') { self.setCount(res.data.count); }
 			self.barMsgUntil = Date.now() + 8000;
 			self.barHint(res.data.message, 'ak-bar-ok', self.cfg.cartUrl);

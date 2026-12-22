@@ -202,8 +202,8 @@ class AK_Mail {
 			isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 			isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : ''
 		);
-		$kip = 'ak_mail_ip_' . md5( $ip );
-		$kem = 'ak_mail_em_' . md5( strtolower( $email ) );
+		$kip = 'ak_mail_ip_' . wp_hash( $ip );
+		$kem = 'ak_mail_em_' . wp_hash( strtolower( $email ) );
 		// Ivo F5 (07.12.): getrennte Meldungen für Adresse und IP.
 		if ( (int) get_transient( $kem ) >= 1 ) {
 			wp_send_json_error( array( 'message' => 'Wir haben dir heute schon eine Mail mit deiner Zusammenstellung geschickt. Schau bitte auch im Spam-Ordner nach.' ), 429 );
@@ -310,7 +310,7 @@ class AK_Mail {
 			: '<p>Hier ist deine Zusammenstellung aus dem Armatum Konfigurator. Mit dem Knopf kommst du jederzeit zurück und kannst weiter anpassen oder bestellen.</p>';
 		$html  = $intro . ( $note ? '<p><strong>' . esc_html( $note ) . '</strong></p>' : '' );
 		$html .= '<table style="width:100%;border-collapse:collapse;margin:12px 0">' . $rows . '</table>';
-		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Die Waffe versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
+		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Bewilligungspflichtige Artikel versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
 		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#4e5743;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
 		$html .= '<p>Fragen? Antworte einfach auf diese Mail.</p>';
 		if ( $reminder ) {
