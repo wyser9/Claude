@@ -61,3 +61,8 @@ Schreib A, B oder C in die Kommentare 👇
 📩 Newsletter: armatum.ch/newsletter
 
 #armatum #fulenbach #bul #2011 #ipsc #sportschiessen #dynamicshooting #pistole #swissshooting #solothurn #olten
+
+## Julia-Auflagen Video 22.12. 17:22 (erfüllt)
+- reel.mp4 neu geschnitten: nur 0,0–2,8 s und 5,0–8,2 s aus v1 (6,0 s). Mündung frontal (ca. 3–4,5 s und 8,5–11,6 s) entfernt. Alle Bilder alle 0,5 s geprüft.
+- Keine Seriennummer lesbar (Video und f4 Rahmen geprüft), keine Hand, kein Magazin mit Munition.
+- Entfernt Meta den Beitrag: FB-Kopie selbst löschen, kein Einspruch, Julia melden (Regel 13.12.).
