@@ -1188,8 +1188,8 @@ class AK_Data {
 		if ( self::parent_of( $product_id ) ) {
 			$v = wc_get_product( $product_id );
 			$a = $v ? (string) $v->get_attribute( 'pa_mittelrohrdurchmesser' ) : '';
-			if ( preg_match( '/^\s*(\d+(?:[.,]\d+)?)\s*$/', $a, $m ) ) {
-				return (float) str_replace( ',', '.', $m[1] );
+			if ( '' !== trim( $a ) && self::tube_mm( $a ) > 0 ) { // 1.0.26 (Ivo H8): auch «34 mm» oder «1" / 25.4mm».
+				return self::tube_mm( $a );
 			}
 		}
 		$own = self::meta( $product_id, 'mittelrohr' );
@@ -1207,8 +1207,22 @@ class AK_Data {
 		if ( '' === $attr ) {
 			return 0.0;
 		}
-		// Bei mehreren Werten (z.B. «30, 34» am variablen Hauptprodukt) gilt der erste.
-		return preg_match( '/\d+(?:[.,]\d+)?/', $attr, $m ) ? (float) str_replace( ',', '.', $m[0] ) : 0.0;
+		return self::tube_mm( $attr );
+	}
+
+	/**
+	 * 1.0.26 (Ivo H8): Zahl in mm aus einem Mittelrohr-Wert. «1" / 25.4mm» = 25.4 (Wert mit mm hat Vorrang vor Zoll),
+	 * «34 mm» = 34, reine Zahl = Zahl. Bei mehreren Werten (z.B. «30, 34» am variablen Hauptprodukt) gilt der erste.
+	 */
+	public static function tube_mm( $value ) {
+		$value = (string) $value;
+		if ( preg_match( '/(\d+(?:[.,]\d+)?)\s*mm/i', $value, $m ) ) {
+			return (float) str_replace( ',', '.', $m[1] );
+		}
+		if ( preg_match( '/^\s*(\d+(?:[.,]\d+)?)\s*(?:"|”|zoll|in)\s*$/iu', $value, $m ) ) {
+			return round( (float) str_replace( ',', '.', $m[1] ) * 25.4, 1 );
+		}
+		return preg_match( '/\d+(?:[.,]\d+)?/', $value, $m ) ? (float) str_replace( ',', '.', $m[0] ) : 0.0;
 	}
 
 	public static function is_direct( $product_id ) {
