@@ -7,8 +7,8 @@
 - Termin: Mo 28.12.2026 18:30, nur nach Stufe 3 (Julia + Carla, Viktor gibt frei).
 
 ## Folien
-1. d1-kompensatoren.jpg – Titel «Was macht eine 2011 aus?»
-2. d4-schlitten.jpg – «Leichtbaufenster und Kompensator im Schlitten»
+1. d4-schlitten.jpg – Titel «Was macht eine 2011 aus?» (Carla 22.12.: Titel seitlich, nie Mündung frontal)
+2. d1-kompensatoren.jpg – «Kompensator: Ports oben im Schlitten» (neu zugeschnitten ohne Mündungsöffnung, 540×700 px)
 3. d2-griff.jpg – «Doppelreihiges Griffstück mit Griffstruktur und Magazintrichter»
 4. d3-hahn-kimme.jpg – «Hahn, Kimme, Daumensicherung»
 5. Frage A/B/C + Newsletter
@@ -32,3 +32,7 @@ Schreib A, B oder C in die Kommentare 👇
 #armatum #fulenbach #2011 #ipsc #sportschiessen #dynamicshooting #pistole #technik #swissshooting #solothurn #olten
 
 - Seriennummern: in d1–d4 keine sichtbar (geprüft 22.12.).
+
+## Carla 22.12. (CI-OK Plan + Caption)
+- Text unten auf olivem Balken #4e5743, weisse Arial, sichere Zone 20 % unten frei. Logo auf Folie 1 und Fragefolie.
+- Kleine Ausschnitte (d1 540×700, d2 600×840, d3 720×720, d4 720×600) NICHT strecken: kleiner auf Anthrazit setzen. Quelle sind die Originale in src/ (2252×4000), Ausschnitte daraus. Keine Stichprobe nötig.
