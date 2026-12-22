@@ -192,6 +192,11 @@ class AKD_Upload {
 		if ( 'ausgestellt am' === $q && $ts > time() + DAY_IN_SECONDS ) {
 			return array( false, sprintf( 'Das Ausstelldatum %s liegt in der Zukunft. Bitte prüfen.', gmdate( 'd.m.Y', $ts ) ), array() );
 		}
+		// 1.9.8 (Ivo H17): zu alte Nachweise gleich beim Hochladen ablehnen, nicht erst nach der Zahlung.
+		$max_months = array( 'strafregister' => AKD_Docs::STRAF_MONATE, 'wes' => AKD_Docs::WES_MONATE, 'ausnahme' => AKD_Docs::WES_MONATE );
+		if ( isset( $max_months[ $type ] ) && AKD_Docs::add_months( $ts, $max_months[ $type ] ) < time() - DAY_IN_SECONDS ) {
+			return array( false, sprintf( 'Der %s vom %s ist älter als %s. Bitte einen aktuellen hochladen%s.', 'strafregister' === $type ? 'Strafregisterauszug' : $types[ $type ][0], gmdate( 'd.m.Y', $ts ), 3 === $max_months[ $type ] ? '3 Monate' : '2 Jahre', 'strafregister' === $type ? ' (online bestellen unter www.strafregister.admin.ch)' : '' ), array() );
+		}
 		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) || ! akd_is_uploaded_file( $file['tmp_name'] ) ) {
 			return array( false, 'Die Datei ist nicht angekommen. Bitte nochmals versuchen.', array() );
 		}

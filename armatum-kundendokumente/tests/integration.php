@@ -176,7 +176,7 @@ function akd_test() {
 	$f   = array( 'name' => 'IMG_1234.jpg', 'tmp_name' => $tmp, 'error' => 0, 'size' => filesize( $tmp ) );
 	$mails = array();
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'wes', '01.01.2020', $f );
-	$t( 'WES zu alt wird trotzdem angenommen (Prüfung entscheidet)', $res[0] );
+	$t( 'WES zu alt wird abgelehnt (1.9.8, Ivo H17)', ! $res[0] && false !== strpos( $res[1], '2 Jahre' ), $res[1] );
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '01.01.2020', $f, '07.07.1990' );
 	$t( 'abgelaufener Ausweis abgelehnt', ! $res[0] && false !== strpos( $res[1], 'abgelaufen' ) );
 	$res = AKD_Upload::process( wc_get_order( $o6->get_id() ), 'ausweis', '', $f );
@@ -196,14 +196,14 @@ function akd_test() {
 	AKD_Check::run( wc_get_order( $o6->get_id() ) );
 	$t( 'nicht doppelt eingetragen', 1 === count( $GLOBALS['akd_contact_posts'] ) );
 	$t( 'bexio-Abweichung wird nicht überschrieben', 'different' === AKD_Upload::bexio_birthday( 30, '1990-07-07' ) && 1 === count( $GLOBALS['akd_contact_posts'] ) );
-	$m = $mails[1] ?? array();
+	$m = $mails[0] ?? array();
 	$t( 'Mail an bexio ohne Geburtsdatum und E-Mail (1.9.1)', ! empty( $m['message'] ) && false === strpos( $m['message'], 'Geburtsdatum' ) && false === strpos( $m['message'] ?? '', '@' ) );
 	$t( 'an bexio-Posteingang mit Anhang', 'upload.Armatum@bexiofiles.com' === ( $m['to'] ?? '' ) && 1 === count( $m['attachments'] ) && '30.06.2030 Ausländerausweis Roy Hilfiker.jpg' === basename( $m['attachments'][0] ) && false !== strpos( $m['subject'], 'Roy Hilfiker' ), print_r( $m, true ) );
 	$t( 'Datei danach gelöscht', ! file_exists( $m['attachments'][0] ) );
 	$o6 = wc_get_order( $o6->get_id() );
 	$r6 = $o6->get_meta( AKD_Check::META_RESULT );
 	$t( 'Prüfung nach Upload vollständig', 'ok' === $r6['status'], print_r( $r6, true ) );
-	$t( 'Upload beim Kontakt gemerkt', 3 === count( AKD_Upload::names_for_contact( 55 ) ) );
+	$t( 'Upload beim Kontakt gemerkt', 2 === count( AKD_Upload::names_for_contact( 55 ) ) );
 	AKD_Index::set_contact_files( 55, array() );
 	$t( 'Userscript-Liste löscht Uploads nicht', 'ok' === AKD_Check::run( wc_get_order( $o6->get_id() ) )['status'] );
 	$bad = wp_tempnam( 'x.php' ); file_put_contents( $bad, '<?php echo 1;' );
@@ -267,7 +267,7 @@ function akd_test() {
 	$t( 'Admin-Mail ohne Link', '' === $out );
 	wp_set_current_user( $uid2 );
 	ob_start(); AKD_Account::render(); $html = ob_get_clean();
-	$t( 'Kontoseite zeigt Status und Formular', false !== strpos( $html, 'gültig bis 31.05.2031' ) && false !== strpos( $html, 'Unterlagen sind vollständig' ) && false !== strpos( $html, 'name="akd_file[]"' ) && false === strpos( $html, 'bexio' ) );
+	$t( 'Kontoseite zeigt Status und Formular', false !== strpos( $html, 'gültig bis 31.05.2031' ) && false !== strpos( $html, 'reichen für den Kauf von Munition' ) && false !== strpos( $html, 'name="akd_file[]"' ) && false === strpos( $html, 'bexio' ) );
 	wp_set_current_user( 1 );
 
 	// Ohne Kontakt -> warten, keine Notiz.

@@ -114,7 +114,7 @@ class AKD_Account {
 
 	public static function render() {
 		$uid = get_current_user_id();
-		$r   = self::status( $uid );
+		$r   = self::status( $uid, true ); // 1.9.8 (Ivo H18): «vollständig» gilt nur für Munition, Waffen prüfen wir je Bestellung.
 		$d   = $r['docs'];
 		$rows = array(
 			array( 'Ausweiskopie (Pass, Identitätskarte oder Ausländerausweis)', $d[ AKD_Docs::AUSWEIS ], AKD_Docs::AUSWEIS ),
@@ -146,7 +146,7 @@ class AKD_Account {
 		echo '</tbody></table>';
 
 		if ( AKD_Docs::OK === $r['status'] ) {
-			echo '<p class="woocommerce-message" role="status">Deine Unterlagen sind vollständig. Für einzelne Artikel (z.B. mit Ausnahmebewilligung) melden wir uns, falls wir noch etwas brauchen.</p>';
+			echo '<p class="woocommerce-message" role="status">Deine Unterlagen reichen für den Kauf von Munition. Bei Waffen prüfen wir jede Bestellung einzeln: Den Waffenerwerbsschein schickst du uns im Original per Post, für Waffen ohne Erwerbsschein brauchen wir einen Strafregisterauszug (max. 3 Monate), für Sammler- und Sportschützenwaffen die Ausnahmebewilligung.</p>';
 		} elseif ( $r['missing'] ) {
 			echo '<p><strong>Es fehlt noch:</strong></p><ul>';
 			foreach ( $r['missing'] as $m ) {

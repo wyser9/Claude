@@ -341,7 +341,7 @@ class AKD_Checkout {
 		}
 		// 1.9.5 (Pascal 22.12.): Den Waffenerwerbsschein für eine Waffe lädt niemand hoch, er kommt im Original per Post
 		// oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).
-		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ausnahme' => isset( $kinds['ausnahme'] ), 'straf' => isset( $kinds['straf'] ) && ! isset( $kinds['ausnahme'] ) && ! isset( $kinds['wes'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
+		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ausnahme' => isset( $kinds['ausnahme'] ), 'straf' => isset( $kinds['straf'] ) && ! isset( $kinds['ausnahme'] ) && ! isset( $kinds['wes'] ), 'straf_too' => isset( $kinds['straf'] ) && isset( $kinds['ausnahme'] ) && ! isset( $kinds['wes'] ), 'straf_by_wes' => isset( $kinds['straf'] ) && isset( $kinds['wes'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
 		$proof = null;
 		if ( isset( $kinds['ausnahme'] ) ) {
 			$proof = array( array( 'ausnahme' ), 'Ausnahmebewilligung (nicht älter als 2 Jahre)' );
@@ -360,6 +360,11 @@ class AKD_Checkout {
 		}
 		if ( $proof ) {
 			$out['groups']['nachweis'] = $proof;
+		}
+		// 1.9.8 (Julia 22.12., Ivo H19): Strafregister-Artikel mit Sammler-/Sportschützenwaffe: Auszug zusätzlich,
+		// entfällt, wenn die Ausnahmebewilligung höchstens 3 Monate alt ist.
+		if ( $out['straf_too'] ) {
+			$out['groups']['straf'] = array( array( 'strafregister' ), 'Strafregisterauszug (nicht älter als 3 Monate). Entfällt, wenn deine Ausnahmebewilligung nicht älter als 3 Monate ist.' );
 		}
 		return $out;
 	}
@@ -393,6 +398,19 @@ class AKD_Checkout {
 					if ( isset( $st['docs'][ $k ] ) && AKD_Docs::FEHLT !== $st['docs'][ $k ]['status'] ) {
 						$have['nachweis'] = true;
 					}
+				}
+			}
+		}
+		if ( isset( $req['groups']['straf'] ) ) {
+			$recent = AKD_Docs::add_months( time(), -AKD_Docs::STRAF_MONATE );
+			if ( is_user_logged_in() && isset( $st['docs'] ) ) {
+				if ( AKD_Docs::FEHLT !== $st['docs'][ AKD_Docs::STRAF ]['status'] || ( ! empty( $st['docs'][ AKD_Docs::AUSNAHME ]['date'] ) && $st['docs'][ AKD_Docs::AUSNAHME ]['date'] >= $recent ) ) {
+					$have['straf'] = true;
+				}
+			}
+			foreach ( $pending as $p ) {
+				if ( 'ausnahme' === $p['type'] && ! empty( $p['ts'] ) && $p['ts'] >= $recent ) {
+					$have['straf'] = true;
 				}
 			}
 		}
@@ -755,9 +773,15 @@ class AKD_Checkout {
 	}
 
 	/** Inhalt des Kastens (auch Antwort der AJAX-Aufrufe). */
+	/** Überschrift einer Gruppe im Kasten. */
+	public static function group_title( $g ) {
+		$t = array( 'ausweis' => 'Ausweiskopie', 'straf' => 'Strafregisterauszug' );
+		return $t[ $g ] ?? 'Nachweis';
+	}
+
 	/** Bedarf für AKD_Docs::evaluate aus requirements(). */
 	public static function need( array $req ) {
-		return array( 'wes_post' => ! empty( $req['wes_post'] ), 'ausnahme' => ! empty( $req['ausnahme'] ), 'straf' => ! empty( $req['straf'] ) );
+		return array( 'wes_post' => ! empty( $req['wes_post'] ), 'ausnahme' => ! empty( $req['ausnahme'] ), 'straf' => ! empty( $req['straf'] ), 'straf_too' => ! empty( $req['straf_too'] ) );
 	}
 
 	/** Anforderungen einer Bestellung (wie requirements() für den Warenkorb). */
@@ -773,10 +797,17 @@ class AKD_Checkout {
 
 	/** Julias Bedingungen (22.12.) für Munition, die durch WES/Ausnahmebewilligung der Waffe gedeckt ist. */
 	public static function covered_note( array $req ) {
-		if ( empty( $req['ammo_covered'] ) ) {
-			return '';
+		$extra = '';
+		if ( ! empty( $req['straf_by_wes'] ) ) {
+			$extra .= ' Strafregister-Artikel im Warenkorb ist durch den neuen WES gedeckt (Julia 22.12.): bei der Prüfung bestätigen, dass der WES höchstens 6 Monate alt ist und auf die Käuferin oder den Käufer lautet.';
 		}
-		return ' Munition im Warenkorb ist durch ' . ( ! empty( $req['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch ' . ( ! empty( $req['wes_post'] ) ? 'WES' : 'Ausnahmebewilligung' ) . ' der Waffe».';
+		if ( ! empty( $req['straf_too'] ) ) {
+			$extra .= ' Strafregister-Artikel im Warenkorb: Strafregisterauszug (max. 3 Monate) nötig, ausser die Ausnahmebewilligung ist höchstens 3 Monate alt (Julia 22.12.).';
+		}
+		if ( empty( $req['ammo_covered'] ) ) {
+			return $extra;
+		}
+		return $extra . ' Munition im Warenkorb ist durch ' . ( ! empty( $req['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch ' . ( ! empty( $req['wes_post'] ) ? 'WES' : 'Ausnahmebewilligung' ) . ' der Waffe».';
 	}
 
 	/** Hinweis: Waffenerwerbsschein im Original (Adresse aus den WooCommerce-Einstellungen). */
@@ -818,7 +849,7 @@ class AKD_Checkout {
 		}
 		if ( ! $todo ) {
 			foreach ( $st['req']['groups'] as $g => $def ) {
-				$h .= '<div class="akd-row akd-done"><strong>' . ( 'ausweis' === $g ? 'Ausweiskopie' : 'Nachweis' ) . ':</strong> liegt uns bereits vor.</div>';
+				$h .= '<div class="akd-row akd-done"><strong>' . self::group_title( $g ) . ':</strong> ' . ( 'straf' === $g ? 'nicht nötig oder liegt uns bereits vor.' : 'liegt uns bereits vor.' ) . '</div>';
 			}
 			return $h;
 		}
@@ -831,7 +862,7 @@ class AKD_Checkout {
 		if ( 'upload' === $c ) {
 			$types = AKD_Upload::types();
 			foreach ( $st['req']['groups'] as $g => $def ) {
-				$title = 'ausweis' === $g ? 'Ausweiskopie' : 'Nachweis';
+				$title = self::group_title( $g );
 				if ( isset( $st['have'][ $g ] ) ) {
 					$h .= '<div class="akd-row akd-done"><strong>' . esc_html( $title ) . ':</strong> liegt uns bereits vor.</div>';
 					continue;

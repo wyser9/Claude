@@ -368,6 +368,35 @@ function akd_co_test() {
 	$ct = AKD_Check::comment_text( array( 'checked' => array( 'user' => 'Kevin', 'time' => time() ), 'docs' => array() ) );
 	$t( 'H15: bexio-Kommentar nach Handprüfung', 0 === strpos( $ct, 'Kundendokumente von Hand geprüft durch Kevin' ) && false === strpos( $ct, 'automatisch' ) );
 
+	// 1.9.8 (Ivo H17, H18, H19; Julia 22.12.).
+	$v = AKD_Upload::validate_doc( 'strafregister', gmdate( 'd.m.Y', strtotime( '-4 months' ) ), array( 'name' => 's.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'H17: Strafregisterauszug älter als 3 Monate abgelehnt', ! $v[0] && false !== strpos( $v[1], '3 Monate' ), $v[1] );
+	$v = AKD_Upload::validate_doc( 'strafregister', gmdate( 'd.m.Y', strtotime( '-1 month' ) ), array( 'name' => 's.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'H17: aktueller Auszug angenommen', $v[0] );
+	$v = AKD_Upload::validate_doc( 'wes', gmdate( 'd.m.Y', strtotime( '-3 years' ) ), array( 'name' => 's.pdf', 'tmp_name' => $pdf, 'error' => 0, 'size' => filesize( $pdf ) ) );
+	$t( 'H17: WES älter als 2 Jahre abgelehnt', ! $v[0] );
+	wp_set_current_user( $uid );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Waffenerwerbsschein Gruen.pdf' ) );
+	ob_start(); AKD_Account::render(); $md = ob_get_clean();
+	$t( 'H18: Meine Dokumente sagt nicht pauschal «vollständig»', false === strpos( $md, 'Deine Unterlagen sind vollständig' ) && false !== strpos( $md, 'reichen für den Kauf von Munition' ) );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $repet );
+	$st = AKD_Checkout::state();
+	$t( 'H18: Repetierer mit nur WES nicht grün, Auszug offen', ! $st['ok'] && array( 'nachweis' ) === $st['open'] );
+	$r = AKD_Checkout::requirements( array( array( $repet ), array( $pistole ) ) );
+	$t( 'H19: Repetierer + Pistole: kein Auszug, Notiz 6 Monate', ! isset( $r['groups']['nachweis'] ) && ! isset( $r['groups']['straf'] ) && false !== strpos( AKD_Checkout::covered_note( $r ), '6 Monate' ) );
+	$r = AKD_Checkout::requirements( array( array( $repet ), array( $sammler ) ) );
+	$t( 'H19: Repetierer + Sammler: Bewilligung und Auszug-Gruppe', array( 'ausnahme' ) === $r['groups']['nachweis'][0] && array( 'strafregister' ) === $r['groups']['straf'][0] && false !== strpos( $r['groups']['straf'][1], 'Entfällt' ) );
+	WC()->cart->add_to_cart( $sammler );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-1 month' ) ) . ' Ausnahmebewilligung Gruen.pdf' ) );
+	$st = AKD_Checkout::state();
+	$t( 'H19: neue Bewilligung: Auszug entfällt', ! $st['open'] && ! $st['ok'], wp_json_encode( $st['open'] ) );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-1 year' ) ) . ' Ausnahmebewilligung Gruen.pdf' ) );
+	$st = AKD_Checkout::state();
+	$t( 'H19: alte Bewilligung: Auszug offen', array( 'straf' ) === $st['open'], wp_json_encode( $st['open'] ) );
+	$html = AKD_Checkout::panel();
+	$t( 'H19: Kasten zeigt Feld «Strafregisterauszug»', false !== strpos( $html, '<legend>Strafregisterauszug</legend>' ) );
+	wp_set_current_user( 0 );
+
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
 	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );

@@ -90,6 +90,12 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
 
+## Nachbesserungen aus Test 1.9.7 (1.9.8)
+
+- H17: Zu alte Nachweise werden schon beim Hochladen abgelehnt (Strafregisterauszug älter als 3 Monate, WES oder Ausnahmebewilligung älter als 2 Jahre), in der Kasse, auf der Upload-Seite und in «Meine Dokumente».
+- H18: «Meine Dokumente» sagt nicht mehr pauschal «vollständig», sondern «reichen für den Kauf von Munition», mit den Regeln für Waffen.
+- H19 (Julia 22.12.): Repetierbüchse (Strafregister-Artikel) mit Pistole: kein Auszug, der neue WES im Original deckt sie (Handprüfung: WES höchstens 6 Monate alt, auf den Käufer). Repetierbüchse mit Sammler-/Sportschützenwaffe: die Kasse verlangt zusätzlich den Strafregisterauszug, ausser die Ausnahmebewilligung ist höchstens 3 Monate alt. Die Bestellnotiz nennt beide Fälle.
+
 ## Nachbesserungen aus Test 1.9.6 (1.9.7)
 
 - H12 (Julia 22.12.): Strafregister-Artikel (WES-freie Waffen, Art. 10 WG) zählen automatisch nur einen Strafregisterauszug von höchstens 3 Monaten. Ein gespeicherter WES oder eine Bewilligung ergibt höchstens «prüfen», verlangt wird der Auszug. Ein neuer WES im Original für genau diesen Kauf ist bei der Handprüfung in Ordnung. Die Kasse bietet dort nur den Strafregisterauszug zum Hochladen an.

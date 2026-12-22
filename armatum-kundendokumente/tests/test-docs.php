@@ -143,5 +143,15 @@ t( 'H12: Strafregisterauszug max. 3 Monate: ok', 'ok' === $r['status'] && ! $r['
 $r = AKD_Docs::evaluate( array( $id, array( 'name' => 'Strafregisterauszug 01.06.2026.pdf', 'created' => 0 ) ), $now, false, array( 'straf' => true ) );
 t( 'H12: alter Auszug: fehlt, «zu alt»', 'fehlt' === $r['status'] && preg_grep( '/zu alt/', $r['missing'] ) );
 
+// 1.9.8 Julia 22.12. (H19): Repetierer + Sammlerwaffe.
+$aus_new = array( 'name' => '01.10.2026 Ausnahmebewilligung.pdf', 'created' => 0 );
+$aus_old = array( 'name' => '01.03.2026 Ausnahmebewilligung.pdf', 'created' => 0 );
+$r = AKD_Docs::evaluate( array( $id, $aus_new ), $now, false, array( 'ausnahme' => true, 'straf_too' => true ) );
+t( 'H19: Bewilligung ≤3 Monate deckt Repetierer (prüfen, nichts fehlt)', 'pruefen' === $r['status'] && ! $r['missing'], print_r( $r['missing'], true ) );
+$r = AKD_Docs::evaluate( array( $id, $aus_old ), $now, false, array( 'ausnahme' => true, 'straf_too' => true ) );
+t( 'H19: alte Bewilligung: Auszug fehlt', 'fehlt' === $r['status'] && preg_grep( '/Strafregisterauszug/', $r['missing'] ) );
+$r = AKD_Docs::evaluate( array( $id, $aus_old, $str ), $now, false, array( 'ausnahme' => true, 'straf_too' => true ) );
+t( 'H19: alte Bewilligung + Auszug: prüfen', 'pruefen' === $r['status'] && ! $r['missing'] );
+
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
 exit( $fail ? 1 : 0 );
