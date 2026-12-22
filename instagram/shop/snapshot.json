@@ -772,8 +772,8 @@
 "images": 2,
 "name": "Daniel Defense DDM4 V7 SLW",
 "on_sale": false,
-"price": "278000",
-"regular": "278000",
+"price": "247900",
+"regular": "247900",
 "short": "Leichter Halbautomat von Daniel Defense in 5.56 NATO: kaltgehämmerter 14.5″-Lauf im Lightweight-Profil mit verschweisstem Mündungsfeuerdämpfer, Mid-length-Gassystem, MFR 13.5 mit M-LOK, 2.68 kg.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-slw-ultraleichtes-ar-15-mit-herausragender-praezision/"
@@ -1553,7 +1553,7 @@
 "price": "23900",
 "regular": "27950",
 "short": "Die Streamlight TLR-7X bietet 500 Lumen Helligkeit, robuste Bauweise und eine wiederaufladbare Batterie, perfekt für den professionellen und taktischen Einsatz.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7x-mit-wiederaufladbarer-batterie/"
 },
 "13991": {
@@ -2020,8 +2020,8 @@
 "images": 4,
 "name": "Fabarm STF12 Compact Kal.12/76 11″",
 "on_sale": false,
-"price": "163500",
-"regular": "163500",
+"price": "158900",
+"regular": "158900",
 "short": "Die Fabarm STF12 Compact Kal. 12/76 11″ ist die perfekte Wahl für Anwender, die eine kompakte und leistungsstarke taktische Flinte suchen. Mit ihrem 11-Zoll-Lauf und dem Kaliber 12/76 bietet sie eine beeindruckende Kombination aus Wendigkeit und Feuerkraft, die in herausfordernden Einsatzszenarien ü",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fabarm-stf12-compact-kal-12-76-11/"
@@ -3427,8 +3427,8 @@
 "images": 2,
 "name": "Daniel Defense DD4 RIII 16″ Black 5.56 NATO",
 "on_sale": false,
-"price": "289800",
-"regular": "289800",
+"price": "284900",
+"regular": "284900",
 "short": "Halbautomat von Daniel Defense in 5.56 NATO, schwarz: kaltgehämmerter 16″-Lauf mit Drall 1:7, Mid-length-Gassystem, RIS III 12.5″ mit M-LOK, vollständig beidseitig bedienbares DD4-Lower und GRIP-N-RIP-Ladehebel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-dd4-riii-16-black-5-56-nato-praezision-und-leistung-im-taktischen-design/"
@@ -5025,8 +5025,8 @@
 "images": 3,
 "name": "Daniel Defense PCC SBR 8.3″ 9mm Para",
 "on_sale": false,
-"price": "234900",
-"regular": "234900",
+"price": "227900",
+"regular": "227900",
 "short": "Kompakter Pistol Caliber Carbine von Daniel Defense in 9mm Para: kaltgehämmerter 8.3″-Edelstahllauf, hydraulischer Puffer, beidseitige Bedienelemente, DD4 7.0 mit M-LOK und CZ-Scorpion-Magazine.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-pcc-sbr-praezise-kompakt-im-kaliber-9mm/"
@@ -5249,8 +5249,8 @@
 "images": 6,
 "name": "Walther PDP Steel Frame Match FS 5″ Kal. 9mm Para",
 "on_sale": false,
-"price": "238900",
-"regular": "238900",
+"price": "229900",
+"regular": "229900",
 "short": "Die Walther PDP Steel Frame Match FS 5″ ist eine leistungsstarke Wettkampfpistole mit 5-Zoll-Lauf, Stahlrahmen und Match-Abzug für maximale Präzision.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walther-pdp-steel-frame-kaufen-match-fs-5-zoll-9mm/"
@@ -6056,8 +6056,8 @@
 ],
 "images": 11,
 "name": "Tikka T3x Ace Target 23.7″ Kal. 6.5 Creedmoor",
-"on_sale": true,
-"price": "159900",
+"on_sale": false,
+"price": "177900",
 "regular": "177900",
 "short": "Die Tikka T3x Ace Target 23.7″ bietet maximale Präzision & Anpassungsfähigkeit für Long-Range-Schützen. Hochwertige Verarbeitung & ergonomisches Design.",
 "stock": "available-on-backorder",
@@ -6382,7 +6382,7 @@
 "price": "25900",
 "regular": "25900",
 "short": "Dieses Fernglas kombiniert hervorragende Bildqualität, Robustheit und Komfort , um den höchsten Ansprüchen gerecht zu werden.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-droptine-hd-10x42-leistungsstarkes-fernglas-fuer-jagd-natur/"
 },
 "17076": {
@@ -6396,7 +6396,7 @@
 "price": "47900",
 "regular": "52900",
 "short": "Dieses Fernglas kombiniert hervorragende Bildqualität, Robustheit und Komfort , um den höchsten Ansprüchen gerecht zu werden.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-8x42-hochwertiges-fernglas-mit-hd-optik/"
 },
 "17084": {
@@ -6410,7 +6410,7 @@
 "price": "54900",
 "regular": "59900",
 "short": "Mit erstklassiger Bildqualität, robuster Bauweise und ergonomischem Design ist dieses Fernglas ein unverzichtbarer Begleiter für anspruchsvolle Outdoor-Enthusiasten.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/signature-hd-10x42-hochwertiges-fernglas-mit-hd-optik/"
 },
 "17091": {
@@ -6424,7 +6424,7 @@
 "price": "63900",
 "regular": "69900",
 "short": "Dank seiner überragenden optischen Qualität, wetterfesten Konstruktion und komfortablen Handhabung ist dieses Fernglas der perfekte Begleiter für anspruchsvolle Nutzer. 4o",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-12x50-leistungsstarkes-fernglas-mit-hd-optik/"
 },
 "17097": {
@@ -6438,7 +6438,7 @@
 "price": "98900",
 "regular": "107900",
 "short": "Mit seiner beeindruckenden Vergrösserung und erstklassigen Lichtdurchlässigkeit ist dieses Fernglas der perfekte Begleiter für anspruchsvolle Nutzer.",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-15x56-hochleistungsfernglas-fuer-weite-entfernungen/"
 },
 "17105": {
@@ -6453,7 +6453,7 @@
 "price": "106900",
 "regular": "116900",
 "short": "Dieses leistungsstarke Fernglas überzeugt mit präziser Entfernungsmessung, exzellenter Optik und robuster Bauweise – perfekt für anspruchsvolle Outdoor-Nutzer. Entfernungsmesser bis 2377 Meter",
-"stock": "available-on-backorder",
+"stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-lrf-10x42-fernglas-mit-laser-entfernungsmesser-fuer-hoechste-praezision/"
 },
 "17116": {
@@ -47219,8 +47219,8 @@
 "images": 2,
 "name": "Daniel Defense DDM4 V7 PRO 18 Zoll 5.56 NATO Black – Premium Competition AR-15",
 "on_sale": false,
-"price": "288900",
-"regular": "288900",
+"price": "276900",
+"regular": "276900",
 "short": "Halbautomat von Daniel Defense in 5.56 NATO für Multigun und IPSC: kaltgehämmerter 18″-Lauf im S2W-Profil, Rifle-Gassystem, Geissele SD-3G Abzug, MFR 15.0 mit M-LOK und Muzzle Climb Mitigator.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-pro-18-zoll-5-56-nato-black/"
@@ -65808,7 +65808,9 @@
 "url": "https://armatum.ch/produkt/sig516-g3-bronze-5-56-nato-16/"
 },
 "32952": {
-"cats": [],
+"cats": [
+"Armatum"
+],
 "images": 0,
 "name": "Montage (gratis im Paket)",
 "on_sale": false,
@@ -65843,7 +65845,7 @@
 "price": "24900",
 "regular": "24900",
 "short": "Stripped Lower Receiver für AR15 aus geschmiedetem 7075-T6 Aluminium. Gewindebolzen für den Bolt Catch, integrierter Abzugsbügel und Upper Tension Screw erleichtern den Aufbau. Mil-Spec-kompatibel, 237g.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/aero-precision-m4e1-stripped-lower-receiver-ar15-schwarz/"
 },
 "33507": {
@@ -91115,8 +91117,8 @@
 "images": 1,
 "name": "Daniel Defense DDM4 V7 PRO FDE Halbautomat 5.56 NATO 18″",
 "on_sale": false,
-"price": "312900",
-"regular": "312900",
+"price": "288900",
+"regular": "288900",
 "short": "Das Daniel Defense DDM4 V7 PRO FDE ist ein AR-15-Halbautomat in 5.56x45mm NATO mit schwerem 18″-Lauf, Muzzle Climb Mitigator, Geissele-Abzug Super Dynamic 3-Gun und Handschutz MFR 15.0 mit M-LOK, gebaut für Multi-Gun und dynamische Disziplinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-ddm4-v7-pro-fde-halbautomat-5-56-nato-18/"
@@ -91157,8 +91159,8 @@
 "images": 1,
 "name": "Daniel Defense DD5 V5 Mil Spec+ Halbautomat 6.5 Creedmoor 20″",
 "on_sale": false,
-"price": "357900",
-"regular": "357900",
+"price": "331900",
+"regular": "331900",
 "short": "Das Daniel Defense DD5 V5 ist ein Halbautomat der DD5-Plattform in 6.5 Creedmoor mit kaltgehämmertem 20″-Lauf im S2W-Profil, verstellbarem Gasblock, Handschutz DD5 Rail 15.0 mit M-LOK und beidseitigen Bedienelementen, hier in Mil Spec+.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-dd5-v5-mil-spec-halbautomat-6-5-creedmoor-20/"
@@ -91647,8 +91649,8 @@
 "images": 1,
 "name": "Daniel Defense Vordergriff Picatinny Tornado",
 "on_sale": false,
-"price": "5090",
-"regular": "5090",
+"price": "4790",
+"regular": "4790",
 "short": "Vertikaler Vordergriff von Daniel Defense in Tornado-Grau für Picatinny-Schienen. Soft-Touch-Gummierung für sicheren Halt, wasserdichtes Staufach mit doppeltem O-Ring, 114mm hoch und 68g leicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-vordergriff-picatinny-tornado/"
@@ -91661,8 +91663,8 @@
 "images": 1,
 "name": "Daniel Defense M-LOK Vordergriff FDE",
 "on_sale": false,
-"price": "5090",
-"regular": "5090",
+"price": "4790",
+"regular": "4790",
 "short": "Schlanker, vertikaler Vordergriff von Daniel Defense in FDE für M-LOK-Handschützen. Glasfaserverstärktes Polymer mit beidseitiger Soft-Touch-Gummierung, 84mm hoch und nur 48g leicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-m-lok-vordergriff-fde/"
@@ -118820,5 +118822,145 @@
 "short": "Swiss P Blackround im Kaliber 9mm Para (9x19mm) mit 124 gr TFMJ-Geschoss und bleifreiem Zündhütchen, gefertigt wie die 9×19 NATO FMJ SX. Schweizer Trainingsmunition für deine Pistole, Schachtel zu 50 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/swiss-p-blackround-9x19-nato-tfmj-sx-124-gr-50-schuss/"
+},
+"45060": {
+"cats": [
+"Geissele",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "Geissele Premium Mil-Spec Buffer Tube Assembly mit Super 42, H1, 5.56 DDC",
+"on_sale": false,
+"price": "16990",
+"regular": "16990",
+"short": "Komplettes Schaftrohr-Set von Geissele für dein AR-15: Mil-Spec Buffer Tube mit 6 Positionen aus 7075-T6-Aluminium in DDC, Super 42 Schliessfeder, H1 Buffer, Castle Nut und Endplatte.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/geissele-premium-mil-spec-buffer-tube-assembly-mit-super-42-h1-5-56-ddc/"
+},
+"45061": {
+"cats": [
+"Glock",
+"Pistolen"
+],
+"images": 2,
+"name": "Glock 34 Gen6 mit Kompensator Pistole 9mm Para",
+"on_sale": false,
+"price": "145900",
+"regular": "145900",
+"short": "Die Glock 34 Gen6 mit Kompensator kombiniert den langen Schlitten der Wettkampf-Glock mit einem werkseitigen Kompensator für noch weniger Hochschlag. 17 Schuss, Kaliber 9×19.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-34-gen6-mit-kompensator-pistole-9mm-para/"
+},
+"45062": {
+"cats": [
+"Glock",
+"Pistolen"
+],
+"images": 2,
+"name": "Glock 19X Gen6 Coyote Polymervisier Pistole 9mm Para",
+"on_sale": false,
+"price": "95900",
+"regular": "95900",
+"short": "Die Glock 19X Gen6 in Coyote ist die Crossover-Pistole der sechsten Generation: G17-Griff mit 17 Schuss, kompakter G19-Schlitten und 4,02-Zoll-Lauf. Mit Polymervisier und drei Coyote-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-19x-gen6-coyote-polymervisier-pistole-9mm-para/"
+},
+"45063": {
+"cats": [
+"Glock",
+"Pistolen"
+],
+"images": 3,
+"name": "Glock 19X Gen6 Coyote Nachtvisier Pistole 9mm Para",
+"on_sale": false,
+"price": "100900",
+"regular": "100900",
+"short": "Die Glock 19X Gen6 in Coyote mit Suppressor-Height-Nachtvisier (GNS): G17-Griff mit 17 Schuss, kompakter G19-Schlitten und 102-mm-Lauf. Mit drei Coyote-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-19x-gen6-coyote-nachtvisier-pistole-9mm-para/"
+},
+"45080": {
+"cats": [
+"Agilite",
+"Kopfbedeckung"
+],
+"images": 2,
+"name": "Agilite Trucker Hat MultiCam Black – Snapback Cap mit Skorpion-Logo",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "Trucker Cap von Agilite in MultiCam Black mit gesticktem Skorpion-Logo, Netzgewebe an Seiten und Rückseite und verstellbarem Snapback-Verschluss. Einheitsgrösse (One Size).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/agilite-trucker-hat-multicam-black/"
+},
+"45084": {
+"cats": [
+"Agilite",
+"Kopfbedeckung"
+],
+"images": 3,
+"name": "Agilite Trucker Hat MultiCam – Snapback Cap mit Skorpion-Logo",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "Trucker Cap von Agilite in MultiCam mit gesticktem Skorpion-Logo, schwarzem Netzgewebe an Seiten und Rückseite und verstellbarem Snapback-Verschluss. Einheitsgrösse (One Size).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/agilite-trucker-hat-multicam/"
+},
+"45094": {
+"cats": [
+"Arken Optics",
+"Montagen"
+],
+"images": 3,
+"name": "Arken Optics Rigid Precision Blockmontage 30 mm 20 MOA – 38.1 mm Höhe",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Einteilige Blockmontage von Arken Optics für 30mm Mittelrohr: 20 MOA Vorneigung, 38.1mm Achshöhe und rund 2.5″ Vorversatz für AR-Waffen. CNC-gefräst aus Flugzeugaluminium, für Picatinny-Schienen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/arken-optics-rigid-precision-blockmontage-30-mm-20-moa-38-1-mm-hoehe/"
+},
+"45095": {
+"cats": [
+"Arken Optics",
+"Montagen"
+],
+"images": 3,
+"name": "Arken Optics Rigid Precision Blockmontage 34 mm 20 MOA – 38.1 mm Höhe",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Einteilige Blockmontage von Arken Optics für 34mm Mittelrohr: 20 MOA Vorneigung, 38.1mm Achshöhe und rund 2.5″ Vorversatz für AR-Waffen. CNC-gefräst aus Flugzeugaluminium, für Picatinny-Schienen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/arken-optics-rigid-precision-blockmontage-34-mm-20-moa-38-1-mm-hoehe/"
+},
+"45096": {
+"cats": [
+"Arken Optics",
+"Montagen"
+],
+"images": 3,
+"name": "Arken Optics Rigid Precision PRS Blockmontage 34 mm 20 MOA – 38.1 mm Höhe",
+"on_sale": false,
+"price": "13900",
+"regular": "13900",
+"short": "Einteilige PRS-Blockmontage von Arken Optics für 34mm Mittelrohr mit 20 MOA Vorneigung und 38.1mm Achshöhe. Mit Zubehörbohrungen und tauschbaren Ringdeckeln, für Picatinny-Schienen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/arken-optics-rigid-precision-prs-blockmontage-34-mm-20-moa-38-1-mm-hoehe/"
+},
+"45097": {
+"cats": [
+"Arken Optics",
+"Montagen"
+],
+"images": 3,
+"name": "Arken Optics Rigid Precision Diving Board 34 mm für RPP34-15020",
+"on_sale": false,
+"price": "6990",
+"regular": "6990",
+"short": "Vorderer Ringdeckel mit Picatinny-Schiene über dem Objektiv für die Arken Rigid Precision PRS Montage RPP34-15020. Für Entfernungsmesser oder Rotpunkt, aus 6061-T6 Aluminium.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/arken-optics-rigid-precision-diving-board-34-mm-fuer-rpp34-15020/"
 }
 }
