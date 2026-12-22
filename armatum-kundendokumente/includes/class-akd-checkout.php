@@ -337,19 +337,21 @@ class AKD_Checkout {
 				}
 			}
 		}
-		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false );
+		// 1.9.5 (Pascal 22.12.): Den Waffenerwerbsschein für eine Waffe lädt niemand hoch, er kommt im Original per Post
+		// oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).
+		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
 		$proof = null;
 		if ( isset( $kinds['ausnahme'] ) ) {
-			$proof = array( array( 'ausnahme', 'wes' ), 'Ausnahmebewilligung (nicht älter als 2 Jahre)' );
+			$proof = array( array( 'ausnahme' ), 'Ausnahmebewilligung (nicht älter als 2 Jahre)' );
 		} elseif ( isset( $kinds['wes'] ) ) {
-			$proof = array( array( 'wes', 'ausnahme' ), 'Waffenerwerbsschein (darf noch leer sein) oder Ausnahmebewilligung, nicht älter als 2 Jahre' );
+			$proof = null; // Original per Post, deckt auch Munition im gleichen Warenkorb (Vorschlag an Julia 22.12.).
 		} elseif ( isset( $kinds['straf'] ) ) {
 			$proof = array( array( 'strafregister', 'wes', 'ausnahme' ), 'Strafregisterauszug (nicht älter als 3 Monate) oder Waffenerwerbsschein' );
 		} elseif ( isset( $kinds['munition'] ) ) {
 			$proof = array( array( 'wes', 'ausnahme', 'strafregister', 'jagd', 'dienst', 'efp' ), 'eines davon: Waffenerwerbsschein, Ausnahmebewilligung, Strafregisterauszug (max. 3 Monate), Jagdschein, Dienstausweis Polizei/BAZG oder Europäischer Feuerwaffenpass' );
 			$out['ammo'] = true;
 		}
-		if ( $proof || isset( $kinds['ausweis'] ) ) {
+		if ( $proof || isset( $kinds['ausweis'] ) || $out['wes_post'] ) {
 			$out['relevant']           = true;
 			$out['groups']['ausweis']  = array( array( 'ausweis', 'auslaender' ), 'Pass, Identitätskarte oder Ausländerausweis (gültig, Vorder- und Rückseite)' );
 		}
@@ -371,7 +373,8 @@ class AKD_Checkout {
 		$ok      = false;
 		if ( $req['relevant'] && is_user_logged_in() ) {
 			$st = AKD_Account::status( get_current_user_id(), $req['ammo'] );
-			$ok = AKD_Docs::OK === $st['status'];
+			// 1.9.5: Bei Waffen mit WES-Pflicht nie vorab grün, das Original zu dieser Bestellung muss erst geprüft sein (Julia 22.12.).
+			$ok = AKD_Docs::OK === $st['status'] && empty( $req['wes_post'] );
 			if ( AKD_Docs::FEHLT !== $st['docs'][ AKD_Docs::AUSWEIS ]['status'] ) {
 				$have['ausweis'] = true;
 			}
@@ -644,6 +647,8 @@ class AKD_Checkout {
 		$order->save();
 		$order->add_order_note( 'Checkout Kundendokumente: Kunde ' . $labels[ $choice ] . '.'
 			. ( $files ? ' ' . count( $files ) . ' Datei(en) gehen an den bexio-Posteingang, sobald die Bestellung bezahlt oder bestätigt ist.' : '' )
+			. ( ! empty( $st['req']['wes_post'] ) ? ' Waffenerwerbsschein kommt im Original per Post oder im Laden.' : '' )
+			. ( ! empty( $st['req']['ammo_covered'] ) ? ' Munition im Warenkorb ist durch ' . ( ! empty( $st['req']['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch WES der Waffe».' : '' )
 			. ' Nach Zahlung Status «Dokumente fehlen», bis «Dokumente geprüft» gesetzt ist.' );
 		self::save_session( array( 'files' => array(), 'choice' => 'upload' ) );
 		if ( in_array( $order->get_status(), array( 'processing', 'on-hold' ), true ) ) {
@@ -745,6 +750,27 @@ class AKD_Checkout {
 	}
 
 	/** Inhalt des Kastens (auch Antwort der AJAX-Aufrufe). */
+	/** Hinweis: Waffenerwerbsschein im Original (Adresse aus den WooCommerce-Einstellungen). */
+	public static function wes_post_text() {
+		$addr = trim( implode( ', ', array_filter( array(
+			'Armatum GmbH',
+			get_option( 'woocommerce_store_address', '' ),
+			trim( get_option( 'woocommerce_store_postcode', '' ) . ' ' . get_option( 'woocommerce_store_city', '' ) ),
+		) ) ) );
+		return (string) apply_filters( 'akd_wes_post_text', 'Bitte schick uns den Waffenerwerbsschein im Original per Post (' . $addr . ') oder gib ihn im Laden ab. Hochladen musst du ihn nicht.' );
+	}
+
+	/** Verlangt eine Bestellung einen Waffenerwerbsschein im Original? */
+	public static function order_wes_post( WC_Order $order ) {
+		$groups = array();
+		foreach ( $order->get_items() as $item ) {
+			if ( is_callable( array( $item, 'get_product_id' ) ) ) {
+				$groups[] = array_values( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) );
+			}
+		}
+		return ! empty( self::requirements( $groups )['wes_post'] );
+	}
+
 	public static function panel_inner( array $st ) {
 		if ( ! $st['req']['relevant'] ) {
 			return '';
@@ -757,9 +783,21 @@ class AKD_Checkout {
 			}
 			return $h;
 		}
-		$h .= '<p>Für einige Artikel in deinem Warenkorb verlangt das Waffengesetz Dokumente. Lade sie hier hoch, dann können wir schneller liefern.</p>';
+		$todo = array_diff( array_keys( $st['req']['groups'] ), array_keys( $st['have'] ) );
+		$h   .= $todo
+			? '<p>Für einige Artikel in deinem Warenkorb verlangt das Waffengesetz Dokumente. Lade sie hier hoch, dann können wir schneller liefern.</p>'
+			: '<p>Für einige Artikel in deinem Warenkorb verlangt das Waffengesetz Dokumente.</p>';
 		if ( $st['req']['hint'] ) {
 			$h .= '<p class="akd-small">Den schriftlichen Vertrag senden wir dir zu.</p>';
+		}
+		if ( ! empty( $st['req']['wes_post'] ) ) {
+			$h .= '<div class="akd-row akd-post"><strong>Waffenerwerbsschein:</strong> ' . esc_html( self::wes_post_text() ) . '</div>';
+		}
+		if ( ! $todo ) {
+			foreach ( $st['req']['groups'] as $g => $def ) {
+				$h .= '<div class="akd-row akd-done"><strong>' . ( 'ausweis' === $g ? 'Ausweiskopie' : 'Nachweis' ) . ':</strong> liegt uns bereits vor.</div>';
+			}
+			return $h;
 		}
 		$c   = $st['choice'];
 		$h  .= '<div class="akd-choice">'
@@ -810,7 +848,7 @@ class AKD_Checkout {
 		$css = '.akd-co{border:2px solid #556b2f;border-radius:6px;padding:16px 18px;margin:0 0 24px;background:#fafaf7;font-family:Arial,sans-serif}'
 			. '.akd-co h3{margin:0 0 8px;font-size:18px}.akd-co label{display:block;margin:6px 0;font-size:14px}'
 			. '.akd-co select,.akd-co input[type=text],.akd-co input[type=file]{display:block;width:100%;max-width:420px;box-sizing:border-box;margin-top:3px;padding:8px;font-size:16px}'
-			. '.akd-row{border:1px solid #ddd;border-radius:6px;padding:8px 12px;margin:10px 0;background:#fff}.akd-done{background:#eef5e6}'
+			. '.akd-row{border:1px solid #ddd;border-radius:6px;padding:8px 12px;margin:10px 0;background:#fff}.akd-done{background:#eef5e6}.akd-post{background:#fdf8e6}'
 			. '.akd-co button{background:#556b2f;color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer;margin-top:6px}.akd-co .akd-remove{background:none;color:#556b2f;text-decoration:underline;padding:0 4px}'
 			. '.akd-small{font-size:13px;color:#555;margin:4px 0}.akd-ok{color:#2f5d0a;font-weight:bold}.akd-msg.err{color:#a00}.akd-msg.ok{color:#2f5d0a}.akd-choice label{font-weight:normal}';
 		$js = <<<'JS'

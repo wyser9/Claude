@@ -90,6 +90,15 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
 
+## Waffenerwerbsschein im Original (1.9.5)
+
+- Pascal 22.12.: Bei Waffen wird der Waffenerwerbsschein nicht hochgeladen. Er kommt im Original per Post (Adresse aus den WooCommerce-Einstellungen) oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).
+- Kasse: Bei Artikeln mit WES-Pflicht kein Nachweis-Feld mehr, nur die Ausweiskopie und ein Hinweis aufs Original. Liegt die Ausweiskopie schon vor, zeigt der Kasten keine Wahl und nichts zum Hochladen.
+- Bestellungen mit WES-Pflicht sind nie vorab grün, auch wenn in bexio ein WES liegt: nach Zahlung «Dokumente fehlen», bis das Original geprüft und «Dokumente geprüft» gesetzt ist.
+- Julia 22.12.: WES bzw. Ausnahmebewilligung der Waffe decken die Munition im gleichen Warenkorb (Art. 15 Abs. 1 WG). Die Bestellnotiz nennt die Bedingungen: Munition erst nach der Prüfung versenden (auch bei Teilversand), fällt die Waffe weg, braucht die Munition einen eigenen Nachweis, bei der Prüfung «Munition gedeckt durch WES der Waffe» vermerken.
+- Erinnerungs-Mail, «Meine Dokumente», Danke-Seite und Bestell-Mail sagen bei Waffen ebenfalls «im Original per Post».
+- Filter `akd_wes_post_text` für den Hinweistext.
+
 ## Korrekturen nach Test 1.9.3 (1.9.4)
 
 - Ivo H1: Kasten im Checkout zeigt beim Dienstausweis «(ohne Datum)» bzw. «(gültig bis …)», nicht mehr 01.01.1970.

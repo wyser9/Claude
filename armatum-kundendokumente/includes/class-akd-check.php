@@ -296,6 +296,26 @@ class AKD_Check {
 		if ( ! $missing ) {
 			$missing = array( 'eine Kopie deines Ausweises', 'einen Waffenerwerbsschein (nicht älter als 2 Jahre) oder einen Strafregisterauszug (nicht älter als 3 Monate)' );
 		}
+		// 1.9.5 (Pascal 22.12.): Bei Waffen kommt der Waffenerwerbsschein im Original, nicht als Upload.
+		$post = AKD_Checkout::order_wes_post( $order );
+		if ( $post ) {
+			$keep = array();
+			foreach ( $missing as $m ) {
+				if ( false === stripos( $m, 'Waffenerwerbsschein' ) ) {
+					$keep[] = $m;
+				}
+			}
+			$groups = array();
+			foreach ( $order->get_items() as $item ) {
+				if ( is_callable( array( $item, 'get_product_id' ) ) ) {
+					$groups[] = array_values( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) );
+				}
+			}
+			if ( isset( AKD_Checkout::requirements( $groups )['groups']['nachweis'] ) ) {
+				$keep[] = 'eine Kopie deiner Ausnahmebewilligung (nicht älter als 2 Jahre)';
+			}
+			$missing = $keep;
+		}
 		$lines   = array();
 		$lines[] = 'Hallo' . ( $name ? ' ' . $name : '' );
 		$lines[] = '';
@@ -304,11 +324,20 @@ class AKD_Check {
 		foreach ( $missing as $m ) {
 			$lines[] = '- ' . $m;
 		}
+		if ( $post ) {
+			$lines[] = '- den Waffenerwerbsschein im Original';
+			$lines[] = '';
+			$lines[] = AKD_Checkout::wes_post_text();
+		}
 		$lines[] = '';
-		$lines[] = 'Am einfachsten lädst du die Unterlagen hier hoch (Foto oder PDF):';
-		$lines[] = AKD_Upload::url( $order );
-		$lines[] = '';
-		$lines[] = 'Du kannst sie auch als Antwort auf diese E-Mail schicken. Sobald sie bei uns sind, geht deine Bestellung raus.';
+		if ( $missing ) {
+			$lines[] = 'Am einfachsten lädst du ' . ( $post ? 'die Kopien' : 'die Unterlagen' ) . ' hier hoch (Foto oder PDF):';
+			$lines[] = AKD_Upload::url( $order );
+			$lines[] = '';
+			$lines[] = 'Du kannst sie auch als Antwort auf diese E-Mail schicken. Sobald alles bei uns ist, geht deine Bestellung raus.';
+		} else {
+			$lines[] = 'Sobald der Waffenerwerbsschein bei uns ist, geht deine Bestellung raus.';
+		}
 		$lines[] = '';
 		$lines[] = 'Freundliche Grüsse';
 		$lines[] = 'Armatum GmbH';

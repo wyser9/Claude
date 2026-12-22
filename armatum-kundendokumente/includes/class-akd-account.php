@@ -118,7 +118,7 @@ class AKD_Account {
 		$d   = $r['docs'];
 		$rows = array(
 			array( 'Ausweiskopie (Pass, Identitätskarte oder Ausländerausweis)', $d[ AKD_Docs::AUSWEIS ], AKD_Docs::AUSWEIS ),
-			array( 'Waffenerwerbsschein oder Ausnahmebewilligung (max. 2 Jahre alt)', $d[ AKD_Docs::WES ], AKD_Docs::WES ),
+			array( 'Waffenerwerbsschein oder Ausnahmebewilligung (max. 2 Jahre alt, Waffenerwerbsschein für Waffen im Original)', $d[ AKD_Docs::WES ], AKD_Docs::WES ),
 			array( 'Strafregisterauszug (max. 3 Monate alt)', $d[ AKD_Docs::STRAF ], AKD_Docs::STRAF ),
 		);
 		if ( AKD_Docs::FEHLT !== $d[ AKD_Docs::JAGD ]['status'] ) {
@@ -132,7 +132,7 @@ class AKD_Account {
 		$icons = array( 'ok' => '✔', 'err' => '✘', 'wait' => '?', 'none' => '–' );
 		$color = array( 'ok' => '#0a7c2f', 'err' => '#b32d2e', 'wait' => '#8a6d00', 'none' => '#777' );
 
-		echo '<p>Für Waffen, Munition und weitere Artikel mit Erwerbsbedingung brauchen wir eine Kopie deines Ausweises und dazu einen Waffenerwerbsschein, eine Ausnahmebewilligung oder einen Strafregisterauszug. Lade sie hier hoch, dann müssen wir dich bei der nächsten Bestellung nicht danach fragen.</p>';
+		echo '<p>Für Waffen, Munition und weitere Artikel mit Erwerbsbedingung brauchen wir eine Kopie deines Ausweises und je nach Artikel einen Nachweis (z.B. Ausnahmebewilligung oder Strafregisterauszug). Lade sie hier hoch, dann müssen wir dich bei der nächsten Bestellung nicht danach fragen. Den Waffenerwerbsschein für eine Waffe schickst du uns im Original per Post oder gibst ihn im Laden ab.</p>';
 		echo '<table class="shop_table akd-docs"><tbody>';
 		foreach ( $rows as $row ) {
 			if ( AKD_Docs::JAGD === $row[2] ) {
@@ -188,9 +188,9 @@ class AKD_Account {
 			if ( AKD_Docs::OK === self::status( get_current_user_id() )['status'] ) {
 				return;
 			}
-			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und einen Waffenerwerbsschein, eine Ausnahmebewilligung oder einen Strafregisterauszug. Du kannst sie unter <a href="' . esc_url( self::url() ) . '">Mein Konto → Meine Dokumente</a> hochladen, auch nach der Bestellung.';
+			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Einen Waffenerwerbsschein schickst du uns im Original per Post. Alles andere kannst du unter <a href="' . esc_url( self::url() ) . '">Mein Konto → Meine Dokumente</a> hochladen, auch nach der Bestellung.';
 		} else {
-			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und einen Waffenerwerbsschein, eine Ausnahmebewilligung oder einen Strafregisterauszug. Nach der Bestellung erhältst du einen Link zum Hochladen.';
+			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Einen Waffenerwerbsschein schickst du uns im Original per Post. Für alles andere erhältst du nach der Bestellung einen Link zum Hochladen.';
 		}
 		wc_print_notice( $msg, 'notice' );
 	}
@@ -215,7 +215,7 @@ class AKD_Account {
 		$order = wc_get_order( $order_id );
 		$link  = $order ? self::order_link( $order ) : '';
 		if ( $link ) {
-			echo '<div class="woocommerce-info">Für deine Bestellung brauchen wir eine Ausweiskopie und einen Waffenerwerbsschein, eine Ausnahmebewilligung oder einen Strafregisterauszug, falls wir sie noch nicht haben. <a class="button" href="' . esc_url( $link ) . '">Dokumente hochladen</a></div>';
+			echo '<div class="woocommerce-info">Für deine Bestellung brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis, falls wir sie noch nicht haben.' . ( AKD_Checkout::order_wes_post( $order ) ? ' ' . esc_html( AKD_Checkout::wes_post_text() ) : '' ) . ' <a class="button" href="' . esc_url( $link ) . '">Dokumente hochladen</a></div>';
 		}
 	}
 
@@ -227,7 +227,7 @@ class AKD_Account {
 		if ( ! $link ) {
 			return;
 		}
-		$text = 'Für Artikel mit Erwerbsbedingung brauchen wir eine Ausweiskopie und einen Waffenerwerbsschein, eine Ausnahmebewilligung oder einen Strafregisterauszug, falls wir sie noch nicht haben. Hier kannst du sie hochladen:';
+		$text = 'Für Artikel mit Erwerbsbedingung brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis, falls wir sie noch nicht haben.' . ( AKD_Checkout::order_wes_post( $order ) ? ' ' . AKD_Checkout::wes_post_text() . ' Die übrigen Dokumente kannst du hier hochladen:' : ' Hier kannst du sie hochladen:' );
 		if ( $plain_text ) {
 			echo "\n" . esc_html( $text ) . "\n" . esc_url_raw( $link ) . "\n\n";
 		} else {
