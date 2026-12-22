@@ -38,3 +38,9 @@ Schreib A, B oder C in die Kommentare 👇
 - Kleine Ausschnitte (d1 540×700, d2 600×840, d3 720×720, d4 720×600) NICHT strecken: kleiner auf Anthrazit setzen. Quelle sind die Originale in src/ (2252×4000), Ausschnitte daraus. Keine Stichprobe nötig.
 
 - Julia 22.12. 17:21: Stufe-3-OK (BUL-Logo ok, «sollen den Hochschlag verringern» ok, Auflage d1 nicht als Titel = erfüllt). Carla CI-OK 22.12. Viktor-Freigabe 22.12. 17:21 erteilt. Tina misst nach 48 h.
+
+## ÄNDERUNG Pascal 22.12. 17:21 («Nein da wird nichts gesperrt»)
+Pascal (Inhaber) entscheidet für DIESEN Beitrag: ganze Pistolen dürfen auf Instagram. Keine generelle Regeländerung.
+- Reel = Pascals Video v1 (11,6 s Rundgang um eine Pistole), als reel.mp4 1080×1920, OHNE Ton (Inhalt der Tonspur nicht geprüft), Cover = cover.jpg (f4 Seitenansicht, nie Mündung frontal, Carla).
+- Optional Karussell/Story mit f4, f3, f1 und Details; f2 (Mündungen frontal) nicht verwenden.
+- Weiter gilt: kein Preis, keine Verfügbarkeit, kein Link, Modell allgemein («2011»), Caption wie oben. Julia und Viktor informiert.
