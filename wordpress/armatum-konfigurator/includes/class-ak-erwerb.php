@@ -69,7 +69,7 @@ class AK_Erwerb {
 	const TEXT_SAMMLER = 'Ausnahmebewilligung Sammler';
 
 	const TEXT_AUSWEIS = 'gültige Ausweiskopie (Pass/ID)';
-	const TEXT_AB      = 'Ausnahmebewilligung (Sportschützen: Kleine Ausn.-Bewilligung Sportschütze, Sammler: Ausnahmebewilligung klein)';
+	const TEXT_AB      = 'Ausnahmebewilligung für Sportschützen oder Sammler (Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler)'; // Julia 22.12.
 	const TEXT_KANTON  = 'kantonale Ausnahmebewilligung';
 	const TEXT_WES     = 'WES (Waffenerwerbsschein)';
 	const ABKLAERUNG   = 'Abklärung durch Armatum';
