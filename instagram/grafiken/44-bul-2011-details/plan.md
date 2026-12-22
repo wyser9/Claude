@@ -36,3 +36,5 @@ Schreib A, B oder C in die Kommentare 👇
 ## Carla 22.12. (CI-OK Plan + Caption)
 - Text unten auf olivem Balken #4e5743, weisse Arial, sichere Zone 20 % unten frei. Logo auf Folie 1 und Fragefolie.
 - Kleine Ausschnitte (d1 540×700, d2 600×840, d3 720×720, d4 720×600) NICHT strecken: kleiner auf Anthrazit setzen. Quelle sind die Originale in src/ (2252×4000), Ausschnitte daraus. Keine Stichprobe nötig.
+
+- Julia 22.12. 17:21: Stufe-3-OK (BUL-Logo ok, «sollen den Hochschlag verringern» ok, Auflage d1 nicht als Titel = erfüllt). Carla CI-OK 22.12. Viktor-Freigabe angefragt.
