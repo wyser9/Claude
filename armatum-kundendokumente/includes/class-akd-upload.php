@@ -322,12 +322,14 @@ class AKD_Upload {
 	/** Dokumentarten, die für eine Bestellung zählen (Upload-Seite). */
 	public static function allowed_types( WC_Order $order ) {
 		$req = AKD_Checkout::order_requirements( $order );
-		if ( empty( $req['relevant'] ) || ( ! isset( $req['groups']['nachweis'] ) && empty( $req['wes_post'] ) ) ) {
+		if ( empty( $req['relevant'] ) || ( ! isset( $req['groups']['nachweis'] ) && ! isset( $req['groups']['straf'] ) && empty( $req['wes_post'] ) ) ) {
 			return array_keys( self::types() );
 		}
 		$ok = array( 'ausweis', 'auslaender' );
-		if ( isset( $req['groups']['nachweis'] ) ) {
-			$ok = array_merge( $ok, $req['groups']['nachweis'][0] );
+		foreach ( array( 'nachweis', 'straf' ) as $g ) { // 1.9.9 (Ivo B4): auch die Strafregister-Gruppe.
+			if ( isset( $req['groups'][ $g ] ) ) {
+				$ok = array_merge( $ok, $req['groups'][ $g ][0] );
+			}
 		}
 		return $ok;
 	}

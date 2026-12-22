@@ -51,7 +51,7 @@ $r = AKD_Docs::evaluate( array(
 	array( 'name' => 'WES 01.11.2024.pdf', 'created' => 0 ),
 	array( 'name' => 'Strafregisterauszug.pdf', 'created' => $d( '15.10.2026' ) ),
 ), $now );
-t( 'Strafregister per Upload-Datum ok', 'ok' === $r['status'] && 'Upload-Datum' === $r['docs']['strafregister']['date_source'] );
+t( 'Strafregister nur per Upload-Datum: prüfen (1.9.9, Ivo H24)', 'pruefen' === $r['status'] && 'Upload-Datum' === $r['docs']['strafregister']['date_source'] );
 t( 'WES zu alt', 'fehlt' === $r['docs']['wes']['status'] );
 
 // Strafregister 4 Monate alt.
@@ -152,6 +152,12 @@ $r = AKD_Docs::evaluate( array( $id, $aus_old ), $now, false, array( 'ausnahme' 
 t( 'H19: alte Bewilligung: Auszug fehlt', 'fehlt' === $r['status'] && preg_grep( '/Strafregisterauszug/', $r['missing'] ) );
 $r = AKD_Docs::evaluate( array( $id, $aus_old, $str ), $now, false, array( 'ausnahme' => true, 'straf_too' => true ) );
 t( 'H19: alte Bewilligung + Auszug: prüfen', 'pruefen' === $r['status'] && ! $r['missing'] );
+
+// 1.9.9 (Ivo H24, H25).
+$r = AKD_Docs::evaluate( array( $id, array( 'name' => 'Strafregisterauszug.pdf', 'created' => $now - 10 * 86400 ) ), $now, false, array( 'straf' => true ) );
+t( 'H24: Auszug ohne Datum im Namen nur «prüfen»', 'pruefen' === $r['docs']['strafregister']['status'] && 'ok' !== $r['status'] );
+$r = AKD_Docs::evaluate( array( $id, array( 'name' => 'WES 01.10.2023 gültig bis 10.01.2027.pdf', 'created' => 0 ) ), $now, true );
+t( 'H25: Datum in der Zukunft zählt nicht als Ausstelldatum', $d( '01.10.2023' ) === $r['docs']['wes']['date'] && 'fehlt' === $r['docs']['wes']['status'] );
 
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
 exit( $fail ? 1 : 0 );

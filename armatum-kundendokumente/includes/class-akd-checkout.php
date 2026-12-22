@@ -404,13 +404,15 @@ class AKD_Checkout {
 		if ( isset( $req['groups']['straf'] ) ) {
 			$recent = AKD_Docs::add_months( time(), -AKD_Docs::STRAF_MONATE );
 			if ( is_user_logged_in() && isset( $st['docs'] ) ) {
-				if ( AKD_Docs::FEHLT !== $st['docs'][ AKD_Docs::STRAF ]['status'] || ( ! empty( $st['docs'][ AKD_Docs::AUSNAHME ]['date'] ) && $st['docs'][ AKD_Docs::AUSNAHME ]['date'] >= $recent ) ) {
+				if ( AKD_Docs::FEHLT !== $st['docs'][ AKD_Docs::STRAF ]['status'] ) {
 					$have['straf'] = true;
+				} elseif ( ! empty( $st['docs'][ AKD_Docs::AUSNAHME ]['date'] ) && $st['docs'][ AKD_Docs::AUSNAHME ]['date'] >= $recent ) {
+					$have['straf'] = 'bewilligung';
 				}
 			}
 			foreach ( $pending as $p ) {
-				if ( 'ausnahme' === $p['type'] && ! empty( $p['ts'] ) && $p['ts'] >= $recent ) {
-					$have['straf'] = true;
+				if ( 'ausnahme' === $p['type'] && ! empty( $p['ts'] ) && $p['ts'] >= $recent && empty( $have['straf'] ) ) {
+					$have['straf'] = 'bewilligung';
 				}
 			}
 		}
@@ -849,7 +851,7 @@ class AKD_Checkout {
 		}
 		if ( ! $todo ) {
 			foreach ( $st['req']['groups'] as $g => $def ) {
-				$h .= '<div class="akd-row akd-done"><strong>' . self::group_title( $g ) . ':</strong> ' . ( 'straf' === $g ? 'nicht nötig oder liegt uns bereits vor.' : 'liegt uns bereits vor.' ) . '</div>';
+				$h .= '<div class="akd-row akd-done"><strong>' . self::group_title( $g ) . ':</strong> ' . ( 'bewilligung' === ( $st['have'][ $g ] ?? '' ) ? 'nicht nötig, deine Ausnahmebewilligung ist nicht älter als 3 Monate.' : 'liegt uns bereits vor.' ) . '</div>';
 			}
 			return $h;
 		}
@@ -864,7 +866,7 @@ class AKD_Checkout {
 			foreach ( $st['req']['groups'] as $g => $def ) {
 				$title = self::group_title( $g );
 				if ( isset( $st['have'][ $g ] ) ) {
-					$h .= '<div class="akd-row akd-done"><strong>' . esc_html( $title ) . ':</strong> liegt uns bereits vor.</div>';
+					$h .= '<div class="akd-row akd-done"><strong>' . esc_html( $title ) . ':</strong> ' . ( 'bewilligung' === $st['have'][ $g ] ? 'nicht nötig, deine Ausnahmebewilligung ist nicht älter als 3 Monate.' : 'liegt uns bereits vor.' ) . '</div>';
 					continue;
 				}
 				$p = null;

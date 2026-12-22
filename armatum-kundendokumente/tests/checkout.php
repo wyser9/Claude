@@ -397,6 +397,19 @@ function akd_co_test() {
 	$t( 'H19: Kasten zeigt Feld «Strafregisterauszug»', false !== strpos( $html, '<legend>Strafregisterauszug</legend>' ) );
 	wp_set_current_user( 0 );
 
+	// 1.9.9 (Ivo B4, H26).
+	$o14 = wc_create_order(); $o14->add_product( wc_get_product( $repet ) ); $o14->add_product( wc_get_product( $sammler ) ); $o14->save();
+	$fh  = $form->invoke( null, $o14, array() );
+	$t( 'B4: Upload-Seite Repetierer + Sammler bietet Strafregisterauszug und Bewilligung', false !== strpos( $fh, 'value="strafregister"' ) && false !== strpos( $fh, 'value="ausnahme"' ) && false === strpos( $fh, 'value="wes"' ) );
+	$t( 'B4: Strafregisterauszug dort erlaubt', in_array( 'strafregister', AKD_Upload::allowed_types( $o14 ), true ) );
+	wp_set_current_user( $uid );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-1 month' ) ) . ' Ausnahmebewilligung Gruen.pdf' ) );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $repet ); WC()->cart->add_to_cart( $sammler );
+	$ajax( 'ajax_choice', array( 'choice' => 'upload' ) );
+	$html = AKD_Checkout::panel();
+	$t( 'H26: Kasten sagt «nicht nötig» statt «liegt vor»', false !== strpos( $html, 'nicht nötig, deine Ausnahmebewilligung' ), wp_strip_all_tags( $html ) );
+	wp_set_current_user( 0 );
+
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
 	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );

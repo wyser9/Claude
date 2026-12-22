@@ -90,6 +90,13 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
 
+## Nachbesserungen aus Test 1.9.8 (1.9.9)
+
+- B4: Die Upload-Seite bietet bei Repetierbüchse mit Sammlerwaffe den Strafregisterauszug an und nimmt ihn an.
+- H24: Ein Strafregisterauszug ohne Datum im Dateinamen ist höchstens «prüfen» (das Upload-Datum in bexio sagt nichts über das Ausstelldatum).
+- H25: Bei WES, Ausnahmebewilligung, Strafregister und Jagdschein zählt kein Datum in der Zukunft als Ausstelldatum; von mehreren Daten zählt das späteste bis heute.
+- H26: Der Kasten sagt beim Strafregisterauszug «nicht nötig, deine Ausnahmebewilligung ist nicht älter als 3 Monate» statt «liegt uns bereits vor».
+
 ## Nachbesserungen aus Test 1.9.7 (1.9.8)
 
 - H17: Zu alte Nachweise werden schon beim Hochladen abgelehnt (Strafregisterauszug älter als 3 Monate, WES oder Ausnahmebewilligung älter als 2 Jahre), in der Kasse, auf der Upload-Seite und in «Meine Dokumente».

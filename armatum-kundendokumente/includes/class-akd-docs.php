@@ -195,9 +195,13 @@ class AKD_Docs {
 				continue;
 			}
 			$dates = self::dates( $f['name'] );
+			// 1.9.9 (Ivo H25): Bei Ausstelldaten zählt kein Datum in der Zukunft (z.B. «gültig bis 10.01.2027»).
+			if ( in_array( $type, array( self::WES, self::AUSNAHME, self::STRAF, self::JAGD ), true ) ) {
+				$dates = array_values( array_filter( $dates, function ( $x ) use ( $now ) { return $x <= $now + 86400; } ) );
+			}
 			$by[ $type ][] = array(
 				'name'    => $f['name'],
-				'date'    => $dates ? end( $dates ) : 0,
+				'date'    => $dates ? max( $dates ) : 0,
 				'created' => (int) ( $f['created'] ?? 0 ),
 			);
 		}
@@ -251,8 +255,10 @@ class AKD_Docs {
 			}
 			$until = self::add_months( $best['use'], $months );
 			$valid = $until >= $today;
+			// 1.9.9 (Ivo H24): Ein Strafregisterauszug ohne Datum im Namen ist höchstens «prüfen» (Upload-Datum sagt nichts über das Ausstelldatum).
+			$st    = $valid ? ( ( self::STRAF === $type && ! $best['date'] ) ? self::PRUEFEN : self::OK ) : self::FEHLT;
 			$docs[ $type ] = array(
-				'status'      => $valid ? self::OK : self::FEHLT,
+				'status'      => $st,
 				'name'        => $best['name'],
 				'date'        => $best['use'],
 				'date_source' => $best['source'],
