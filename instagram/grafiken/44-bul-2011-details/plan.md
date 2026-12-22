@@ -1,0 +1,34 @@
+# #44 «Was macht eine 2011 aus?» – Detail-Reel aus Pascals Ladenfotos
+
+- Quelle: Pascal 22.12.2026 17:18, 4 Fotos + 1 Video (src/), «Für insta». Modell laut Shop: BUL Armory SAS II TAC Comp 9mm Para 5" Schwarz (SAS-TAC-COMP-BLK-9), Coordinator-Vermutung von Pascal mit 👍 bestätigt.
+- Regel Julia 13.12./20.12.: keine vollständigen Waffen aus unserem Angebot auf Meta. Darum NUR Detailbilder (d1–d4), Technik-Beitrag. Kein Preis, keine Verfügbarkeit («an Lager», «auf Bestellung», «aus unserem Laden»), kein Link aufs Produkt, Modellname nur allgemein («2011 von BUL»), nie «SAS II TAC Comp».
+- Ganzbilder f1–f4 und Video v1 (zeigt durchgehend die ganze Waffe) NICHT auf Meta: an Salome als echtes Produktbild für SAS-TAC-COMP-BLK-9 und für den Newsletter.
+- Format: Slideshow-Reel (Marks Reel-Regel) aus d1–d4 + Fragefolie, Feed + FB-Spiegel (erstes Bild + Text), Standort Fulenbach (location_id 109934269036447).
+- Termin: Mo 28.12.2026 18:30, nur nach Stufe 3 (Julia + Carla, Viktor gibt frei).
+
+## Folien
+1. d1-kompensatoren.jpg – Titel «Was macht eine 2011 aus?»
+2. d4-schlitten.jpg – «Leichtbaufenster und Kompensator im Schlitten»
+3. d2-griff.jpg – «Doppelreihiges Griffstück mit Griffstruktur und Magazintrichter»
+4. d3-hahn-kimme.jpg – «Hahn, Kimme, Daumensicherung»
+5. Frage A/B/C + Newsletter
+
+## Caption (Entwurf)
+Was macht eine 2011 aus? 🔍
+
+Vier Details, die man erst auf den zweiten Blick sieht:
+1️⃣ Kompensator im Schlitten: Die Gase strömen nach oben aus und sollen den Hochschlag verringern.
+2️⃣ Leichtbaufenster: weniger bewegte Masse im Schlitten.
+3️⃣ Doppelreihiges Griffstück mit Griffstruktur und Magazintrichter für schnelle Wechsel.
+4️⃣ Hahn, Kimme und Daumensicherung im Detail.
+
+Was ist dir bei einer Sportpistole am wichtigsten?
+A) Abzug  B) Griff  C) Visierung
+Schreib A, B oder C in die Kommentare 👇
+
+📸 Armatum, Fulenbach SO
+📩 Newsletter: armatum.ch/newsletter
+
+#armatum #fulenbach #2011 #ipsc #sportschiessen #dynamicshooting #pistole #technik #swissshooting #solothurn #olten
+
+- Seriennummern: in d1–d4 keine sichtbar (geprüft 22.12.).
