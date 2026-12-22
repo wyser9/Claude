@@ -130,7 +130,7 @@ class AKD_Check {
 				'missing' => array(),
 			);
 		} else {
-			$result += AKD_Docs::evaluate( $files, time(), self::is_ammo( $order ) );
+			$result += AKD_Docs::evaluate( $files, time(), self::is_ammo( $order ), AKD_Checkout::need( AKD_Checkout::order_requirements( $order ) ) );
 			$result['files'] = count( $files );
 			if ( $contact && ! $files && ! AKD_Index::contact_files( $contact ) ) {
 				$result['status'] = 'pruefen';
@@ -190,9 +190,9 @@ class AKD_Check {
 	/** Text für den Kommentar im bexio-Auftrag. */
 	public static function comment_text( array $r ) {
 		$a     = $r['docs'][ AKD_Docs::AUSWEIS ];
-		$parts = array( 'Ausweiskopie gültig bis ' . gmdate( 'd.m.Y', $a['until'] ) . ' (' . $a['name'] . ')' );
-		foreach ( array( AKD_Docs::WES => 'Waffenerwerbsschein/Ausnahmebewilligung', AKD_Docs::STRAF => 'Strafregisterauszug' ) as $t => $label ) {
-			$d = $r['docs'][ $t ];
+		$parts = array( ! empty( $a['until'] ) ? 'Ausweiskopie gültig bis ' . gmdate( 'd.m.Y', $a['until'] ) . ' (' . ( $a['name'] ?? '' ) . ')' : 'Ausweiskopie von Hand geprüft' );
+		foreach ( array( AKD_Docs::WES => 'Waffenerwerbsschein', AKD_Docs::AUSNAHME => 'Ausnahmebewilligung', AKD_Docs::STRAF => 'Strafregisterauszug' ) as $t => $label ) {
+			$d = $r['docs'][ $t ] ?? array( 'status' => '' );
 			if ( AKD_Docs::OK === $d['status'] ) {
 				$parts[] = sprintf( '%s vom %s%s, gültig bis %s (%s)', $label, gmdate( 'd.m.Y', $d['date'] ), 'Upload-Datum' === $d['date_source'] ? ' (Upload-Datum)' : '', gmdate( 'd.m.Y', $d['until'] ), $d['name'] );
 			}
@@ -234,7 +234,7 @@ class AKD_Check {
 		if ( ! empty( $r['docs'] ) ) {
 			$labels = AKD_Docs::labels();
 			$parts  = array();
-			foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ) as $t ) {
+			foreach ( array( AKD_Docs::AUSWEIS, AKD_Docs::WES, AKD_Docs::AUSNAHME, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ) as $t ) {
 				if ( ! isset( $r['docs'][ $t ] ) ) {
 					continue;
 				}
@@ -311,7 +311,9 @@ class AKD_Check {
 					$groups[] = array_values( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) );
 				}
 			}
-			if ( isset( AKD_Checkout::requirements( $groups )['groups']['nachweis'] ) ) {
+			$has_ausn = (bool) array_filter( $keep, function ( $m ) { return false !== stripos( $m, 'Ausnahmebewilligung' ); } );
+			$ausn_ok  = isset( $r['docs'][ AKD_Docs::AUSNAHME ]['status'] ) && AKD_Docs::FEHLT !== $r['docs'][ AKD_Docs::AUSNAHME ]['status'];
+			if ( ! $has_ausn && ! $ausn_ok && isset( AKD_Checkout::requirements( $groups )['groups']['nachweis'] ) ) {
 				$keep[] = 'eine Kopie deiner Ausnahmebewilligung (nicht älter als 2 Jahre)';
 			}
 			$missing = $keep;
@@ -357,7 +359,7 @@ class AKD_Check {
 		$known   = ! empty( $r['status'] ) && 'warten' !== $r['status'];
 		$need_id = ! $known || 'ok' !== ( $docs[ AKD_Docs::AUSWEIS ]['status'] ?? '' );
 		$need_pr = ! $known || ! array_filter(
-			array( AKD_Docs::WES, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ),
+			array( AKD_Docs::WES, AKD_Docs::AUSNAHME, AKD_Docs::STRAF, AKD_Docs::JAGD, AKD_Docs::DIENST, AKD_Docs::EFP ),
 			function ( $k ) use ( $docs ) {
 				return in_array( $docs[ $k ]['status'] ?? '', array( 'ok', 'pruefen' ), true );
 			}

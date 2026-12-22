@@ -16,10 +16,10 @@ t( 'Ausländerausweis', 'ausweis' === AKD_Docs::classify( 'Ausländerausweis B b
 t( 'Niederlassungsbewilligung', 'ausweis' === AKD_Docs::classify( 'Niederlassungsbewilligung C.pdf' ) );
 t( 'Permis de séjour', 'ausweis' === AKD_Docs::classify( 'Permis de séjour.pdf' ) );
 t( 'Führerausweis zählt nicht', null === AKD_Docs::classify( 'Führerausweis.pdf' ) );
-t( 'Sammler = WES-Gruppe', 'wes' === AKD_Docs::classify( '04.06.2026 Sammler Roy.pdf' ) );
-t( 'Ausnahmebewilligung', 'wes' === AKD_Docs::classify( 'Ausnahmebewilligung 2026-01-05.pdf' ) );
+t( 'Sammler = Ausnahmebewilligung (1.9.6)', 'ausnahme' === AKD_Docs::classify( '04.06.2026 Sammler Roy.pdf' ) );
+t( 'Ausnahmebewilligung', 'ausnahme' === AKD_Docs::classify( 'Ausnahmebewilligung 2026-01-05.pdf' ) );
 $r = AKD_Docs::evaluate( array( array( 'name' => '04.06.2026 Sammler Roy.pdf', 'created' => 0 ), array( 'name' => '12.12.2025 Waffenerwerbsschein.jpg', 'created' => 0 ), array( 'name' => '11.10.2025 Sammler Roy TLR-8XG.pdf', 'created' => 0 ) ), $now );
-t( 'neuestes Dokument zählt (Sammler 04.06.2026)', $d( '04.06.2026' ) === $r['docs']['wes']['date'] && $d( '04.06.2028' ) === $r['docs']['wes']['until'] );
+t( 'neuestes Dokument zählt (Sammler 04.06.2026)', $d( '04.06.2026' ) === $r['docs']['ausnahme']['date'] && $d( '04.06.2028' ) === $r['docs']['ausnahme']['until'] && $d( '12.12.2025' ) === $r['docs']['wes']['date'] );
 t( 'WES', 'wes' === AKD_Docs::classify( 'WES 2025.pdf' ) );
 t( 'Waffenerwerbsschein', 'wes' === AKD_Docs::classify( 'Waffenerwerbsschein_Muster.pdf' ) );
 t( 'Strafregister', 'strafregister' === AKD_Docs::classify( 'Strafregisterauszug Muster.pdf' ) );
@@ -110,6 +110,25 @@ t( 'Dienstausweis prüfen: nichts weiteres verlangt (Ivo H5)', array() === array
 t( 'Waffe mit Dienstausweis: WES weiter verlangt', 'fehlt' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'Dienstausweis.pdf', 'created' => 0 ) ), $now, false )['status'] );
 t( 'Dienstausweis gültig bis: prüfen', 'pruefen' === AKD_Docs::evaluate( array( $f[0], array( 'name' => '01.03.2030 Dienstausweis.pdf', 'created' => 0 ) ), $now, true )['status'] );
 t( 'WES bleibt ok neben EFP', 'ok' === AKD_Docs::evaluate( array( $f[0], array( 'name' => 'WES 01.11.2026.pdf', 'created' => 0 ), $f[1] ), $now, true )['status'] );
+
+// 1.9.6 Julia 22.12.: drei Fälle.
+$id  = array( 'name' => 'Ausweis 31.05.2031.pdf', 'created' => 0 );
+$wes = array( 'name' => 'WES 01.11.2026.pdf', 'created' => 0 );
+$aus = array( 'name' => '01.10.2026 Ausnahmebewilligung Sammler.pdf', 'created' => 0 );
+$r = AKD_Docs::evaluate( array( $id, $wes ), $now, false, array( 'ausnahme' => true ) );
+t( 'Julia 1: WES reicht nie für Sammlerwaffe', 'fehlt' === $r['status'] && preg_grep( '/Ausnahmebewilligung/', $r['missing'] ), print_r( $r['missing'], true ) );
+$r = AKD_Docs::evaluate( array( $id, $wes ), $now, false, array( 'wes_post' => true ) );
+t( 'Julia 2: gespeicherter WES zählt nicht für Waffe', 'fehlt' === $r['status'] && preg_grep( '/im Original/', $r['missing'] ) && ! preg_grep( '/Strafregister/', $r['missing'] ) );
+$r = AKD_Docs::evaluate( array( $id, $wes ), $now, true );
+t( 'Julia 2: gespeicherter WES zählt für Munition', 'ok' === $r['status'] );
+$r = AKD_Docs::evaluate( array( $id, array( 'name' => 'WES 01.10.2024.pdf', 'created' => 0 ) ), $now, true );
+t( 'Julia 2: WES älter als 2 Jahre zählt auch für Munition nicht', 'fehlt' === $r['status'] );
+$r = AKD_Docs::evaluate( array( $id, $aus ), $now, false, array( 'ausnahme' => true ) );
+t( 'Julia 3: gespeicherte Ausnahmebewilligung bei Waffe nur «prüfen»', 'pruefen' === $r['status'] && ! $r['missing'] );
+$r = AKD_Docs::evaluate( array( $id, $aus ), $now, true );
+t( 'Ausnahmebewilligung zählt für Munition', 'ok' === $r['status'] );
+$r = AKD_Docs::evaluate( array( $id, $aus, $wes ), $now, false, array( 'ausnahme' => true, 'wes_post' => true ) );
+t( 'Sammler + WES-Waffe: fehlt bis WES-Original', 'fehlt' === $r['status'] && 1 === count( $r['missing'] ) );
 
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
 exit( $fail ? 1 : 0 );

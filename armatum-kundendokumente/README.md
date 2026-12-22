@@ -90,6 +90,17 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
 
+## WES und Ausnahmebewilligung getrennt (1.9.6)
+
+Julia 22.12. (zu Ivos Test 1.9.5, B1–B3, H1–H3, H6):
+- Ausnahmebewilligung (Sammler, Sportschütze, kantonal) ist eine eigene Dokumentart, getrennt vom WES. Ein WES reicht nie für eine Waffe mit Ausnahmebewilligungs-Pflicht (Art. 5 WG, Art. 28c ff. WV).
+- Ein gespeicherter WES zählt bei einer Waffe nie (gilt nur für den Erwerb, für den er ausgestellt ist). Er zählt nur noch für Munition, höchstens 2 Jahre alt. Waffenbestellungen mit WES-Pflicht bleiben «fehlt», bis das Original von Hand geprüft ist (keine automatische Grün-Meldung, kein bexio-Kommentar «vorhanden», Erinnerung möglich, Express wird gehalten).
+- Eine gespeicherte Ausnahmebewilligung gilt bei einer Waffe höchstens als «prüfen»: die Handprüfung gleicht Bewilligung und Waffe ab.
+- Danke-Seite, Bestell-Mail und Hinweis in der Kasse rechnen mit dem Bedarf der Bestellung; der Hinweis aufs WES-Original erscheint nur bei Waffen mit WES-Pflicht.
+- Upload-Seite: bei Waffen mit WES-Pflicht ist «Waffenerwerbsschein» nicht wählbar, ein WES-Upload wird abgelehnt.
+- Julias Munitions-Notiz auch beim Express-Weg und beim Kunden mit gespeicherter Ausnahmebewilligung.
+- Tests geben bei Fehlern Exit-Code 1 zurück.
+
 ## Waffenerwerbsschein im Original (1.9.5)
 
 - Pascal 22.12.: Bei Waffen wird der Waffenerwerbsschein nicht hochgeladen. Er kommt im Original per Post (Adresse aus den WooCommerce-Einstellungen) oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).

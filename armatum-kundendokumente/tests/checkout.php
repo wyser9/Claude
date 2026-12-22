@@ -205,12 +205,13 @@ function akd_co_test() {
 
 	// Angemeldeter Kunde mit grüner Prüfung.
 	$uid = username_exists( 'gruen' ) ?: wp_create_user( 'gruen', 'pw', 'gruen@example.com' );
-	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Ausnahmebewilligung Gruen.pdf' ) );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Waffenerwerbsschein Gruen.pdf' ) );
 	wp_set_current_user( $uid );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni ); // 1.9.6: gespeicherter WES zählt nur noch für Munition (Julia 22.12.).
 	$html = AKD_Checkout::panel();
 	$t( 'grün: nur Hinweis «Deine Dokumente liegen vor»', false !== strpos( $html, 'Deine Dokumente liegen vor' ) && false === strpos( $html, 'class="akd-send"' ), substr( strip_tags( $html ), 0, 200 ) );
 	$t( 'grün: keine Sperre', '' === AKD_Checkout::error( false ) );
-	$o4 = wc_create_order( array( 'customer_id' => $uid ) ); $o4->add_product( wc_get_product( $sammler ) ); $o4->save();
+	$o4 = wc_create_order( array( 'customer_id' => $uid ) ); $o4->add_product( wc_get_product( $muni ) ); $o4->save();
 	AKD_Checkout::order_processed( $o4 );
 	$o4->payment_complete();
 	$t( 'grün: nach Zahlung «In Bearbeitung»', 'processing' === wc_get_order( $o4->get_id() )->get_status() );
@@ -315,6 +316,39 @@ function akd_co_test() {
 	$t( 'Pistole mit alten Dokumenten: «Dokumente fehlen» bis Original geprüft', 'dok-fehlen' === wc_get_order( $o9->get_id() )->get_status() );
 	wp_set_current_user( 0 );
 
+	// 1.9.6 (Ivo B1-B3, H3, H6; Julia 22.12.).
+	$res9 = AKD_Check::run( wc_get_order( $o9->get_id() ), true );
+	$t( 'B1: Waffe mit WES in bexio nicht grün', 'fehlt' === $res9['status'] && preg_grep( '/im Original/', $res9['missing'] ), wp_json_encode( $res9['missing'] ) );
+	ob_start(); AKD_Account::thankyou( $o9->get_id() ); $ty = ob_get_clean();
+	$t( 'B2: Danke-Seite beim angemeldeten Kunden mit WES nennt Original', false !== strpos( $ty, 'im Original per Post' ), $ty );
+	$form = new ReflectionMethod( 'AKD_Upload', 'form' ); $form->setAccessible( true );
+	$fh   = $form->invoke( null, wc_get_order( $o9->get_id() ), array() );
+	$t( 'B3: Upload-Seite bei Waffe ohne WES-Auswahl, mit Hinweis', false === strpos( $fh, 'value="wes"' ) && false !== strpos( $fh, 'value="ausweis"' ) && false !== strpos( $fh, 'im Original per Post' ) );
+	$pr = AKD_Upload::process( wc_get_order( $o9->get_id() ), 'wes', '01.03.2026', array( 'name' => 'w.png', 'tmp_name' => $png, 'error' => 0, 'size' => filesize( $png ) ) );
+	$t( 'B3: WES-Upload für Waffenbestellung abgelehnt', ! $pr[0] && false !== strpos( $pr[1], 'Original' ) );
+	wp_set_current_user( $uid );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Waffenerwerbsschein Gruen.pdf' ) );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $sammler );
+	$st = AKD_Checkout::state();
+	$t( 'H3/Julia 1: Sammlerwaffe, Kunde hat nur WES: Nachweis offen', ! $st['ok'] && array( 'nachweis' ) === $st['open'], wp_json_encode( $st['open'] ) );
+	update_user_meta( $uid, '_akd_uploads', array( '31.05.2031 Ausweis Gruen.pdf', gmdate( 'd.m.Y', strtotime( '-2 months' ) ) . ' Ausnahmebewilligung Gruen.pdf' ) );
+	$st = AKD_Checkout::state();
+	$t( 'Julia 3: Sammlerwaffe mit gespeicherter Bewilligung: nichts hochladen, aber nicht grün', ! $st['ok'] && ! $st['open'], wp_json_encode( array( $st['open'], $st['have'], AKD_Upload::names_for_user( $uid ) ) ) );
+	$o10 = wc_create_order( array( 'customer_id' => $uid, 'created_via' => 'store-api' ) ); $o10->add_product( wc_get_product( $sammler ) ); $o10->add_product( wc_get_product( $muni ) ); $o10->save();
+	WC()->cart->add_to_cart( $muni );
+	AKD_Checkout::order_processed( $o10 );
+	$o10->payment_complete();
+	$n10 = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $o10->get_id() ) ), 'content' ) );
+	$t( 'H6: grüner Kunde mit Bewilligung + Munition: «Dokumente fehlen» und Julias Notiz', 'dok-fehlen' === wc_get_order( $o10->get_id() )->get_status() && false !== strpos( $n10, 'Ausnahmebewilligung der Waffe gedeckt' ) );
+	wp_set_current_user( 0 );
+	$o11 = wc_create_order( array( 'created_via' => 'checkout' ) ); $o11->add_product( wc_get_product( $pistole ) ); $o11->add_product( wc_get_product( $muni ) ); $o11->save();
+	$o11->payment_complete( 'TW11' );
+	$n11 = implode( ' ', wp_list_pluck( wc_get_order_notes( array( 'order_id' => $o11->get_id() ) ), 'content' ) );
+	$t( 'H6: Express Pistole + Munition: Notiz mit Original und Julias Bedingungen', 'dok-fehlen' === wc_get_order( $o11->get_id() )->get_status() && false !== strpos( $n11, 'im Original' ) && false !== strpos( $n11, 'Munition gedeckt' ), $n11 );
+	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni );
+	ob_start(); AKD_Account::checkout_notice(); $cn = ob_get_clean();
+	$t( 'H2: Hinweis bei reiner Munition ohne WES-Original', '' !== $cn && false === strpos( $cn, 'Original' ), $cn );
+
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );
 	$new = AKD_Checkout::tmp_dir() . '/akd-neu'; file_put_contents( $new, 'x' );
@@ -326,5 +360,8 @@ function akd_co_test() {
 	// Ausgeschaltet: kein Kasten.
 	update_option( 'akd_checkout_upload', 'no' );
 	echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
+	if ( $fail ) {
+		exit( 1 ); // 1.9.6 (Ivo H1): Fehler auch im Exit-Code.
+	}
 }
 akd_co_test();

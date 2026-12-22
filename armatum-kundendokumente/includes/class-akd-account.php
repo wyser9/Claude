@@ -63,7 +63,7 @@ class AKD_Account {
 	 * @param int $user_id Benutzer.
 	 * @return array Ergebnis von AKD_Docs::evaluate plus names.
 	 */
-	public static function status( $user_id, $ammo = false ) {
+	public static function status( $user_id, $ammo = false, array $need = array() ) {
 		$names   = AKD_Upload::names_for_user( $user_id );
 		$contact = (int) get_user_meta( (int) $user_id, '_bws_contact_id', true );
 		if ( $contact ) {
@@ -71,7 +71,7 @@ class AKD_Account {
 		}
 		$names = array_values( array_unique( $names ) );
 		$files = array_map( function ( $n ) { return array( 'name' => $n, 'created' => 0 ); }, $names );
-		$r     = AKD_Docs::evaluate( $files, time(), $ammo );
+		$r     = AKD_Docs::evaluate( $files, time(), $ammo, $need );
 		$r['names'] = $names;
 		return $r;
 	}
@@ -118,7 +118,8 @@ class AKD_Account {
 		$d   = $r['docs'];
 		$rows = array(
 			array( 'Ausweiskopie (Pass, Identitätskarte oder Ausländerausweis)', $d[ AKD_Docs::AUSWEIS ], AKD_Docs::AUSWEIS ),
-			array( 'Waffenerwerbsschein oder Ausnahmebewilligung (max. 2 Jahre alt, Waffenerwerbsschein für Waffen im Original)', $d[ AKD_Docs::WES ], AKD_Docs::WES ),
+			array( 'Waffenerwerbsschein (max. 2 Jahre alt, zählt nur für Munition; für eine Waffe im Original per Post)', $d[ AKD_Docs::WES ], AKD_Docs::WES ),
+			array( 'Ausnahmebewilligung (max. 2 Jahre alt)', $d[ AKD_Docs::AUSNAHME ], AKD_Docs::AUSNAHME ),
 			array( 'Strafregisterauszug (max. 3 Monate alt)', $d[ AKD_Docs::STRAF ], AKD_Docs::STRAF ),
 		);
 		if ( AKD_Docs::FEHLT !== $d[ AKD_Docs::JAGD ]['status'] ) {
@@ -184,13 +185,16 @@ class AKD_Account {
 		if ( ! self::cart_relevant() ) {
 			return;
 		}
+		// 1.9.6 (Ivo H2): Hinweis aufs WES-Original nur, wenn der Warenkorb eine Waffe mit WES-Pflicht enthält.
+		$req  = AKD_Checkout::requirements( AKD_Checkout::cart_product_ids() );
+		$post = ! empty( $req['wes_post'] ) ? ' ' . esc_html( AKD_Checkout::wes_post_text() ) : '';
 		if ( is_user_logged_in() ) {
-			if ( AKD_Docs::OK === self::status( get_current_user_id() )['status'] ) {
+			if ( AKD_Docs::OK === self::status( get_current_user_id(), ! empty( $req['ammo'] ), AKD_Checkout::need( $req ) )['status'] ) {
 				return;
 			}
-			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Einen Waffenerwerbsschein schickst du uns im Original per Post. Alles andere kannst du unter <a href="' . esc_url( self::url() ) . '">Mein Konto → Meine Dokumente</a> hochladen, auch nach der Bestellung.';
+			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Du kannst sie unter <a href="' . esc_url( self::url() ) . '">Mein Konto → Meine Dokumente</a> hochladen, auch nach der Bestellung.' . $post;
 		} else {
-			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Einen Waffenerwerbsschein schickst du uns im Original per Post. Für alles andere erhältst du nach der Bestellung einen Link zum Hochladen.';
+			$msg = 'Für einige Artikel brauchen wir eine Ausweiskopie und je nach Artikel einen Nachweis. Nach der Bestellung erhältst du einen Link zum Hochladen.' . $post;
 		}
 		wc_print_notice( $msg, 'notice' );
 	}
@@ -200,9 +204,14 @@ class AKD_Account {
 		if ( ! AKD_Check::relevant_items( $order ) ) {
 			return '';
 		}
+		$chk = $order->get_meta( AKD_Checkout::META_CHECKED );
+		if ( is_array( $chk ) && ! empty( $chk['time'] ) ) {
+			return '';
+		}
 		$uid = $order->get_customer_id();
 		if ( $uid ) {
-			return AKD_Docs::OK === self::status( $uid )['status'] ? '' : self::url();
+			// 1.9.6 (Ivo B2): mit dem Bedarf der Bestellung prüfen, ein gespeicherter WES zählt bei einer Waffe nicht.
+			return AKD_Docs::OK === self::status( $uid, AKD_Check::is_ammo( $order ), AKD_Checkout::need( AKD_Checkout::order_requirements( $order ) ) )['status'] ? '' : self::url();
 		}
 		$r = $order->get_meta( AKD_Check::META_RESULT );
 		if ( is_array( $r ) && 'ok' === ( $r['status'] ?? '' ) ) {

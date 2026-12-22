@@ -157,7 +157,9 @@ class AKD_Checkout {
 			if ( ! is_array( $r ) || 'ok' !== ( $r['status'] ?? '' ) ) {
 				$order->update_meta_data( self::META_CHOICE, 'ohne' );
 				$order->update_meta_data( self::META_NEED, 'yes' );
-				$order->add_order_note( 'Bestellung mit Erwerbsbedingung ohne Dokumente-Kasten abgeschlossen (z.B. TWINT Express): Dokumente fehlen, Kunde erhält den Upload-Link in der Bestellbestätigung.' );
+				$req = self::order_requirements( $order );
+				$order->add_order_note( 'Bestellung mit Erwerbsbedingung ohne Dokumente-Kasten abgeschlossen (z.B. TWINT Express): Dokumente fehlen, Kunde erhält den Upload-Link in der Bestellbestätigung.'
+					. ( ! empty( $req['wes_post'] ) ? ' Waffenerwerbsschein kommt im Original per Post oder im Laden.' : '' ) . self::covered_note( $req ) );
 				$order->save();
 			}
 		}
@@ -339,7 +341,7 @@ class AKD_Checkout {
 		}
 		// 1.9.5 (Pascal 22.12.): Den Waffenerwerbsschein für eine Waffe lädt niemand hoch, er kommt im Original per Post
 		// oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).
-		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
+		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ausnahme' => isset( $kinds['ausnahme'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
 		$proof = null;
 		if ( isset( $kinds['ausnahme'] ) ) {
 			$proof = array( array( 'ausnahme' ), 'Ausnahmebewilligung (nicht älter als 2 Jahre)' );
@@ -372,13 +374,15 @@ class AKD_Checkout {
 		$have    = array();
 		$ok      = false;
 		if ( $req['relevant'] && is_user_logged_in() ) {
-			$st = AKD_Account::status( get_current_user_id(), $req['ammo'] );
+			$st = AKD_Account::status( get_current_user_id(), $req['ammo'], self::need( $req ) );
 			// 1.9.5: Bei Waffen mit WES-Pflicht nie vorab grün, das Original zu dieser Bestellung muss erst geprüft sein (Julia 22.12.).
 			$ok = AKD_Docs::OK === $st['status'] && empty( $req['wes_post'] );
 			if ( AKD_Docs::FEHLT !== $st['docs'][ AKD_Docs::AUSWEIS ]['status'] ) {
 				$have['ausweis'] = true;
 			}
-			foreach ( array( AKD_Docs::WES, AKD_Docs::STRAF ) as $k ) {
+			// 1.9.6 (Julia 22.12.): Bei einer Waffe mit Ausnahmebewilligung zählt nur die Bewilligung, nie WES oder Strafregister.
+			$kinds = ! empty( $req['ausnahme'] ) ? array( AKD_Docs::AUSNAHME ) : array( AKD_Docs::WES, AKD_Docs::AUSNAHME, AKD_Docs::STRAF );
+			foreach ( $kinds as $k ) {
 				if ( AKD_Docs::FEHLT !== $st['docs'][ $k ]['status'] ) {
 					$have['nachweis'] = true;
 				}
@@ -648,7 +652,7 @@ class AKD_Checkout {
 		$order->add_order_note( 'Checkout Kundendokumente: Kunde ' . $labels[ $choice ] . '.'
 			. ( $files ? ' ' . count( $files ) . ' Datei(en) gehen an den bexio-Posteingang, sobald die Bestellung bezahlt oder bestätigt ist.' : '' )
 			. ( ! empty( $st['req']['wes_post'] ) ? ' Waffenerwerbsschein kommt im Original per Post oder im Laden.' : '' )
-			. ( ! empty( $st['req']['ammo_covered'] ) ? ' Munition im Warenkorb ist durch ' . ( ! empty( $st['req']['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch WES der Waffe».' : '' )
+			. self::covered_note( $st['req'] )
 			. ' Nach Zahlung Status «Dokumente fehlen», bis «Dokumente geprüft» gesetzt ist.' );
 		self::save_session( array( 'files' => array(), 'choice' => 'upload' ) );
 		if ( in_array( $order->get_status(), array( 'processing', 'on-hold' ), true ) ) {
@@ -750,6 +754,30 @@ class AKD_Checkout {
 	}
 
 	/** Inhalt des Kastens (auch Antwort der AJAX-Aufrufe). */
+	/** Bedarf für AKD_Docs::evaluate aus requirements(). */
+	public static function need( array $req ) {
+		return array( 'wes_post' => ! empty( $req['wes_post'] ), 'ausnahme' => ! empty( $req['ausnahme'] ) );
+	}
+
+	/** Anforderungen einer Bestellung (wie requirements() für den Warenkorb). */
+	public static function order_requirements( WC_Order $order ) {
+		$groups = array();
+		foreach ( $order->get_items() as $item ) {
+			if ( is_callable( array( $item, 'get_product_id' ) ) ) {
+				$groups[] = array_values( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) );
+			}
+		}
+		return self::requirements( $groups );
+	}
+
+	/** Julias Bedingungen (22.12.) für Munition, die durch WES/Ausnahmebewilligung der Waffe gedeckt ist. */
+	public static function covered_note( array $req ) {
+		if ( empty( $req['ammo_covered'] ) ) {
+			return '';
+		}
+		return ' Munition im Warenkorb ist durch ' . ( ! empty( $req['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch WES der Waffe».';
+	}
+
 	/** Hinweis: Waffenerwerbsschein im Original (Adresse aus den WooCommerce-Einstellungen). */
 	public static function wes_post_text() {
 		$addr = trim( implode( ', ', array_filter( array(
@@ -762,13 +790,7 @@ class AKD_Checkout {
 
 	/** Verlangt eine Bestellung einen Waffenerwerbsschein im Original? */
 	public static function order_wes_post( WC_Order $order ) {
-		$groups = array();
-		foreach ( $order->get_items() as $item ) {
-			if ( is_callable( array( $item, 'get_product_id' ) ) ) {
-				$groups[] = array_values( array_filter( array( (int) $item->get_product_id(), (int) $item->get_variation_id() ) ) );
-			}
-		}
-		return ! empty( self::requirements( $groups )['wes_post'] );
+		return ! empty( self::order_requirements( $order )['wes_post'] );
 	}
 
 	public static function panel_inner( array $st ) {

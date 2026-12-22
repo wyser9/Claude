@@ -9,6 +9,7 @@ class AKD_Docs {
 
 	const AUSWEIS = 'ausweis';
 	const WES     = 'wes';
+	const AUSNAHME = 'ausnahme';
 	const STRAF   = 'strafregister';
 	const JAGD    = 'jagdschein';
 	const DIENST  = 'dienstausweis';
@@ -26,7 +27,8 @@ class AKD_Docs {
 	public static function labels() {
 		return array(
 			self::AUSWEIS => 'Ausweiskopie',
-			self::WES     => 'Waffenerwerbsschein / Ausnahmebewilligung',
+			self::WES     => 'Waffenerwerbsschein',
+			self::AUSNAHME => 'Ausnahmebewilligung',
 			self::STRAF   => 'Strafregisterauszug',
 			self::JAGD    => 'Jagdschein',
 			self::DIENST  => 'Dienstausweis',
@@ -42,7 +44,9 @@ class AKD_Docs {
 	public static function keywords() {
 		return array(
 			self::STRAF   => array( 'strafregister', 'registerauszug', 'casier', 'straf' ),
-			self::WES     => array( 'waffenerwerb', 'erwerbsschein', 'erwerbsbewilligung', 'wes', 'wbs', 'permis d acquisition', 'pada', 'sammler', 'ausnahmebewilligung', 'ausnahmegenehmigung', 'ausnahme', 'sportschuetze', 'sportschutze', 'autorisation exceptionnelle' ),
+			// 1.9.6 (Julia 22.12.): Ausnahmebewilligung getrennt vom WES, ein WES reicht nie für verbotene Waffen (Art. 5 WG).
+			self::AUSNAHME => array( 'sammler', 'ausnahmebewilligung', 'ausnahmegenehmigung', 'ausnahme', 'sportschuetze', 'sportschutze', 'autorisation exceptionnelle' ),
+			self::WES     => array( 'waffenerwerb', 'erwerbsschein', 'erwerbsbewilligung', 'wes', 'wbs', 'permis d acquisition', 'pada' ),
 			self::JAGD    => array( 'jagd', 'jagdschein', 'jagdpass', 'chasse' ),
 			self::EFP     => array( 'feuerwaffenpass', 'waffenpass', 'efp', 'carte europeenne', 'firearms pass' ),
 			self::DIENST  => array( 'dienstausweis', 'polizeiausweis', 'polizei', 'police', 'legitimation', 'dienstkarte' ),
@@ -175,9 +179,12 @@ class AKD_Docs {
 	 *
 	 * @param array $files Liste mit name (string), created (Zeitstempel oder 0).
 	 * @param int   $now   Jetzt.
+	 * @param bool  $ammo  Nur Munition (Jagdschein, Dienstausweis, EFP zählen auch).
+	 * @param array $need  1.9.6: wes_post (Waffe mit WES-Pflicht: WES nur im Original, gespeicherter zählt nie),
+	 *                     ausnahme (Waffe mit Ausnahmebewilligung: nur die Bewilligung zählt, immer von Hand prüfen).
 	 * @return array status (ok|pruefen|fehlt), docs (je Art: status, name, date, date_source, until, note), missing (Texte für die Kundenmail), unknown (Dateinamen ohne erkannte Art)
 	 */
-	public static function evaluate( array $files, $now, $ammo = false ) {
+	public static function evaluate( array $files, $now, $ammo = false, array $need = array() ) {
 		$today = gmmktime( 0, 0, 0, (int) gmdate( 'n', $now ), (int) gmdate( 'j', $now ), (int) gmdate( 'Y', $now ) );
 		$by    = array();
 		$unknown = array();
@@ -221,7 +228,7 @@ class AKD_Docs {
 		}
 
 		// WES / Strafregister / Jagdschein: Datum im Namen = Ausstelldatum, sonst Upload-Datum.
-		foreach ( array( self::WES => self::WES_MONATE, self::STRAF => self::STRAF_MONATE, self::JAGD => 0 ) as $type => $months ) {
+		foreach ( array( self::WES => self::WES_MONATE, self::AUSNAHME => self::WES_MONATE, self::STRAF => self::STRAF_MONATE, self::JAGD => 0 ) as $type => $months ) {
 			$docs[ $type ] = array( 'status' => self::FEHLT, 'note' => 'nicht vorhanden' );
 			if ( empty( $by[ $type ] ) ) {
 				continue;
@@ -301,7 +308,8 @@ class AKD_Docs {
 
 		// Gesamt: Ausweis UND (WES oder Strafregister).
 		$a     = $docs[ self::AUSWEIS ]['status'];
-		$w     = $docs[ self::WES ]['status'];
+		$rank  = array( self::OK => 2, self::PRUEFEN => 1, self::FEHLT => 0 );
+		$w     = $rank[ $docs[ self::WES ]['status'] ] >= $rank[ $docs[ self::AUSNAHME ]['status'] ] ? $docs[ self::WES ]['status'] : $docs[ self::AUSNAHME ]['status'];
 		$s     = $docs[ self::STRAF ]['status'];
 		$proof = ( self::OK === $w || self::OK === $s ) ? self::OK : ( ( self::PRUEFEN === $w || self::PRUEFEN === $s ) ? self::PRUEFEN : self::FEHLT );
 		// Munition: Jagdschein, Dienstausweis oder Feuerwaffenpass genügen ebenfalls (von Hand prüfen).
@@ -313,13 +321,35 @@ class AKD_Docs {
 			}
 		}
 
+		// 1.9.6 (Julia 22.12.): Bei einer Waffe zählt ein gespeicherter WES nie (gilt nur für den Erwerb, für den er
+		// ausgestellt ist, kommt im Original). Eine gespeicherte Ausnahmebewilligung gilt nur für die darin genannten
+		// Waffen: höchstens «prüfen». Ein WES ersetzt nie eine Ausnahmebewilligung.
+		$weapon = array();
+		if ( ! empty( $need['ausnahme'] ) ) {
+			$x = $docs[ self::AUSNAHME ]['status'];
+			$weapon[] = self::FEHLT === $x ? self::FEHLT : self::PRUEFEN;
+		}
+		if ( ! empty( $need['wes_post'] ) ) {
+			$weapon[] = self::FEHLT;
+		}
+		if ( $weapon ) {
+			$proof = in_array( self::FEHLT, $weapon, true ) ? self::FEHLT : self::PRUEFEN;
+		}
+
 		$missing = array();
 		if ( self::OK !== $a ) {
 			$missing[] = isset( $docs[ self::AUSWEIS ]['until'] ) ? 'eine Kopie deines gültigen Ausweises (die vorhandene Kopie ist abgelaufen)' : ( self::PRUEFEN === $a ? 'eine Kopie deines gültigen Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' : 'eine Kopie deines Ausweises (Pass, Identitätskarte oder Ausländerausweis, Vorder- und Rückseite)' );
 		}
 		// 1.9.4 (Ivo H5): Liegt bei Munition ein Jagdschein, Dienstausweis oder Feuerwaffenpass zur Handprüfung vor, nichts weiteres verlangen.
 		$alt_ok = $ammo && self::FEHLT === $w && self::FEHLT === $s && self::PRUEFEN === $proof;
-		if ( self::OK !== $proof && ! $alt_ok ) {
+		if ( $weapon ) {
+			if ( ! empty( $need['ausnahme'] ) && self::FEHLT === $docs[ self::AUSNAHME ]['status'] ) {
+				$missing[] = 'eine Kopie deiner Ausnahmebewilligung für diese Waffe (nicht älter als 2 Jahre)';
+			}
+			if ( ! empty( $need['wes_post'] ) ) {
+				$missing[] = 'den Waffenerwerbsschein im Original (per Post oder im Laden abgeben)';
+			}
+		} elseif ( self::OK !== $proof && ! $alt_ok ) {
 			$missing[] = 'einen Waffenerwerbsschein oder eine Ausnahmebewilligung (nicht älter als 2 Jahre, der Waffenerwerbsschein darf noch leer sein) oder einen Strafregisterauszug (nicht älter als 3 Monate)';
 		}
 

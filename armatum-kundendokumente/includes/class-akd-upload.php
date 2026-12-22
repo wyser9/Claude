@@ -315,6 +315,9 @@ class AKD_Upload {
 	 * @return array [ok, Meldung]
 	 */
 	public static function process( WC_Order $order, $type, $date, array $file, $birth = '' ) {
+		if ( 'wes' === $type && AKD_Checkout::order_wes_post( $order ) ) {
+			return array( false, 'Den Waffenerwerbsschein für diese Bestellung brauchen wir im Original. ' . AKD_Checkout::wes_post_text() );
+		}
 		$res = self::send_doc(
 			$type,
 			$date,
@@ -430,17 +433,22 @@ class AKD_Upload {
 			}
 			$h .= '</ul>';
 		}
+		// 1.9.6 (Ivo B3): Bei einer Waffe mit WES-Pflicht kommt der WES im Original, er ist hier nicht wählbar.
+		$post = ! $done && AKD_Checkout::order_wes_post( $order );
+		if ( $post ) {
+			$h .= '<p class="msg">' . esc_html( AKD_Checkout::wes_post_text() ) . '</p>';
+		}
 		$h .= '<form method="post" enctype="multipart/form-data">' . wp_nonce_field( 'akd_upload_' . $order->get_id(), 'akd_nonce', true, false );
-		$h .= self::fieldset( 0, false ) . self::fieldset( 1, true );
+		$h .= self::fieldset( 0, false, $post ? array( 'wes' ) : array() ) . self::fieldset( 1, true, $post ? array( 'wes' ) : array() );
 		$h .= '<button type="submit">Hochladen</button></form>';
 		$h .= '<p class="small">Die Dateien werden direkt an unsere Buchhaltung (bexio) übermittelt und nicht auf der Webseite gespeichert.</p>';
 		return $h;
 	}
 
 	/** Ein Formularblock (Art, Datum, Datei). */
-	public static function fieldset( $i, $optional ) {
+	public static function fieldset( $i, $optional, array $skip = array() ) {
 		$opts = '<option value="">Art des Dokuments wählen</option>';
-		foreach ( self::types() as $k => $t ) {
+		foreach ( array_diff_key( self::types(), array_flip( $skip ) ) as $k => $t ) {
 			$opts .= '<option value="' . esc_attr( $k ) . '" data-q="' . esc_attr( $t[2] ) . '">' . esc_html( $t[1] ) . '</option>';
 		}
 		return '<fieldset class="akd-doc"><legend>Dokument ' . ( $i + 1 ) . ( $optional ? ' (optional)' : '' ) . '</legend>'
