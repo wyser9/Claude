@@ -314,9 +314,25 @@ class AKD_Upload {
 	 *
 	 * @return array [ok, Meldung]
 	 */
+	/** Dokumentarten, die für eine Bestellung zählen (Upload-Seite). */
+	public static function allowed_types( WC_Order $order ) {
+		$req = AKD_Checkout::order_requirements( $order );
+		if ( empty( $req['relevant'] ) || ( ! isset( $req['groups']['nachweis'] ) && empty( $req['wes_post'] ) ) ) {
+			return array_keys( self::types() );
+		}
+		$ok = array( 'ausweis', 'auslaender' );
+		if ( isset( $req['groups']['nachweis'] ) ) {
+			$ok = array_merge( $ok, $req['groups']['nachweis'][0] );
+		}
+		return $ok;
+	}
+
 	public static function process( WC_Order $order, $type, $date, array $file, $birth = '' ) {
 		if ( 'wes' === $type && AKD_Checkout::order_wes_post( $order ) ) {
 			return array( false, 'Den Waffenerwerbsschein für diese Bestellung brauchen wir im Original. ' . AKD_Checkout::wes_post_text() );
+		}
+		if ( ! in_array( $type, self::allowed_types( $order ), true ) ) {
+			return array( false, 'Dieses Dokument zählt für diese Bestellung nicht. Bitte wähle eine der angebotenen Arten.' );
 		}
 		$res = self::send_doc(
 			$type,
@@ -438,8 +454,10 @@ class AKD_Upload {
 		if ( $post ) {
 			$h .= '<p class="msg">' . esc_html( AKD_Checkout::wes_post_text() ) . '</p>';
 		}
+		// 1.9.7 (Ivo H14): nur Arten anbieten, die für diese Bestellung zählen.
+		$skip = array_diff( array_keys( self::types() ), self::allowed_types( $order ) );
 		$h .= '<form method="post" enctype="multipart/form-data">' . wp_nonce_field( 'akd_upload_' . $order->get_id(), 'akd_nonce', true, false );
-		$h .= self::fieldset( 0, false, $post ? array( 'wes' ) : array() ) . self::fieldset( 1, true, $post ? array( 'wes' ) : array() );
+		$h .= self::fieldset( 0, false, $skip ) . self::fieldset( 1, true, $skip );
 		$h .= '<button type="submit">Hochladen</button></form>';
 		$h .= '<p class="small">Die Dateien werden direkt an unsere Buchhaltung (bexio) übermittelt und nicht auf der Webseite gespeichert.</p>';
 		return $h;

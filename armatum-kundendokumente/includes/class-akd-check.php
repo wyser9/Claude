@@ -189,6 +189,10 @@ class AKD_Check {
 
 	/** Text für den Kommentar im bexio-Auftrag. */
 	public static function comment_text( array $r ) {
+		// 1.9.7 (Ivo H15): nach der Handprüfung keine Kopien aufzählen und nicht «automatisch geprüft» schreiben.
+		if ( ! empty( $r['checked']['time'] ) ) {
+			return 'Kundendokumente von Hand geprüft durch ' . ( $r['checked']['user'] ?? '' ) . ' am ' . wp_date( 'd.m.Y H:i', (int) $r['checked']['time'] ) . '.';
+		}
 		$a     = $r['docs'][ AKD_Docs::AUSWEIS ];
 		$parts = array( ! empty( $a['until'] ) ? 'Ausweiskopie gültig bis ' . gmdate( 'd.m.Y', $a['until'] ) . ' (' . ( $a['name'] ?? '' ) . ')' : 'Ausweiskopie von Hand geprüft' );
 		foreach ( array( AKD_Docs::WES => 'Waffenerwerbsschein', AKD_Docs::AUSNAHME => 'Ausnahmebewilligung', AKD_Docs::STRAF => 'Strafregisterauszug' ) as $t => $label ) {
@@ -293,8 +297,16 @@ class AKD_Check {
 		}
 		$name    = trim( $order->get_billing_first_name() );
 		$missing = $r['missing'] ?? array();
+		$need    = AKD_Checkout::need( AKD_Checkout::order_requirements( $order ) );
+		$checking = false;
 		if ( ! $missing ) {
-			$missing = array( 'eine Kopie deines Ausweises', 'einen Waffenerwerbsschein (nicht älter als 2 Jahre) oder einen Strafregisterauszug (nicht älter als 3 Monate)' );
+			// 1.9.7 (Ivo H11): keine feste Standardliste mehr. Ohne Prüfergebnis: was diese Bestellung verlangt;
+			// mit Ergebnis «prüfen» und nichts fehlt: nur Hinweis, dass wir prüfen.
+			if ( empty( $r['docs'] ) ) {
+				$missing = AKD_Docs::evaluate( array(), time(), false, $need )['missing'];
+			} else {
+				$checking = true;
+			}
 		}
 		// 1.9.5 (Pascal 22.12.): Bei Waffen kommt der Waffenerwerbsschein im Original, nicht als Upload.
 		$post = AKD_Checkout::order_wes_post( $order );
@@ -322,6 +334,15 @@ class AKD_Check {
 		$lines[] = 'Hallo' . ( $name ? ' ' . $name : '' );
 		$lines[] = '';
 		$lines[] = sprintf( 'Vielen Dank für deine Bestellung %s bei Armatum.', $order->get_order_number() );
+		if ( $checking && ! $post ) {
+			$lines[] = ! empty( $need['ausnahme'] )
+				? 'Deine Unterlagen liegen uns vor. Wir prüfen noch, ob deine Ausnahmebewilligung für genau diese Waffe gilt, und melden uns, falls etwas fehlt.'
+				: 'Deine Unterlagen liegen uns vor. Wir prüfen sie noch von Hand und melden uns, falls etwas fehlt.';
+			$lines[] = '';
+			$lines[] = 'Freundliche Grüsse';
+			$lines[] = 'Armatum GmbH';
+			return implode( "\n", $lines );
+		}
 		$lines[] = 'Damit wir sie ausliefern dürfen, brauchen wir von dir noch:';
 		foreach ( $missing as $m ) {
 			$lines[] = '- ' . $m;

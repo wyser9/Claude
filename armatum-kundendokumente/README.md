@@ -90,6 +90,14 @@ Pascal 21.12.2026: Neue Polizeiausweise (z.B. Kapo BE) haben kein Ausstelldatum 
 - Upload (Checkout, Konto, Link): Feld «Gültig bis, falls vorhanden», darf leer bleiben, kein Geburtsdatum. Dateiname ohne Datum: «Dienstausweis Name.pdf».
 - Munitionsmail ohne «nicht älter als 2 Jahre». EFP und WES unverändert.
 
+## Nachbesserungen aus Test 1.9.6 (1.9.7)
+
+- H12 (Julia 22.12.): Strafregister-Artikel (WES-freie Waffen, Art. 10 WG) zählen automatisch nur einen Strafregisterauszug von höchstens 3 Monaten. Ein gespeicherter WES oder eine Bewilligung ergibt höchstens «prüfen», verlangt wird der Auszug. Ein neuer WES im Original für genau diesen Kauf ist bei der Handprüfung in Ordnung. Die Kasse bietet dort nur den Strafregisterauszug zum Hochladen an.
+- H11: Die Erinnerung hat keine feste Standardliste mehr. Ohne Prüfergebnis nennt sie, was die Bestellung verlangt. Bei «prüfen» ohne Fehlendes steht nur, dass wir prüfen (bei Sammlerwaffen: ob die Bewilligung für genau diese Waffe gilt).
+- H14: Die Upload-Seite einer Bestellung bietet nur die Arten an, die für diese Bestellung zählen, und lehnt andere ab.
+- H15: Der bexio-Kommentar nach der Handprüfung lautet «von Hand geprüft durch … am …», ohne aufgezählte Kopien.
+- H6: Das Beispiel in der Munitions-Notiz nennt bei Ausnahme-Waffen die Ausnahmebewilligung.
+
 ## WES und Ausnahmebewilligung getrennt (1.9.6)
 
 Julia 22.12. (zu Ivos Test 1.9.5, B1–B3, H1–H3, H6):

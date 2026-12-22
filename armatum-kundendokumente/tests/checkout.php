@@ -26,6 +26,7 @@ function akd_co_test() {
 	$pistole = $mk( 'Testpistole', array( 'gültige Ausweiskopie (Pass/ID)', 'WES (Waffenerwerbschein)' ) );
 	$muni    = $mk( 'Testmunition', array( 'gültige Ausweiskopie (Pass/ID)', 'WES, Jagdschein, Strafregisterauszug, Polizei- oder BAZG-Dienstausweis oder Europäischer Feuerwaffenpass (eines davon, ab 18)' ) );
 	$sammler = $mk( 'Testsammler', array( 'gültige Ausweiskopie (Pass/ID)', 'Ausnahmebewilligung klein (Sammler)' ) );
+	$repet   = $mk( 'Testrepetierer', array( 'gültige Ausweiskopie (Pass/ID)', 'Strafregisterauszug (max. 3 Monate)' ) );
 	$messer  = $mk( 'Testmesser', array( 'schriftlicher Vertrag, ab 18 Jahren' ) );
 	$holster = $mk( 'Testholster', array() );
 
@@ -348,6 +349,24 @@ function akd_co_test() {
 	WC()->cart->empty_cart(); WC()->cart->add_to_cart( $muni );
 	ob_start(); AKD_Account::checkout_notice(); $cn = ob_get_clean();
 	$t( 'H2: Hinweis bei reiner Munition ohne WES-Original', '' !== $cn && false === strpos( $cn, 'Original' ), $cn );
+
+	// 1.9.7 (Ivo H11, H12, H14, H15; Julia 22.12.).
+	$r = AKD_Checkout::requirements( array( array( $repet ) ) );
+	$t( 'H12: Strafregister-Artikel nimmt nur den Auszug', array( 'strafregister' ) === $r['groups']['nachweis'][0] && $r['straf'] );
+	$rem = AKD_Check::reminder_text( wc_get_order( $o10->get_id() ), AKD_Check::run( wc_get_order( $o10->get_id() ), true ) );
+	$t( 'H11: Erinnerung Sammlerwaffe mit Bewilligung ohne WES/Strafregister', false === strpos( $rem, 'Waffenerwerbsschein' ) && false === strpos( $rem, 'Strafregister' ) && false !== strpos( $rem, 'für genau diese Waffe' ), $rem );
+	$o12 = wc_create_order(); $o12->add_product( wc_get_product( $repet ) ); $o12->save();
+	$rem = AKD_Check::reminder_text( $o12, array( 'status' => 'warten', 'docs' => array(), 'missing' => array() ) );
+	$t( 'H11: Erinnerung ohne Ergebnis nennt, was die Bestellung verlangt', false !== strpos( $rem, 'Strafregisterauszug' ) && false === strpos( $rem, 'Waffenerwerbsschein' ), $rem );
+	$o13 = wc_create_order(); $o13->add_product( wc_get_product( $sammler ) ); $o13->save();
+	$fh  = $form->invoke( null, $o13, array() );
+	$t( 'H14: Upload-Seite Sammlerwaffe ohne WES', false === strpos( $fh, 'value="wes"' ) && false !== strpos( $fh, 'value="ausnahme"' ) );
+	$pr = AKD_Upload::process( $o13, 'wes', '01.03.2026', array( 'name' => 'w.png', 'tmp_name' => $png, 'error' => 0, 'size' => filesize( $png ) ) );
+	$t( 'H14: WES-Upload für Sammlerwaffe abgelehnt', ! $pr[0] );
+	$fh = $form->invoke( null, $o12, array() );
+	$t( 'H14: Upload-Seite Repetierer nur Ausweis und Strafregister', false === strpos( $fh, 'value="wes"' ) && false === strpos( $fh, 'value="ausnahme"' ) && false !== strpos( $fh, 'value="strafregister"' ) );
+	$ct = AKD_Check::comment_text( array( 'checked' => array( 'user' => 'Kevin', 'time' => time() ), 'docs' => array() ) );
+	$t( 'H15: bexio-Kommentar nach Handprüfung', 0 === strpos( $ct, 'Kundendokumente von Hand geprüft durch Kevin' ) && false === strpos( $ct, 'automatisch' ) );
 
 	// Aufräumen.
 	$old = AKD_Checkout::tmp_dir() . '/akd-alt'; file_put_contents( $old, 'x' ); touch( $old, time() - 7 * HOUR_IN_SECONDS );

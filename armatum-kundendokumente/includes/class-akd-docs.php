@@ -332,8 +332,20 @@ class AKD_Docs {
 		if ( ! empty( $need['wes_post'] ) ) {
 			$weapon[] = self::FEHLT;
 		}
+		// 1.9.7 (Julia 22.12.): Strafregister-Artikel (WES-freie Waffen, Art. 10 WG): automatisch zählt nur der Auszug
+		// (max. 3 Monate). Liegt nur ein WES oder eine Bewilligung vor, höchstens «prüfen» (neuer WES im Original für
+		// genau diesen Kauf ist bei der Handprüfung ok).
+		if ( ! empty( $need['straf'] ) && ! $weapon ) {
+			if ( self::OK === $s ) {
+				$weapon[] = self::OK;
+			} elseif ( self::PRUEFEN === $s || self::FEHLT !== $docs[ self::WES ]['status'] || self::FEHLT !== $docs[ self::AUSNAHME ]['status'] ) {
+				$weapon[] = self::PRUEFEN;
+			} else {
+				$weapon[] = self::FEHLT;
+			}
+		}
 		if ( $weapon ) {
-			$proof = in_array( self::FEHLT, $weapon, true ) ? self::FEHLT : self::PRUEFEN;
+			$proof = in_array( self::FEHLT, $weapon, true ) ? self::FEHLT : ( in_array( self::PRUEFEN, $weapon, true ) ? self::PRUEFEN : self::OK );
 		}
 
 		$missing = array();
@@ -348,6 +360,9 @@ class AKD_Docs {
 			}
 			if ( ! empty( $need['wes_post'] ) ) {
 				$missing[] = 'den Waffenerwerbsschein im Original (per Post oder im Laden abgeben)';
+			}
+			if ( ! empty( $need['straf'] ) && self::OK !== $s ) {
+				$missing[] = isset( $docs[ self::STRAF ]['until'] ) ? 'einen aktuellen Strafregisterauszug (nicht älter als 3 Monate, der vorhandene ist zu alt)' : 'einen Strafregisterauszug (nicht älter als 3 Monate, online bestellen unter www.strafregister.admin.ch)';
 			}
 		} elseif ( self::OK !== $proof && ! $alt_ok ) {
 			$missing[] = 'einen Waffenerwerbsschein oder eine Ausnahmebewilligung (nicht älter als 2 Jahre, der Waffenerwerbsschein darf noch leer sein) oder einen Strafregisterauszug (nicht älter als 3 Monate)';

@@ -341,14 +341,15 @@ class AKD_Checkout {
 		}
 		// 1.9.5 (Pascal 22.12.): Den Waffenerwerbsschein für eine Waffe lädt niemand hoch, er kommt im Original per Post
 		// oder wird im Laden abgegeben. Die Ausnahmebewilligung bleibt eine Kopie (Pascal 06.12.).
-		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ausnahme' => isset( $kinds['ausnahme'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
+		$out = array( 'relevant' => false, 'hint' => isset( $kinds['hinweis'] ), 'groups' => array(), 'ammo' => false, 'wes_post' => isset( $kinds['wes'] ), 'ausnahme' => isset( $kinds['ausnahme'] ), 'straf' => isset( $kinds['straf'] ) && ! isset( $kinds['ausnahme'] ) && ! isset( $kinds['wes'] ), 'ammo_covered' => isset( $kinds['munition'] ) && ( isset( $kinds['wes'] ) || isset( $kinds['ausnahme'] ) ) );
 		$proof = null;
 		if ( isset( $kinds['ausnahme'] ) ) {
 			$proof = array( array( 'ausnahme' ), 'Ausnahmebewilligung (nicht älter als 2 Jahre)' );
 		} elseif ( isset( $kinds['wes'] ) ) {
 			$proof = null; // Original per Post, deckt auch Munition im gleichen Warenkorb (Vorschlag an Julia 22.12.).
 		} elseif ( isset( $kinds['straf'] ) ) {
-			$proof = array( array( 'strafregister', 'wes', 'ausnahme' ), 'Strafregisterauszug (nicht älter als 3 Monate) oder Waffenerwerbsschein' );
+			// 1.9.7 (Julia 22.12.): automatisch zählt nur ein Strafregisterauszug von höchstens 3 Monaten.
+			$proof = array( array( 'strafregister' ), 'Strafregisterauszug (nicht älter als 3 Monate)' );
 		} elseif ( isset( $kinds['munition'] ) ) {
 			$proof = array( array( 'wes', 'ausnahme', 'strafregister', 'jagd', 'dienst', 'efp' ), 'eines davon: Waffenerwerbsschein, Ausnahmebewilligung, Strafregisterauszug (max. 3 Monate), Jagdschein, Dienstausweis Polizei/BAZG oder Europäischer Feuerwaffenpass' );
 			$out['ammo'] = true;
@@ -381,7 +382,7 @@ class AKD_Checkout {
 				$have['ausweis'] = true;
 			}
 			// 1.9.6 (Julia 22.12.): Bei einer Waffe mit Ausnahmebewilligung zählt nur die Bewilligung, nie WES oder Strafregister.
-			$kinds = ! empty( $req['ausnahme'] ) ? array( AKD_Docs::AUSNAHME ) : array( AKD_Docs::WES, AKD_Docs::AUSNAHME, AKD_Docs::STRAF );
+			$kinds = ! empty( $req['ausnahme'] ) ? array( AKD_Docs::AUSNAHME ) : ( ! empty( $req['straf'] ) ? array( AKD_Docs::STRAF ) : array( AKD_Docs::WES, AKD_Docs::AUSNAHME, AKD_Docs::STRAF ) );
 			foreach ( $kinds as $k ) {
 				if ( AKD_Docs::FEHLT !== $st['docs'][ $k ]['status'] ) {
 					$have['nachweis'] = true;
@@ -756,7 +757,7 @@ class AKD_Checkout {
 	/** Inhalt des Kastens (auch Antwort der AJAX-Aufrufe). */
 	/** Bedarf für AKD_Docs::evaluate aus requirements(). */
 	public static function need( array $req ) {
-		return array( 'wes_post' => ! empty( $req['wes_post'] ), 'ausnahme' => ! empty( $req['ausnahme'] ) );
+		return array( 'wes_post' => ! empty( $req['wes_post'] ), 'ausnahme' => ! empty( $req['ausnahme'] ), 'straf' => ! empty( $req['straf'] ) );
 	}
 
 	/** Anforderungen einer Bestellung (wie requirements() für den Warenkorb). */
@@ -775,7 +776,7 @@ class AKD_Checkout {
 		if ( empty( $req['ammo_covered'] ) ) {
 			return '';
 		}
-		return ' Munition im Warenkorb ist durch ' . ( ! empty( $req['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch WES der Waffe».';
+		return ' Munition im Warenkorb ist durch ' . ( ! empty( $req['wes_post'] ) ? 'den WES' : 'die Ausnahmebewilligung' ) . ' der Waffe gedeckt (Julia 22.12.): erst nach der Prüfung versenden, auch bei Teilversand; fällt die Waffe weg, braucht die Munition einen eigenen Nachweis. Bei der Prüfung vermerken, z.B. «Munition gedeckt durch ' . ( ! empty( $req['wes_post'] ) ? 'WES' : 'Ausnahmebewilligung' ) . ' der Waffe».';
 	}
 
 	/** Hinweis: Waffenerwerbsschein im Original (Adresse aus den WooCommerce-Einstellungen). */

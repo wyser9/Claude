@@ -130,5 +130,18 @@ t( 'Ausnahmebewilligung zählt für Munition', 'ok' === $r['status'] );
 $r = AKD_Docs::evaluate( array( $id, $aus, $wes ), $now, false, array( 'ausnahme' => true, 'wes_post' => true ) );
 t( 'Sammler + WES-Waffe: fehlt bis WES-Original', 'fehlt' === $r['status'] && 1 === count( $r['missing'] ) );
 
+// 1.9.7 Julia 22.12.: Strafregister-Artikel.
+$str = array( 'name' => 'Strafregisterauszug 01.11.2026.pdf', 'created' => 0 );
+$r = AKD_Docs::evaluate( array( $id, $wes ), $now, false, array( 'straf' => true ) );
+t( 'H12: Strafregister-Artikel mit nur WES: höchstens prüfen, Auszug verlangt', 'pruefen' === $r['status'] && preg_grep( '/Strafregisterauszug/', $r['missing'] ), print_r( $r, true ) );
+$r = AKD_Docs::evaluate( array( $id, $aus ), $now, false, array( 'straf' => true ) );
+t( 'H12: Strafregister-Artikel mit nur Bewilligung: prüfen', 'pruefen' === $r['status'] );
+$r = AKD_Docs::evaluate( array( $id ), $now, false, array( 'straf' => true ) );
+t( 'H12: Strafregister-Artikel ohne alles: fehlt', 'fehlt' === $r['status'] );
+$r = AKD_Docs::evaluate( array( $id, $str, $wes ), $now, false, array( 'straf' => true ) );
+t( 'H12: Strafregisterauszug max. 3 Monate: ok', 'ok' === $r['status'] && ! $r['missing'] );
+$r = AKD_Docs::evaluate( array( $id, array( 'name' => 'Strafregisterauszug 01.06.2026.pdf', 'created' => 0 ) ), $now, false, array( 'straf' => true ) );
+t( 'H12: alter Auszug: fehlt, «zu alt»', 'fehlt' === $r['status'] && preg_grep( '/zu alt/', $r['missing'] ) );
+
 echo $fail ? "\n$fail FEHLER\n" : "\nAlle Tests ok\n";
 exit( $fail ? 1 : 0 );
