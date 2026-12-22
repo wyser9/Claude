@@ -44,3 +44,20 @@ Pascal (Inhaber) entscheidet für DIESEN Beitrag: ganze Pistolen dürfen auf Ins
 - Reel = Pascals Video v1 (11,6 s Rundgang um eine Pistole), als reel.mp4 1080×1920, OHNE Ton (Inhalt der Tonspur nicht geprüft), Cover = cover.jpg (f4 Seitenansicht, nie Mündung frontal, Carla).
 - Optional Karussell/Story mit f4, f3, f1 und Details; f2 (Mündungen frontal) nicht verwenden.
 - Weiter gilt: kein Preis, keine Verfügbarkeit, kein Link, Modell allgemein («2011»), Caption wie oben. Julia und Viktor informiert.
+
+## Aufhänger Pascal 22.12. 17:22 (ersetzt «Was macht eine 2011 aus?»)
+«Was ist besser als eine BUL? Vielleicht zwei!» -> Format: Feed-Karussell f4 (Cover, beide Pistolen seitlich), f1, f3, d2 (Griff), v1-Video (reel.mp4) als letzte Folie. f2 (Mündungen frontal) nicht.
+
+Caption (neu):
+Was ist besser als eine BUL? Vielleicht zwei! 😎
+
+Zwei 2011 im Detail: Kompensator im Schlitten, Leichtbaufenster und ein doppelreihiges Griffstück mit Magazintrichter.
+
+Was ist dir bei einer Sportpistole am wichtigsten?
+A) Abzug  B) Griff  C) Visierung
+Schreib A, B oder C in die Kommentare 👇
+
+📸 Armatum, Fulenbach SO
+📩 Newsletter: armatum.ch/newsletter
+
+#armatum #fulenbach #bul #2011 #ipsc #sportschiessen #dynamicshooting #pistole #swissshooting #solothurn #olten
