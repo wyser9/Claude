@@ -68,3 +68,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Do 14.01. | Schützenmuseum Collab | |
 
 Vorrat (Ersatz am gleichen Tag): Hersteller-Reels Zubehör/Optik (Herstellervideos bis 31.01. erlaubt, mit Credit), Slideshow-Reels aus freigegebenen Bildern (#33, #34, #37), Story-Inhalte als Feed-Karussell.
+
+Julia 23.12. zu den Save-Karussells: beide Ja.
+- #46 Optik montieren: Drehmoment nur «nach Herstellerangabe» oder konkrete Werte aus der Anleitung von Montage/Optik. Bild-Fokus Optik + Montage; ganze Waffe nur, wenn nicht aus unserem Angebot. Keine Arbeiten an der Waffe (Gewinde, Bohren, Abzug).
+- #49 Wiederlade-Checkliste: Sicherheits-/Ordnungsliste wie #37. Keine Ladeschritte in Reihenfolge (setzen, pressen, crimpen), keine Mengen, keine Pulver-/Geschosskombinationen, Waage nur «kontrollieren». Kein Preis, kein Link auf Pulver oder Zündhütchen.
