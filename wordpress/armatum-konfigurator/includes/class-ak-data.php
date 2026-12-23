@@ -17,6 +17,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Ab 1.0.26 (Ivo 23.12., Timeouts nach APCu-Leerung): Die Konfigurator-Seite kann gerade nicht fertig gerechnet werden.
+ * Grund 'sperre': eine andere Anfrage rechnet diese Waffe, und nach kurzem Warten gibt es noch keinen Stand.
+ * Grund 'zeit': die Zeitbremse (AK_Data::TIME_BUDGET) hat gegriffen. Die Seite zeigt dann einen Hinweis mit HTTP 503
+ * und Retry-After (AK_Frontend::weapon_wait) statt eines Abbruchs nach 30 s. Teilergebnisse werden nicht gespeichert.
+ */
+class AK_Busy extends RuntimeException {
+}
+
 class AK_Data {
 
 	/** Pro Anfrage: Optionen je Waffe, Produkte je Rolle. */
@@ -31,6 +40,38 @@ class AK_Data {
 
 	/** Sperre gegen gleichzeitiges Neuberechnen: nach so vielen Sekunden gilt sie als verwaist. */
 	const LOCK_TTL = 60;
+
+	/**
+	 * Ab 1.0.26 (Ivo 23.12., Punkt 2): Sicherung der Auswahl je Waffe in wp_options (ak_opt_db_<id>, ohne Autoload),
+	 * zusätzlich zum Transient ak_opt_<id>. Mit externem Objektcache (live APCu) liegt der Transient nur im Cache und ist
+	 * nach jeder Leerung weg; die Sicherung bleibt. Gleicher Inhalt array( 'v' => ak_cache_ver, 'o' => Auswahl ), gepackt
+	 * (pack_value). Gelesen und geschrieben direkt in der Datenbank (nicht über get_option), damit sie den Objektcache
+	 * nicht ein zweites Mal füllt. Eine Sicherung einer älteren Version gilt nie als aktuell (nur wie bisher der alte
+	 * Transient: als Überbrückung, solange eine andere Anfrage neu rechnet).
+	 */
+	const OPT_STORE = 'ak_opt_db_';
+
+	/** Ab 1.0.26 (Ivo Punkt 4): Zeitbremse der Konfigurator-Seite in Sekunden ab Beginn der Anfrage (max_execution_time live 30 s). */
+	const TIME_BUDGET = 20;
+
+	/** Ab 1.0.26 (Ivo Punkt 1): so lange wartet eine Anfrage höchstens (je Anfrage gesamt) auf eine andere, die dieselbe Waffe rechnet. */
+	const WAIT_MAX  = 3.0;
+	const WAIT_STEP = 0.3;
+
+	/** Ab 1.0.26: Zeitbremse aktiv bis (microtime), 0 = aus. Nur Konfigurator-Seite und Vorrechnen setzen sie (guard). */
+	private static $deadline = 0.0;
+
+	/** Ab 1.0.26: true = ohne Stand nach dem Warten nicht selbst rechnen, sondern AK_Busy (Hinweisseite mit 503). */
+	private static $busy_page = false;
+
+	/** Ab 1.0.26: in dieser Anfrage schon gewartet (Sekunden), höchstens WAIT_MAX. */
+	private static $waited = 0.0;
+
+	/** Ab 1.0.26: Waffen, für die diese Anfrage einen alten Stand gezeigt hat (Seite dann nicht in den Seiten-Cache). */
+	private static $stale_served = array();
+
+	/** Ab 1.0.26: Sperren, die diese Anfrage hält (Freigabe auch nach einem Abbruch, siehe release_held_locks). */
+	private static $held_locks = array();
 
 	/**
 	 * Ab 1.0.20 (Ivo F1): dauerhafter Merker «Auswahl leer» je Waffe (Option ak_emp_last_<id>, nicht autoload,
@@ -234,22 +275,63 @@ class AK_Data {
 		$product = function ( $post_id ) {
 			return in_array( get_post_type( (int) $post_id ), array( 'product', 'product_variation' ), true );
 		};
+		// 1.0.26 (Ivo Punkt 5): nur Felder, die die Waffenauswahl zeigt oder die über sie entscheiden (Whitelist,
+		// picker_meta_relevant), und nur bei Waffen (die Auswahl zeigt nur Waffen; Änderungen an Teilen wirken über
+		// ak_cache_ver und den Merker «Auswahl leer», beide im Schlüssel). Bis 1.0.25 löste jedes Feld jedes Produkts
+		// aus (bexio-Lager, Google-Feed _wc_gla_*, Zeitstempel), danach plante jedes Mal ak_warm_cache.
 		$meta = function ( $meta_id, $object_id, $meta_key ) use ( $product ) {
-			if ( ! in_array( $meta_key, array( '_edit_lock', '_edit_last', 'total_sales', '_ak_checked' ), true ) && $product( $object_id ) ) {
+			if ( self::picker_meta_relevant( $meta_key ) && $product( $object_id ) && ( '_ak_role' === $meta_key || 'waffe' === self::role( (int) $object_id ) ) ) {
 				self::bump_picker();
 			}
 		};
 		add_action( 'added_post_meta', $meta, 10, 3 );
 		add_action( 'updated_post_meta', $meta, 10, 3 );
 		add_action( 'deleted_post_meta', $meta, 10, 3 );
-		$post = function ( $post_id ) use ( $product ) {
-			if ( $product( $post_id ) ) {
+		$weapon = function ( $post_id ) use ( $product ) {
+			return $product( $post_id ) && 'waffe' === self::role( (int) $post_id );
+		};
+		$post = function ( $post_id ) use ( $weapon ) {
+			if ( $weapon( $post_id ) ) {
 				self::bump_picker();
 			}
 		};
-		add_action( 'set_object_terms', $post );
-		add_action( 'save_post', $post );
-		add_action( 'deleted_post', $post );
+		// 1.0.26: Begriffe nur, wenn sich die Zuordnung wirklich ändert (WooCommerce setzt sie bei jedem Speichern neu).
+		add_action(
+			'set_object_terms',
+			function ( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ) use ( $weapon ) {
+				$new = array_map( 'intval', (array) $tt_ids );
+				$old = array_map( 'intval', (array) $old_tt_ids );
+				sort( $new );
+				sort( $old );
+				if ( $new !== $old && $weapon( $object_id ) ) {
+					self::bump_picker();
+				}
+			},
+			10,
+			6
+		);
+		// 1.0.26: statt save_post (jedes Speichern) nur Status und Titel (Name, Sortierung) sowie Hauptprodukt.
+		add_action(
+			'transition_post_status',
+			function ( $new_status, $old_status, $p ) use ( $post ) {
+				if ( $new_status !== $old_status && $p instanceof WP_Post ) {
+					$post( $p->ID );
+				}
+			},
+			10,
+			3
+		);
+		add_action(
+			'post_updated',
+			function ( $post_id, $after, $before ) use ( $post ) {
+				if ( $after instanceof WP_Post && $before instanceof WP_Post && ( $after->post_title !== $before->post_title || (int) $after->post_parent !== (int) $before->post_parent ) ) {
+					$post( $post_id );
+				}
+			},
+			10,
+			3
+		);
+		add_action( 'before_delete_post', $post );
 		add_action( 'trashed_post', $post );
 		add_action( 'untrashed_post', $post );
 		add_action( 'edit_attachment', array( __CLASS__, 'bump_picker' ) );
@@ -298,6 +380,22 @@ class AK_Data {
 				}
 			}
 		);
+	}
+
+	/**
+	 * Ab 1.0.26 (Ivo Punkt 5): Felder eines Produkts, die die fertige Waffenauswahl betreffen (Whitelist): eigene _ak_-Felder
+	 * (ausser Prüfliste _ak_checked), Preis (auch Aktion, Steuer), Lagerstatus, Artikelnummer (Suche), Bild, Attribute.
+	 * Nicht: _stock (Menge, zeigt die Auswahl nicht; der Lagerstatus hat ein eigenes Feld), _wc_gla_*, _bws_*, _bexio_*,
+	 * _edit_lock, _edit_last, total_sales, Zeitstempel und alles andere ohne Bezug zur Darstellung.
+	 */
+	const PICKER_META = array( '_price', '_regular_price', '_sale_price', '_tax_status', '_tax_class', '_stock_status', '_sku', '_thumbnail_id', '_product_attributes' );
+
+	public static function picker_meta_relevant( $meta_key ) {
+		$key = (string) $meta_key;
+		if ( 0 === strpos( $key, '_ak_' ) ) {
+			return '_ak_checked' !== $key;
+		}
+		return in_array( $key, self::PICKER_META, true ) || 0 === strpos( $key, 'attribute_' );
 	}
 
 	/** Ab 1.0.20: Ist die Taxonomie für die Filter der Waffenauswahl relevant (Kategorie, Marke, Attribute)? */
@@ -412,6 +510,7 @@ class AK_Data {
 		$weapon_id = (int) $weapon_id;
 		unset( self::$options_memo[ $weapon_id ] );
 		delete_transient( 'ak_opt_' . $weapon_id );
+		self::delete_stored_options( $weapon_id ); // 1.0.26: Sicherung gehört zum Eintrag.
 		// 1.0.20: Merker «Auswahl leer» gehört zum Eintrag. Die Waffe selbst hat sich geändert (Schnittstellen, Rolle …),
 		// der alte Wert gilt nicht mehr: «unbekannt», bis neu gerechnet (Waffe erscheint, Sackgasse erst danach weg).
 		delete_option( self::EMPTY_MARK . $weapon_id );
@@ -494,12 +593,21 @@ class AK_Data {
 			self::schedule_warm();
 			return;
 		}
+		// 1.0.26 (Ivo Punkt 4): Zeitbremse auch hier (wp-cron.php über HTTP hat dieselbe Grenze von 30 s), nicht in WP-CLI.
+		$guard = self::guard( false, ( defined( 'WP_CLI' ) && WP_CLI ) ? 0.0 : self::page_deadline() );
 		try {
-			self::warm_stage();
+			try {
+				self::warm_stage();
+			} catch ( AK_Busy $e ) {
+				// Abgebrochene Waffe wurde nicht gespeichert: nächste Etappe später.
+				wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
+				return;
+			}
 			if ( class_exists( 'AK_Frontend' ) ) {
 				AK_Frontend::refresh_picker(); // Rechnet nur, wenn der Gäste-Stand veraltet ist und niemand sonst rechnet.
 			}
 		} finally {
+			self::guard_end( $guard );
 			self::release_lock( self::WARM_LOCK );
 		}
 	}
@@ -1865,27 +1973,238 @@ class AK_Data {
 		if ( isset( self::$options_memo[ $weapon_id ] ) ) {
 			return self::$options_memo[ $weapon_id ];
 		}
-		$ver    = self::cache_version();
-		$locked = false;
-		$hit    = get_transient( 'ak_opt_' . $weapon_id ); // Ein Eintrag pro Waffe, mit Version (kein Anwachsen der Tabelle).
-		if ( is_array( $hit ) && isset( $hit['v'], $hit['o'] ) && $ver === (int) $hit['v'] ) {
-			$o = $hit['o'];
-		} elseif ( $allow_stale && is_array( $hit ) && isset( $hit['o'] ) && ! ( $locked = self::lock( $weapon_id ) ) ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
-			// Ab 1.0.9: Ein anderer Prozess rechnet diese Waffe gerade neu. Bis er fertig ist, die letzte Auswahl zeigen
-			// (statt dass viele Besucher gleichzeitig dasselbe rechnen). Der Warenkorb prüft frisch (validate_selection).
+		$ver = self::cache_version();
+		$hit = get_transient( 'ak_opt_' . $weapon_id ); // Ein Eintrag pro Waffe, mit Version (kein Anwachsen der Tabelle).
+		if ( self::entry_fresh( $hit, $ver ) ) {
+			self::$options_memo[ $weapon_id ] = $hit['o'];
 			return $hit['o'];
-		} else {
+		}
+		// 1.0.26 (Ivo Punkt 2): Objektcache leer oder veraltet: Sicherung in der Datenbank. Gleiche Version: wie ein Treffer
+		// (und den Transient wieder füllen), sonst höchstens als alter Stand (wie ein alter Transient).
+		$db = self::stored_options( $weapon_id );
+		if ( self::entry_fresh( $db, $ver ) ) {
+			set_transient( 'ak_opt_' . $weapon_id, $db, self::CACHE_TTL );
+			self::$options_memo[ $weapon_id ] = $db['o'];
+			return $db['o'];
+		}
+		$old    = self::entry_any( $hit ) ? $hit : ( self::entry_any( $db ) ? $db : null );
+		$locked = false;
+		unset( $hit, $db );
+		if ( $allow_stale ) {
+			// 1.0.26 (Ivo Punkt 1): Sperre immer nehmen, nicht nur, wenn noch ein alter Stand im Transient liegt (nach einer
+			// APCu-Leerung rechnete sonst jede gleichzeitige Anfrage dieselbe Waffe).
+			$locked = self::lock( $weapon_id );
+			if ( ! $locked ) {
+				if ( null !== $old ) {
+					// Ab 1.0.9: Ein anderer Prozess rechnet diese Waffe gerade neu. Bis er fertig ist, die letzte Auswahl zeigen
+					// (statt dass viele Besucher gleichzeitig dasselbe rechnen). Der Warenkorb prüft frisch (validate_selection).
+					self::$stale_served[ $weapon_id ] = true;
+					return $old['o'];
+				}
+				// 1.0.26: noch gar kein Stand: kurz warten, bis die andere Anfrage fertig ist.
+				$o = self::wait_for_options( $weapon_id, $ver );
+				if ( null !== $o ) {
+					self::$options_memo[ $weapon_id ] = $o;
+					return $o;
+				}
+				if ( self::$busy_page ) {
+					throw new AK_Busy( 'sperre' ); // Konfigurator-Seite: Hinweis mit 503 statt mitrechnen.
+				}
+				// Sonst (z.B. Produktseite, ?teil=) wie bis 1.0.25 selbst rechnen.
+			}
+		}
+		$o = null;
+		if ( $locked ) {
+			self::$held_locks[ 'ak_lock_' . $weapon_id ] = true;
+			self::hook_shutdown();
+		}
+		try {
 			$o = self::compute_options_for_weapon( $weapon_id );
-			// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
-			set_transient( 'ak_opt_' . $weapon_id, array( 'v' => $ver, 'o' => $o ), self::CACHE_TTL );
-			// 1.0.20: kleiner Merker daneben, damit die Waffenauswahl nicht jede Auswahl laden muss (known_empty_map).
-			update_option( self::EMPTY_MARK . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), false );
-			if ( ! empty( $locked ) ) {
+			self::store_result( $weapon_id, $ver, $o );
+		} finally {
+			// 1.0.26: auch nach Zeitbremse (AK_Busy) freigeben; ein Teilergebnis wurde dann nicht gespeichert.
+			if ( $locked ) {
+				unset( self::$held_locks[ 'ak_lock_' . $weapon_id ] );
 				self::unlock( $weapon_id );
 			}
 		}
 		self::$options_memo[ $weapon_id ] = $o;
 		return $o;
+	}
+
+	/** Ab 1.0.26: Ergebnis speichern (Transient, Sicherung in der Datenbank, Merker «Auswahl leer»), vor dem Freigeben der Sperre. */
+	private static function store_result( $weapon_id, $ver, $o ) {
+		$entry = array( 'v' => $ver, 'o' => $o );
+		// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
+		set_transient( 'ak_opt_' . $weapon_id, $entry, self::CACHE_TTL );
+		self::write_stored_options( $weapon_id, $entry ); // 1.0.26 (Ivo Punkt 2)
+		// 1.0.20: kleiner Merker daneben, damit die Waffenauswahl nicht jede Auswahl laden muss (known_empty_map).
+		update_option( self::EMPTY_MARK . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), false );
+	}
+
+	/** Ab 1.0.26: Eintrag array( 'v', 'o' ) der aktuellen Version? */
+	public static function entry_fresh( $entry, $ver ) {
+		return is_array( $entry ) && isset( $entry['v'], $entry['o'] ) && (int) $ver === (int) $entry['v'] && is_array( $entry['o'] );
+	}
+
+	/** Ab 1.0.26: brauchbarer Eintrag (auch einer älteren Version)? */
+	public static function entry_any( $entry ) {
+		return is_array( $entry ) && isset( $entry['o'] ) && is_array( $entry['o'] );
+	}
+
+	/**
+	 * Ab 1.0.26 (Ivo Punkt 1): auf eine andere Anfrage warten, die diese Waffe rechnet (Sperre belegt, kein Stand).
+	 * Prüft alle WAIT_STEP Sekunden die Sicherung in der Datenbank (direkt, nicht über den Objektcache), höchstens
+	 * WAIT_MAX Sekunden je Anfrage gesamt. Ist die Sperre frei, ohne dass ein Ergebnis da ist (die andere Anfrage hat
+	 * abgebrochen), wird nicht länger gewartet.
+	 *
+	 * @return array|null Auswahl der aktuellen Version oder null.
+	 */
+	public static function wait_for_options( $weapon_id, $ver ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return null;
+		}
+		while ( self::$waited < self::WAIT_MAX ) {
+			usleep( (int) ( self::WAIT_STEP * 1000000 ) );
+			self::$waited += self::WAIT_STEP;
+			$db = self::stored_options( $weapon_id );
+			if ( self::entry_fresh( $db, $ver ) ) {
+				return $db['o'];
+			}
+			unset( $db );
+			$since = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'ak_lock_' . (int) $weapon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( null === $since ) {
+				break;
+			}
+		}
+		return null;
+	}
+
+	/** Ab 1.0.26: Wert für die Sicherung packen (serialisiert, gzdeflate, base64: nur ASCII, rund ein Zehntel). */
+	public static function pack_value( $value ) {
+		$raw = serialize( $value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+		if ( function_exists( 'gzdeflate' ) ) {
+			$z = gzdeflate( $raw, 6 );
+			if ( false !== $z ) {
+				return 'z:' . base64_encode( $z ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+			}
+		}
+		return 's:' . $raw;
+	}
+
+	/** Ab 1.0.26: Gegenstück zu pack_value(), null bei unbekanntem oder beschädigtem Inhalt. Nie Objekte. */
+	public static function unpack_value( $packed ) {
+		$packed = (string) $packed;
+		$raw    = null;
+		if ( 0 === strpos( $packed, 's:' ) ) {
+			$raw = substr( $packed, 2 );
+		} elseif ( 0 === strpos( $packed, 'z:' ) && function_exists( 'gzinflate' ) ) {
+			$bin = base64_decode( substr( $packed, 2 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+			$raw = false === $bin ? false : @gzinflate( $bin ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$raw = false === $raw ? null : $raw;
+		}
+		if ( null === $raw ) {
+			return null;
+		}
+		$v = @unserialize( $raw, array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions, WordPress.PHP.NoSilencedErrors
+		return false === $v && 'b:0;' !== $raw ? null : $v;
+	}
+
+	/** Ab 1.0.26: Sicherung ak_opt_db_<id> lesen (direkt aus der Datenbank), array( 'v', 'o' ) oder null. */
+	public static function stored_options( $weapon_id ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return null;
+		}
+		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPT_STORE . (int) $weapon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( null === $raw ) {
+			return null;
+		}
+		$v = self::unpack_value( $raw );
+		return self::entry_any( $v ) && isset( $v['v'] ) ? $v : null;
+	}
+
+	/** Ab 1.0.26: Sicherung schreiben (ohne Autoload, am Objektcache vorbei). */
+	private static function write_stored_options( $weapon_id, $entry ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return;
+		}
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)",
+				self::OPT_STORE . (int) $weapon_id,
+				self::pack_value( $entry )
+			)
+		);
+	}
+
+	/** Ab 1.0.26: Sicherung einer Waffe löschen (drop_weapon). */
+	public static function delete_stored_options( $weapon_id ) {
+		global $wpdb;
+		if ( $wpdb instanceof wpdb ) {
+			$wpdb->delete( $wpdb->options, array( 'option_name' => self::OPT_STORE . (int) $weapon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+	}
+
+	/**
+	 * Ab 1.0.26 (Ivo Punkte 1 und 4): Schutz für die Konfigurator-Seite bzw. das Vorrechnen einschalten.
+	 *  - Zeitbremse: check_time() wirft AK_Busy ab $deadline (microtime).
+	 *  - $busy_page: ohne Stand nach dem Warten AK_Busy statt selbst rechnen.
+	 *
+	 * @return array Vorheriger Zustand für guard_end().
+	 */
+	public static function guard( $busy_page, $deadline ) {
+		$prev            = array( self::$busy_page, self::$deadline );
+		self::$busy_page = (bool) $busy_page;
+		self::$deadline  = (float) $deadline;
+		return $prev;
+	}
+
+	private static $shutdown_hooked = false;
+
+	private static function hook_shutdown() {
+		if ( ! self::$shutdown_hooked && function_exists( 'add_action' ) ) {
+			self::$shutdown_hooked = true;
+			add_action( 'shutdown', array( __CLASS__, 'release_held_locks' ) );
+		}
+	}
+
+	public static function guard_end( $prev ) {
+		list( self::$busy_page, self::$deadline ) = $prev;
+	}
+
+	/** Ab 1.0.26: Ende der Zeitbremse der Konfigurator-Seite (TIME_BUDGET Sekunden ab Beginn der Anfrage). */
+	public static function page_deadline() {
+		$start = isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (float) $_SERVER['REQUEST_TIME_FLOAT'] : microtime( true );
+		return $start + self::TIME_BUDGET;
+	}
+
+	/** Ab 1.0.26 (Ivo Punkt 4): Zeitbremse prüfen (nur wenn mit guard() eingeschaltet). */
+	public static function check_time() {
+		if ( self::$deadline > 0 && microtime( true ) > self::$deadline ) {
+			throw new AK_Busy( 'zeit' );
+		}
+	}
+
+	/** Ab 1.0.26: Hat diese Anfrage für die Waffe einen alten Stand gezeigt (während eine andere neu rechnet)? */
+	public static function served_stale( $weapon_id ) {
+		return ! empty( self::$stale_served[ (int) $weapon_id ] );
+	}
+
+	/**
+	 * Ab 1.0.26: am Ende der Anfrage noch gehaltene Sperren freigeben (nach einem Abbruch, z.B. max_execution_time,
+	 * läuft finally nicht, shutdown schon). Nur die Datenbank, nicht der Objektcache (der kann der Grund des Abbruchs sein).
+	 */
+	public static function release_held_locks() {
+		global $wpdb;
+		foreach ( array_keys( self::$held_locks ) as $name ) {
+			if ( $wpdb instanceof wpdb ) {
+				$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+		}
+		self::$held_locks = array();
 	}
 
 	/**
@@ -2190,6 +2509,7 @@ class AK_Data {
 	}
 
 	public static function compute_options_for_weapon( $weapon_id ) {
+		self::check_time(); // 1.0.26 (Ivo Punkt 4): Zeitbremse, nur mit guard() aktiv.
 		$blocked = self::blocked( $weapon_id );
 		$allowed = function ( $ids ) use ( $weapon_id, $blocked ) {
 			return array_values(
@@ -2219,6 +2539,7 @@ class AK_Data {
 		$rest  = array_values( array_diff( $optic_ids, $skip ) );
 		if ( $w_ifs && $rest ) {
 			foreach ( $mounts as $base_id ) {
+				self::check_time();
 				if ( 'basis' !== self::mount_type( $base_id ) || ! array_intersect( $w_ifs, self::interfaces( $base_id ) ) ) {
 					continue;
 				}
@@ -2249,6 +2570,7 @@ class AK_Data {
 		$adapters = array();
 		$slots    = array();
 		foreach ( $all_acc as $acc_id ) {
+			self::check_time();
 			$g = self::group( $acc_id );
 			if ( 'adapterschiene' === $g ) {
 				continue;
@@ -2397,6 +2719,7 @@ class AK_Data {
 		}
 
 		foreach ( $optic_ids as $optic_id ) {
+			self::check_time(); // 1.0.26
 			$direct = self::is_direct( $optic_id );
 			if ( $pistol && ( ! $direct || self::is_rail_scope( $optic_id ) ) ) {
 				continue; // Pistole: nur Rotpunkte (direkt oder über Adapterplatte), keine Zielfernrohre (auch nicht mit Schiene).
@@ -2782,6 +3105,57 @@ class AK_Data {
 			return 'Nicht lieferbar';
 		}
 		return 'onbackorder' === $status ? 'Lieferbar auf Bestellung' : 'An Lager';
+	}
+
+	/**
+	 * Ab 1.0.26 (Ivo Punkt 3): Beiträge, Felder und Begriffe aller Teile einer Konfigurator-Seite (und ihrer Hauptprodukte
+	 * und Bilder) in wenigen Abfragen laden, bevor render() item_payload() für jedes Teil aufruft. Bei kaltem Objektcache
+	 * lud sonst jedes Teil Produkt, Felder, Begriffe und Bilder einzeln (Timeouts class-ak-data.php:2706/2707 in 1.0.23).
+	 * Ändert keine Daten, nur den Cache der Anfrage.
+	 *
+	 * @param int[] $ids Produkte bzw. Varianten.
+	 * @return int Anzahl geladener Produkte und Bilder (für Tests).
+	 */
+	public static function prime_items( $ids ) {
+		$ids = array_values( array_unique( array_filter( array_map( 'intval', (array) $ids ) ) ) );
+		if ( ! $ids || ! function_exists( '_prime_post_caches' ) ) {
+			return 0;
+		}
+		_prime_post_caches( $ids, true, true );
+		update_meta_cache( 'post', $ids ); // Auch für schon geladene Beiträge ohne Felder.
+		// Hauptprodukte der Varianten (meta() liest _ak_-Felder dort nach, Name, Bild).
+		$parents = array();
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			if ( $post && 'product_variation' === $post->post_type && $post->post_parent ) {
+				$parents[] = (int) $post->post_parent;
+			}
+		}
+		$parents = array_values( array_diff( array_unique( $parents ), $ids ) );
+		if ( $parents ) {
+			_prime_post_caches( $parents, true, true );
+			update_meta_cache( 'post', $parents );
+		}
+		$all = array_merge( $ids, $parents );
+		if ( function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $all, array( 'product', 'product_variation' ) );
+		}
+		// Bilder: eigenes Seitenbild (_ak_image_id) und Beitragsbild, je mit Metadaten (Grössen für wp_get_attachment_image_src).
+		$images = array();
+		foreach ( $all as $id ) {
+			foreach ( array( '_ak_image_id', '_thumbnail_id' ) as $key ) {
+				$img = (int) get_post_meta( $id, $key, true );
+				if ( $img > 0 ) {
+					$images[] = $img;
+				}
+			}
+		}
+		$images = array_values( array_unique( $images ) );
+		if ( $images ) {
+			_prime_post_caches( $images, false, true );
+			update_meta_cache( 'post', $images );
+		}
+		return count( $all ) + count( $images );
 	}
 
 	/** Daten eines Produkts für die Vorschau (JavaScript). */

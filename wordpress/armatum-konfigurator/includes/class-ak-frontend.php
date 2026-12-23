@@ -41,6 +41,10 @@ class AK_Frontend {
 	/** Ab 1.0.23: in early_picker() fertig gerechnete Waffenauswahl (mit Links), sonst null. */
 	private static $early_html = null;
 
+	/** Ab 1.0.26: Waffe (?waffe=), deren Auswahl early_weapon() vor der Ausgabe geholt hat, und Ergebnis ('ok', 'wait'). */
+	private static $early_weapon    = 0;
+	private static $early_weapon_st = null;
+
 	/**
 	 * Ab 1.0.23 (Ivo H5, H6): Waffenauswahl schon vor der ersten Ausgabe (template_redirect) prüfen, damit Statuscode und
 	 * Cache-Header auch ohne Ausgabepuffer (klassisches Theme, output_buffering=0) gesendet werden können.
@@ -51,9 +55,11 @@ class AK_Frontend {
 	 * Nur auf der Konfigurator-Seite (ak_page_id oder Seite mit dem Shortcode), ohne Waffe und ohne Teil.
 	 */
 	public static function early_picker() {
-		self::$early      = null;
-		self::$early_html = null;
-		if ( isset( $_GET['waffe'] ) || isset( $_GET['teil'] ) || ! is_singular() ) { // phpcs:ignore WordPress.Security.NonceVerification
+		self::$early           = null;
+		self::$early_html      = null;
+		self::$early_weapon    = 0;
+		self::$early_weapon_st = null;
+		if ( ! is_singular() ) {
 			return;
 		}
 		$post = get_queried_object();
@@ -61,6 +67,13 @@ class AK_Frontend {
 			return;
 		}
 		if ( ! AK_Data::visible_for_current_user() ) {
+			return;
+		}
+		if ( isset( $_GET['waffe'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			self::early_weapon( absint( $_GET['waffe'] ) ); // phpcs:ignore WordPress.Security.NonceVerification -- 1.0.26
+			return;
+		}
+		if ( isset( $_GET['teil'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return;
 		}
 		$variant = self::picker_variant();
@@ -95,6 +108,76 @@ class AK_Frontend {
 		if ( 'wait' === self::$early ) {
 			self::wait_headers();
 		}
+	}
+
+	/**
+	 * Ab 1.0.26 (Ivo 23.12., Punkte 1 und 4): Auswahl der Waffe (?waffe=) schon vor der ersten Ausgabe holen, mit Sperre
+	 * und Zeitbremse, damit Statuscode und Cache-Header noch gesendet werden können (wie early_picker für die Waffenauswahl).
+	 *  - Stand da oder selbst gerechnet: Shortcode nutzt ihn (gleiche Seite wie bisher).
+	 *  - Alter Stand, weil eine andere Anfrage neu rechnet: Seite wie bisher, aber nicht in den Seiten-Cache.
+	 *  - Kein Stand (andere Anfrage rechnet, nach kurzem Warten nichts da) oder Zeitbremse: Hinweisseite mit HTTP 503,
+	 *    Retry-After und noindex (wait_headers wie 1.0.23 H5), nicht in den Seiten-Cache.
+	 */
+	private static function early_weapon( $weapon_id ) {
+		if ( ! self::weapon_ok( $weapon_id ) ) {
+			return; // Shortcode zeigt wie bisher die Waffenauswahl.
+		}
+		self::$early_weapon = (int) $weapon_id;
+		$guard              = AK_Data::guard( true, AK_Data::page_deadline() );
+		try {
+			AK_Data::options_for_weapon( $weapon_id );
+			self::$early_weapon_st = 'ok';
+			if ( AK_Data::served_stale( $weapon_id ) ) {
+				self::no_page_cache();
+			}
+		} catch ( AK_Busy $e ) {
+			self::$early_weapon_st = 'wait';
+			self::no_page_cache();
+			self::wait_headers();
+		} finally {
+			AK_Data::guard_end( $guard );
+		}
+	}
+
+	/** Ab 1.0.26: Wird die Waffe im Konfigurator gezeigt (sonst Waffenauswahl)? Gleiche Regel wie bis 1.0.25 im Shortcode. */
+	public static function weapon_ok( $weapon_id ) {
+		$weapon_id = (int) $weapon_id;
+		// Nur veröffentlichte Waffen (alte Teilen-Links auf Artikel im Papierkorb, 07.12.).
+		$wst = $weapon_id ? get_post_status( $weapon_id ) : '';
+		// 1.0.18 (Ivo F2): Papierkorb für alle zu, Entwurf/privat für Admins weiter prüfbar.
+		return $weapon_id && 'trash' !== $wst && ( 'publish' === $wst || current_user_can( 'edit_post', $weapon_id ) ) && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id );
+	}
+
+	/**
+	 * Ab 1.0.26: Konfigurator einer Waffe mit Sperre und Zeitbremse. Kann die Seite gerade nicht fertig gerechnet werden
+	 * (AK_Busy), kommt der Hinweis weapon_wait() statt eines Abbruchs nach 30 s.
+	 */
+	public static function render_guarded( $weapon_id, $part_id = 0, $restore = array() ) {
+		if ( (int) $weapon_id === self::$early_weapon && 'wait' === self::$early_weapon_st ) {
+			return self::weapon_wait( $weapon_id );
+		}
+		$guard = AK_Data::guard( true, AK_Data::page_deadline() );
+		try {
+			$html = self::render( $weapon_id, $part_id, $restore );
+		} catch ( AK_Busy $e ) {
+			self::no_page_cache();
+			return self::weapon_wait( $weapon_id );
+		} finally {
+			AK_Data::guard_end( $guard );
+		}
+		if ( AK_Data::served_stale( $weapon_id ) ) {
+			self::no_page_cache();
+		}
+		return $html;
+	}
+
+	/** Ab 1.0.26: Hinweis, solange die Auswahl dieser Waffe vorbereitet wird (503 wie picker_wait, falls Header noch offen). */
+	public static function weapon_wait( $weapon_id ) {
+		self::wait_headers();
+		$url = esc_url( add_query_arg( array() ) );
+		return '<section class="ak-konfigurator ak-empty ak-picker-wait"><h2>' . esc_html( get_the_title( $weapon_id ) ) . '</h2>'
+			. '<p>Der Konfigurator für diese Waffe wird gerade vorbereitet. Die Seite lädt in wenigen Sekunden neu. <a href="' . $url . '">Jetzt neu laden</a></p>'
+			. '<script>setTimeout(function(){location.reload();},5000);</script></section>';
 	}
 
 	/** Ab 1.0.23 (Ivo H5): Hinweisseite ohne Stand: 503 mit Retry-After und noindex (Header und Meta-Tag). */
@@ -447,11 +530,8 @@ class AK_Frontend {
 		$part_id = isset( $_GET['teil'] ) ? absint( $_GET['teil'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
 		$restore = isset( $_GET['teile'] ) ? self::parse_ids( sanitize_text_field( wp_unslash( $_GET['teile'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
 
-		// Nur veröffentlichte Waffen (alte Teilen-Links auf Artikel im Papierkorb, 07.12.).
-		$wst = $weapon_id ? get_post_status( $weapon_id ) : '';
-		// 1.0.18 (Ivo F2): Papierkorb für alle zu, Entwurf/privat für Admins weiter prüfbar.
-		if ( $weapon_id && 'trash' !== $wst && ( 'publish' === $wst || current_user_can( 'edit_post', $weapon_id ) ) && 'waffe' === AK_Data::role( $weapon_id ) && AK_Data::is_ready( $weapon_id ) ) {
-			return self::render( $weapon_id, $part_id, $restore );
+		if ( self::weapon_ok( $weapon_id ) ) {
+			return self::render_guarded( $weapon_id, $part_id, $restore ); // 1.0.26: Sperre, Zeitbremse, Hinweis statt Abbruch
 		}
 		return self::render_picker( $part_id );
 	}
@@ -958,6 +1038,34 @@ class AK_Frontend {
 		return ob_get_clean();
 	}
 
+	/**
+	 * Ab 1.0.26 (Ivo Punkt 3): alle Produkte, für die render() item_payload() aufruft (Waffe, Optiken, Montagen,
+	 * Magnifier mit Halterungen, Basen, Zubehör, Adapterschienen), aus der lieferbaren Auswahl (available_options).
+	 *
+	 * @return int[]
+	 */
+	public static function payload_ids( $weapon_id, $options ) {
+		$ids  = array( (int) $weapon_id );
+		$list = function ( $v ) {
+			return array_map( 'intval', (array) $v );
+		};
+		$ids = array_merge( $ids, $list( array_keys( (array) ( $options['optics'] ?? array() ) ) ), $list( $options['mounts'] ?? array() ) );
+		$ids = array_merge( $ids, $list( array_keys( (array) ( $options['magnifiers'] ?? array() ) ) ), $list( $options['mag_mounts'] ?? array() ), $list( $options['bases'] ?? array() ) );
+		foreach ( (array) ( $options['optic_mags'] ?? array() ) as $l ) {
+			$ids = array_merge( $ids, $list( $l ) );
+		}
+		foreach ( (array) ( $options['via'] ?? array() ) as $set ) {
+			$ids = array_merge( $ids, $list( array_keys( (array) ( $set['magnifiers'] ?? array() ) ) ) );
+		}
+		foreach ( (array) ( $options['parts'] ?? array() ) as $l ) {
+			$ids = array_merge( $ids, $list( $l ) );
+		}
+		foreach ( (array) ( $options['adapters'] ?? array() ) as $l ) {
+			$ids = array_merge( $ids, $list( $l ) );
+		}
+		return array_values( array_unique( array_filter( $ids ) ) );
+	}
+
 	public static function render( $weapon_id, $part_id = 0, $restore = array() ) {
 		AK_Data::note_visit( $weapon_id ); // Für das Vorwärmen der meistbesuchten Waffen.
 		$options = AK_Data::options_for_weapon( $weapon_id );
@@ -968,11 +1076,14 @@ class AK_Frontend {
 		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
 			return self::render_empty( $weapon_id, true );
 		}
+		AK_Data::prime_items( self::payload_ids( $weapon_id, $options ) ); // 1.0.26 (Ivo Punkt 3): alles auf einmal laden.
+		AK_Data::check_time();
 
 		$optics   = array();
 		$via      = isset( $options['via'] ) ? (array) $options['via'] : array();
 		$via_mags = array();
 		foreach ( $options['optics'] as $optic_id => $mount_ids ) {
+			AK_Data::check_time(); // 1.0.26 (Ivo Punkt 4)
 			$item           = AK_Data::item_payload( $optic_id );
 			$item['mounts'] = array_map( 'intval', $mount_ids );
 			$item['mags']   = isset( $options['optic_mags'][ $optic_id ] ) ? $options['optic_mags'][ $optic_id ] : array();
@@ -1052,6 +1163,7 @@ class AK_Frontend {
 			}
 			$items = array();
 			foreach ( $options['parts'][ $key ] as $pid ) {
+				AK_Data::check_time(); // 1.0.26
 				$item             = AK_Data::item_payload( $pid );
 				$item['slot']     = isset( $options['slots'][ $pid ] ) ? $options['slots'][ $pid ] : '';
 				$item['adapters'] = isset( $options['adapters'][ $pid ] ) ? $options['adapters'][ $pid ] : array();
@@ -1067,6 +1179,7 @@ class AK_Frontend {
 			);
 		}
 		$rails = array_map( array( 'AK_Data', 'item_payload' ), array_values( array_unique( $rail_ids ) ) );
+		AK_Data::check_time(); // 1.0.26
 
 		$config = array(
 			'weapon'    => $weapon,
