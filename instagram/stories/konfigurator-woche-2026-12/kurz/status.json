@@ -1,0 +1,71 @@
+{
+"logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+"status": [
+{
+"name": "k2-2412",
+"kicker": "Armatum Konfigurator",
+"title": "Rotpunkt plus\nVergrösserer?",
+"images": [
+{
+"src": "../romeo.jpg",
+"caption": "z. B. SIG Romeo5 Gen II mit Juliet3,\nVergrösserer seitlich wegklappbar"
+}
+],
+"pill": "armatum.ch/konfig",
+"bodyTop": 0,
+"bodyGap": 16
+},
+{
+"name": "k3-2512",
+"kicker": "Kurze Frage",
+"title": "Was kommt auf\ndeine Waffe?",
+"body": "**A** Rotpunkt\n\n**B** Prismenvisier\n\n**C** Zielfernrohr\n\nAntwort per DM: A, B oder C",
+"pill": "armatum.ch/konfig",
+"bodyTop": 40
+},
+{
+"name": "k4-2612",
+"kicker": "Armatum Konfigurator",
+"title": "Bau dein AR-15",
+"images": [
+{
+"src": "../strike.jpg",
+"caption": "Schaft, Griff, Handschutz, Optik:\nTeil für Teil auswählen"
+}
+],
+"pill": "armatum.ch/konfig",
+"bodyTop": 0,
+"bodyGap": 16
+},
+{
+"name": "k5-2712",
+"kicker": "Armatum Konfigurator",
+"title": "Welche Montage\nfür dein Visier?",
+"images": [
+{
+"src": "../arken.jpg",
+"caption": "Mittelrohr, Höhe, Vorneigung:\nim Konfigurator gefiltert"
+}
+],
+"pill": "armatum.ch/konfig",
+"bodyTop": 0,
+"bodyGap": 16
+},
+{
+"name": "k6-2812",
+"kicker": "Werkstatt Fulenbach",
+"title": "Wir montieren\nfür dich",
+"body": "Optik und Montage bei uns gekauft?\nDann montieren wir sie **gratis**.\n\nTeile von anderswo:\nzum Werkstattpreis.",
+"pill": "armatum.ch/konfig",
+"bodyTop": 40
+},
+{
+"name": "k7-2912",
+"kicker": "Armatum Konfigurator",
+"title": "Dein Setup\nin 3 Schritten",
+"body": "**1** Waffe wählen\n\n**2** Optik, Montage und Zubehör wählen\n\n**3** In Fulenbach montieren lassen",
+"pill": "armatum.ch/konfig",
+"bodyTop": 40
+}
+]
+}
