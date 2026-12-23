@@ -28,8 +28,10 @@ class AK_Frontend {
 	public static function init() {
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_filter( 'woocommerce_add_to_cart_fragments', array( __CLASS__, 'cart_fragment' ) );
-		// Priorität 34: vor dem Knopf «Vorneigung berechnen» (Snippet 89, Priorität 35).
-		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'product_button' ), 34 );
+		// Ab 1.0.26 (Viktor/Theo 23.12.): Waffen mit Priorität 15, Blocksy setzt den Knopf damit direkt unter den Preis,
+		// über den Kurztext (im ersten Bildschirm). Zubehör bleibt auf 34, vor «Vorneigung berechnen» (Snippet 89, Priorität 35).
+		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'product_button_weapon' ), 15 );
+		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'product_button_part' ), 34 );
 		add_action( 'wc_ajax_ak_erwerb', array( __CLASS__, 'ajax_erwerb' ) );
 		add_shortcode( 'armatum_konfigurator', array( __CLASS__, 'shortcode' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'early_picker' ), 5 ); // 1.0.23 (Ivo H5, H6)
@@ -440,7 +442,18 @@ class AK_Frontend {
 		return false;
 	}
 
-	public static function product_button() {
+	/** Ab 1.0.26: Knopf nur für Waffen (Priorität 15). */
+	public static function product_button_weapon() {
+		self::product_button( 'waffe' );
+	}
+
+	/** Ab 1.0.26: Knopf nur für Zubehör, Optik, Montage (Priorität 34). */
+	public static function product_button_part() {
+		self::product_button( 'teil' );
+	}
+
+	/** @param string $only '' = jede Rolle, 'waffe' = nur Waffen, 'teil' = alles ausser Waffen. */
+	public static function product_button( $only = '' ) {
 		global $product;
 		if ( ! $product instanceof WC_Product || ! AK_Data::visible_for_current_user() ) {
 			return;
@@ -450,7 +463,10 @@ class AK_Frontend {
 		}
 		$id   = $product->get_id();
 		$role = AK_Data::role( $id );
-		if ( ! $role || ! AK_Data::is_ready( $id ) ) {
+		if ( ! $role || ( 'waffe' === $only && 'waffe' !== $role ) || ( 'teil' === $only && 'waffe' === $role ) ) {
+			return;
+		}
+		if ( ! AK_Data::is_ready( $id ) ) {
 			return;
 		}
 		if ( ! AK_Data::orderable( $id ) ) {

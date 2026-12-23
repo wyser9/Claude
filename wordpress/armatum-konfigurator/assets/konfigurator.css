@@ -64,6 +64,8 @@
 .ak-weapon-card:hover, .ak-weapon-card:focus { border-color: #333; }
 .ak-weapon-card img { width: 100%; height: 140px; object-fit: contain; }
 .ak-product-cta { margin: 1em 0; }
+/* Ab 1.0.26 (Theo 23.12.): auf dem Handy volle Breite, mindestens 46 px hoch. */
+@media (max-width: 860px) { .ak-product-cta .ak-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; box-sizing: border-box; } }
 /* v0.6: Fehler melden */
 .ak-report { margin-top: .8em; font-size: .9em; }
 .ak-report > summary { cursor: pointer; color: #555; text-decoration: underline; }

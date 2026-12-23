@@ -692,6 +692,7 @@ class AK_Data {
 		'repetierer' => 'Repetierer (Bolt Action)',
 		'pistole'    => 'Pistole',
 		'flinte'     => 'Flinte',
+		'sig550'     => 'SIG 55x / 56x', // 1.0.26: live bei den SG55x/56x gesetzt, /ak/v1/setup verwarf den Wert bisher.
 		'andere'     => 'andere',
 	);
 
