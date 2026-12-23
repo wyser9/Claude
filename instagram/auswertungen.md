@@ -314,3 +314,9 @@ Follower 2504 (29.11.: 2514, 13.12.: 2509). Tägliche Reichweite (Summe Tageswer
 - Tagesreichweite 12.–18.12.: 260, 285, 260, 221, 250, 375, 260 = 1911 (Ø 273/Tag; Vormonat Ø 313). Spitze 17.12. (375).
 - Neu diese Woche: #37 Wiederladen-Werkstatt (20.12., erstes Karussell mit Pascals Werkbankfotos), Quiz #38a heute 18:20, Gutschein-Story 12:04, CMMG-Occasion-Story heute 18:30.
 - KW 52: 4 Feed-Beiträge geplant (#38b Quiz 23.12., #41 Wintercheck 24.12., #40 Gehörschutz 26.12., #39 Geschossguss 27.12.) plus Gutschein-Storys bis 24.12. Messen: Reichweite pro Beitrag nach 48 h, Follows, Kommentare beim Quiz.
+
+## Wochen-Insights 16.–23.12.2026 (Mi 23.12., für Tinas Trendradar)
+- Follower 2502 (Ziel KW 52: 2515, verfehlt). Reichweite 7 T 1046 Konten, Aufrufe 9489, Profilbesuche 41, Website-Taps 2.
+- #37 Wiederladen .338: Reach 303, Likes 23. #38a Quiz: Reach 249, Likes 13, 0 Kommentare. Saves/Shares 0.
+- Storys: #38a-Auflösung 170, Konfigurator k1 104, Trijicon RMR 75, Gutschein 71.
+- Bericht: /mnt/project-files/gesamtleitung/trends/instagram-insights-2026-12-23.md
