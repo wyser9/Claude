@@ -24,7 +24,9 @@ Mark 21.12.: Ziel 2700 bis 31.03.2027, ab KW 2 +15 pro Woche. Bei verfehltem Zie
 - So 27.12. 18:30: #39 Geschossguss Lyman als REEL (Slideshow aus den freigegebenen Bildern)
 
 ## KW 53 (Festtage, 2 Feed-Posts)
-- Di 29.12. 18:30: «Unser Jahr 2026 in Fulenbach» als REEL aus den Fotos, die Pascal 2026 schon geliefert hat (bereits im Repo); nur falls Mark neue Fotos will, Bitte über die 06:30-Liste bis 27.12., sonst Ersatz: Reel aus Herstellermaterial. Inhalt: (Werkbank, P225, Stoeger-Umbau, Konfigurator-Reel, Holster Custom Gear). Frage: «Welcher Beitrag war euer Favorit? 1–5». Kein Preis, keine ganzen Waffen aus dem Angebot (P225 war Occasion und ist verkauft, vorher prüfen).
+- Di 29.12. 18:30: «Unser Jahr 2026 in 9 Bildern» Feed-Karussell (Mark/Tina 23.12., ersetzt das Fulenbach-Reel): Top 9 nach Interaktionen (Tina, /mnt/project-files/gesamtleitung/trends/2026-12-23-trend-des-tages-tina.md): 1 Rebel 06.11., 2 K31 Custom 08.10., 3 SIG 552->553 21.02., 4 K11 Rebel 03.04., 5 K31 Klassiker 28.10., 6 Neujahrs-Reel 01.01., 7 LMT «Vaud» 28.02., 8 Walther P99 Final Edition 26.05., 9 SIG 553 SB 19.02. Bilder aus den Originalbeiträgen (eigene Medien per API), je als DETAILBILD zugeschnitten (Schloss, Gravur, Schaft, Visier, Werkbank), keine ganze Waffe, keine Preise, keine Fremd-App. Pro Folie «Platz X: …», Dank an die Community, Schlussfrage «Welcher Umbau soll 2027 auf die Werkbank? A) K31 B) Stgw C) etwas anderes». Markierungen nur, wenn im Original markiert. Standort Fulenbach, #solothurn #olten. Stufe 3 (Julia/Carla), Vorbereitung ab 27.12.
+- Fr 01.01.2027: Neujahrs-Reel aus der Werkstatt (das vom 01.01.2026 kam auf Rang 6), kurz, ohne Preis.
+- VOR dem Rückblick: 3 alte Beiträge mit Preis/Vorbestellung archivieren (FN High Power 22.01., Walther TPH 04.01., Erma EP552 03.01.). API kann nicht archivieren -> Pascal über Viktors 06:30-Liste (gemeldet 23.12.).
 - Do 31.12. 11:00: Gehörschutz-Story zu Silvester (nur Story), danach Ruhe bis 02.01.
 - Sa 02.01.: Inventur-Story 1 (geplant)
 
