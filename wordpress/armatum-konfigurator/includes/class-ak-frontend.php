@@ -340,7 +340,7 @@ class AK_Frontend {
 	 */
 	public static function facets_for( $weapons ) {
 		$ver  = self::weapons_cache_version();
-		$code = defined( 'AK_VERSION' ) ? AK_VERSION : '';
+		$code = AK_Data::code_version(); // 1.0.26.1: Patch-Version lässt den Speicher gültig.
 		$hit  = get_option( 'ak_weapons_cache' );
 		$have = ( is_array( $hit ) && isset( $hit['v'], $hit['c'], $hit['f'] ) && $ver === (int) $hit['v'] && $code === $hit['c'] && is_array( $hit['f'] ) ) ? $hit['f'] : array();
 		unset( $hit );
@@ -488,15 +488,27 @@ class AK_Frontend {
 			$args   = array( 'teil' => $id, 'einstieg' => 'produkt' );
 			$fits   = array();
 			$all    = true;
-			foreach ( self::weapons() as $w ) {
-				if ( ! AK_Data::options_cached( $w ) ) {
-					$all = false;
-					continue;
+			$n      = 0;
+			AK_Data::bulk( true );
+			try {
+				foreach ( self::weapons() as $w ) {
+					// 1.0.26.1: Speicherbremse: Rest gilt als ungeprüft (Knopf ohne Vorauswahl der Waffe, wie ohne Cache).
+					if ( AK_Data::memory_high() ) {
+						$all = false;
+						break;
+					}
+					if ( ! AK_Data::options_cached( $w ) ) {
+						$all = false;
+						continue;
+					}
+					if ( self::part_fits_weapon( $w, $id ) ) {
+						$fits[] = $w;
+					}
+					AK_Data::release( $w ); // 1.0.19
+					AK_Data::memory_tick( $n ); // 1.0.26.1: Objektcache-Kopien in Etappen freigeben.
 				}
-				if ( self::part_fits_weapon( $w, $id ) ) {
-					$fits[] = $w;
-				}
-				AK_Data::release( $w ); // 1.0.19
+			} finally {
+				AK_Data::bulk( false );
 			}
 			if ( $all && ! $fits ) {
 				return;
@@ -521,15 +533,25 @@ class AK_Frontend {
 	public static function weapons_for_part( $weapons, $part_id, $budget = 3 ) {
 		$start = microtime( true );
 		$out   = array();
-		foreach ( $weapons as $w ) {
-			if ( ! AK_Data::options_cached( $w ) && ( microtime( true ) - $start ) > $budget ) {
-				$out[] = $w;
-				continue;
+		$n     = 0;
+		$stop  = false;
+		AK_Data::bulk( true ); // 1.0.26.1: Sicherungen aus der Datenbank nicht in den APCu zurückschreiben.
+		try {
+			foreach ( $weapons as $w ) {
+				// 1.0.26.1: Speicherbremse: übrige Waffen ungeprüft anzeigen (wie nach dem Zeitbudget).
+				$stop = $stop || AK_Data::memory_high();
+				if ( $stop || ( ! AK_Data::options_cached( $w ) && ( microtime( true ) - $start ) > $budget ) ) {
+					$out[] = $w;
+					continue;
+				}
+				if ( self::part_fits_weapon( $w, $part_id ) ) {
+					$out[] = $w;
+				}
+				AK_Data::release( $w ); // 1.0.19
+				AK_Data::memory_tick( $n ); // 1.0.26.1
 			}
-			if ( self::part_fits_weapon( $w, $part_id ) ) {
-				$out[] = $w;
-			}
-			AK_Data::release( $w ); // 1.0.19
+		} finally {
+			AK_Data::bulk( false );
 		}
 		return $out;
 	}
@@ -587,6 +609,22 @@ class AK_Frontend {
 		return 'no' !== get_option( 'ak_testmode', 'yes' ) ? '<p class="ak-testmode">Testmodus: nur für Admins sichtbar.</p>' : '';
 	}
 
+	/** Ab 1.0.26.1: Karten der Waffenauswahl in Etappen à so vielen Waffen, danach Speicher freigeben. */
+	const PICKER_STAGE = 100;
+
+	/** Ab 1.0.20: Begriffe (Produkttyp, Kategorie) und Bilder von Waffen gesammelt laden; ab 1.0.26.1 auch je Etappe. */
+	private static function prime_cards( $weapons ) {
+		if ( $weapons && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $weapons, false, true ); // Nach dem Freigeben (Etappe): Waffen selbst wieder gesammelt.
+		}
+		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $weapons, 'product' );
+		}
+		if ( $weapons && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_values( array_unique( array_filter( array_map( array( 'AK_Data', 'image_id' ), $weapons ) ) ) ), false, true );
+		}
+	}
+
 	/** Ab 1.0.21: wie lange die fertige Waffenauswahl (ak_picker_html_*) höchstens gilt, auch ohne erkannte Änderung. */
 	const PICKER_TTL = HOUR_IN_SECONDS;
 
@@ -623,6 +661,8 @@ class AK_Frontend {
 				self::$early_html = self::store_picker( $variant );
 				self::$early      = 'built';
 				return self::$early_html;
+			} catch ( AK_Busy $e ) {
+				return self::picker_fallback( $variant ); // 1.0.26.1: Speicherbremse beim Neubau.
 			} finally {
 				self::$early = 'built';
 				AK_Data::release_lock( $lock );
@@ -639,6 +679,8 @@ class AK_Frontend {
 		if ( ! in_array( self::$early, array( 'stale', 'wait' ), true ) && AK_Data::try_lock( $lock, self::PICKER_LOCK_TTL ) ) {
 			try {
 				return self::store_picker( $variant );
+			} catch ( AK_Busy $e ) {
+				return self::picker_fallback( $variant ); // 1.0.26.1
 			} finally {
 				AK_Data::release_lock( $lock );
 			}
@@ -649,6 +691,15 @@ class AK_Frontend {
 			return self::picker_links( $raw );
 		}
 		return self::picker_wait();
+	}
+
+	/** Ab 1.0.26.1: Neubau abgebrochen (Speicherbremse): letzter gespeicherter Stand, sonst Hinweis; nicht in den Seiten-Cache. */
+	private static function picker_fallback( $variant ) {
+		AK_Data::log( 'Waffenauswahl ' . $variant . ': Neubau abgebrochen (Speicher), Peak ' . AK_Data::peak_mb() . ' MB' );
+		self::no_page_cache();
+		$hit = self::picker_hit( $variant );
+		$raw = null !== $hit ? self::unpack_html( (string) $hit['h'] ) : null;
+		return null !== $raw ? self::picker_links( $raw ) : self::picker_wait();
 	}
 
 	/** Ab 1.0.22: Name der Sperre je Variante. */
@@ -706,7 +757,7 @@ class AK_Frontend {
 		return md5(
 			wp_json_encode(
 				array(
-					defined( 'AK_VERSION' ) ? AK_VERSION : '',
+					AK_Data::code_version(), // 1.0.26.1: ohne vierte Stelle (Patch lässt die Waffenauswahl gültig).
 					AK_Data::picker_gen(),
 					AK_Data::cache_version(), // 1.0.22 (Ivo B2): steigt bei jedem Versionswechsel, auch nach einer Rückstufung.
 					self::weapons_cache_version(),
@@ -733,7 +784,10 @@ class AK_Frontend {
 	 */
 	public static function store_picker( $variant ) {
 		$key = self::picker_key( $variant );
+		$t0  = microtime( true );
+		AK_Data::log( 'Waffenauswahl ' . $variant . ': Neubau Start (' . AK_Data::request_label() . ', ' . AK_Data::peak_mb() . ' MB)' ); // 1.0.26.1
 		$raw = self::build_picker( 0, true );
+		AK_Data::log( 'Waffenauswahl ' . $variant . ': Neubau Ende ' . round( microtime( true ) - $t0, 1 ) . ' s, Peak ' . AK_Data::peak_mb() . ' MB' );
 		update_option(
 			'ak_picker_html_' . $variant,
 			array(
@@ -763,6 +817,8 @@ class AK_Frontend {
 		}
 		try {
 			self::store_picker( 'g' );
+		} catch ( AK_Busy $e ) {
+			AK_Data::log( 'Waffenauswahl g: Neubau im Hintergrund abgebrochen (Speicher), Peak ' . AK_Data::peak_mb() . ' MB' ); // 1.0.26.1
 		} finally {
 			AK_Data::release_lock( $lock );
 		}
@@ -854,11 +910,11 @@ class AK_Frontend {
 		$n_lager = count( $lager );
 		unset( $lager, $bestell );
 		// 1.0.20: Begriffe (Produkttyp, Kategorie) und Bilder aller Waffen gesammelt laden statt je Karte.
-		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
-			update_object_term_cache( $weapons, 'product' );
-		}
-		if ( $weapons && function_exists( '_prime_post_caches' ) ) {
-			_prime_post_caches( array_values( array_unique( array_filter( array_map( array( 'AK_Data', 'image_id' ), $weapons ) ) ) ), false, true );
+		// 1.0.26.1: mit externem Objektcache vor den Karten freigeben und nur die erste Etappe laden (weitere im Loop).
+		if ( count( $weapons ) > self::PICKER_STAGE && AK_Data::free_memory() ) {
+			self::prime_cards( array_slice( $weapons, 0, self::PICKER_STAGE ) );
+		} else {
+			self::prime_cards( $weapons );
 		}
 		ob_start();
 		?>
@@ -925,7 +981,17 @@ class AK_Frontend {
 				<p class="ak-pf-none" hidden>Keine Waffe gefunden. Suche oder Filter anpassen.</p>
 				<div class="ak-weapon-grid">
 					<?php
-					foreach ( $weapons as $w ) :
+					foreach ( $weapons as $i => $w ) :
+						// 1.0.26.1: in Etappen à PICKER_STAGE Waffen Speicher freigeben (Fatal 23.12. hier unter 1.0.25).
+						if ( $i > 0 && 0 === $i % self::PICKER_STAGE ) {
+							if ( $placeholders && AK_Data::memory_high( AK_Data::MEM_PICKER ) ) {
+								ob_end_clean();
+								throw new AK_Busy( 'speicher' ); // Nur beim Speichern (store_picker), dort abgefangen.
+							}
+							if ( AK_Data::free_memory() ) {
+								self::prime_cards( array_slice( $weapons, $i, self::PICKER_STAGE ) );
+							}
+						}
 						$p     = wc_get_product( $w );
 						$m     = $meta[ $w ];
 						$stock = self::in_stock( $w );

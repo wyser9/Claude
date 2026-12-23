@@ -108,8 +108,9 @@ class AK_Data {
 	 */
 	public static function cache_hooks() {
 		// Neue Plugin-Version: Regeln können sich geändert haben, Auswahl neu berechnen.
-		if ( defined( 'AK_VERSION' ) && get_option( 'ak_code_ver' ) !== AK_VERSION ) {
-			update_option( 'ak_code_ver', AK_VERSION, false );
+		// 1.0.26.1: nur die ersten drei Stellen (code_version): ein Patch wie 1.0.26.1 verwirft die Stände nicht.
+		if ( defined( 'AK_VERSION' ) && get_option( 'ak_code_ver' ) !== self::code_version() ) {
+			update_option( 'ak_code_ver', self::code_version(), false );
 			self::bump_cache();
 		}
 		$meta = function ( $meta_id, $object_id, $meta_key ) {
@@ -625,31 +626,43 @@ class AK_Data {
 	/** Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache). */
 	public static function warm_stage() {
 		$start = microtime( true );
-		// 1.0.20: Filter-Speicher der Waffenauswahl (fehlende Einträge) im Hintergrund füllen.
-		if ( class_exists( 'AK_Frontend' ) ) {
-			AK_Frontend::facets_for( AK_Frontend::weapons() );
-		}
-		foreach ( self::warm_list() as $w ) {
-			if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS ) {
-				wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
-				return;
+		$n     = 0;
+		$done  = 0;
+		self::log( 'Vorrechnen: Etappe Start (' . self::peak_mb() . ' MB)' ); // 1.0.26.1
+		try {
+			// 1.0.20: Filter-Speicher der Waffenauswahl (fehlende Einträge) im Hintergrund füllen.
+			if ( class_exists( 'AK_Frontend' ) ) {
+				AK_Frontend::facets_for( AK_Frontend::weapons() );
 			}
-			self::options_for_weapon( $w );
-			self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
-		}
-		// 1.0.20 (Funnel 14.12.): danach alle übrigen Waffen ohne gültigen Merker «Auswahl leer» nachrechnen, damit die
-		// Waffenauswahl Sackgassen (Waffe ohne passendes Zubehör) sicher ausblenden kann. Etappen wie oben.
-		if ( class_exists( 'AK_Frontend' ) ) {
-			$missing = array();
-			self::known_empty_map( AK_Frontend::weapons(), $missing );
-			foreach ( $missing as $w ) {
-				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS ) {
+			foreach ( self::warm_list() as $w ) {
+				// 1.0.26.1: Speicherbremse wie die Zeitgrenze der Etappe.
+				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::memory_high() ) {
 					wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
 					return;
 				}
-				self::options_for_weapon( $w, false );
-				self::release( $w );
+				self::options_for_weapon( $w );
+				self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
+				self::memory_tick( $n ); // 1.0.26.1
+				++$done;
 			}
+			// 1.0.20 (Funnel 14.12.): danach alle übrigen Waffen ohne gültigen Merker «Auswahl leer» nachrechnen, damit die
+			// Waffenauswahl Sackgassen (Waffe ohne passendes Zubehör) sicher ausblenden kann. Etappen wie oben.
+			if ( class_exists( 'AK_Frontend' ) ) {
+				$missing = array();
+				self::known_empty_map( AK_Frontend::weapons(), $missing );
+				foreach ( $missing as $w ) {
+					if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::memory_high() ) {
+						wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
+						return;
+					}
+					self::options_for_weapon( $w, false );
+					self::release( $w );
+					self::memory_tick( $n );
+					++$done;
+				}
+			}
+		} finally {
+			self::log( 'Vorrechnen: Etappe Ende, ' . $done . ' Waffen, ' . round( microtime( true ) - $start, 1 ) . ' s, Peak ' . self::peak_mb() . ' MB' );
 		}
 	}
 
@@ -1984,7 +1997,11 @@ class AK_Data {
 		// (und den Transient wieder füllen), sonst höchstens als alter Stand (wie ein alter Transient).
 		$db = self::stored_options( $weapon_id );
 		if ( self::entry_fresh( $db, $ver ) ) {
-			set_transient( 'ak_opt_' . $weapon_id, $db, self::CACHE_TTL );
+			if ( ! self::$bulk ) {
+				// 1.0.26.1: nicht in Schleifen über alle Waffen (bulk): sonst schreibt eine Anfrage Hunderte Auswahlen
+				// (je rund 50 KB) in den meist vollen APCu und hält jede im Speicher der Anfrage (Fatal 23.12.).
+				set_transient( 'ak_opt_' . $weapon_id, $db, self::CACHE_TTL );
+			}
 			self::$options_memo[ $weapon_id ] = $db['o'];
 			return $db['o'];
 		}
@@ -2157,9 +2174,10 @@ class AK_Data {
 	 * @return array Vorheriger Zustand für guard_end().
 	 */
 	public static function guard( $busy_page, $deadline ) {
-		$prev            = array( self::$busy_page, self::$deadline );
+		$prev            = array( self::$busy_page, self::$deadline, self::$mem_guard );
 		self::$busy_page = (bool) $busy_page;
 		self::$deadline  = (float) $deadline;
+		self::$mem_guard = true; // 1.0.26.1: Speicherbremse wie die Zeitbremse.
 		return $prev;
 	}
 
@@ -2173,7 +2191,9 @@ class AK_Data {
 	}
 
 	public static function guard_end( $prev ) {
-		list( self::$busy_page, self::$deadline ) = $prev;
+		self::$busy_page = (bool) $prev[0];
+		self::$deadline  = (float) $prev[1];
+		self::$mem_guard = ! empty( $prev[2] );
 	}
 
 	/** Ab 1.0.26: Ende der Zeitbremse der Konfigurator-Seite (TIME_BUDGET Sekunden ab Beginn der Anfrage). */
@@ -2187,6 +2207,120 @@ class AK_Data {
 		if ( self::$deadline > 0 && microtime( true ) > self::$deadline ) {
 			throw new AK_Busy( 'zeit' );
 		}
+		// 1.0.26.1: Speicherbremse (nur mit guard()): über MEM_HARD des memory_limit, auch nach dem Freigeben.
+		if ( self::$mem_guard && self::memory_high() ) {
+			throw new AK_Busy( 'speicher' );
+		}
+	}
+
+	/**
+	 * Ab 1.0.26.1 (Fatal «Allowed memory size of 268435456 bytes exhausted», 23.12.): Speicher in Schleifen über viele
+	 * Waffen (Knopf auf Zubehörseiten, ?teil=, Waffenauswahl, Vorrechnen) in Etappen freigeben.
+	 * Grund: APCu Manager (wie jeder externe Objektcache) behält jeden gelesenen Eintrag bis zum Ende der Anfrage im
+	 * Speicher (local_cache), release() kann dort nichts löschen (das würde den Eintrag im APCu selbst löschen).
+	 * Gemessen lokal (730 Waffen): /konfigurator/?teil= mit 1.0.26 rund 300 MB, mit 1.0.25 rund 75–107 MB.
+	 */
+	const MEM_FREE_EVERY = 25;
+	/** Ab diesem Anteil am memory_limit wird in Schleifen bei jedem Schritt freigegeben. */
+	const MEM_SOFT = 0.5;
+	/** Speicherbremse: ab diesem Anteil (nach dem Freigeben) AK_Busy bzw. Schleife abbrechen. */
+	const MEM_HARD = 0.7;
+	/** Speicherbremse beim Neubau der Waffenauswahl (höher, damit sie nicht dauerhaft nur den alten Stand zeigt). */
+	const MEM_PICKER = 0.85;
+
+	private static $mem_guard = false;
+	private static $mem_limit = null;
+	private static $mem_logged = false;
+	/** Ab 1.0.26.1: > 0 in Schleifen über viele Waffen (bulk()): Sicherung aus der Datenbank nicht in den Transient zurückschreiben. */
+	private static $bulk = 0;
+
+	/** Ab 1.0.26.1: memory_limit in Bytes, 0 = ohne Grenze. */
+	public static function memory_limit_bytes() {
+		if ( null === self::$mem_limit ) {
+			$raw = (string) ini_get( 'memory_limit' );
+			$b   = function_exists( 'wp_convert_hr_to_bytes' ) ? (int) wp_convert_hr_to_bytes( $raw ) : (int) $raw;
+			self::$mem_limit = $b > 0 ? $b : 0;
+		}
+		return self::$mem_limit;
+	}
+
+	/** Ab 1.0.26.1: belegter Anteil am memory_limit (0 ohne Grenze). */
+	public static function memory_ratio() {
+		$limit = self::memory_limit_bytes();
+		return $limit > 0 ? memory_get_usage( true ) / $limit : 0.0;
+	}
+
+	/** Ab 1.0.26.1: Spitzenspeicher in MB (für error_log). */
+	public static function peak_mb() {
+		return round( memory_get_peak_usage( true ) / 1048576, 1 );
+	}
+
+	/**
+	 * Ab 1.0.26.1: Speicher der Anfrage freigeben: eigene Merker und, bei externem Objektcache, dessen Kopien im
+	 * Speicher (flush_runtime; die Einträge bleiben im APCu bzw. in der Datenbank). Ohne externen Objektcache ist der
+	 * Objektcache der einzige Speicher, dort löscht release() gezielt.
+	 */
+	public static function free_memory() {
+		self::$options_memo = array();
+		if ( ! function_exists( 'wp_using_ext_object_cache' ) || ! wp_using_ext_object_cache() ) {
+			return false;
+		}
+		if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_runtime' ) && function_exists( 'wp_cache_flush_runtime' ) ) {
+			return (bool) wp_cache_flush_runtime();
+		}
+		global $wp_object_cache;
+		if ( is_object( $wp_object_cache ) && method_exists( $wp_object_cache, 'flush_runtime' ) ) {
+			return (bool) $wp_object_cache->flush_runtime(); // APCu Manager: eigene Funktion, meldet wp_cache_supports() nicht.
+		}
+		return false;
+	}
+
+	/** Ab 1.0.26.1: in Schleifen nach jeder Waffe aufrufen: alle MEM_FREE_EVERY Waffen (bzw. über MEM_SOFT jedes Mal) freigeben. */
+	public static function memory_tick( &$n ) {
+		++$n;
+		if ( 0 === $n % self::MEM_FREE_EVERY || self::memory_ratio() > self::MEM_SOFT ) {
+			self::free_memory();
+		}
+	}
+
+	/** Ab 1.0.26.1: Speicher über MEM_HARD, auch nach dem Freigeben? Meldet es einmal je Anfrage im error_log. */
+	public static function memory_high( $hard = self::MEM_HARD ) {
+		if ( self::memory_ratio() <= $hard ) {
+			return false;
+		}
+		self::free_memory();
+		if ( function_exists( 'gc_collect_cycles' ) ) {
+			gc_collect_cycles();
+		}
+		if ( self::memory_ratio() <= $hard ) {
+			return false;
+		}
+		if ( ! self::$mem_logged ) {
+			self::$mem_logged = true;
+			self::log( 'Speicherbremse bei ' . round( memory_get_usage( true ) / 1048576 ) . ' MB (' . self::request_label() . ')' );
+		}
+		return true;
+	}
+
+	/** Ab 1.0.26.1: Schleife über viele Waffen beginnen (true) bzw. beenden (false), siehe $bulk. */
+	public static function bulk( $on ) {
+		self::$bulk = max( 0, self::$bulk + ( $on ? 1 : -1 ) );
+	}
+
+	/** Ab 1.0.26.1: kurze Zeile im error_log, Präfix [AK]. */
+	public static function log( $msg ) {
+		error_log( '[AK] ' . $msg ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+	}
+
+	/** Ab 1.0.26.1: Anfrage für das error_log (Pfad ohne Domain, Cron bzw. CLI). */
+	public static function request_label() {
+		if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
+			return 'Cron';
+		}
+		if ( isset( $_SERVER['REQUEST_URI'] ) ) {
+			return substr( preg_replace( '/[^\x20-\x7e]/', '', (string) $_SERVER['REQUEST_URI'] ), 0, 120 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		}
+		return PHP_SAPI;
 	}
 
 	/** Ab 1.0.26: Hat diese Anfrage für die Waffe einen alten Stand gezeigt (während eine andere neu rechnet)? */
@@ -2491,6 +2625,16 @@ class AK_Data {
 			wp_cache_delete( '_transient_ak_opt_' . $weapon_id, 'options' );
 			wp_cache_delete( '_transient_timeout_ak_opt_' . $weapon_id, 'options' );
 		}
+	}
+
+	/**
+	 * Ab 1.0.26.1: Plugin-Version für die Gültigkeit der Stände (Auswahl je Waffe, Waffenauswahl, Filter-Speicher):
+	 * nur die ersten drei Stellen von AK_VERSION. Ein Patch (vierte Stelle, z.B. 1.0.26.1) darf Regeln und Ausgabe
+	 * nicht ändern und lässt darum alle Stände gültig; eine neue Version (1.0.27) rechnet wie bisher neu.
+	 */
+	public static function code_version() {
+		$v = defined( 'AK_VERSION' ) ? (string) AK_VERSION : '';
+		return implode( '.', array_slice( explode( '.', $v ), 0, 3 ) );
 	}
 
 	/** Cache-Version: eine Änderung an einem Teil (oder neue Plugin-Version) macht alle Einträge ungültig. */
