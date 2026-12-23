@@ -342,7 +342,7 @@
 "on_sale": false,
 "price": "43900",
 "regular": "43900",
-"short": "Das EOTech EFLX Mini Reflex Sight mit 3 MOA Punkt ist ein kompaktes, robustes Rotpunktvisier für Pistolen und Langwaffen mit DeltaPoint Pro Footprint.",
+"short": "Das EOTech EFLX Mini Reflex Sight mit 3 MOA Punkt ist ein kompaktes Rotpunktvisier aus 6061-Aluminium für Pistolen mit DeltaPoint-Pro-Footprint. Die CR2032 Batterie wechselst du von oben, ohne das Visier abzunehmen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-eflx-mini-reflex-3-moa-rotpunktvisier/"
 },
@@ -631,7 +631,7 @@
 "on_sale": false,
 "price": "6500",
 "regular": "6500",
-"short": "Fiocchi 320 Short LRN GZN (Lead Round nose, black antifriction coating) Wird von Fiocchi nur selten produziert. Bestellungen kommen auf die Warteliste bis zur nächsten Produktion.",
+"short": "Fiocchi 320 Short LRN GZN: Revolverpatrone mit 82gr Bleigeschoss und schwarzer Gleitbeschichtung aus der Heritage Line, V0 235 m/s, 50 Patronen. Wird von Fiocchi nur selten produziert. Bestellungen kommen auf die Warteliste bis zur nächsten Produktion.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fiocchi-320-short-revolverpatrone-82gr-lrn-gzn/"
 },
@@ -646,7 +646,7 @@
 "on_sale": true,
 "price": "2190",
 "regular": "2450",
-"short": "Fiocchi Slug Cervo: Flintenpatrone mit Slug im Kaliber 12/67.5, Geschossgewicht 28g / 432gr, V0 445 m/s.",
+"short": "Fiocchi Slug Cervo: Flintenpatrone mit 28g Bleislug im Kaliber 12/67.5 aus der Linie Running Boar für das Schiessen auf den laufenden Keiler. V0 445 m/s, 25 Patronen pro Schachtel.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fiocchi-slug-cervo-12-67-5-28g/"
 },
@@ -689,7 +689,7 @@
 "on_sale": false,
 "price": "6000",
 "regular": "6000",
-"short": "Das Springfield Armory Magazin 17-RD DS Prodigy 9mm Para ist die perfekte Ergänzung für deine DS Prodigy 9mm Para Pistole. Mit seiner robusten Konstruktion, seiner zuverlässigen Leistung und seiner grosszügigen Kapazität ist dieses Magazin darauf ausgelegt, dir in jeder Situation die maximale Leistu",
+"short": "Magazin mit 17 Schuss für die Springfield Armory 1911 DS Prodigy im Kaliber 9x19mm. Magazinkörper aus rostfreiem Stahl 410, Bodenplatte aus Polymer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-magazin-17-rd-ds-prodigy-9mm-para/"
 },
@@ -704,7 +704,7 @@
 "on_sale": false,
 "price": "6000",
 "regular": "6000",
-"short": "Das Springfield Armory Magazin 17-RD DS Prodigy 9mm Para ist die perfekte Ergänzung für deine DS Prodigy 9mm Para Pistole. Mit seiner robusten Konstruktion, seiner zuverlässigen Leistung und seiner grosszügigen Kapazität ist dieses Magazin darauf ausgelegt, dir in jeder Situation die maximale Leistu",
+"short": "Magazin mit 20 Schuss für die Springfield Armory 1911 DS Prodigy im Kaliber 9x19mm. Magazinkörper aus rostfreiem Stahl 410, Bodenplatte aus Polymer.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/springfield-armory-magazin-20-rd-ds-prodigy-9mm-para-kopie/"
 },
@@ -959,7 +959,7 @@
 "on_sale": false,
 "price": "5990",
 "regular": "5990",
-"short": "Aufbewahrungsbox von MTM Case-Gard in Coyote für bis zu 10 doppelreihige Pistolenmagazine. Schaumstoffeinlage, O-Ring-Dichtung, zwei Verschlüsse, Lasche für Vorhängeschloss, stapelbar. Aussen 12.7 x 28.7 x 18.3 cm.",
+"short": "Aufbewahrungsbox von MTM Case-Gard für bis zu 10 doppelreihige Pistolenmagazine. Mit Schaumstoffeinlage, O-Ring-Dichtung, Tragegriff, Stapelrippen und zwei Laschen für Vorhängeschlösser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-tactical-mag-can/"
 },
@@ -973,7 +973,7 @@
 "on_sale": true,
 "price": "7990",
 "regular": "8990",
-"short": "Munitionskiste MTM Case-Gard 4-CAN (AC4C) in Coyote mit vier einzeln entnehmbaren 30-Cal-Boxen à 7.5 Liter, O-Ring-Dichtung, Vorhängeschloss-Laschen und zwei Griffen bis 15kg. Stapelbar, 59.7 x 28.7 x 19cm.",
+"short": "Munitionskiste MTM Case-Gard 4-CAN (AC4C) mit vier einzeln entnehmbaren 30-Cal-Boxen mit O-Ring-Dichtung. Aus Polypropylen, stapelbar, mit vier Verzurrpunkten. Aussen 597 x 287 x 191 mm.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mtm-case-gard-4-can/"
 },
@@ -1212,7 +1212,7 @@
 "on_sale": false,
 "price": "5110",
 "regular": "5110",
-"short": "Glock Magazin 33 Schuss Das Glock Magazin 33 Schuss ist ein hochwertiges, robustes Magazin, das speziell für maximale Kapazität und zuverlässige Leistung entwickelt wurde. Dieses Magazin ist ideal für Besitzer von Glock-Pistolen, die eine hohe Magazinkapazität für Training, Wettkämpfe oder Verteidig",
+"short": "Magazin von Glock in 9mm Para mit 33 Schuss Kapazität und orangem Zubringer. Aus Polymer mit Metallanteil, passend zu Glock 17, 19, 26 und 34.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/glock-magazin-33-schuss-2/"
 },
@@ -1301,7 +1301,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Fiocchi 38 Special 158gr Die Fiocchi 38 Special 158gr Revolverpatrone steht für hervorragende Präzision und Zuverlässigkeit. Diese Munition, ideal für Schützen, die Wert auf hohe Qualität und beständige Leistung legen, ist perfekt für Training, Wettkampf und den alltäglichen Einsatz. Hochwertige Mat",
+"short": "Fiocchi 38 Special mit 158gr Vollmantelgeschoss aus der Classic-Linie für Revolver. Herstellerwerte 310 m/s und 492 Joule, in der Schachtel zu 50 oder im Gebinde zu 1000 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fiocchi-38-special-158gr/"
 },
@@ -1553,7 +1553,7 @@
 "price": "23900",
 "regular": "27950",
 "short": "Die Streamlight TLR-7X bietet 500 Lumen Helligkeit, robuste Bauweise und eine wiederaufladbare Batterie, perfekt für den professionellen und taktischen Einsatz.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7x-mit-wiederaufladbarer-batterie/"
 },
 "13991": {
@@ -1581,7 +1581,7 @@
 "on_sale": false,
 "price": "93900",
 "regular": "93900",
-"short": "Eotech XPS3-0: holografisches Visier mit 68 MOA Ring und 1 MOA Punkt, Helligkeitsstufen für Nachtsichtgeräte, CR123A Batterie und Picatinny-Montage. 96.5mm lang, 255g.",
+"short": "Das Eotech XPS3-0 ist ein kurzes holografisches Visier mit 68 MOA Ring und 1 MOA Punkt. Es ist nachtsichtkompatibel, läuft mit einer CR123 Batterie und wiegt 255g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-xps3-0/"
 },
@@ -2444,7 +2444,7 @@
 "on_sale": true,
 "price": "8075",
 "regular": "9090",
-"short": "Das SIG Sauer Magazin STGW90 ist ein 20-Schuss-Magazin mit Nocken für das Sturmgewehr 90. Langlebig, leicht und zuverlässig – ideal für taktische Anwendungen. Passend zu: STGW90, SG 550, SG551, SG552, SG553",
+"short": "SIG Sauer Magazin STGW90 mit 20 Schuss und Nocken zum Koppeln, Kaliber 5.56x45mm / .223 Rem. Transluzentes Polymergehäuse in Olive Drab. Passend zu: Stgw 90, SG 550, SG 551, SG 552, SG 553",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-magazin-stgw90/"
 },
@@ -3034,7 +3034,7 @@
 "on_sale": false,
 "price": "6240",
 "regular": "6240",
-"short": "Strike Industries AR15 Modular Bolt Catch: Verschlussfanghebel aus Aluminium mit modularer Bauweise für Mil-Spec-Lower der AR-15-Plattform. Schwarz, 56g.",
+"short": "Strike Industries Modular Bolt Catch für AR-15: Verschlussfanghebel mit Basis aus wärmebehandeltem Stahl und vier wechselbaren Polymerknöpfen (Standard, Oversized, Extended links und rechts) für Mil-Spec-Lower.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ar15-modular-bolt-catch-optimierter-bolt-catch-fuer-ar-plattformen/"
 },
@@ -3090,7 +3090,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Strike Industries Cobra Billet Aluminum Trigger Guard für AR-15: Abzugsbügel aus schwarz eloxiertem Aluminium mit erweitertem vorderen Bereich für mehr Platz am Abzug, auch mit Handschuhen.",
+"short": "Strike Industries Cobra Billet Aluminum Trigger Guard: Abzugsbügel aus gefrästem Aluminium für das AR-Lower, mit Haube als Fingeranschlag und Fang-Element zur Magazinführung. Schwarz, mit 4 Schrauben.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-cobra-billet-aluminum-trigger-guard-black-hochwertiger-abzugsbuegel-fuer-ar-15/"
 },
@@ -3401,7 +3401,7 @@
 "on_sale": false,
 "price": "7590",
 "regular": "7590",
-"short": "Strike Industries P320 Ladehebel: beidseitig bedienbarer Ladegriff aus Aluminium für den Schlitten der SIG Sauer P320, für Rechts- und Linkshänder.",
+"short": "Strike Industries P320 Ladehebel: seitlicher Spanngriff für den Schlitten der SIG Sauer P320 inkl. M17/M18, links oder rechts montierbar, ohne dauerhafte Änderung. Hebel aus Aluminium 6061-T6, Halterung aus Stahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ambidextrous-side-charging-handle-fuer-sig-p320-beidhaendiger-ladegriff/"
 },
@@ -3458,7 +3458,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Blackhawk CQC Magazinhalter doppelt für zwei zweireihige Pistolenmagazine. Flache Trageweise am Gürtel und einstellbare Haltekraft, in Schwarz.",
+"short": "Blackhawk CQC Magazinhalter doppelt für zwei zweireihige Pistolenmagazine in 9mm, .40, .45, 10mm und .357 SIG. Eingebaute Spannfeder, zur Hüfte gebogenes Gehäuse, mit Gürtelschlaufen und Gürtelclip, in Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/blackhawk-magazinhalter-cqc-doppelt-fuer-zweireihige-magazine/"
 },
@@ -3781,7 +3781,7 @@
 "on_sale": false,
 "price": "23490",
 "regular": "23490",
-"short": "Pistolengriffschaft Urbino von Mesa Tactical Products für die Beretta 1301 im Kaliber 12. Glasfaserverstärktes Nylon, Griff mit Urethan-Gummi, feste Länge, Montagematerial im Lieferumfang.",
+"short": "Pistolengriffschaft Urbino von Mesa Tactical Products für die Beretta 1301 im Kaliber 12, Ausführung mit verstellbarer Wangenauflage und Limbsaver-Schaftkappe. Glasfaserverstärktes Nylon, Griff mit Urethan-Gummi, 12.5 Zoll Schaftlänge, Montagematerial im Lieferumfang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/urbino-pistol-grip-stock-fuer-beretta-1301-taktischer-schaft-fuer-optimale-kontrolle/"
 },
@@ -3837,7 +3837,7 @@
 "on_sale": false,
 "price": "48890",
 "regular": "48890",
-"short": "Elektronischer Gehörschutz 3M Peltor ComTac VIII in Anthrazit: dämpft Schusslärm, lässt Umgebungsgeräusche hörbar durch und bietet Mission Audio Profiles. Flacher Kopfbügel, ohne Comm-Zuleitung, AAA Batterien.",
+"short": "Elektronischer Gehörschutz in Anthrazit mit Umgebungshören: dämpft Schusslärm, lässt Stimmen und Kommandos hörbar durch und bietet Mission Audio Profiles sowie einen Classic-Modus. Flacher Kopfbügel, 2x AAA für ca. 50 Stunden.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-comtac-viii-hochmoderner-taktischer-schutz/"
 },
@@ -4145,7 +4145,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Schutzbrille Wiley X Rogue Comm Black mit schmalen Bügeln für Gehörschutz und Headsets, bruchsicheren Polycarbonat-Gläsern, Anti-Beschlag-Beschichtung und 100 % UV-Schutz.",
+"short": "Schutzbrille Wiley X Rogue Comm Black mit schmalen Bügeln für Gehörschutz und Headsets, drei bruchsicheren Polycarbonat-Scheiben in Grau, Klar und Light Rust, Anti-Beschlag-Beschichtung und 100 % UV-Schutz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/wiley-x-schutzbrille-rogue-comm-black-perfekt-fuer-kommunikation-und-schutz/"
 },
@@ -4971,7 +4971,7 @@
 "on_sale": false,
 "price": "88500",
 "regular": "88500",
-"short": "Das GSG-9 Telescopic von German Sport Guns ist ein kompaktes Selbstladegewehr in 9mm Para mit 7.5″ Lauf, Teleskopschaft und beidseitiger Bedienung. Für Training, dynamische Disziplinen und den Schiessstand.",
+"short": "Das GSG-9 Telescopic von German Sport Guns ist ein kompaktes Selbstladegewehr in 9mm Para mit 7.5″ hammergeschmiedetem Lauf, Mündungsgewinde M13x1, Teleskopschaft und 10-Schuss-Magazin im Format Glock 17.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gsg-9-telescopic-9mm-para-mit-7-5-lauf-2/"
 },
@@ -6734,7 +6734,7 @@
 "on_sale": false,
 "price": "950",
 "regular": "950",
-"short": "RWS Subsonic HP: Randfeuerpatrone im Kaliber .22 LR aus der Field Line von RWS, V0 315 m/s und E0 129 J laut Hersteller. Packung mit 50 Patronen.",
+"short": "RWS Subsonic HP: Randfeuerpatrone im Kaliber .22 LR aus der Field Line von RWS mit 2.6g Blei-Hohlspitzgeschoss, V0 315 m/s und E0 129 J laut Hersteller. Packung mit 50 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/rws-22-lr-field-line-subsonic-hp-praezise-geraeuscharm/"
 },
@@ -6748,7 +6748,7 @@
 "on_sale": false,
 "price": "14990",
 "regular": "14990",
-"short": "Effizienter 3-Kammer Kompensator für .308 Win mit 5/8×24 Gewinde. Für bessere Kontrolle, weniger Rückstoss und schnellere Schussfolgen.",
+"short": "B&T 3-Kammer Kompensator für .308 Win mit Gewinde 5/8×24 UNEF. Verringert Hochschlag und Rückstoss, damit du bei schnellen Schussfolgen im Ziel bleibst. Länge 100mm, Gewicht 200g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-3-kammer-kompensator-308-win-maximale-rueckstosskontrolle/"
 },
@@ -7087,8 +7087,8 @@
 "on_sale": false,
 "price": "40900",
 "regular": "40900",
-"short": "LPVO-Zielfernrohr von SIG Sauer mit 1-6x Vergrösserung, beleuchtetem SFP-Absehen und 30-mm-Mittelrohr. Mit Alpha-MSR-Montage und Throw Lever, für Sportschiessen und Jagd.",
-"stock": "available-on-backorder",
+"short": "SIG Sauer TANGO-MSR 1-6×24 in Schwarz: LPVO mit beleuchtetem SFP-Absehen MSR BDC-6 (11 Stufen), 30mm-Mittelrohr und 100 MOA Verstellbereich. Mit ALPHA-MSR Montage, Throw Lever und Klappdeckeln, 524g.",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/tango-msr-1-6x24mm-lpvo-zielfernrohr-mit-sfp-absehen/"
 },
 "17466": {
@@ -7590,7 +7590,7 @@
 "on_sale": false,
 "price": "7790",
 "regular": "7790",
-"short": "Der Tikka Ace Magazine Well sorgt für schnellen und präzisen Magazinwechsel beim Schiessen – robust, passgenau und ideal für Sport und Einsatz.",
+"short": "Magazintrichter für das Tikka Ace Chassis, erhältlich für das Tikka-Metall- oder das Kunststoffmagazin. Erleichtert dir den Magazinwechsel im Training und im Wettkampf.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-ace-magazinschacht-magazine-well-fuer-schnelles-nachladen/"
 },
@@ -9095,7 +9095,7 @@
 "on_sale": false,
 "price": "890",
 "regular": "890",
-"short": "Zwei Lithium-Batterien CR123A von SureFire für Taschenlampen, Waffenlichter und Optiken, die dieses Format brauchen. Praktisch als Reserve in der Schiesstasche.",
+"short": "Zwei SureFire CR123A Lithium-Batterien mit 3 Volt, 1550 mAh und laut Hersteller 10 Jahren Lagerfähigkeit. Für Taschenlampen, Waffenlichter und Optiken im Format CR123A, praktisch als Reserve in der Schiesstasche.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/surefire-cr123a-batterie-2er-pack-hochleistungs-lithiumbatterien/"
 },
@@ -9223,7 +9223,7 @@
 "on_sale": false,
 "price": "9750",
 "regular": "9750",
-"short": "Tikka T3x CTR Magazin mit 10 Schuss Kapazität. Passend für T3x CTR, Tact A1 und Arctic Modelle. Ideal für .260, 7mm-08, 6.5 Creedmoor, .243, .308 Win.",
+"short": "Originalmagazin von Tikka mit 10 Schuss für T3x CTR, T3x Tact A1 und T3x Arctic. Passend für .243 Win, .260 Rem, 6.5 Creedmoor und .308 Win.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-t3x-ctr-magazin-10-schuss/"
 },
@@ -9702,7 +9702,7 @@
 "on_sale": false,
 "price": "16800",
 "regular": "16800",
-"short": "Griffchassis Strike Industries SMC Bravo für die SIG Sauer P320 aus Polymer Extreme: nimmt FCU und Schlitten auf, mit strukturiertem Griff, angeformtem Magazintrichter, Gas Pedal, Picatinny-Schiene und QD-Aufnahmen. Schwarz.",
+"short": "Griffchassis Strike Industries SMC Bravo für die SIG Sauer P320 aus Polymer Extreme: nimmt FCU und Schlitten auf, mit angeformtem Magazintrichter, Gas Pedal, Picatinny-Schiene und QD-Aufnahmen. Schwarz, ohne Schlitten, FCU und Magazin.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-smc-bravo-p320-griffupgrade-bessere-ergonomie/"
 },
@@ -9716,7 +9716,7 @@
 "on_sale": false,
 "price": "4800",
 "regular": "4800",
-"short": "Strike Industries T-Bone Charging Handle für AR-15: Ladegriff aus CNC-gefrästem, harteloxiertem Aluminium mit vergrösserter Griffläche, auch mit Handschuhen gut bedienbar. In Schwarz oder FDE.",
+"short": "Strike Industries T-Bone Charging Handle für AR-15 (.223/5.56): beidseitig bedienbarer Ladegriff ohne Klinke, mit einstellbarer Gasableitung, Schaft aus Aluminium 7000er-Reihe und Griffen aus SI PolyFlex. 28g, in Schwarz oder FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/t-bone-charging-handle-strike-industries-ar-15-ladedgriff/"
 },
@@ -10168,7 +10168,7 @@
 "on_sale": false,
 "price": "3900",
 "regular": "3900",
-"short": "Das Springfield Armory Echelon Magazine in OD Green bietet Platz für 20 Schuss im Kaliber 9mm. Hergestellt aus robustem Stahl für dauerhafte Zuverlässigkeit und optimale Leistung.",
+"short": "Magazin mit 20 Schuss für die Springfield Armory Echelon im Kaliber 9x19mm, in der Farbe OD Green. Für Training und Wettkampf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-magazin-od-green-20-schuss-9x19-kopie-2/"
 },
@@ -10575,7 +10575,7 @@
 "on_sale": false,
 "price": "12900",
 "regular": "12900",
-"short": "Robustes und taktisch designtes Soft-Case für Langwaffen bis 96 cm. Mit starker Polsterung, Zubehörfächern und wasserabweisender Aussenhülle – ideal für Schiesssport und Jagd.",
+"short": "Gepolstertes Gewehrfutteral in 96 cm Länge mit Aussentaschen für Zubehör. Für den geschützten Transport deiner Langwaffe zum Schiessstand und an den Wettkampf.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/schmeisser-tactical-rifle-case-96cm/"
 },
@@ -11068,7 +11068,7 @@
 "on_sale": false,
 "price": "119900",
 "regular": "119900",
-"short": "Holosun IRIS-3-GR-IR: Dual-Laser-Modul mit grünem Laser und IR-Laser für die Picatinny-Schiene. Gehäuse aus 7075 T6 Aluminium, IP68, Laserklasse 3R, Betrieb mit einer CR123A Batterie.",
+"short": "Holosun IRIS-3-GR-IR: grüner Laser, IR-Ziellaser und IR-Illuminator in einem Gehäuse für die Picatinny-Schiene. 7075-T6-Aluminium, IPX8, Laserklasse 3R (grün), Betrieb mit einer CR123A Batterie.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-iris-3-gr-ir-dual-laser-gruen-ir/"
 },
@@ -11750,7 +11750,7 @@
 "price": "5990",
 "regular": "5990",
 "short": "Hornady BTHP Match Geschoss im Kaliber 6.5mm (.264″) mit 140gr, Hohlspitze, Sekanten-Ogive, AMP-Mantel und Boat-Tail-Heck. 100 Stk für Matchladungen beim Wiederladen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-6-5mm-bthp-140gr-match-geschoss/"
 },
 "20038": {
@@ -14185,7 +14185,7 @@
 "on_sale": false,
 "price": "2390",
 "regular": "2390",
-"short": "Hochpräzise Matchmunition von Swiss P in .308 Win mit 168 gr HPBT Geschoss. Ideal für Long-Range-Schiessen und maximale Präzision.",
+"short": "Swiss P .308 Win LR-1: Matchpatrone mit 168gr / 10.9g HPBT-Geschoss für mittlere und weite Distanzen. V0 805 m/s aus 650mm Lauf, BC 0.4893 (ICAO), Packung mit 10 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/swiss-p-308-win-lr-1-168-gr-matchmunition/"
 },
@@ -14701,7 +14701,7 @@
 "on_sale": false,
 "price": "7890",
 "regular": "7890",
-"short": "Long-Range-Matchpatrone im Kaliber .223 Rem mit 69gr HPBT-Geschoss für präzises Schiessen auf mittlere und weite Distanzen.",
+"short": "Swiss P .223 LR-1 69gr: Matchpatrone im Kaliber .223 Rem mit 4.5g HPBT-Geschoss (Tombakmantel, Bleikern) für mittlere und weite Distanzen. V0 895 m/s aus 600mm Testlauf, BC G1 0.3537.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/swiss-p-223-rem-lr-1-69gr-hpbt-long-range-matchmunition/"
 },
@@ -15685,6 +15685,20 @@
 "short": "Ultraschall-Schmiermittel für Läufe und Waffenteile (1 Gallone).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-ultrasonic-barrel-gun-parts-lubricant-1-gallon/"
+},
+"20821": {
+"cats": [
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
+],
+"images": 1,
+"name": "Lyman Turbo Twin Tumbler 230V – Hülsentumbler",
+"on_sale": false,
+"price": "13900",
+"regular": "13900",
+"short": "Lyman Twin Tumbler 230V: Vibrationstumbler mit zwei Schüsseln für bis zu 350 und 175 Hülsen .38 Special, mit Siebdeckel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-turbo-twin-tumbler-230v/"
 },
 "20823": {
 "cats": [
@@ -25538,7 +25552,7 @@
 "on_sale": false,
 "price": "177900",
 "regular": "177900",
-"short": "Die Tikka T3x Ace Target .308 Win ist eine Präzisionsbüchse mit 23.7″-Varmint-Lauf, Aluminium-Chassis, verstellbarer Wangenauflage, Zwei-Stufen-Abzug und 10-Schuss-Magazin. Sie richtet sich an Sportschützen im Präzisions- und Distanzschiessen.",
+"short": "Die Tikka T3x Ace Target .308 Win ist ein Repetierer mit 600 mm schwerem Lauf, verstellbarem Schaft, zweistufigem Abzug und 10-Schuss-Magazin. Sie richtet sich an Sportschützen im Präzisions- und Distanzschiessen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-t3x-ace-target-308-win-23-7-zoll-black/"
 },
@@ -25608,7 +25622,7 @@
 "on_sale": false,
 "price": "17990",
 "regular": "17990",
-"short": "Mündungsfeuerdämpfer SureFire WarComp CTN für .223 Rem / 5.56×45 mit Gewinde 1/2×28 UNEF: Edelstahl mit DLC, 60 mm, 76.5 g, zugleich Aufnahme für SureFire SOCOM Fast-Attach-Dämpfer.",
+"short": "Der SureFire WarComp CTN 5.56 ist ein Mündungsfeuerdämpfer mit geschlossenen Zinken für .223 Rem / 5.56x45mm und Gewinde 1/2×28 UNEF. Er besteht aus Edelstahl mit DLC, wiegt 76.5g und dient zugleich als Aufnahme für SureFire SOCOM Fast-Attach-Dämpfer.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-warcomp-ctn-5-56-flash-hider-1-2-28-unef-fuer-223-rem/"
 },
@@ -25678,7 +25692,7 @@
 "on_sale": false,
 "price": "1950",
 "regular": "1950",
-"short": ".50AE Präzisionsmunition mit 300 gr Teilmantel-Geschoss für kontrollierte Leistung und stabile Funktion in Sport- und Trainingsdisziplinen.",
+"short": "Armatum .50AE 300 gr TC: in Fulenbach SO handgeladene Patrone im Kaliber .50 Action Express mit 300gr / 19.4g TC-Geschoss für Sport und Training, 10 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/armatum-50ae-300gr-tc-praezisionsmunition-fuer-50-action-express/"
 },
@@ -25692,7 +25706,7 @@
 "on_sale": false,
 "price": "2690",
 "regular": "2690",
-"short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Starline-Hülsen. .500 S&W Munition mit 300 gr Teilmantel-Geschoss für Sport und Training.",
+"short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Starline-Hülsen. .500 S&W Magnum mit 300gr / 19.4g TC-Geschoss für Sport und Training, 10 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-500-sw-300-gr-tc-praezisionsmunition-fuer-magnum/"
 },
@@ -27858,7 +27872,7 @@
 "on_sale": false,
 "price": "1890",
 "regular": "1890",
-"short": "Die Magpul DAKA Gear Straps im praktischen 4er-Pack sind vielseitige Befestigungsriemen für Ausrüstung, Werkzeuge, Kabel und Outdoor-Equipment. Sie bieten sicheren Halt, hohe Belastbarkeit und zahlreiche Einsatzmöglichkeiten im Alltag, auf dem Schiessstand oder unterwegs.",
+"short": "Magpul DAKA Gear Straps im 4er-Set: wiederverwendbare Klettbänder, 12 Zoll lang und 0.75 Zoll breit, zum Fixieren von Waffe und Ausrüstung im DAKA GRID Panel, passend für alle DAKA Hard Cases und DAKA GRID Organizer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-daka-gear-straps-4-pack/"
 },
@@ -34872,7 +34886,7 @@
 "on_sale": false,
 "price": "4290",
 "regular": "4290",
-"short": "Magpul PMAG 30G MagLevel für das HK G36 im Kaliber 5.56x45mm / .223 Rem: Polymer-Magazin mit 30 Schuss, MagLevel-Sichtfenster.",
+"short": "Magpul PMAG 30G MagLevel für das HK G36 im Kaliber 5.56x45mm / .223 Rem: Polymer-Magazin mit 30 Schuss, beidseitigen MagLevel-Sichtfenstern, kippsicherem Zubringer und abnehmbarem Boden. Passt nicht ins SL8.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-pmag-30g-maglevel-5-56x45-hk-g36/"
 },
@@ -40106,7 +40120,7 @@
 "on_sale": false,
 "price": "154900",
 "regular": "154900",
-"short": "Das SIG Sauer TANGO-DMR 5-30×56 ist ein Zielfernrohr mit Absehen in der ersten Bildebene, beleuchtetem MRAD-Absehen DEV-L 2.0, 0.1-MRAD-Verstellung mit Locking-Türmen und Seitenfokus. Es richtet sich an Long-Range- und Präzisionsschützen.",
+"short": "Das SIG Sauer TANGO-DMR 5-30×56 ist ein FFP-Zielfernrohr mit beleuchtetem MRAD-Absehen DEV-L 2.0, 0.1-MRAD-Verstellung, Höhenturm mit Multi-Lock und Zero Stop sowie Seitenfokus. 34mm-Mittelrohr, 879g, mit Sonnenblende und Throw Lever.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-tango-dmr-5-30x56-ffp-mrad-locking-zielfernrohr/"
 },
@@ -40477,7 +40491,7 @@
 "on_sale": false,
 "price": "12490",
 "regular": "12490",
-"short": "Kompensator für .223 mit 1/2×28 Gewinde. Reduziert Rückstoss und verbessert Kontrolle bei schnellen Schussfolgen.",
+"short": "Kompensator für Gewehre im Kaliber .223 Rem / 5.56x45mm mit Mündungsgewinde 1/2×28 UNEF. Hilft dir, die Waffe bei schnellen Schussfolgen ruhiger zu halten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norec-kompensator-223-1-2x28/"
 },
@@ -40819,7 +40833,7 @@
 "on_sale": false,
 "price": "79900",
 "regular": "79900",
-"short": "Kompaktes LPVO-Zielfernrohr mit echter 1x Vergrösserung, beleuchtetem G4i-Fiber-Absehen und integrierter Schiene für Drückjagd und dynamisches Sportschiessen.",
+"short": "Kompaktes LPVO-Zielfernrohr mit echter 1x Vergrösserung, beleuchtetem G4i-Fiber-Absehen und integrierter Schiene für das dynamische Sportschiessen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gpo-spectra-6x-1-6x24i-g4i-fiber-rail-mit-schiene/"
 },
@@ -41699,7 +41713,7 @@
 "on_sale": false,
 "price": "2250",
 "regular": "2250",
-"short": "Zuverlässige .380 Auto FMJ Munition mit 95 gr Geschossgewicht für Training, Präzisionsübungen und sportliches Schiessen.",
+"short": "Fiocchi .380 Auto FMJ mit 95gr Vollmantelgeschoss aus der Classic-Linie. Trainingspatrone für Pistolen im Kaliber 9mm kurz, Herstellerwerte 300 m/s und 271 Joule, 50 Patronen pro Schachtel.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fiocchi-380-auto-fmj-95-gr/"
 },
@@ -41869,7 +41883,7 @@
 "on_sale": false,
 "price": "37990",
 "regular": "37990",
-"short": "FFP-Zielfernrohr 6-24×50 von Arken Optics mit beleuchtetem VPR-Absehen in MIL, 34-mm-Mittelrohr, 32 MRAD Höhenverstellung, Zero Stop und Seitenfokus.",
+"short": "Das Arken Optics SH-4J Gen2 VPR 6-24×50 FFP hat ein beleuchtetes VPR-Absehen in MIL, 34mm Mittelrohr, 0.1 MRAD Klicks, 28 MRAD Höhen- und 16 MRAD Seitenverstellung, Zero Stop und IP67.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-sh-4j-genii-6-24x50-ffp-illuminated/"
 },
@@ -41884,7 +41898,7 @@
 "on_sale": false,
 "price": "37990",
 "regular": "37990",
-"short": "FFP-Zielfernrohr 6-24×50 von Arken Optics mit beleuchtetem VHR-Absehen in MIL, 34-mm-Mittelrohr, 28 MRAD Höhenverstellung, Zero Stop und Seitenfokus.",
+"short": "Das Arken Optics SH-4J Gen2 VHR 6-24×50 FFP hat ein beleuchtetes VHR-Absehen in MIL, 34mm Mittelrohr, 0.1 MRAD Klicks, 28 MRAD Höhen- und 16 MRAD Seitenverstellung, Zero Stop und IP67.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-sh-4j-gen2-6-24x50-ffp-vhr-mil/"
 },
@@ -44573,7 +44587,7 @@
 "on_sale": false,
 "price": "9900",
 "regular": "9900",
-"short": "Der B&T 3-Lug Adapter mit 1/2″-28 UNEF Gewinde ermöglicht die schnelle und sichere Montage von Schalldämpfern mit 3-Lug-Schnittstelle. Die präzise Fertigung und robuste Konstruktion sorgen für eine zuverlässige Verbindung und hohe Langlebigkeit.",
+"short": "B&T 3-Lug Adapter für Gewinde 1/2×28 UNEF: Stahladapter für 3-Lug-Schalldämpfer an Läufen im Kaliber 9x19mm. Der Dämpfer lässt sich ohne Werkzeug aufsetzen und abnehmen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-3-lug-adapter-1-2x28-unef/"
 },
@@ -44959,7 +44973,7 @@
 "on_sale": false,
 "price": "54990",
 "regular": "54990",
-"short": "Das Arken Optics EP-5 Gen2 5-25×56 hat ein beleuchtetes VPR MIL Absehen in der ersten Bildebene, ein 34mm Mittelrohr und 28 MRAD Höhenverstellung. Für Long-Range- und Präzisionsschützen.",
+"short": "Das Arken Optics EP-5 Gen2 5-25×56 hat ein beleuchtetes VPR MIL Absehen in der ersten Bildebene, ein 34mm Mittelrohr, 0.1 MRAD Klicks mit 28 MRAD Höhenverstellung und einen Zero Stop. Für Long-Range- und Präzisionsschützen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-ep-5-gen2-5-25x56-ffp-mil-zielfernrohr/"
 },
@@ -46066,7 +46080,7 @@
 "on_sale": false,
 "price": "42990",
 "regular": "42990",
-"short": "Wiederaufladbare EDC-Taschenlampe von SureFire mit Hybrid Beam: 1’500 Lumen, 35’000 Candela, bis 375 m Leuchtweite. Drei Stufen, Endschalter, USB-C, IPX7, rund 140 g.",
+"short": "Die SureFire Stiletto Pro II ist eine wiederaufladbare EDC-Taschenlampe mit Hybrid Beam: 1500 Lumen, 35000 Candela und bis 375m Leuchtweite. Drei Stufen, taktischer Endschalter, USB-C-Ladung, IPX7 und 140g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-stiletto-pro-ii-1500-lumen-hybrid-beam/"
 },
@@ -47136,7 +47150,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Zwei wiederaufladbare SureFire LiFePO4-Akkus im 123A-Format mit 3.2 Volt und 450 mAh. Geschützt gegen Überladung, Kurzschluss und Verpolung, nur für LED-Lampen.",
+"short": "Zwei wiederaufladbare SureFire SFLFP123 Akkus im 123A-Format: LiFePO4, 3.2 Volt, 450 mAh und Schutz gegen Überladung, Kurzschluss und Verpolung. Für LED-Lampen wie WeaponLights, Ladegerät separat.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sflfp123-lifepo4-batterien-surefire-123a-akku/"
 },
@@ -47235,7 +47249,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "GECO Competition Buck Shot im Kaliber 12/70 mit 30 g Buckshot-Ladung und Fibre Wad. Entwickelt für IPSC Shotgun sowie dynamische Wettkämpfe mit enger Garbe, moderatem Rückstoss und zuverlässiger Funktion.",
+"short": "GECO Competition Buck Shot 12/70 mit 30 g beschichtetem Buckshot für IPSC Shotgun, Training und Wettkampf. 25 Patronen pro Packung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/geco-competition-buck-shot-12-70-30-g-ipsc-buckshot/"
 },
@@ -47809,7 +47823,7 @@
 "on_sale": false,
 "price": "283900",
 "regular": "283900",
-"short": "Die B&T APC223 PRO 264mm ist ein Halbautomat im Kaliber .223 Rem mit Kurzhub-Gaskolbensystem, hydraulischem Buffer, verstellbarem Gasregler, M-LOK-Handschutz, klapp- und längenverstellbarem Schaft und STANAG-Magazinschacht.",
+"short": "B&T APC223 PRO 264mm: Halbautomat im Kaliber .223 Rem mit Kurzhub-Gaskolben, beidseitigen Bedienelementen, Klapp-Schiebeschaft PRO und vier NATO-Zubehörschienen. Geliefert mit Magazinen, Trageriemen, Putzzeug und Koffer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-apc223-pro-264mm-halbautomat-223-remington/"
 },
@@ -47991,7 +48005,7 @@
 "on_sale": false,
 "price": "35200",
 "regular": "35200",
-"short": "Originaler Klapp- und Teleskopschaft von SIG Sauer für MCX und MPX in Schwarz. In der Länge verstellbar und zur Seite klappbar für Transport und Lagerung.",
+"short": "Originaler Klapp- und Teleskopschaft von SIG Sauer für MCX, MCX-SPEAR und MPX in Schwarz. Teleskopverstellung in 5 Positionen, M1913-Schnittstelle, QD-Aufnahmen, Polymer und Aluminium, 397g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-mcx-schaft-folding-telescoping-schwarz/"
 },
@@ -48581,7 +48595,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Der Strike Industries M-LOK Angled Vertical Grip Short in Schwarz ist ein kompakter, angewinkelter Vordergriff zur direkten Montage an M-LOK-Handschutzen. Die kurze Bauweise gibt dir eine ergonomische, reproduzierbare Griffposition bei wenig Platzbedarf.",
+"short": "Strike Industries Vertical Grip in der kurzen Ausführung: angewinkelter Vordergriff (86°) aus Polymer für M-LOK-Handschutze, mit integriertem Kabelmanagement für Druckschalter. Schwarz, rund 23g, beidseitig montierbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-m-lok-vertical-grip-kurz-schwarz/"
 },
@@ -48637,7 +48651,7 @@
 "on_sale": false,
 "price": "5490",
 "regular": "5490",
-"short": "Der Strike Industries Bipod Grip in Schwarz kombiniert einen vertikalen Vordergriff mit einem integrierten, ausklappbaren Zweibein. Die kompakte 2-in-1-Lösung montierst du direkt an einer Picatinny-Schiene.",
+"short": "Der Strike Industries Bipod Grip in Schwarz vereint Vordergriff (89°) und ausklappbares Zweibein aus Polymer. Montage mit QD-Klemme an der Picatinny-Schiene, 130g, laut Hersteller für leichten Gebrauch.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-bipod-grip-picatinny-zweibeingriff-schwarz/"
 },
@@ -55594,7 +55608,7 @@
 "price": "13490",
 "regular": "13490",
 "short": "Universelle Frankford Arsenal Geschosssetzmatrize für .224 bis .338 Geschosse. Mit integriertem Mikrometer zur präzisen Einstellung der Setztiefe, 7/8″-14 Standardgewinde und geformtem Aufbewahrungskoffer.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/frankford-universal-bullet-seating-die-224-338/"
 },
 "30040": {
@@ -55890,7 +55904,7 @@
 "on_sale": false,
 "price": "10990",
 "regular": "10990",
-"short": "B&T ASM Montage in Coyote Tan mit 39mm Höhe für Aimpoint ACRO und kompatible Optiken mit ACRO-Schnittstelle. Robuste, erhöhte Ausführung.",
+"short": "B&T Montage für Aimpoint ACRO mit 39mm Höhe in Coyote Tan: Picatinny-Montage mit QD-Verschluss aus rostfreiem Stahl und Aluminium, ca. 81g. Lieferung ohne Rotpunktvisier.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-acro-montage-coyote-tan-39mm-asm/"
 },
@@ -55904,7 +55918,7 @@
 "on_sale": false,
 "price": "10990",
 "regular": "10990",
-"short": "B&T ASM Montage mit 39mm Höhe für Aimpoint ACRO und kompatible Optiken mit ACRO-Schnittstelle. Robuste Ausführung mit erhöhter Visierlinie.",
+"short": "B&T Montage für Aimpoint ACRO mit 39mm Höhe: Picatinny-Montage mit QD-Verschluss aus rostfreiem Stahl und Aluminium, teniferiert, ca. 81g. Lieferung ohne Rotpunktvisier.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-acro-montage-39mm-asm-optikmontage/"
 },
@@ -60170,8 +60184,8 @@
 "images": 6,
 "name": "Katadyn Explorer Filter – 2-stufiger Wasserfilter",
 "on_sale": false,
-"price": "31900",
-"regular": "31900",
+"price": "36890",
+"regular": "36890",
 "short": "Zweistufiger Pumpfilter mit Keramik und Aktivkohle. 480 g leicht und mit dem Upgrade Kit jederzeit zum Explorer Pro erweiterbar.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/katadyn-explorer-filter-2-stufiger-wasserfilter/"
@@ -60184,8 +60198,8 @@
 "images": 1,
 "name": "Katadyn Explorer Keramik Ersatzelement",
 "on_sale": false,
-"price": "15900",
-"regular": "15900",
+"price": "17890",
+"regular": "17890",
 "short": "Ersatz für die Keramikstufe des Explorer und Explorer Pro. 0.2 Mikron, für bis zu 20’000 Liter Wasser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-explorer-keramik-ersatzelement/"
@@ -60198,8 +60212,8 @@
 "images": 1,
 "name": "Katadyn Explorer Virenfilter Ersatzelement",
 "on_sale": false,
-"price": "25900",
-"regular": "25900",
+"price": "27890",
+"regular": "27890",
 "short": "Ersatz-Hohlfasermembran für die Virenstufe des Explorer Pro. 0.01 Mikron, für bis zu 10’000 Liter Wasser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-explorer-virenfilter-ersatzelement/"
@@ -60226,8 +60240,8 @@
 "images": 1,
 "name": "Katadyn Explorer Pro Upgrade Kit – Virenfilter-Modul",
 "on_sale": false,
-"price": "26900",
-"regular": "26900",
+"price": "30890",
+"regular": "30890",
 "short": "Virenfilter-Modul mit Hohlfasermembran. Erweitert den Katadyn Explorer um eine dritte Filterstufe und macht ihn zum Explorer Pro.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-explorer-pro-upgrade-kit-virenfilter-modul/"
@@ -60240,8 +60254,8 @@
 "images": 6,
 "name": "Katadyn Pocket Filter – Keramik-Wasserfilter für Expeditionen",
 "on_sale": false,
-"price": "39900",
-"regular": "39900",
+"price": "41890",
+"regular": "41890",
 "short": "Keramik-Pumpfilter mit 0.2 Mikron für bis zu 50’000 Liter. Filtert rund 1 Liter pro Minute, wiegt 550 g und hat 20 Jahre Garantie.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-filter-keramik-wasserfilter-fuer-expeditionen/"
@@ -60254,8 +60268,8 @@
 "images": 3,
 "name": "Katadyn Pocket Filter Black Edition – Wasserfilter in Schwarz",
 "on_sale": false,
-"price": "40900",
-"regular": "40900",
+"price": "43890",
+"regular": "43890",
 "short": "Der Pocket Filter in Schwarz: Keramik-Pumpfilter mit 0.2 Mikron für bis zu 50’000 Liter, 550 g leicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-filter-black-edition-wasserfilter-in-schwarz/"
@@ -60268,8 +60282,8 @@
 "images": 2,
 "name": "Katadyn Pocket Keramik Ersatzelement",
 "on_sale": false,
-"price": "26900",
-"regular": "26900",
+"price": "27890",
+"regular": "27890",
 "short": "Keramik-Ersatzelement für den Katadyn Pocket Filter. 0.2 Mikron, reinigbar, gegen Bakterien und Protozoen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-keramik-ersatzelement/"
@@ -60282,8 +60296,8 @@
 "images": 2,
 "name": "Katadyn Pocket Keramik Ersatzelement – Schwarz",
 "on_sale": false,
-"price": "27900",
-"regular": "27900",
+"price": "29890",
+"regular": "29890",
 "short": "Keramik-Ersatzelement in Schwarz für den Katadyn Pocket Filter Black Edition. 0.2 Mikron und reinigbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-keramik-ersatzelement-schwarz/"
@@ -60296,8 +60310,8 @@
 "images": 3,
 "name": "Katadyn Flaschenadapter mit Aktivkohle",
 "on_sale": false,
-"price": "3290",
-"regular": "3290",
+"price": "3790",
+"regular": "3790",
 "short": "Nachfüllbare Aktivkohlekartusche mit Flaschenadapter für Filter mit Auslaufschlauch. 59 g leicht, inkl. 2 Aktivkohlepackungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-flaschenadapter-mit-aktivkohle/"
@@ -60310,8 +60324,8 @@
 "images": 2,
 "name": "Katadyn Expedition Filter – Hochleistungs-Wasserfilter für Gruppen",
 "on_sale": false,
-"price": "195000",
-"regular": "195000",
+"price": "209900",
+"regular": "209900",
 "short": "Pumpfilter mit Keramikelement und Edelstahlgehäuse für grosse Gruppen. Filtert bis 4 Liter pro Minute, Lebensdauer bis 100’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-expedition-filter-hochleistungs-wasserfilter-fuer-gruppen/"
@@ -60338,8 +60352,8 @@
 "images": 1,
 "name": "Katadyn Drip Filter Ceradyn – Schwerkraftfilter für Gruppen",
 "on_sale": false,
-"price": "44900",
-"regular": "44900",
+"price": "58900",
+"regular": "58900",
 "short": "Schwerkraftfilter mit drei Keramikelementen für grössere Wassermengen. Ca. 4 Liter pro Stunde, ohne Pumpen, 3.3 kg.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-drip-filter-ceradyn-schwerkraftfilter-fuer-gruppen/"
@@ -60352,8 +60366,8 @@
 "images": 1,
 "name": "Katadyn Keramik Filterelement Ceradyn",
 "on_sale": false,
-"price": "9490",
-"regular": "9490",
+"price": "9990",
+"regular": "9990",
 "short": "Keramik-Ersatzelement Ceradyn für den Katadyn Drip Filter. 0.2 Mikron, reinigbar und silberimprägniert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-keramik-filterelement-ceradyn/"
@@ -60366,8 +60380,8 @@
 "images": 1,
 "name": "Katadyn Keramik Filterelement Gravidyn",
 "on_sale": false,
-"price": "9490",
-"regular": "9490",
+"price": "9990",
+"regular": "9990",
 "short": "Zweistufiges Ersatzelement mit Keramik und Aktivkohlekern für Schwerkraftfilter. Reduziert Chlor und verbessert den Geschmack.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-keramik-filterelement-gravidyn/"
@@ -60380,8 +60394,8 @@
 "images": 5,
 "name": "Katadyn Vario Filter – Pumpfilter mit zwei Betriebsmodi",
 "on_sale": false,
-"price": "13900",
-"regular": "13900",
+"price": "15900",
+"regular": "15900",
 "short": "Pumpfilter mit Glasfaser, zuschaltbarem Keramik-Vorfilter und Aktivkohle. Bis 2 Liter pro Minute, 425 g, Flaschengewinde für Nalgene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-filter-pumpfilter-mit-zwei-betriebsmodi/"
@@ -60394,8 +60408,8 @@
 "images": 1,
 "name": "Katadyn Vario Keramik Ersatzvorfilterscheibe",
 "on_sale": false,
-"price": "3690",
-"regular": "3690",
+"price": "4190",
+"regular": "4190",
 "short": "Ersatz-Keramikscheibe für den Katadyn Vario Filter. Reinigbarer Schmutzfilter für trübes Wasser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-keramik-ersatzvorfilterscheibe/"
@@ -60408,8 +60422,8 @@
 "images": 3,
 "name": "Katadyn Vario Filter Ersatzelement",
 "on_sale": false,
-"price": "7490",
-"regular": "7490",
+"price": "8490",
+"regular": "8490",
 "short": "Ersatzkartusche mit Glasfaserfilter für den Katadyn Vario Pumpfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-filter-ersatzelement/"
@@ -60422,8 +60436,8 @@
 "images": 1,
 "name": "Katadyn Vario Nachfüllpack Aktivkohle (2 St.)",
 "on_sale": false,
-"price": "2490",
-"regular": "2490",
+"price": "2690",
+"regular": "2690",
 "short": "Nachfüllpack mit 2 Stück Aktivkohle für den Katadyn Vario Filter. Reduziert Gerüche und Chemikalien.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-nachfuellpack-aktivkohle-2-st/"
@@ -60436,8 +60450,8 @@
 "images": 1,
 "name": "Katadyn Vario Wartungsset (Set 1)",
 "on_sale": false,
-"price": "2900",
-"regular": "2900",
+"price": "3190",
+"regular": "3190",
 "short": "Wartungsset mit O-Ringen und Silikonfett für den Katadyn Vario Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-wartungsset-set-1/"
@@ -60450,8 +60464,8 @@
 "images": 2,
 "name": "Katadyn Vario – Griff Set (Set 2)",
 "on_sale": false,
-"price": "3900",
-"regular": "3900",
+"price": "4390",
+"regular": "4390",
 "short": "Ersatzteil-Set mit Griff für den Katadyn Vario Wasserfilter (Set 2).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-griff-set-set-2/"
@@ -60464,8 +60478,8 @@
 "images": 2,
 "name": "Katadyn Vario – Pumpkopf Set (Set 3)",
 "on_sale": false,
-"price": "3900",
-"regular": "3900",
+"price": "4390",
+"regular": "4390",
 "short": "Ersatzteil-Set mit Pumpkopf für den Katadyn Vario Wasserfilter (Set 3).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-vario-pumpkopf-set-set-3/"
@@ -60520,8 +60534,8 @@
 "images": 1,
 "name": "Katadyn Hiker Pro Wartungsset (Set 1)",
 "on_sale": false,
-"price": "1900",
-"regular": "1900",
+"price": "2090",
+"regular": "2090",
 "short": "Wartungsset mit O-Ring, Filterschutz, Netzgewebe und Silikonfett für den Katadyn Hiker Pro Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-hiker-pro-wartungsset-set-1/"
@@ -60534,8 +60548,8 @@
 "images": 2,
 "name": "Katadyn Hiker Pro Pumpstössel Set (Set 2)",
 "on_sale": false,
-"price": "1900",
-"regular": "1900",
+"price": "2090",
+"regular": "2090",
 "short": "Ersatz-Pumpstössel (Set 2) für den Katadyn Hiker Pro Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-hiker-pro-pumpstoessel-set-set-2/"
@@ -60652,48 +60666,6 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/katadyn-befree-gravity-filter-30l-transparent/"
 },
-"31324": {
-"cats": [
-"Katadyn",
-"Schwerkraft- und Gruppenfilter"
-],
-"images": 6,
-"name": "Katadyn BeFree Gravity Filter 6.0L – Blau",
-"on_sale": false,
-"price": "12900",
-"regular": "12900",
-"short": "Faltbarer Schwerkraftfilter mit 6 Litern in Blau. Filtert bis 2 Liter pro Minute ohne Pumpen.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-befree-gravity-filter-60l-blau/"
-},
-"31325": {
-"cats": [
-"Katadyn",
-"Schwerkraft- und Gruppenfilter"
-],
-"images": 6,
-"name": "Katadyn BeFree Gravity Filter 10.0L – Blau",
-"on_sale": false,
-"price": "14900",
-"regular": "14900",
-"short": "Faltbarer Schwerkraftfilter mit 10 Litern für grössere Gruppen. Sichtfenster mit Skala und bis 2 Liter pro Minute.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-befree-gravity-filter-100l-blau/"
-},
-"31326": {
-"cats": [
-"Ersatzfilter und Kartuschen",
-"Katadyn"
-],
-"images": 2,
-"name": "Katadyn BeFree Filter Ersatzelement – Blau",
-"on_sale": false,
-"price": "4490",
-"regular": "4490",
-"short": "EZ-Clean Membrane Filterkartusche in Blau für die BeFree Filter. 0.1 Mikron, bis 1’000 Liter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-befree-filter-ersatzelement-blau/"
-},
 "31327": {
 "cats": [
 "Ersatzfilter und Kartuschen",
@@ -60702,8 +60674,8 @@
 "images": 3,
 "name": "Katadyn Filterelement Nr.7/ INOX",
 "on_sale": false,
-"price": "23900",
-"regular": "23900",
+"price": "25890",
+"regular": "25890",
 "short": "Keramik Filterelement Nr. 7 Inox von Katadyn als Ersatzelement für passende Katadyn Filtergehäuse.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-filterelement-nr7-inox/"
@@ -60716,8 +60688,8 @@
 "images": 1,
 "name": "Katadyn Keramik Filterelement Superdyn",
 "on_sale": false,
-"price": "9990",
-"regular": "9990",
+"price": "10890",
+"regular": "10890",
 "short": "Zweistufiges Filterelement mit 0.2-Mikron-Keramik und Aktivkohleblock. Reduziert Chlor, organische Stoffe und Schwermetalle wie Blei.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-keramik-filterelement-superdyn/"
@@ -60730,8 +60702,8 @@
 "images": 1,
 "name": "Katadyn Keramik Filterelement Carbodyn",
 "on_sale": false,
-"price": "9490",
-"regular": "9490",
+"price": "9990",
+"regular": "9990",
 "short": "Aktivkohleelement für den Einsatz zusammen mit einem Katadyn Keramikfilter wie dem Ceradyn.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-keramik-filterelement-carbodyn/"
@@ -60744,8 +60716,8 @@
 "images": 1,
 "name": "Katadyn Filter Schlauch Set",
 "on_sale": false,
-"price": "2290",
-"regular": "2290",
+"price": "2390",
+"regular": "2390",
 "short": "Ersatzschlauch für die Katadyn Filter Pocket, Combi, Vario und Hiker Pro.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-filter-schlauch-set/"
@@ -60814,8 +60786,8 @@
 "images": 1,
 "name": "Katadyn Explorer Transporttasche",
 "on_sale": false,
-"price": "2190",
-"regular": "2190",
+"price": "2690",
+"regular": "2690",
 "short": "Ersatz-Transporttasche für den Katadyn Explorer Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-explorer-transporttasche/"
@@ -60828,8 +60800,8 @@
 "images": 1,
 "name": "Katadyn Pocket Wartungsset (Set 1)",
 "on_sale": false,
-"price": "3690",
-"regular": "3690",
+"price": "3890",
+"regular": "3890",
 "short": "Wartungsset für den Katadyn Pocket Filter mit Dichtungen, O-Ringen für Pumpstössel und Rückschlagventil, Masslehre, Schlauchclip und Silikon-Schmiermittel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-wartungsset-set-1/"
@@ -60842,8 +60814,8 @@
 "images": 2,
 "name": "Katadyn Pocket Pumpenstössel (Set 2)",
 "on_sale": false,
-"price": "6900",
-"regular": "6900",
+"price": "7090",
+"regular": "7090",
 "short": "Ersatz-Pumpenstössel (Set 2) für den Katadyn Pocket Filter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-pumpenstoessel-set-2/"
@@ -60862,76 +60834,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-pocket-transporttasche/"
 },
-"31339": {
-"cats": [
-"Ersatzteile und Wartungssets",
-"Katadyn"
-],
-"images": 1,
-"name": "Katadyn Combi Wartungsset (Set 1)",
-"on_sale": false,
-"price": "2400",
-"regular": "2400",
-"short": "Wartungsset (Dichtungsset) als Ersatzteil für den Katadyn Combi Wasserfilter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-combi-wartungsset-set-1/"
-},
-"31340": {
-"cats": [
-"Ersatzteile und Wartungssets",
-"Katadyn"
-],
-"images": 2,
-"name": "Katadyn Combi Gehäuse Set (Set 2)",
-"on_sale": false,
-"price": "16900",
-"regular": "16900",
-"short": "Ersatz-Gehäuse (Set 2) für den Katadyn Combi Wasserfilter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-combi-gehaeuse-set-set-2/"
-},
-"31341": {
-"cats": [
-"Ersatzfilter und Kartuschen",
-"Katadyn"
-],
-"images": 3,
-"name": "Katadyn Combi Patrone-AC Einheit",
-"on_sale": false,
-"price": "1900",
-"regular": "1900",
-"short": "Aktivkohle-Patrone (AC) als zweite Filterstufe für den Katadyn Combi Wasserfilter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-combi-patrone-ac-einheit/"
-},
-"31342": {
-"cats": [
-"Katadyn",
-"Wasserfilter Zubehör"
-],
-"images": 1,
-"name": "Katadyn Combi Flaschen Adapter",
-"on_sale": false,
-"price": "1400",
-"regular": "1400",
-"short": "Ersatz-Flaschenadapter für den Katadyn Combi Wasserfilter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-combi-flaschen-adapter/"
-},
-"31343": {
-"cats": [
-"Katadyn",
-"Wasserfilter Zubehör"
-],
-"images": 1,
-"name": "Katadyn Combi Transporttasche",
-"on_sale": false,
-"price": "2400",
-"regular": "2400",
-"short": "Ersatz-Transporttasche für den Katadyn Combi Wasserfilter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-combi-transporttasche/"
-},
 "31344": {
 "cats": [
 "Ersatzteile und Wartungssets",
@@ -60940,8 +60842,8 @@
 "images": 1,
 "name": "Katadyn Expedition Dichtungsset",
 "on_sale": false,
-"price": "9900",
-"regular": "9900",
+"price": "9990",
+"regular": "9990",
 "short": "Dichtungsset als Ersatzteil für den Katadyn Expedition Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-expedition-dichtungsset/"
@@ -60954,8 +60856,8 @@
 "images": 1,
 "name": "Katadyn Expedition Transporttasche",
 "on_sale": false,
-"price": "5500",
-"regular": "5500",
+"price": "5990",
+"regular": "5990",
 "short": "Ersatz-Transporttasche für den Katadyn Expedition Wasserfilter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-expedition-transporttasche/"
@@ -60988,20 +60890,6 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-drip-auslaufhahn-set-2/"
 },
-"31348": {
-"cats": [
-"Ersatzfilter und Kartuschen",
-"Katadyn"
-],
-"images": 1,
-"name": "Katadyn BeFree AC Filter Ersatzelem. -Schieferblau",
-"on_sale": false,
-"price": "3490",
-"regular": "3490",
-"short": "Ersatz-Membran (EZ-Clean Membrane) in Schieferblau für den Katadyn BeFree AC Filter. 0.1 Mikron, bis 1’000 Liter.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-befree-ac-filter-ersatzelem-schieferblau/"
-},
 "31349": {
 "cats": [
 "Ersatzfilter und Kartuschen",
@@ -61029,20 +60917,6 @@
 "short": "Nachfüllpack mit 3 Stück Aktivkohle für die BeFree AC Filter und Flaschen. Verbessert den Geschmack.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/katadyn-befree-aktivkohle-nachfuellpack-3-st/"
-},
-"31351": {
-"cats": [
-"Ersatzfilter und Kartuschen",
-"Katadyn"
-],
-"images": 1,
-"name": "Katadyn BeFree AC Bottle Repl. Cartridge – Black",
-"on_sale": false,
-"price": "3490",
-"regular": "3490",
-"short": "Ersatzkartusche in Schwarz für die Katadyn BeFree AC Bottle. Lieferung ohne Flip Cap.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-repl-cartridge-black/"
 },
 "31352": {
 "cats": [
@@ -61080,8 +60954,8 @@
 "images": 1,
 "name": "Katadyn BeFree AC – Silikon Mundstück (3 St.)",
 "on_sale": false,
-"price": "1590",
-"regular": "1590",
+"price": "1690",
+"regular": "1690",
 "short": "3 Ersatz-Mundstücke aus Silikon für den Katadyn BeFree AC Filter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/katadyn-befree-ac-silikon-mundstueck-3-st/"
@@ -61094,8 +60968,8 @@
 "images": 1,
 "name": "Micropur Classic MC 1T/100",
 "on_sale": false,
-"price": "2490",
-"regular": "2490",
+"price": "3190",
+"regular": "3190",
 "short": "100 Tabletten zur Konservierung von klarem Trinkwasser. 1 Tablette pro Liter Wasser, reicht für 100 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-classic-mc-1t-100/"
@@ -61108,8 +60982,8 @@
 "images": 1,
 "name": "Micropur Classic MC 10T",
 "on_sale": false,
-"price": "3990",
-"regular": "3990",
+"price": "5190",
+"regular": "5190",
 "short": "40 Tabletten zur Konservierung von klarem Trinkwasser. 1 Tablette pro 10 Liter, reicht für 400 Liter.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/micropur-classic-mc-10t/"
@@ -61122,8 +60996,8 @@
 "images": 1,
 "name": "Micropur Classic MC 10.000P",
 "on_sale": false,
-"price": "3990",
-"regular": "3990",
+"price": "5190",
+"regular": "5190",
 "short": "100 g Pulver zur Konservierung von klarem Trinkwasser. 1 g pro 100 Liter, reicht für 10’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-classic-mc-10000p-de-en-fr/"
@@ -61136,8 +61010,8 @@
 "images": 1,
 "name": "Micropur Classic MC 50.000P",
 "on_sale": false,
-"price": "10900",
-"regular": "10900",
+"price": "16900",
+"regular": "16900",
 "short": "500 g Pulver zur Konservierung von klarem Trinkwasser. 1 g pro 100 Liter, reicht für 50’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-classic-mc-50000p/"
@@ -61150,8 +61024,8 @@
 "images": 1,
 "name": "Micropur Classic MC 1.000F",
 "on_sale": false,
-"price": "2490",
-"regular": "2490",
+"price": "2890",
+"regular": "2890",
 "short": "100 ml flüssiges Mittel zur Konservierung von klarem Trinkwasser. 1 ml pro 10 Liter, reicht für 1’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-classic-mc-1000f/"
@@ -61164,8 +61038,8 @@
 "images": 2,
 "name": "Micropur Forte MF 1T/100 DE/EN/FR/NL/IT",
 "on_sale": false,
-"price": "2490",
-"regular": "2490",
+"price": "3790",
+"regular": "3790",
 "short": "100 Tabletten (4 x 25) zur Desinfektion von klarem Wasser. Packung mit Texten in DE/EN/FR/NL/IT.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-forte-mf-1t-100-de-en-fr-nl-it/"
@@ -61178,8 +61052,8 @@
 "images": 1,
 "name": "Micropur Forte MF 10.000P",
 "on_sale": false,
-"price": "4990",
-"regular": "4990",
+"price": "5790",
+"regular": "5790",
 "short": "100 g Pulver zur Desinfektion von klarem Wasser. 1 g pro 100 Liter, reicht für 10’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-forte-mf-10000p/"
@@ -61192,8 +61066,8 @@
 "images": 1,
 "name": "Micropur Forte MF 50.000P",
 "on_sale": false,
-"price": "11900",
-"regular": "11900",
+"price": "18900",
+"regular": "18900",
 "short": "500 g Pulver zur Desinfektion von klarem Wasser. 1 g pro 100 Liter, reicht für 50’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-forte-mf-50000p/"
@@ -61206,8 +61080,8 @@
 "images": 1,
 "name": "Micropur Forte MF 1.000F",
 "on_sale": false,
-"price": "2690",
-"regular": "2690",
+"price": "2890",
+"regular": "2890",
 "short": "100 ml flüssiges Mittel zur Desinfektion von klarem Wasser. 1 ml pro 10 Liter, reicht für 1’000 Liter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-forte-mf-1000f/"
@@ -61220,53 +61094,11 @@
 "images": 1,
 "name": "Micropur Antichlor MA 100F",
 "on_sale": false,
-"price": "1290",
-"regular": "1290",
+"price": "2190",
+"regular": "2190",
 "short": "Neutralisiert den Chlorgeschmack nach der Wasserdesinfektion mit Micropur Forte. Flüssig, 10 ml.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/micropur-antichlor-ma-100f/"
-},
-"31374": {
-"cats": [
-"Katadyn",
-"Wasserdesinfektion"
-],
-"images": 1,
-"name": "Micropur Tankline MT Fresh 25P",
-"on_sale": false,
-"price": "1690",
-"regular": "1690",
-"short": "Tank Care Line mit natürlicher Zitronensäure gegen muffigen Geruch, schlechten Geschmack und Kalkablagerungen. 250 g.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/micropur-tankline-mt-fresh-25p/"
-},
-"31375": {
-"cats": [
-"Katadyn",
-"Wasserdesinfektion"
-],
-"images": 1,
-"name": "Micropur Tankline MT Clean 250P",
-"on_sale": false,
-"price": "1790",
-"regular": "1790",
-"short": "Tank Care Line zur Reinigung von Wassertanks. Löst Algen- und Bakterienbeläge mit Aktivsauerstoff. 250 g.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/micropur-tankline-mt-clean-250p/"
-},
-"31376": {
-"cats": [
-"Katadyn",
-"Wasserdesinfektion"
-],
-"images": 1,
-"name": "Micropur Tankline MT Box 250",
-"on_sale": false,
-"price": "4990",
-"regular": "4990",
-"short": "Starter-Set zur Pflege von Trinkwasseranlagen und Tanks bis 250 Liter: Reinigen, Auffrischen, Konservieren.",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/micropur-tankline-mt-box-250/"
 },
 "31631": {
 "cats": [
@@ -63583,7 +63415,7 @@
 "on_sale": false,
 "price": "59900",
 "regular": "59900",
-"short": "SIG Sauer Tango-MSR 1-6×24 LPVO in Coyote Tan mit beleuchtetem Absehen in der zweiten Bildebene, 30mm Mittelrohr und 100 MOA Verstellbereich. Inklusive Alpha-MSR Montage und Throw Lever, 524g.",
+"short": "SIG Sauer TANGO-MSR 1-6×24 in Coyote Tan: LPVO mit beleuchtetem SFP-Absehen MSR BDC-6 (11 Stufen), 30mm-Mittelrohr und 100 MOA Verstellbereich. Mit ALPHA-MSR Montage, Throw Lever und Klappdeckeln, 524g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-tango-msr-lpvo-1-6x24mm-sfp-coyote-tan/"
 },
@@ -64455,7 +64287,7 @@
 "on_sale": false,
 "price": "45900",
 "regular": "45900",
-"short": "Set aus dem Holosun ARO-CORE-RD2 Rotpunktvisier (2 MOA) und dem 3x Magnifier HM3X. Geschlossenes Gehäuse aus Aluminium, Shake Awake™, bis zu 50’000 Betriebsstunden, IP67. Mit hoher Picatinny-Montage und 2 Batterien CR2032.",
+"short": "Set aus dem Holosun Reflexvisier ARO-RD2 mit rotem 2-MOA-Punkt und dem 3x Magnifier HM3X. Aluminiumgehäuse, Shake Awake, bis 50’000 Stunden Laufzeit, IP67. Mit zwei Picatinny-Montagen in 1.63″ und 1.05″ Höhe.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/holosun-aro-core-rd2-hm3x-set-rotpunktvisier-mit-3x-magnifier/"
 },
@@ -68704,6 +68536,20 @@
 "short": "Kurzes M-LOK Schienenstück von Acheron für Laser und Lampen. 85 mm, 8 Slots, 31 g, aus Aluminium 7075-T6.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/acheron-m-lok-laserrail-85-mm/"
+},
+"35088": {
+"cats": [
+"Acheron",
+"Montagen"
+],
+"images": 1,
+"name": "Acheron KWS Top Cover AKM / AK-74 / AK-100",
+"on_sale": false,
+"price": "29690",
+"regular": "29690",
+"short": "Gehäusedeckel aus dem Acheron KWS Rail System für AKM, AK-74 und AK-100, Schwarz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/acheron-kws-top-cover-akm-ak-74-ak-100/"
 },
 "35111": {
 "cats": [
@@ -73162,6 +73008,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-airguns-montageringe-1-zoll-fuer-11mm-prismenschiene/"
 },
+"36102": {
+"cats": [
+"Montagen",
+"Stoeger Airguns"
+],
+"images": 1,
+"name": "Stoeger Airguns Blockmontage 1 Zoll für 11mm-Prismenschiene",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Einteilige Blockmontage (Monobloc) für Zielfernrohre mit 1-Zoll-Mittelrohr auf der 11mm-Prismenschiene von Luftgewehren.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-airguns-blockmontage-1-zoll-fuer-11mm-prismenschiene/"
+},
 "36103": {
 "cats": [
 "Stoeger Airguns",
@@ -73189,6 +73049,20 @@
 "short": "100 Zielscheiben 14x14cm mit gut sichtbarem rot-blauem Zentrum, passend für den Stoeger-Kugelfang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-airguns-zielscheiben-14x14cm-100-stueck/"
+},
+"36105": {
+"cats": [
+"Stoeger Airguns",
+"Zubehör"
+],
+"images": 1,
+"name": "Stoeger Airguns ST3 Klappziel / Spinning Target",
+"on_sale": false,
+"price": "1790",
+"regular": "1790",
+"short": "Metall-Klappziel (Spinning Target) für Luftgewehr und Luftpistole: Treffer sind sofort sicht- und hörbar.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-airguns-st3-klappziel-spinning-target/"
 },
 "36106": {
 "cats": [
@@ -73245,6 +73119,48 @@
 "short": "Ersatz-Trommelmagazin für das Stoeger XM1 Bullpup im Kaliber 5.5mm, 9 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-airguns-magazin-xm1-bullpup-5-5mm-9-schuss/"
+},
+"36110": {
+"cats": [
+"Stoeger Airguns",
+"Waffenkoffer"
+],
+"images": 1,
+"name": "Stoeger Airguns Futteral für RX5, RX20 und RX40",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Weiches Gewehrfutteral für die Stoeger-Luftgewehre RX5, RX20 und RX40.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-airguns-futteral-fuer-rx5-rx20-und-rx40/"
+},
+"36111": {
+"cats": [
+"Stoeger Airguns",
+"Waffenkoffer"
+],
+"images": 1,
+"name": "Stoeger Airguns Futteral für X50",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Weiches Gewehrfutteral für das Stoeger-Luftgewehr X50.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-airguns-futteral-fuer-x50/"
+},
+"36112": {
+"cats": [
+"Stoeger Airguns",
+"Waffenkoffer"
+],
+"images": 1,
+"name": "Stoeger Airguns Futteral für XM1 PCP und RX20 Tac",
+"on_sale": false,
+"price": "3190",
+"regular": "3190",
+"short": "Weiches Gewehrfutteral für die Stoeger XM1 PCP und das RX20 Tac.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/stoeger-airguns-futteral-fuer-xm1-pcp-und-rx20-tac/"
 },
 "36174": {
 "cats": [
@@ -77016,6 +76932,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-ddm4-rail-10-0-mid-length/"
 },
+"38265": {
+"cats": [
+"Adapter",
+"Daniel Defense"
+],
+"images": 1,
+"name": "Daniel Defense H9 RDS Adapterplatte Trijicon RMR / SRO",
+"on_sale": false,
+"price": "8890",
+"regular": "8890",
+"short": "Adapterplatten-Set für die Daniel H9, um Red Dots mit Trijicon-RMR/SRO-Footprint zu montieren.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/daniel-defense-h9-rds-adapterplatte-trijicon-rmr-sro/"
+},
 "38269": {
 "cats": [
 "Magazine",
@@ -77788,6 +77718,48 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-hinterschaft-braun/"
 },
+"38340": {
+"cats": [
+"Springfield Armory",
+"Visiere / Optik"
+],
+"images": 1,
+"name": "Springfield Armory 1911 DS Korn .290 Tritium weiss",
+"on_sale": false,
+"price": "8190",
+"regular": "8190",
+"short": "Tritium-Korn .290″ mit weissem Ring für die 1911 DS Prodigy.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/springfield-armory-1911-ds-korn-290-tritium-weiss/"
+},
+"38341": {
+"cats": [
+"Springfield Armory",
+"Visiere / Optik"
+],
+"images": 1,
+"name": "Springfield Armory 1911 DS Korn .250 Tritium weiss",
+"on_sale": false,
+"price": "5790",
+"regular": "5790",
+"short": "Tritium-Korn .250″ mit weissem Ring für die 1911 DS Prodigy.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/springfield-armory-1911-ds-korn-250-tritium-weiss/"
+},
+"38345": {
+"cats": [
+"Bipod / Zweibein",
+"Springfield Armory"
+],
+"images": 1,
+"name": "Springfield Armory M1A Zweibein M-2",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "Klassisches Zweibein M-2 für die Springfield Armory M1A.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/springfield-armory-m1a-zweibein-m-2/"
+},
 "38349": {
 "cats": [
 "Pistolen Upgrade",
@@ -78137,6 +78109,34 @@
 "short": "Kydex-OWB-Holster Comp-Tac International für 1911 DS / Prodigy mit SureFire X300U-A/B, Rechtshänder.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/comp-tac-international-holster-1911-ds-rechts-fuer-surefire-x300u/"
+},
+"38460": {
+"cats": [
+"Mündungsfeuerdämpfer",
+"Strike Industries"
+],
+"images": 1,
+"name": "Strike Industries AR Crush Washer Pro Set .308 / 7.62 (10 Stück)",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "10 Quetschscheiben von Strike Industries für Mündungsaufsätze an AR-10 in .308 / 7.62.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/strike-industries-ar-crush-washer-pro-set-308-7-62-10-stueck/"
+},
+"38461": {
+"cats": [
+"Mündungsfeuerdämpfer",
+"Strike Industries"
+],
+"images": 1,
+"name": "Strike Industries AR Crush Washer Pro Set .223 / 5.56 (10 Stück)",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "10 Quetschscheiben von Strike Industries für Mündungsaufsätze an AR-15 in .223 / 5.56.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/strike-industries-ar-crush-washer-pro-set-223-5-56-10-stueck/"
 },
 "38479": {
 "cats": [
@@ -84700,7 +84700,7 @@
 "on_sale": false,
 "price": "4490",
 "regular": "4490",
-"short": "Zubehör von CMMG im Kaliber .22 LR.",
+"short": "CMMG Bolt Rehab Kit 22LR: Ersatzteilsatz für den Verschluss von CMMG .22-LR-Wechselsystemen mit Schlagbolzen, Schlagbolzenfeder, Auszieher, Ausziehfeder und Stiften.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cmmg-bolt-rehab-kit-22lr-ar-conversion-kit-kal-22-lr/"
 },
@@ -85775,6 +85775,20 @@
 "short": "Schiessriemen aus verzugsfreiem Kunststoffgewebe mit abgewinkelter, verstellbarer Armschlaufe und TOP-GRIP-Belag. Ausführung für Rechtsschützen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ahg-anschuetz-schiessriemen-contact-rechtsschuetze/"
+},
+"39559": {
+"cats": [
+"Iron Sights / Kimme + Korn",
+"Visiere / Optik"
+],
+"images": 1,
+"name": "ahg-Anschütz Super-Iris-Glasringkorn – Ø 2.8–4.8 mm, M22 x 0.5",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "Stufenlos verstellbares Iris-Glasringkorn mit Einstellbereich 2.8–4.8 mm und Gewinde M22 x 0.5 zum Einschrauben in den Korntunnel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/ahg-anschuetz-super-iris-glasringkorn-o-2-8-4-8-mm-m22-x-0-5/"
 },
 "39560": {
 "cats": [
@@ -87224,6 +87238,19 @@
 "short": "RCBS M500: mechanische Zwei-Laufgewicht-Waage bis 505 Grain, Genauigkeit ±0.1 Grain, mit Magnetdämpfung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rcbs-m500-mechanische-pulverwaage/"
+},
+"40094": {
+"cats": [
+"Presse"
+],
+"images": 1,
+"name": "RCBS Partner Presse",
+"on_sale": false,
+"price": "22900",
+"regular": "22900",
+"short": "RCBS Partner: kompakte Einstationspresse für 7/8″-14-Matrizen mit Kniehebel, Stahlgestänge und Zündarm.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rcbs-partner-presse/"
 },
 "40095": {
 "cats": [
@@ -95178,7 +95205,7 @@
 "on_sale": false,
 "price": "418900",
 "regular": "418900",
-"short": "Das SIG SG551 ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"short": "Das SIG SG551 ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg551-mit-picatinny-schiene-5-56x45/"
 },
@@ -95192,7 +95219,7 @@
 "on_sale": false,
 "price": "408900",
 "regular": "408900",
-"short": "Das SIG SG551 ALU CH ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"short": "Das SIG SG551 ALU CH ist ein halbautomatisches Gewehr der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg551-alu-ch-mit-picatinny-schiene-5-56x45/"
 },
@@ -113424,6 +113451,48 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rws-diabolo-s-target-match-5-5-mm-14gr-0-91g-250-stk/"
 },
+"42718": {
+"cats": [
+"Diabolos",
+"RWS"
+],
+"images": 1,
+"name": "RWS Diabolo Meister 4.5 mm Kopf 4.50 mm 8gr/0.53g, 500 Stk., Blister",
+"on_sale": false,
+"price": "1290",
+"regular": "1290",
+"short": "RWS Meisterkugeln im Kaliber 4.5 mm mit 4.50 mm Kopfdurchmesser und 0.53g in der Blisterverpackung, 500 Stück. Die gleiche Kugel ohne Blister führen wir unter der Artikelnummer 2135965.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rws-diabolo-meister-4-5-mm-kopf-4-50-mm-8gr-0-53g-500-stk-blister/"
+},
+"42719": {
+"cats": [
+"Diabolos",
+"RWS"
+],
+"images": 1,
+"name": "RWS Diabolo Hobby 4.5 mm 7gr/0.45g, 500 Stk., Blister",
+"on_sale": false,
+"price": "990",
+"regular": "990",
+"short": "RWS Hobby Luftgewehrkugeln im Kaliber 4.5mm mit 0.45g (7gr) in der Blisterverpackung, 500 Stück. Die gleiche Kugel ohne Blister führen wir unter der Artikelnummer 2136406.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rws-diabolo-hobby-4-5-mm-7gr-0-45g-500-stk-blister/"
+},
+"42720": {
+"cats": [
+"Diabolos",
+"RWS"
+],
+"images": 1,
+"name": "RWS Diabolo Super Field 4.5 mm 8gr/0.54g, 500 Stk., Blister",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
+"short": "RWS Super Field Diabolos im Kaliber 4.5mm mit 0.54g in der Blisterverpackung, 500 Stück.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rws-diabolo-super-field-4-5-mm-8gr-0-54g-500-stk-blister/"
+},
 "42721": {
 "cats": [
 "Diabolos",
@@ -113451,6 +113520,20 @@
 "short": "RWS Super Field Ultra Heavy Diabolos im Kaliber 5.5mm mit 1.22g. Packung mit 250 Stück.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rws-diabolo-super-field-ultra-heavy-5-5-mm-19gr-1-22g-250-stk/"
+},
+"42723": {
+"cats": [
+"Diabolos",
+"RWS"
+],
+"images": 1,
+"name": "RWS Diabolo Superpoint Extra 4.5 mm 8gr/0.53g, 500 Stk., Blister",
+"on_sale": false,
+"price": "1190",
+"regular": "1190",
+"short": "RWS Superpoint Extra Diabolos im Kaliber 4.5mm mit 0.53g in der Blisterverpackung, 500 Stück. Die gleiche Kugel ohne Blister führen wir unter der Artikelnummer 2136716.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rws-diabolo-superpoint-extra-4-5-mm-8gr-0-53g-500-stk-blister/"
 },
 "42724": {
 "cats": [
@@ -114322,6 +114405,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/steiner-observer-8x42-fernglas-fuer-jagd-und-natur/"
 },
+"42800": {
+"cats": [
+"Lyman",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Lyman Essential Handgun Starter Kit 9mm",
+"on_sale": false,
+"price": "5990",
+"regular": "5990",
+"short": "Lyman Starter-Set für Kurzwaffen: Tasche, Gehörschutz, Schutzbrille und QwikDraw Laufreinigungsschnur für 9mm.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-essential-handgun-starter-kit-9mm/"
+},
 "42801": {
 "cats": [
 "Fernglas / Monkular / Binokular",
@@ -114336,6 +114433,20 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/steiner-observer-10x42-fernglas-fuer-jagd-und-natur/"
 },
+"42802": {
+"cats": [
+"Lyman",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "Lyman L.E. Range Kit",
+"on_sale": false,
+"price": "14900",
+"regular": "14900",
+"short": "Lyman L.E. Range Kit: Standtasche mit Gehörschutz, Schutzbrille, Pufferpatronen und Reinigungsset für Kurzwaffen in 9mm.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-l-e-range-kit/"
+},
 "42803": {
 "cats": [
 "Fernglas / Monkular / Binokular",
@@ -114349,6 +114460,20 @@
 "short": "Steiner Observer 8×56: Fernglas für die Dämmerung mit 7mm Austrittspupille, Lichtstärke 49 und 112m Sehfeld auf 1000m. Robustes, wasserdichtes Polycarbonat-Gehäuse mit Stickstofffüllung, inklusive Tasche und Regenschutz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/steiner-observer-8x56-fernglas-fuer-die-daemmerung/"
+},
+"42804": {
+"cats": [
+"Lyman",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "Lyman Handgun Range Bag – Standtasche für Kurzwaffen",
+"on_sale": false,
+"price": "2090",
+"regular": "2090",
+"short": "Lyman Standtasche aus 600D-Nylon in Schwarz, für Kurzwaffe, Magazine und Zubehör.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/lyman-handgun-range-bag-standtasche-fuer-kurzwaffen/"
 },
 "42805": {
 "cats": [
@@ -117958,6 +118083,21 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sk-22-lr-high-velocity-match-2-59g-40gr/"
 },
+"43993": {
+"cats": [
+"Rotpunkt / Red Dots",
+"Trijicon",
+"Visiere / Optik"
+],
+"images": 1,
+"name": "Trijicon RMR Type 2 Adjustable LED 3.25 MOA ohne Montage",
+"on_sale": true,
+"price": "74900",
+"regular": "80900",
+"short": "Mini-Reflexvisier mit 3.25 MOA rotem Leuchtpunkt, 8 Helligkeitsstufen und CR2032-Batterie. Lieferung ohne Montage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/trijicon-rmr-type-2-adjustable-led-3-25-moa-ohne-montage/"
+},
 "43995": {
 "cats": [
 "Heckler & Koch",
@@ -118094,7 +118234,7 @@
 "on_sale": false,
 "price": "1690",
 "regular": "1690",
-"short": "Abwehrspray im Taschenformat MK-3, 50 ml 15 % OC (0,3 % Capsaicin), Strahl mit 4 bis 5 m Reichweite 18 Sprühstösse, nicht brennbar, Klappkappe gegen versehentliches Auslösen Abgabe ab 18 Jahren mit Ausweiskopie.",
+"short": "Handliches Abwehrspray von Hoernecke im Taschenformat MK-3 mit 50 ml und 15 % OC. Der gebündelte Strahl reicht 4 bis 5 m weit, die Klappkappe schützt vor versehentlichem Auslösen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/pfefferspray-mk-3-strahl/"
 },
@@ -118166,7 +118306,7 @@
 "price": "388900",
 "regular": "388900",
 "short": "Doppelreihige 1911 im Kaliber 9mm Para mit 5″-Hybridlauf mit Ports, Stahlrahmen, Link Trigger System und B.A.O-Multi-Footprint für dein Rotpunktvisier. Mit 4 Magazinen à 20 Schuss.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/bul-armory-sas-ii-tac-comp-pistole-9mm-para-5-schwarz/"
 },
 "44092": {
@@ -118752,6 +118892,19 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cmmg-kleinkaliber-kit-22-lr-fuer-ar-15-mit-3-magazinen-gebraucht-occasion-mit-originalfotos/"
 },
+"44885": {
+"cats": [
+"Griffe"
+],
+"images": 1,
+"name": "Pachmayr Renegade Griffschalen für Browning Hi-Power / SA-35 Rosenholz gefischt",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "Griffschalen Pachmayr Renegade aus Schichtholz im Farbton Rosenholz, mit Fischhaut, für die Browning Hi-Power und die Springfield SA-35.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/pachmayr-renegade-griffschalen-fuer-browning-hi-power-sa-35-rosenholz-gefischt/"
+},
 "45022": {
 "cats": [
 "SIG Sauer",
@@ -118790,7 +118943,7 @@
 "on_sale": false,
 "price": "418900",
 "regular": "418900",
-"short": "Das SIG SG553 ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"short": "Das SIG SG553 ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Stahl, Picatinny-Schiene und Klappschaft. Lauf, Mündung, Verschlussgehäuse und Magazin sind bei SIG wählbar, Konfiguration auf Anfrage. Geliefert mit Magazin, Koffer und Putzzeug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg553-mit-picatinny-schiene-5-56x45/"
 },
@@ -118804,7 +118957,7 @@
 "on_sale": false,
 "price": "408900",
 "regular": "408900",
-"short": "Das SIG SG553 ALU CH ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft, als Short Barrel oder Long Barrel. Geliefert mit Magazin, Koffer und Putzzeug NATO.",
+"short": "Das SIG SG553 ALU CH ist der kompakte Schweizer Halbautomat der SIG SAUER AG im Kaliber 5.56×45 mit Abzugsgehäuse aus Aluminium, Picatinny-Schiene und Klappschaft. Lauf, Mündung, Verschlussgehäuse und Magazin sind bei SIG wählbar, Konfiguration auf Anfrage. Geliefert mit Magazin, Koffer und Putzzeug",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg553-alu-ch-mit-picatinny-schiene-5-56x45/"
 },
@@ -118878,6 +119031,20 @@
 "short": "Die Glock 19X Gen6 in Coyote mit Suppressor-Height-Nachtvisier (GNS): G17-Griff mit 17 Schuss, kompakter G19-Schlitten und 102-mm-Lauf. Mit drei Coyote-Magazinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-19x-gen6-coyote-nachtvisier-pistole-9mm-para/"
+},
+"45070": {
+"cats": [
+"Geissele",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "Geissele Super Duty MOD1-A SBR 12.5 Zoll 5.56 NATO DDC",
+"on_sale": false,
+"price": "379990",
+"regular": "379990",
+"short": "Geissele Super Duty MOD1-A im Kaliber 5.56 NATO mit 12.5-Zoll-Lauf in DDC: beidseitig bedienbares Billet-Lower, kaltgehämmerter und verchromter Lauf, SSA-E X Abzug, MK16-Handschutz und B5-SOPMOD-Schaft. Lieferung ohne Magazin.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/geissele-super-duty-mod1-a-sbr-12-5-zoll-5-56-nato-ddc/"
 },
 "45080": {
 "cats": [
@@ -118962,5 +119129,285 @@
 "short": "Vorderer Ringdeckel mit Picatinny-Schiene über dem Objektiv für die Arken Rigid Precision PRS Montage RPP34-15020. Für Entfernungsmesser oder Rotpunkt, aus 6061-T6 Aluminium.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-rigid-precision-diving-board-34-mm-fuer-rpp34-15020/"
+},
+"45105": {
+"cats": [
+"Ruger",
+"Sturmgewehre"
+],
+"images": 3,
+"name": "Ruger Harrier 16.1″ 5.56 Nato Magpul",
+"on_sale": false,
+"price": "90900",
+"regular": "90900",
+"short": "Ruger Harrier Magpul 5.56 NATO (Modell 28600): AR-15-Selbstladegewehr mit 16.1″ Lauf, Mid-Length-Gassystem, durchgehender Picatinny-Schiene, Magpul MOE-K2-Griff, Magpul DT-Carbine-Schaft und PMAG mit 30 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/ruger-harrier-28600-5-56-nato-magpul/"
+},
+"45112": {
+"cats": [
+"Hornady",
+"Werkzeug"
+],
+"images": 1,
+"name": "Hornady Aluminum Reloading Block, silber, 100 Hülsen",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Hornady Aluminum Reloading Block in Silber: nicht eloxiertes Ladebrett aus 6061-T6-Aluminium mit Platz für 100 Hülsen der Kaliberfamilien .30-06, .308 und Creedmoor.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-aluminum-reloading-block-480044/"
+},
+"45113": {
+"cats": [
+"Hornady",
+"Werkzeug"
+],
+"images": 1,
+"name": "Hornady Magnum Reloading Block, 50 Hülsen",
+"on_sale": false,
+"price": "3790",
+"regular": "3790",
+"short": "Hornady Magnum Reloading Block: rotes Ladebrett aus Polymer für 50 grosse Hülsen im Kaliber .50 oder 50 Schrotpatronen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-magnum-reloading-block-480042/"
+},
+"45114": {
+"cats": [
+"Hornady",
+"Werkzeug"
+],
+"images": 1,
+"name": "Hornady Universal Loading Block, 50 Hülsen",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Hornady Universal Loading Block: beidseitig nutzbares Ladebrett in Rot für 50 Hülsen mit .223-, .308- oder Magnum-Hülsenboden.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-universal-loading-block-480040/"
+},
+"45130": {
+"cats": [
+"Flaschenfilter",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Bottle 0.7L – Smoke",
+"on_sale": false,
+"price": "5490",
+"regular": "5490",
+"short": "Filterflasche mit 0.7 Litern in Smoke. Zwei Filterstufen, bis 2 Liter pro Minute, nur 93 g.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-07l-smoke/"
+},
+"45131": {
+"cats": [
+"Flaschenfilter",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Bottle 0.7L – Pink",
+"on_sale": false,
+"price": "5490",
+"regular": "5490",
+"short": "Filterflasche mit 0.7 Litern in Pink. Neuheit, lieferbar ab Januar 2027. Das Bild zeigt die Flasche in der Farbe Smoke.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-07l-pink/"
+},
+"45132": {
+"cats": [
+"Flaschenfilter",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Bottle 0.9L – Hellgrün",
+"on_sale": false,
+"price": "5990",
+"regular": "5990",
+"short": "Filterflasche mit 0.9 Litern in Hellgrün. Neuheit, lieferbar ab Januar 2027. Das Bild zeigt die Flasche in der Farbe Smoke.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-09l-hellgruen/"
+},
+"45133": {
+"cats": [
+"Flaschenfilter",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Bottle 0.9L – Blau",
+"on_sale": false,
+"price": "5990",
+"regular": "5990",
+"short": "Filterflasche mit 0.9 Litern in Blau. Neuheit, lieferbar ab Januar 2027. Das Bild zeigt die blaue Flasche mit 0.7 Litern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-09l-blau/"
+},
+"45134": {
+"cats": [
+"Katadyn",
+"Schwerkraft- und Gruppenfilter"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Gravity 3.0L",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Schwerkraftfilter mit 3 Litern, Hohlfaser und Aktivkohle. Neuheit, lieferbar ab Januar 2027.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-gravity-30l/"
+},
+"45135": {
+"cats": [
+"Katadyn",
+"Schwerkraft- und Gruppenfilter"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Gravity 6.0L",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Schwerkraftfilter mit 6 Litern, Hohlfaser und Aktivkohle. Neuheit, lieferbar ab Januar 2027.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-gravity-60l/"
+},
+"45136": {
+"cats": [
+"Katadyn",
+"Wasserfilter Zubehör"
+],
+"images": 1,
+"name": "Katadyn Einbaufilter Gehäuse EBF",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Filtergehäuse zum festen Einbau in die Wasserleitung, bis 5 bar. Filterelement separat erhältlich.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-einbaufilter-gehaeuse-ebf/"
+},
+"45137": {
+"cats": [
+"Ersatzteile und Wartungssets",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn Reinigungspad für Keramikfilter",
+"on_sale": false,
+"price": "590",
+"regular": "590",
+"short": "Reinigungspad von Katadyn zum Säubern von Keramikfiltern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-reinigungspad-keramikfilter/"
+},
+"45138": {
+"cats": [
+"Ersatzteile und Wartungssets",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn Schmiermittel für Dichtungen",
+"on_sale": false,
+"price": "890",
+"regular": "890",
+"short": "Tube mit 3 g Silikonfett für O-Ringe und bewegliche Teile von Wasserfiltern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-schmiermittel-dichtungen/"
+},
+"45139": {
+"cats": [
+"Ersatzteile und Wartungssets",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn Explorer Clip (vom Griff)",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Ersatzclip für den Griff des Katadyn Explorer Wasserfilters. Das Bild zeigt den ganzen Griff, geliefert wird nur der Clip.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-explorer-clip-griff/"
+},
+"45140": {
+"cats": [
+"Ersatzfilter und Kartuschen",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Bottle Ersatzkartusche – Schwarz, mit Flip Cap",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Ersatzkartusche in Schwarz mit Flip Cap für alle Grössen der Katadyn BeFree AC Bottle.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-bottle-ersatzkartusche-schwarz-flip-cap/"
+},
+"45141": {
+"cats": [
+"Ersatzfilter und Kartuschen",
+"Katadyn"
+],
+"images": 1,
+"name": "Katadyn BeFree AC Gravity Ersatzkartusche – Schwarz, mit Schnellkupplung",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Ersatzkartusche in Schwarz mit Schnellkupplung für den Katadyn BeFree AC Gravity.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-gravity-ersatzkartusche-schwarz-schnellkupplung/"
+},
+"45142": {
+"cats": [
+"Ersatzfilter und Kartuschen",
+"Katadyn"
+],
+"images": 2,
+"name": "Katadyn BeFree AC Flask Ersatzkartusche – Schwarz, mit Flip Cap",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Ersatzkartusche in Schwarz mit Flip Cap für den Katadyn BeFree AC Filter mit Faltflasche. Bild 1 zeigt die Kartusche, Bild 2 den Flip Cap.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/katadyn-befree-ac-flask-ersatzkartusche-schwarz-flip-cap/"
+},
+"45143": {
+"cats": [
+"Katadyn",
+"Wasserdesinfektion"
+],
+"images": 1,
+"name": "Micropur Classic MC 1T/50",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "50 Tabletten (2 x 25) zur Konservierung von klarem Trinkwasser. 1 Tablette pro Liter, reicht für 50 Liter.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/micropur-classic-mc-1t-50/"
+},
+"45144": {
+"cats": [
+"Katadyn",
+"Wasserdesinfektion"
+],
+"images": 1,
+"name": "Micropur Forte MF 1T/50",
+"on_sale": false,
+"price": "2690",
+"regular": "2690",
+"short": "50 Tabletten (2 x 25) zur Desinfektion von klarem Wasser. 1 Tablette pro Liter, reicht für 50 Liter.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/micropur-forte-mf-1t-50/"
+},
+"45156": {
+"cats": [
+"Brügger & Thomet",
+"Griffe"
+],
+"images": 4,
+"name": "B&T Schräggriff NAR/Picatinny – Coyote Tan",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "B&T Schräggriff in Coyote Tan für die untere NAR- oder Picatinny-Schiene: 111mm hoch, 74g leicht, feste Montage mit Inbusschraube und zwei Nasen für sicheren Halt der vorderen Hand.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bt-schraeggriff-coyote-tan/"
 }
 }
