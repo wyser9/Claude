@@ -41,3 +41,30 @@ Mark 21.12.: Ziel 2700 bis 31.03.2027, ab KW 2 +15 pro Woche. Bei verfehltem Zie
 
 ## Messung
 Tina misst 48 h nach jedem Post Reichweite, Kommentare und Follows. Die Follower-KPI kommt jeden Montag an Mark.
+
+## NEU Mark 23.12.: jeden Tag mindestens 1 Feed-Beitrag, 1 Save-Karussell pro Woche
+Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen Tag einen Ersatz aus dem Vorrat vor. Fragen nur A/B/C.
+
+| Tag | Feed-Beitrag | Status |
+|---|---|---|
+| Mi 23.12. 18:30 | #38b Quiz Repetierbüchse (A/B/C) | bereit |
+| Do 24.12. 11:00 | #41 Wintercheck (Reel) | bereit, Carla/Julia OK prüfen |
+| Fr 25.12. 11:00 | #45 Weihnachtsgruss aus Fulenbach: Textfolie olive mit Logo + A/B/C «Was liegt bei dir unter dem Baum? A) Optik B) Werkzeug C) Gutschein». Keine Waffe, kein Preis | Vorbereitung 24.12. |
+| Sa 26.12. 11:00 | #40 Gehörschutz-Vergleich | bereit |
+| So 27.12. 18:30 | #39 Geschossguss (Reel) | bereit |
+| Mo 28.12. 18:30 | #44 BUL 2011 | freigegeben |
+| Di 29.12. 18:30 | Top-9-Rückblick 2026 | Vorbereitung 27.12. |
+| Mi 30.12. 18:30 | #46 SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
+| Do 31.12. 11:00 | #47 Hersteller-Reel Zubehör (MAK-Montage oder ERATAC, Credit), vorgezogen von 04.01. | Vorbereitung 29.12. |
+| Fr 01.01. | Neujahrs-Reel Werkstatt | Vorbereitung 29.12. |
+| Sa 02.01. | #48 Inventur: Zubehör-Karussell (nur Zubehör, keine Waffenrabatte) | mit Mark/Salome |
+| So 03.01. | Vorrat (Hersteller-Reel Optik, z. B. Holosun/Arken) | |
+| Mo 04.01. | Hersteller-Reel 2 | |
+| Di 05.01. | Vorrat | |
+| Mi 06.01. | #42 Unterhebel .357 | Julia offen |
+| Do 07.01. | #49 SAVE-Karussell 2 «Wiederladen: 7-Punkte-Checkliste an der Werkbank» (Arbeitsablauf, NIE Ladedaten/Pulver/Mengen) | Stufe 3 bis 05.01. |
+| Fr 08.01. | Umfrage «Revolver oder Pistole am Stand?» A/B | |
+| Sa 09.01. – Mi 13.01. | Vorrat + #43 SG553 (12.01.) | |
+| Do 14.01. | Schützenmuseum Collab | |
+
+Vorrat (Ersatz am gleichen Tag): Hersteller-Reels Zubehör/Optik (Herstellervideos bis 31.01. erlaubt, mit Credit), Slideshow-Reels aus freigegebenen Bildern (#33, #34, #37), Story-Inhalte als Feed-Karussell.
