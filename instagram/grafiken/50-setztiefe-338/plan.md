@@ -20,7 +20,7 @@ Keine ganze Waffe aus unserem Angebot; Patronenlager/Verschluss nur als Detail, 
 ## Folien (Entwurf)
 1. «Setztiefe für die .338 Lapua messen» / «So findest du heraus, wo die Felder beginnen. Speichern für die Werkbank 🔖»
 2. Das brauchst du: OAL-Messgerät (gerade), Messhülse im passenden Kaliber, Comparator mit passendem Einsatz, Messschieber.
-3. Schritt 1: Messhülse auf das Messgerät schrauben, Geschoss locker in den Hülsenmund setzen.
+3. Schritt 1: Messhülse auf das Messgerät schrauben, Geschoss locker in die Messhülse stecken (gemessen an der Messhülse, ohne Pulver und Zündhütchen).
 4. Schritt 2: Waffe entladen, Verschluss offen. Messgerät ins Patronenlager führen und den Schieber sanft vorschieben, bis das Geschoss an den Feldern anliegt. Feststellschraube anziehen.
 5. Schritt 3: Messgerät herausziehen, mit dem Comparator vom Hülsenboden bis zur Ogive messen. Drei Mal wiederholen und den Mittelwert notieren.
 6. Wozu? Der Wert gilt nur für deine Waffe und dieses Geschoss. Wie viel Abstand zu den Feldern du lässt, steht in den Angaben des Herstellers bzw. im Ladebuch.
@@ -35,3 +35,10 @@ Mehr zum OAL-Messgerät: armatum.ch/produkt/hornady-lock-n-load-oal-gauge-gerade
 
 ## Grenzen (Meta/Julia)
 Keine Ladedaten, keine Masszahlen (kein OAL-, Jump- oder Setztiefenwert), kein Pulver/Zündhütchen, keine Lade-Schritte (setzen/pressen/crimpen), kein Preis, keine Verfügbarkeit. Kommentare «welcher Wert?» -> «Das hängt von Waffe und Geschoss ab, schau in die Angaben des Herstellers.»
+
+## Julia 24.12.: OK für 29.12.
+1. Nur Mess-Schritte (Messhülse einsetzen, Geschoss an die Felder führen, mit Comparator ablesen); kein Setzen/Pressen, kein «danach Matrize einstellen».
+2. Text muss enthalten: «gemessen an der Messhülse, ohne Pulver und Zündhütchen» (in Folie 3 drin).
+3. Keine Masszahlen, auch nicht als Beispiel. Satz Herstellerangabe/Ladebuch bleibt.
+4. UTM-Link nur auf das Messgerät, nie auf Geschosse, Hülsen, Munition.
+Kein Preis, kein Kaufaufruf, Messschieber unlesbar.
