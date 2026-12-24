@@ -1384,3 +1384,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 23.12.2026 18:26 | Feed + FB | #38b Quiz Repetierbüchse gepostet: https://www.instagram.com/p/DhTKRZpFJPc/ (q2-01, q2-02; A/B/C-Frage Land, Standort Fulenbach; #mauser98 weggelassen, verriet zu viel). FB 130239823495660_122331511454032290. Burgsmüller nicht im Shop. | gepostet |
 | 24.12.2026 09:01 | Story | Gutschein-Story 02-story.jpg (9:16) «50 · 100 · 200» gepostet, Story-ID 18085939859740445, Gutschein kaufbar geprüft. Letzte Geschenk-Story. | gepostet |
 | 24.12.2026 10:58 | Reel + FB | #41 Wintercheck als Reel (Slideshow 01–05, 15.5 s, ohne Ton): https://www.instagram.com/reel/DhU7m8CAP-c/ , A/B/C-Frage statt offener Frage, Standort Fulenbach. FB 130239823495660_122331639026032290. | gepostet |
+| 24.12.2026 12:31 | Story | Konfig k2 «Rotpunkt plus Vergrösserer?» (Kurz-Link armatum.ch/konfig), 1080×1920 vor dem Posten angesehen, Story-ID 18149344312591403 | gepostet |
