@@ -87,6 +87,64 @@ class AK_Data {
 	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung', // 1.0.20: Werks-Mündungsteil nur Bild
 		'_ak_werks_griff', '_ak_griff_winkel', '_ak_neigung' ); // 1.0.23: Werksgriff und Drehen nur Bild
 
+	/**
+	 * Ab 1.0.26.2 (Ivo, Texter-Runde 24.12.): Taxonomien, die der Konfigurator liest (grep get_attribute, wp_get_post_terms,
+	 * get_the_terms in class-ak-data/-frontend/-erwerb/-auto). Bei Teilen (Rolle ausser «waffe») löst eine Begriffs- oder
+	 * Attributänderung bump_cache() nur noch aus, wenn eine dieser Taxonomien wirklich geändert wurde (z.B. nicht
+	 * Material, Farbe, Einsatzbereich). Erweitern über den Filter ak_config_taxonomies. Waffen: unverändert (drop_weapon).
+	 */
+	const CONFIG_TAXONOMIES = array(
+		'pa_montage',               // Schnittstellen der Schienenteile (attribute_interfaces)
+		'pa_mittelrohrdurchmesser', // Optik/Montage Rohr
+		'pa_muendungsgewinde',      // Mündung, Mündungsteile, Dämpfer (thread_attribute, known_interfaces)
+		'pa_hub-gewinde',           // HUB (hub_attribute, known_interfaces)
+		'pa_laenge',                // Länge (AK_Auto::length über length())
+		'pa_kaliber',               // Kaliber (Dämpfer, Waffe)
+		'pa_objektivdurchmesser',   // Optik (Objektiv)
+		'pa_hersteller',            // Marke/Hersteller (brand)
+		'product_brand',            // Marke
+		'pa_erwerbsbedingungen',    // AK_Erwerb::TAX
+		'pa_magazinkapazitaet',     // AK_Erwerb::magazine
+		'pa_schrotkaliber',         // Filter Waffenauswahl
+		'pa_lauflaenge',            // Filter Waffenauswahl
+		'product_cat',              // Waffenart, Funktion, Zuordnung ak_cat_map (AK_Auto::target_for)
+		'product_type',             // kaufbar (is_purchasable_fast)
+	);
+
+	/** Ab 1.0.26.2: Taxonomien aus CONFIG_TAXONOMIES (Filter ak_config_taxonomies). */
+	public static function config_taxonomies() {
+		$list = apply_filters( 'ak_config_taxonomies', self::CONFIG_TAXONOMIES );
+		return is_array( $list ) ? array_values( array_map( 'strval', $list ) ) : self::CONFIG_TAXONOMIES;
+	}
+
+	/** Ab 1.0.26.2: Liest der Konfigurator diese Taxonomie (bei Teilen Auslöser für bump_cache)? */
+	public static function config_taxonomy( $taxonomy ) {
+		return in_array( (string) $taxonomy, self::config_taxonomies(), true );
+	}
+
+	/**
+	 * Ab 1.0.26.2: Haben sich in _product_attributes Einträge geändert, die der Konfigurator liest (CONFIG_TAXONOMIES)?
+	 * Unlesbare Werte (kein Array) gelten als geändert (sicher). Einträge anderer Attribute (Material …) zählen nicht.
+	 */
+	public static function config_attributes_changed( $old, $new ) {
+		$old = maybe_unserialize( $old );
+		$new = maybe_unserialize( $new );
+		$old = ( '' === $old || null === $old || false === $old ) ? array() : $old;
+		$new = ( '' === $new || null === $new || false === $new ) ? array() : $new;
+		if ( ! is_array( $old ) || ! is_array( $new ) ) {
+			return true;
+		}
+		$keys = array_flip( self::config_taxonomies() );
+		$a    = array_intersect_key( $old, $keys );
+		$b    = array_intersect_key( $new, $keys );
+		ksort( $a );
+		ksort( $b );
+		return wp_json_encode( $a ) !== wp_json_encode( $b );
+	}
+
+	/** Ab 1.0.26.2: alter Wert von _product_attributes je Produkt (vor dem Schreiben gemerkt). */
+	private static $old_attrs = array();
+
 	/** Shop-Felder (ausser _ak_), die bei Konfigurator-Produkten die Auswahl ändern können: Preis (kaufbar), Lager, Bild, Attribute. */
 	const CACHE_SHOP_META = array( '_price', '_stock_status', '_thumbnail_id', '_product_attributes' );
 
@@ -119,6 +177,15 @@ class AK_Data {
 				if ( ! in_array( $key, self::CACHE_IGNORE_META, true ) ) {
 					self::product_changed( (int) $object_id, $key );
 				}
+			} elseif ( '_product_attributes' === $key ) {
+				// 1.0.26.2: bei Teilen nur, wenn Einträge der gelesenen Taxonomien geändert wurden (Waffen: wie bisher).
+				$id  = (int) $object_id;
+				$old = array_key_exists( $id, self::$old_attrs ) ? self::$old_attrs[ $id ] : array();
+				unset( self::$old_attrs[ $id ] );
+				self::product_changed( $id, $key, self::config_attributes_changed( $old, get_post_meta( $id, '_product_attributes', true ) ) );
+			} elseif ( 0 === strpos( $key, 'attribute_pa_' ) ) {
+				// 1.0.26.2: Variantenattribut einer Taxonomie: bei Teilen nur die gelesenen. Eigene Attribute: wie bisher.
+				self::product_changed( (int) $object_id, $key, self::config_taxonomy( substr( $key, 10 ) ) );
 			} elseif ( in_array( $key, self::CACHE_SHOP_META, true ) || 0 === strpos( $key, 'attribute_' ) ) {
 				self::product_changed( (int) $object_id, $key );
 			}
@@ -130,6 +197,10 @@ class AK_Data {
 		$before = function ( $meta_id, $object_id, $meta_key ) {
 			if ( '_ak_role' === $meta_key ) {
 				self::$old_roles[ (int) $object_id ] = (string) get_post_meta( (int) $object_id, '_ak_role', true );
+			}
+			if ( '_product_attributes' === $meta_key ) {
+				// 1.0.26.2: alten Stand merken (Vergleich im Haken danach). Neu angelegt (added_post_meta): leer.
+				self::$old_attrs[ (int) $object_id ] = get_post_meta( (int) $object_id, '_product_attributes', true );
 			}
 		};
 		add_action( 'update_post_meta', $before, 10, 3 );
@@ -146,7 +217,8 @@ class AK_Data {
 				sort( $new );
 				sort( $old );
 				if ( $new !== $old ) {
-					self::product_changed( (int) $object_id, $taxonomy );
+					// 1.0.26.2: bei Teilen nur gelesene Taxonomien (CONFIG_TAXONOMIES), z.B. nicht pa_material.
+					self::product_changed( (int) $object_id, $taxonomy, self::config_taxonomy( $taxonomy ) );
 				}
 			},
 			10,
@@ -437,8 +509,11 @@ class AK_Data {
 	/**
 	 * Ein Produkt hat sich geändert: Cache je nach Rolle leeren.
 	 * Änderung der Rolle selbst oder Unklarheit: ganzer Cache (sicher).
+	 *
+	 * @param bool $part_relevant 1.0.26.2: false = Änderung, die der Konfigurator bei Teilen nicht liest (Begriffe oder
+	 *                            Attribute ausserhalb CONFIG_TAXONOMIES): bei Teilen kein bump_cache(). Waffen: wie bisher.
 	 */
-	public static function product_changed( $product_id, $what = '' ) {
+	public static function product_changed( $product_id, $what = '', $part_relevant = true ) {
 		if ( ! $product_id || ! in_array( get_post_type( $product_id ), array( 'product', 'product_variation' ), true ) ) {
 			return;
 		}
@@ -461,6 +536,9 @@ class AK_Data {
 		$role = self::role( $product_id );
 		if ( '' === $role ) {
 			return; // Kein Konfigurator-Produkt: Auswahl unverändert.
+		}
+		if ( ! $part_relevant && 'waffe' !== $role ) {
+			return; // 1.0.26.2: Teil, Begriff/Attribut wird nicht gelesen (z.B. Material): kein Neubau aller Waffen.
 		}
 		if ( 'waffe' === $role && in_array( $what, array( '_price', 'status', '_stock_status', 'stock' ), true ) ) {
 			// 1.0.24 (H11): Preis oder Kaufbarkeit einer Waffe. Ivo H13: auch Lagerstatus (nicht lieferbare Waffe fällt
