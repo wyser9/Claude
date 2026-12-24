@@ -320,3 +320,4 @@ Follower 2504 (29.11.: 2514, 13.12.: 2509). Tägliche Reichweite (Summe Tageswer
 - #37 Wiederladen .338: Reach 303, Likes 23. #38a Quiz: Reach 249, Likes 13, 0 Kommentare. Saves/Shares 0.
 - Storys: #38a-Auflösung 170, Konfigurator k1 104, Trijicon RMR 75, Gutschein 71.
 - Bericht: /mnt/project-files/gesamtleitung/trends/instagram-insights-2026-12-23.md
+- 24.12.2026 (Tageszahlen Festtage): Follower 2500 (−2 ggü. 23.12.: 2502), Reichweite Tag 244, Views 566, Profilaufrufe 1, Interaktionen 7. Reel #41 Wintercheck Reach 122/Views 166 (0 Interaktionen), Story Gutschein Reach 101, Story Konfig k2 Reach 84. 3 Quiz-Antworten #38b gepostet.
