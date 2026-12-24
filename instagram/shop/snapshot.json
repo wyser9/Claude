@@ -268,7 +268,7 @@
 "on_sale": false,
 "price": "2590",
 "regular": "2590",
-"short": "Der Streamlight SL-B26 ist ein geschützter, wiederaufladbarer Li-Ion Batteriepack mit integriertem Micro-USB-Ladeanschluss für Streamlight-Lampen mit Multi-Fuel-System.",
+"short": "Der Streamlight SL-B26 ist ein geschützter, wiederaufladbarer Li-Ion Batteriepack mit integriertem USB-Ladeanschluss (aktuelle Ausführung USB-C) für Streamlight-Lampen mit Multi-Fuel-System.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/wiederaufladbare-batterie-sl-b26-li-ion/"
 },
@@ -469,7 +469,7 @@
 "on_sale": false,
 "price": "5900",
 "regular": "5900",
-"short": "Reinigungsset Real Avid Gun Boss Pro AR15 für .223 Rem / 5.56x45mm: 73cm Stange, Multifunktionsgriff, Kupfer-, Lager- und Verschlussbürste, Kupferkratzer und 50 Pads in einer aufstellbaren Box.",
+"short": "18-teiliges Reinigungsset Real Avid Gun Boss Pro AR15 für .223 Rem / 5.56x45mm: 737mm Messingstange, Drehgriff, Lauf-, Lager- und Verschlussbürste, Messingschaber und 50 Patches in einer aufstellbaren Box.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/real-avid-gun-boss-pro-ar15-cleaning-kit/"
 },
@@ -631,7 +631,7 @@
 "on_sale": false,
 "price": "6500",
 "regular": "6500",
-"short": "Fiocchi 320 Short LRN GZN: Revolverpatrone mit 82gr Bleigeschoss und schwarzer Gleitbeschichtung aus der Heritage Line, V0 235 m/s, 50 Patronen. Wird von Fiocchi nur selten produziert. Bestellungen kommen auf die Warteliste bis zur nächsten Produktion.",
+"short": "Fiocchi 320 Short LRN GZN: Revolverpatrone aus der Heritage Line mit 82gr Bleigeschoss und schwarzer Gleitbeschichtung, 220 m/s (V2.5), 129 Joule, 50 Patronen. Wird von Fiocchi nur selten produziert. Bestellungen kommen auf die Warteliste bis zur nächsten Produktion.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fiocchi-320-short-revolverpatrone-82gr-lrn-gzn/"
 },
@@ -746,7 +746,7 @@
 "on_sale": false,
 "price": "264900",
 "regular": "264900",
-"short": "Die B&T SPC9G ist ein Halbautomat im Kaliber 9x19mm für Glock-Magazine. Ab Werk ist ein Aimpoint Acro Rotpunktvisier montiert. Lauflänge 229mm, Länge 626/706mm, Gewicht 2900g.",
+"short": "Die B&T SPC9G ist ein Halbautomat im Kaliber 9x19mm mit hydraulisch gepuffertem Masseverschluss für Glock-Magazine. Ab Werk ist ein Aimpoint Acro montiert, die Bedienung ist beidseitig, der Lauf 230mm lang.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-spc9g-9x19-mm-mit-aimpoint-acro/"
 },
@@ -860,7 +860,7 @@
 "on_sale": false,
 "price": "90900",
 "regular": "90900",
-"short": "Die Beretta APXA1 Tactical ist eine Pistole im Kaliber 9mm Para mit Schlagbolzenschloss, 4.8″-Lauf (121mm) und 17-Schuss-Magazin. Gesamtlänge 190mm, Gewicht 840g, Farbe Oliv. Lieferung ohne Optik.",
+"short": "Die Beretta APXA1 Tactical ist eine Pistole mit Schlagbolzenschloss im Kaliber 9mm Para, mit 4.8″-Gewindelauf 1/2×28, Optic-Ready-Verschluss, hoher Visierung und 17-Schuss-Magazin. 190mm lang, 840g, Schwarz/Oliv, Lieferung ohne Optik.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-apxa1-tactical/"
 },
@@ -1212,7 +1212,7 @@
 "on_sale": false,
 "price": "5110",
 "regular": "5110",
-"short": "Magazin von Glock in 9mm Para mit 33 Schuss Kapazität und orangem Zubringer. Aus Polymer mit Metallanteil, passend zu Glock 17, 19, 26 und 34.",
+"short": "Magazin von Glock in 9mm Para mit 33 Schuss Kapazität und orangem Zubringer. Aus Polymer mit gehärteter Stahleinlage, mit Sichtfenstern, passend zu Glock 17, 19, 26 und 34.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/glock-magazin-33-schuss-2/"
 },
@@ -1331,7 +1331,7 @@
 "on_sale": false,
 "price": "1900",
 "regular": "1900",
-"short": "Fiocchi 7.65 Browning (.32 ACP) mit 73gr / 4.7g Vollmantelgeschoss (FMJ) für das Training mit Pistolen in diesem Kaliber.",
+"short": "Fiocchi 7.65 Browning FMJ (.32 ACP) aus der Classic-Linie: 73gr / 4.73g Vollmantelgeschoss, V2.5 300 m/s, 213 J, Standard-Zündsatz. Für das Training mit Pistolen in diesem Kaliber, in Packungen zu 50 oder 1000 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/fiocchi-7-65-browning-73gr-fmj/"
 },
@@ -3062,7 +3062,7 @@
 "on_sale": false,
 "price": "6510",
 "regular": "6510",
-"short": "Strike Industries AR Ambi Magazine Release: beidseitig bedienbarer Magazinauslöser für die AR-15-Plattform, damit du das Magazin von links und rechts auslösen kannst.",
+"short": "Strike Industries AR Ambi Magazine Release: beidseitig bedienbarer Magazinauslöser als Drop-in-Ersatz für AR-15/M16 Lower Receiver mit Mil-Spec-Magazinauslöser, damit du das Magazin von links und rechts auslösen kannst.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-ar-modular-bolt-catch-optimierter-bolt-catch-fuer-ar-plattformen/"
 },
@@ -3373,7 +3373,7 @@
 "on_sale": false,
 "price": "7590",
 "regular": "7590",
-"short": "Strike Industries Spare Magazine Holder P320: leichter Halter aus Polymer für ein Ersatzmagazin der SIG Sauer P320, mit stabilem Halt und schneller Entnahme.",
+"short": "Strike Industries Spare Magazine Holder P320: Halter aus Polymer für ein Ersatzmagazin der SIG Sauer P320, montiert an der Picatinny-Schiene des Griffmoduls, mit Arretierung und vormontiertem Modular Magazine Release.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-spare-magazine-holder-p320-sicherer-und-praktischer-magazine-holder-fuer-ihre-sig-sauer-p320/"
 },
@@ -3767,7 +3767,7 @@
 "on_sale": false,
 "price": "3900",
 "regular": "3900",
-"short": "Ersatzmagazin von Springfield Armory für die Echelon-Pistolen. 20 Schuss im Kaliber 9x19mm / 9mm Para, schwarz.",
+"short": "Springfield Armory Echelon Magazin für die Echelon-Pistolen: 20 Schuss im Kaliber 9x19mm / 9mm Para, Edelstahlgehäuse mit schwarzer Beschichtung, nummerierte Schaulöcher und verlängerte Polymer-Bodenplatte.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-magazine-20-schuss-langlebiges-9mm-magazin/"
 },
@@ -3907,7 +3907,7 @@
 "on_sale": false,
 "price": "19890",
 "regular": "19890",
-"short": "Elektronischer Kapselgehörschutz von 3M Peltor für den Schiessstand. Schallpegelabhängige Funktion, Dämmung 26 dB, Audioeingang, faltbarer Bügel und Wechselschalen in Grün und Orange.",
+"short": "3M Peltor Gehörschutz SportTac in Grün/Orange: elektronischer Kapselgehörschutz mit schallpegelabhängiger Funktion, SNR 26 dB, J22-Eingang, faltbarem Bügel und rund 600 Stunden Betriebsdauer mit 2 AAA-Batterien. Ein zusätzliches Paar Schalen liegt bei.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-gruen-orange-fuer-optimalen-schutz/"
 },
@@ -3935,7 +3935,7 @@
 "on_sale": false,
 "price": "19890",
 "regular": "19890",
-"short": "Elektronischer Kapselgehörschutz von 3M Peltor für den Schiessstand. Schallpegelabhängige Funktion, Dämmung 26 dB, Audioeingang, faltbarer Bügel und Wechselschalen in Pink und Grün.",
+"short": "3M Peltor Gehörschutz SportTac in Pink/Grün: elektronischer Kapselgehörschutz mit schallpegelabhängiger Funktion, SNR 26 dB, J22-Eingang, faltbarem Bügel und rund 600 Stunden Betriebsdauer mit 2 AAA-Batterien. Ein zusätzliches Paar Schalen liegt bei.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-sporttac-pink-gruen-fuer-schiesssport-und-outdoor/"
 },
@@ -5475,7 +5475,7 @@
 "on_sale": false,
 "price": "174900",
 "regular": "174900",
-"short": "Die Springfield Armory Hellion 16″ ist ein Bullpup-Halbautomat im Kaliber .223 Rem / 5.56x45mm mit 16″-Lauf, verstellbarem Gasblock, Zwei-Stufen-Abzug, beidseitigen Bedienelementen und klappbarer Visierung. Sie nimmt PMAG-Magazine auf.",
+"short": "Die Springfield Armory Hellion 16″ ist ein Bullpup-Halbautomat in 5.56x45mm NATO / .223 Rem mit CMV-Lauf (Drall 1:7), Kurzhub-Gaskolben, Gasblock mit zwei Stellungen und beidseitiger Bedienung. Dazu kommen ein 5-fach verstellbarer Schaft, Klappvisierung, ein PMAG mit 30 Schuss und ein gepolsterter K",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-hellion-16-bullpup-design-fuer-maximale-leistung/"
 },
@@ -5947,7 +5947,7 @@
 "on_sale": true,
 "price": "339900",
 "regular": "349900",
-"short": "Die Heckler & Koch MR223 A3 11″ ist ein Halbautomat im Kaliber .223 Rem auf Basis des HK416, mit selbstregelndem Gaskolbensystem, kaltgehämmertem Lauf, M-LOK-Handschutz und beidseitigen Bedienelementen.",
+"short": "Die Heckler & Koch MR223 A3 11″ ist ein Halbautomat im Kaliber .223 Rem mit Gaskolben, kaltgehämmertem und freischwingendem Lauf, Slim-Line-Handschutz mit HKey-Schnittstellen, ausziehbarer Schulterstütze und beidseitigen Bedienelementen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/heckler-koch-mr223-a3-11-halbautomatisches-gewehr-223-rem-praezise-robust/"
 },
@@ -7043,7 +7043,7 @@
 "on_sale": false,
 "price": "10500",
 "regular": "10500",
-"short": "Gepolsterte Schiessmatte für den liegenden Anschlag, aus 600D Polyester mit wasserabweisender Unterseite, rutschfesten Zonen, Taschen, Dope-Card-Halter und Tragegriff. Farbe Tan.",
+"short": "Voll gepolsterte Schiessmatte für den liegenden Anschlag mit Oberseite aus 600D Polyester, wasserabweisender 1200D-Unterseite und rutschfesten Ellbogen- und Kniezonen. Zweibein-Anschlag, Reissverschlusstaschen, Patronenablage, Dope-Card-Fach und Tragegriff. Farbe Tan.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gps-bags-tactical-shooting-pad-gepolsterte-schiessmatte/"
 },
@@ -7158,7 +7158,7 @@
 "on_sale": false,
 "price": "38500",
 "regular": "38500",
-"short": "Wechselsystem von CMMG für AR-15: Verschlussgruppe und Magazin für .22 LR. So trainierst du mit deinem Gewehr günstig und mit wenig Rückstoss.",
+"short": "Drop-in-Wechselsystem Bravo von CMMG für AR-15 in 5.56/.223: Verschlussgruppe und drei Magazine für .22 LR. So trainierst du mit deinem eigenen Gewehr und wenig Rückstoss.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cmmg-conversion-kit-ar-15-umruestsatz-auf-22-lr/"
 },
@@ -8125,7 +8125,7 @@
 "on_sale": false,
 "price": "44900",
 "regular": "44900",
-"short": "Combo Kit aus SIG Sauer Romeo5 Gen II Rotpunktvisier mit 2 MOA Punkt und MOTAC sowie Juliet3 Micro 3x Vergrösserer mit Flip-to-Side-Montage für AR-Plattformen.",
+"short": "Combo Kit aus SIG Sauer Romeo5 Gen II Rotpunktvisier mit rotem 2 MOA Punkt, MOTAC und bis zu 40 000 h Batterielaufzeit sowie Juliet3 Micro 3x Vergrösserer mit 90°-Klappmontage für AR-Plattformen. Das Set wiegt 437g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/romeo5-juliet3-micro-kompaktes-optik-kit-von-sig-sauer/"
 },
@@ -9223,7 +9223,7 @@
 "on_sale": false,
 "price": "9750",
 "regular": "9750",
-"short": "Originalmagazin von Tikka mit 10 Schuss für T3x CTR, T3x Tact A1 und T3x Arctic. Passend für .243 Win, .260 Rem, 6.5 Creedmoor und .308 Win.",
+"short": "Originalmagazin von Tikka mit 10 Schuss für T3x CTR und T3x TAC A1. Laut Hersteller für .308 Win, .260 Rem und 6.5 Creedmoor.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tikka-t3x-ctr-magazin-10-schuss/"
 },
@@ -9688,7 +9688,7 @@
 "on_sale": false,
 "price": "2290",
 "regular": "2290",
-"short": "Handstop für M-LOK-Handschutze mit integrierter Kabelführung für Waffenlicht oder Laser. Aus Polymer-Verbundmaterial, in Schwarz oder FDE.",
+"short": "Nach hinten angewinkelter Handstop für M-LOK und KeyMod mit integriertem Cable Management System für das Kabel von Waffenlicht oder Laser. Aus SI Polymer Extreme, 36g leicht, in Schwarz oder FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-m-lok-handstop-kabelmanagement-kontrolle/"
 },
@@ -10042,7 +10042,7 @@
 "on_sale": false,
 "price": "199900",
 "regular": "199900",
-"short": "Die Schmeisser AR15 M4FL Schwarz ist ein Halbautomat im Kaliber .223 Rem mit 14.5″-Lauf (368mm), Drall 1:9, Flip-Up-Visierung und beidseitigen Bedienelementen. Gesamtlänge 795mm, für STANAG-Magazine.",
+"short": "Die Schmeisser AR15 M4FL Schwarz ist ein Halbautomat in .223 Rem mit frei schwingendem 14.5″-Lauf, Drall 1:9, M-LOK-Handschutz, verstellbarem Gasblock und Two-Stage-Abzug. Beidseitige Bedienung, Flip-Up-Visierung, 10-Schuss-Magazin, 3250g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/schmeisser-ar15-m4fl-black-14-5-223-rem/"
 },
@@ -10168,7 +10168,7 @@
 "on_sale": false,
 "price": "3900",
 "regular": "3900",
-"short": "Magazin mit 20 Schuss für die Springfield Armory Echelon im Kaliber 9x19mm, in der Farbe OD Green. Für Training und Wettkampf.",
+"short": "Verlängertes Magazin mit 20 Schuss für die Springfield Armory Echelon im Kaliber 9x19mm. Edelstahl mit schwarzer Korrosionsschutzbeschichtung, nummerierte Sichtlöcher, Bodenplatte in OD Green.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-armory-echelon-magazin-od-green-20-schuss-9x19-kopie-2/"
 },
@@ -10884,7 +10884,7 @@
 "on_sale": false,
 "price": "20900",
 "regular": "20900",
-"short": "Das SIG Sauer Romeo RS Pro ist ein offenes Rotpunktvisier mit 3-MOA-Punkt, Delta-Point-Pro-Footprint, CR1632-Batterie und Aluminiumgehäuse. Es passt auf Optic-Ready-Pistolen mit DPP-Schnittstelle und auf Karabiner mit passender Montage.",
+"short": "Das SIG Sauer Romeo RS Pro ist ein offenes Rotpunktvisier mit 3-MOA-Punkt, 8 Helligkeitsstufen, MOTAC und Polymergehäuse mit Stahlchassis. Die seitliche CR1632-Batterie hält laut SIG Sauer rund 20 000 Stunden, montiert wird es über den Delta-Point-Pro-Footprint.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sig-sauer-romeo-rs-pro-3-moa-rotpunktvisier-mit-dpp-footprint/"
 },
@@ -10997,7 +10997,7 @@
 "on_sale": false,
 "price": "175200",
 "regular": "175200",
-"short": "Das Eotech HHS STC kombiniert das holografische Visier EXPS3-0 mit dem G33 3x-Vergrösserungsvorsatz auf einer Switch-to-Center-Montage. So wechselst du schnell zwischen 1x für kurze und 3x für mittlere Distanzen.",
+"short": "Das Eotech HHS STC kombiniert das holografische Visier EXPS3-0 mit 68-MOA-Ring und 1-MOA-Punkt mit dem G33 3x-Vergrösserungsvorsatz auf einer Switch-to-Center-Montage. So wechselst du schnell zwischen 1x für kurze und 3x für mittlere Distanzen, beide Geräte sind bis 10m wasserdicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hhs-stc-exps3-0-mit-g33-vergroesserung/"
 },
@@ -14519,8 +14519,8 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Swiss P .223 Rem DS-1 mit 63gr (4.1g) Vollmantelgeschoss (FMJ), V0 950 m/s und E0 1773 Joule. Packung zu 50 Patronen, für Training und Wettkampf.",
-"stock": "available-on-backorder",
+"short": "Swiss P .223 DS-1 mit 63gr (4.1g) Vollmantelgeschoss (FMJ) für das sportliche und dynamische Schiessen mit Selbstladegewehren. V0 950 m/s aus 600mm Testlauf, E0 1773 J, korrosionsfreier Zünder. Packung zu 50 Patronen.",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/swiss-p-223-rem-ds-1-fmj-63gr-trainingsmunition/"
 },
 "20554": {
@@ -17936,7 +17936,7 @@
 "on_sale": false,
 "price": "4130",
 "regular": "4130",
-"short": "Lyman Turbo Sonic Gun Parts Cleaning Solution: Konzentrat für Ultraschallreiniger, entfernt Pulverrückstände, Schmauch, Öl und Fett von Waffenteilen. 946 ml.",
+"short": "Lyman Turbo Sonic Gun Parts Cleaning Solution: Konzentrat für Ultraschallreiniger zur Reinigung von Waffenteilen aus Stahl und Edelstahl. Entfernt Pulverrückstände, Schmauch, Öl und Fett, Mischverhältnis 40:1 bis 20:1. Flasche mit 946 ml.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/lyman-waffenreiniger-turbo-sonic-gun-parts-cleaning-solution/"
 },
@@ -25707,7 +25707,7 @@
 "price": "2690",
 "regular": "2690",
 "short": "Handgeladen bei der Armatum GmbH in Fulenbach SO mit neuen Starline-Hülsen. .500 S&W Magnum mit 300gr / 19.4g TC-Geschoss für Sport und Training, 10 Patronen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/armatum-500-sw-300-gr-tc-praezisionsmunition-fuer-magnum/"
 },
 "21855": {
@@ -25790,7 +25790,7 @@
 "on_sale": false,
 "price": "52900",
 "regular": "52900",
-"short": "Kompakte Pump-Action-Flinte im Kaliber 12/76 mit 46 cm Lauf, Cylinder-Choke und schneller SXP Repetiermechanik – ideal für Sport, Tactical und Training.529",
+"short": "Kompakte Pump-Action-Flinte im Kaliber 12/76 mit 46 cm Lauf, Cylinder-Choke und schneller SXP Repetiermechanik – ideal für Sport, Tactical und Training.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/winchester-sxp-defender-pump-shotgun-12-76-46-cm-cyl/"
 },
@@ -29370,7 +29370,7 @@
 "on_sale": false,
 "price": "890",
 "regular": "890",
-"short": "Die Magpul Dummy Rounds 5.56×45 im 5er Pack ermöglichen sicheres und realistisches Trockentraining. Ideal für Ladeübungen, Waffenmanipulationen und die Ausbildung mit AR15- und .223-Plattformen.",
+"short": "Magpul Dummy Rounds 5.56×45 im 5er-Pack: Übungspatronen aus hartem Polymer für Waffenhandhabung, Nachlade- und Störungsübungen an AR15 und M4. Made in USA.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-dummy-rounds-5-56x45-5er-pack/"
 },
@@ -31414,7 +31414,7 @@
 "on_sale": false,
 "price": "2890",
 "regular": "2890",
-"short": "Magpul Aluminum Rail 7 Slots: Picatinny-Schienenabschnitt aus Aluminium mit sieben Slots für M-LOK-Handschützer.",
+"short": "Magpul Aluminum Rail 7 Slots: Picatinny-Schienenabschnitt aus Mil-Spec eloxiertem Aluminium für M-LOK-Handschützer aus Aluminium oder Polymer, max. 3.3″ (ca. 84mm) lang, mit abgeschrägten Enden und Befestigungsmaterial.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-m-lok-aluminum-rail-section-7-slots/"
 },
@@ -31428,7 +31428,7 @@
 "on_sale": false,
 "price": "3190",
 "regular": "3190",
-"short": "Magpul Aluminum Rail 9 Slots: Picatinny-Schienenabschnitt aus Aluminium mit neun Slots für M-LOK-Handschützer.",
+"short": "Magpul Aluminum Rail 9 Slots: Picatinny-Schienenabschnitt aus Mil-Spec eloxiertem Aluminium, max. 4.1″ lang, mit neun Slots für M-LOK-Handschutze. Mit gekurvten T-Nuts, Recoil Lugs und Befestigungsmaterial, hergestellt in den USA.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-m-lok-aluminum-rail-section-9-slots/"
 },
@@ -34523,7 +34523,7 @@
 "price": "2790",
 "regular": "2790",
 "short": "Magpul PMAG 10/30 AR/M4 GEN M3 in Schwarz: Polymermagazin im Kaliber 5.56x45mm / .223 Rem. in der Grösse eines 30er-Magazins, laut Hersteller dauerhaft auf 10 Patronen begrenzt. Für AR15/M4, HK416, SA-80 und SCAR MK16.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-pmag-10-30-gen-m3-kaufen-ar15-magazin-2/"
 },
 "23119": {
@@ -39868,7 +39868,7 @@
 "on_sale": false,
 "price": "297900",
 "regular": "297900",
-"short": "Die CZ Bren 2 Ms 11″ ist ein Halbautomat im Kaliber 7.62×39 mit langem Handschutz, kaltgehämmertem Lauf, beidseitig bedienbaren Bedienelementen und verstellbarer Länge von 577–807mm. Lieferung ohne Magazin.",
+"short": "Die CZ Bren 2 Ms 11″ ist ein Halbautomat im Kaliber 7.62×39 mit langem Handschutz, 279mm-Lauf mit Drall 1:9.5, Zweistufenabzug (16 ± 4 N), beidseitig bedienbaren Bedienelementen und verstellbarer Länge von 577–807mm. Lieferung ohne Magazin.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cz-bren-2-ms-11-7-62x39/"
 },
@@ -40833,7 +40833,7 @@
 "on_sale": false,
 "price": "79900",
 "regular": "79900",
-"short": "Kompaktes LPVO-Zielfernrohr mit echter 1x Vergrösserung, beleuchtetem G4i-Fiber-Absehen und integrierter Schiene für das dynamische Sportschiessen.",
+"short": "Das GPO SPECTRA 6X 1-6x24i G4i Fiber Rail ist ein kompaktes LPVO mit integrierter Schiene, echter 1x Vergrösserung und beleuchtetem G4i-Fiber-Absehen in der zweiten Bildebene. Sehfeld 42 bis 7m auf 100m, Verstellung in MRAD mit je 400cm Verstellbereich.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gpo-spectra-6x-1-6x24i-g4i-fiber-rail-mit-schiene/"
 },
@@ -41457,7 +41457,7 @@
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "5-fach Magnifier für Rotpunktvisiere mit zur Seite klappbarer Picatinny-Montage. Aluminiumgehäuse nach IPX8, lebenslange Garantie von SIG Sauer.",
+"short": "5-fach Magnifier mit 24mm Objektiv für Rotpunktvisiere, mit per Druckknopf zur Seite klappbarer Picatinny-Montage. Aluminiumgehäuse nach IPX7, 272g, lebenslange Garantie von SIG Sauer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/juliet5-5x-magnifier-sig-sauer/"
 },
@@ -41572,7 +41572,7 @@
 "on_sale": false,
 "price": "59900",
 "regular": "59900",
-"short": "Stoeger STR-9S Combat Optic Ready: Polymerpistole in 9mm Para mit optikbereitem Schlitten, 4.7″ Lauf mit Mündungsgewinde 1/2×28 UNEF und Magazin für 20 Schuss. Länge 212mm, Gewicht 793g.",
+"short": "Stoeger STR-9S Combat Optic Ready: Polymerpistole mit Schlagbolzenschloss in 9mm Para, optikbereitem Schlitten, 4.7″ Lauf mit Mündungsgewinde 1/2×28 UNEF, Picatinny-Schiene und Magazin für 20 Schuss. Drei austauschbare Griffrücken, Gewicht 793g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/str-9s-combat-optic-ready-stoeger-9x19/"
 },
@@ -41685,7 +41685,7 @@
 "on_sale": false,
 "price": "41900",
 "regular": "41900",
-"short": "Kompakter Schalldämpfer von B&T für SMG- und PDW-Plattformen mit QD-Schnellverschluss, aus Aluminium, rund 275 g.",
+"short": "Kompakter Schalldämpfer von B&T für SMG- und PDW-Plattformen in 9mm mit 3-Lug-Schnellmontage. 146mm lang, 114mm über Lauf, Ø 35mm, rund 275g, aus Aluminium und Stahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-qd-smg-schalldaempfer-compact-9x19/"
 },
@@ -44432,7 +44432,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Die GECO 7.65 Browning FMJ mit 73 Grain Vollmantelgeschoss bietet zuverlässige Funktion, konstante Präzision und bewährte GECO Qualität. Ideal für Sportschützen, Training und klassische Pistolen im Kaliber 7.65 Browning.",
+"short": "GECO 7.65 Browning FMJ mit 73gr Vollmantelgeschoss für Training und Sport mit Pistolen im Kaliber 7.65 Browning (.32 ACP). Herstellerwerte 300 m/s und 214 J aus 150mm Testlauf, 50 Patronen pro Packung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/geco-7-65-browning-fmj-73gr-munition/"
 },
@@ -44573,7 +44573,7 @@
 "on_sale": false,
 "price": "44900",
 "regular": "44900",
-"short": "Der B&T SQD RBS Compact Schalldämpfer für 9 mm kombiniert kompakte Abmessungen mit moderner RBS-Technologie zur Reduktion des Gasrückstaus. Die 3-Lug SQD-Schnittstelle ermöglicht eine schnelle und sichere Montage auf kompatiblen Waffen.",
+"short": "Der B&T SQD RBS Compact ist ein 9mm-Schalldämpfer aus Aluminium mit 45mm Durchmesser und 385g Gewicht. Das Reduced Backpressure System verringert den Gasrückstau, die 3-Lug-SQD-Schnittstelle erlaubt die Montage ohne Werkzeug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-rbs-compact-9-mm-schalldaempfer/"
 },
@@ -45044,7 +45044,7 @@
 "on_sale": false,
 "price": "189900",
 "regular": "189900",
-"short": "Der Schmeisser SP15 M4FL ist ein Geradezugrepetierer auf AR15-Basis im Kaliber .223 Rem mit 14.5″-Lauf (368mm), Drall 1:9, Two-Stage-Abzug, Flip-Up-Visierung und beidseitigen Bedienelementen. Er richtet sich an Sportschützen, die ein AR15-Layout als Repetierer suchen.",
+"short": "Der Schmeisser SP15 M4FL ist ein Geradezugrepetierer auf AR15-Basis im Kaliber .223 Rem mit 14.5″-Lauf (368mm), Drall 1:9 und NOFLASH-Feuerdämpfer. Two-Stage-Abzug, Flip-Up-Visierung und beidseitige Bedienelemente machen ihn zum Repetierer im gewohnten AR15-Layout.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/schmeisser-sp15-m4fl-geradezugrepetierer-223-rem/"
 },
@@ -45394,7 +45394,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "SureFire Sunset T-Shirt in Mint, Grösse L: Rundhals-Shirt mit Sunset-Motiv für Schiessstand, Vereinsanlass und Freizeit.",
+"short": "SureFire Sunset T-Shirt in Mint, Grösse L: Rundhals-Shirt im Regular Fit aus CVC-Jersey mit 60% Baumwolle und 40% Polyester, mit Sunset-Motiv aus Palmen und Sonnenuntergang. Für Schiessstand, Vereinsanlass und Freizeit.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/surefire-sunset-t-shirt-mint-groesse-l/"
 },
@@ -48819,7 +48819,7 @@
 "on_sale": false,
 "price": "13490",
 "regular": "13490",
-"short": "Der Strike Industries Pistol Compensator für 9 mm reduziert durch gezielte Gasumleitung den Mündungshochschlag einer kompatiblen Pistole. Die kompakte und robuste Konstruktion unterstützt eine kontrollierte Waffenführung und schnelle Folgeschüsse.",
+"short": "Strike Industries Linear Compensator für 9mm-Pistolen mit Mündungsgewinde 1/2×28: leitet Mündungsknall und Mündungsfeuer nach vorne. Modular aufgebaut, in der Länge einstellbar, 93mm lang und rund 53g schwer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-pistol-compensator-kompensator-9-mm/"
 },
@@ -48833,7 +48833,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Kompakter Handstop für M-LOK-Handschutze mit integrierter Kabelführung. Gibt der Unterstützungshand einen klaren Anschlag und hält das Kabel von Licht oder Laser am Handschutz. Farbe Schwarz.",
+"short": "Strike Industries Mini HandStop aus der LINK-Reihe in Schwarz: kompakter, nach hinten geneigter Handstop für einen M-LOK-Slot, mit eingebauter Kabelführung und Stauraum für überschüssiges Kabel. Aus SI Polymer Extreme, 18g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-link-mini-handstop-m-lok-schwarz/"
 },
@@ -56978,7 +56978,7 @@
 "price": "3690",
 "regular": "3690",
 "short": "Die Agilite Pincer Pistol Single Pouch in Schwarz ist eine flache MOLLE-Magazintasche für ein doppelreihiges 9mm-Magazin. Der patentierte Trichterschacht erlaubt einhändiges Greifen und Einführen, die Klappe hält Multitool oder Lampe. 28g.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/agilite-pincer-pistol-single-pouch-schwarz/"
 },
 "30395": {
@@ -62553,7 +62553,7 @@
 "price": "10490",
 "regular": "10490",
 "short": "Das DPM Recoil Reduction System ersetzt die originale Schliessfeder der Springfield Armory Echelon Compact und Comp (4″ Lauf) durch eine Führungsstange mit externen Federn in mehreren Längen. Weniger Rückstoss, schnellere Folgeschüsse, mehr Kontrolle.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/dpm-systems-recoil-reduction-system-fuer-springfield-echelon-compact-comp-4/"
 },
 "32013": {
@@ -62567,7 +62567,7 @@
 "price": "9990",
 "regular": "9990",
 "short": "Das DPM Recoil Reduction System ist ein direkter Ersatz der Schliessfeder für die Springfield Armory Echelon 9mm mit 4.5″ und 5.28″ Lauf. Mit 8 Einstellmöglichkeiten, 4 Aussenfedern und 2 Federbuchsen. Lebenslange Garantie.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/dpm-systems-recoil-reduction-system-fuer-springfield-echelon-4-5-5-28/"
 },
 "32034": {
@@ -64358,7 +64358,7 @@
 "price": "11990",
 "regular": "11990",
 "short": "Der Strike Industries Quad V Kompensator für 9-mm-Pistolen mit 1/2″-28-Gewinde leitet die Mündungsgase um und gleicht Rückstoss sowie Laufanstieg aus. Das eloxierte Aluminiumgehäuse schützt zudem eine unter dem Lauf montierte Taschenlampe vor Pulverrückständen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-micro-threaded-comp-quad-v-pistolenkompensator-9-mm-1-2-28-schwarz/"
 },
 "32486": {
@@ -68268,7 +68268,7 @@
 "price": "12890",
 "regular": "12890",
 "short": "Mündungsbremse für 7.62 mm mit HexaLug-Schnittstelle für Acheron ACS Schalldämpfer. 60 mm lang, 82 g. Mit Gewinde 5/8-24, M14x1, M14x1 L, M15x1 oder M15x1 HK.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/acheron-hexalug-muendungsbremse-7-62-mm/"
 },
 "34906": {
@@ -68464,7 +68464,7 @@
 "price": "22890",
 "regular": "22890",
 "short": "Adapter von der Acheron HexaLug-Schnittstelle auf den HUB-Standard, für 5.56, 6.5 oder 7.62 mm. 99 g, 23.4 mm Zusatzlänge, Full Auto freigegeben.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/acheron-hexalug-hub-adapter/"
 },
 "35062": {
@@ -73595,7 +73595,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "B&T Schräggriff in Schwarz zur Festmontage mit Inbusschraube: 111mm hoch, 74g leicht, für einen schräg gestellten Halt der vorderen Hand.",
+"short": "B&T Schräggriff in Schwarz aus Polymer für die untere NAR- oder Picatinny-Schiene: 74g leicht, mit Nocken als Handanschlag und Festmontage per Inbusschraube.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-schraeggriff/"
 },
@@ -118234,7 +118234,7 @@
 "on_sale": false,
 "price": "1690",
 "regular": "1690",
-"short": "Handliches Abwehrspray von Hoernecke im Taschenformat MK-3 mit 50 ml und 15 % OC. Der gebündelte Strahl reicht 4 bis 5 m weit, die Klappkappe schützt vor versehentlichem Auslösen.",
+"short": "Handliches Abwehrspray von Hoernecke im Taschenformat MK-3 mit 50 ml OC-Pfefferextrakt. Der gebündelte Strahl reicht 4 bis 5 m weit, die Klappkappe schützt vor versehentlichem Auslösen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/pfefferspray-mk-3-strahl/"
 },
