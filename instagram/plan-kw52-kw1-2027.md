@@ -53,7 +53,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Sa 26.12. 11:00 | #40 Gehörschutz-Vergleich | bereit |
 | So 27.12. 18:30 | #39 Geschossguss (Reel) | bereit |
 | Mo 28.12. 18:30 | #44 BUL 2011 | freigegeben |
-| Di 29.12. 11:00 | #50 SAVE-Karussell «Setztiefe .338 Lapua messen» (Folgebeitrag, Werkstattfotos Pascal) | Julia vorab, Fotos bis 28.12. |
+| Di 29.12. 11:00 | #50 SAVE-Karussell «Setztiefe .338 Lapua messen» (Folgebeitrag, Hornady-Bilder + eigene Schritt-Grafik) | Julia vorab, Vorbereitung 28.12. |
 | Di 29.12. 18:30 | Top-9-Rückblick 2026 | Vorbereitung 27.12. |
 | Mi 30.12. 18:30 | #46 SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
 | Do 31.12. 11:00 | #47 Hersteller-Reel Zubehör (MAK-Montage oder ERATAC, Credit), vorgezogen von 04.01. | Vorbereitung 29.12. |

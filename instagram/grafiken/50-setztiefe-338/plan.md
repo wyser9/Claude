@@ -1,7 +1,7 @@
 # #50 Save-Karussell «Setztiefe für die .338 Lapua messen» (Folgebeitrag .338 Lapua)
 
 Auftrag Viktor/Mark 24.12. Termin: **Di 29.12. 11:00** (18:30 bleibt Top-9-Rückblick). Stufe 3: Julia prüft vorab, Carla Gestaltung, Viktor gibt frei.
-Format 4:5 (1080×1350), echte Werkstattfotos von Pascal (keine KI-Bilder), Logo klein unten rechts auf Folie 1. Ort Fulenbach.
+Format 4:5 (1080×1350), Hornady-Herstellerbilder aus dem Shop (C1000, C338L, B14; Credit «Bild: Hornady», erlaubt bis 31.01.2027, Pascal 20.12.) plus eigene Grafik mit den Messschritten (keine KI-Bilder), Logo klein unten rechts auf Folie 1. Ort Fulenbach.
 
 ## Werkzeuge (Artikelnummern)
 - C1000 Hornady Lock-N-Load O.A.L. Gauge, gerade
@@ -9,7 +9,8 @@ Format 4:5 (1080×1350), echte Werkstattfotos von Pascal (keine KI-Bilder), Logo
 - B14 Hornady Lock-N-Load Bullet Comparator Set (14 Einsätze)
 Alle drei im Shop «auf Bestellung» -> keine Verfügbarkeit, kein Preis im Beitrag.
 
-## Fotos (Anfrage an Pascal via Viktor)
+## Fotos (Viktor 24.12.: KEINE Anfrage an Pascal, Werkzeuge nicht an Lager; echte Fotos erst wenn im Haus)
+Alt, später:
 1. Alle Werkzeuge auf der Werkbank (Gauge, Messhülse, Comparator am Messschieber, ein Geschoss)
 2. Messhülse wird auf das Gauge geschraubt
 3. Gauge mit Hülse und Geschoss, Schieber sichtbar
