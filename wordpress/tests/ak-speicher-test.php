@@ -41,7 +41,7 @@ function set_static( $prop, $value ) {
 }
 
 // Patch-Version.
-check( 'AK_VERSION 1.0.26.1', AK_VERSION, '1.0.26.1' );
+check( 'AK_VERSION Patch von 1.0.26 (1.0.26.x)', 1 === preg_match( '/^1\.0\.26\.\d+$/', AK_VERSION ), true ); // 1.0.26.2: auch spätere Patches
 check( 'code_version ohne vierte Stelle', AK_Data::code_version(), '1.0.26' );
 check( 'ak_code_ver nach dem Laden', get_option( 'ak_code_ver' ), '1.0.26' );
 $ver = AK_Data::cache_version();

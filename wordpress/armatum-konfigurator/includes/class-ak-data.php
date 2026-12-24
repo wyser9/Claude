@@ -601,7 +601,7 @@ class AK_Data {
 				self::warm_stage();
 			} catch ( AK_Busy $e ) {
 				// Abgebrochene Waffe wurde nicht gespeichert: nächste Etappe später.
-				wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
+				self::schedule_next_stage(); // 1.0.26.2: Pause wie nach der Zeitgrenze.
 				return;
 			}
 			if ( class_exists( 'AK_Frontend' ) ) {
@@ -623,46 +623,123 @@ class AK_Data {
 	 */
 	const WARM_STAGE_SECONDS = 10;
 
+	/**
+	 * Ab 1.0.26.2: Pause bis zur nächsten Etappe, wenn eine Etappe wegen Zeit- oder Speicherbremse abbricht (bis 1.0.26.1
+	 * immer 30 s: nach einer Änderung an einem Teil lief das Vorrechnen live über eine Stunde praktisch ohne Pause,
+	 * je Etappe rund 10 s CPU und 150 MB, 24.12.). Tagsüber (06–22 Uhr Ortszeit) länger, nachts kurz.
+	 */
+	const WARM_PAUSE_DAY   = 120;
+	const WARM_PAUSE_NIGHT = 30;
+
+	/** Ab 1.0.26.2: Pause bis zur nächsten Etappe (Sekunden), Filter ak_warm_pause. */
+	public static function warm_pause() {
+		$hour  = function_exists( 'current_time' ) ? (int) current_time( 'G' ) : (int) gmdate( 'G' );
+		$pause = ( $hour >= 6 && $hour < 22 ) ? self::WARM_PAUSE_DAY : self::WARM_PAUSE_NIGHT;
+		return function_exists( 'apply_filters' ) ? max( 10, (int) apply_filters( 'ak_warm_pause', $pause, $hour ) ) : $pause;
+	}
+
+	/** Ab 1.0.26.2: nächste Etappe planen (nach warm_pause()). */
+	private static function schedule_next_stage() {
+		if ( function_exists( 'wp_schedule_single_event' ) ) {
+			wp_schedule_single_event( time() + self::warm_pause(), 'ak_warm_cache' );
+		}
+	}
+
+	/**
+	 * Ab 1.0.26.2: Waffen, die das Vorrechnen noch rechnen muss, in dieser Reihenfolge: zuerst die der Vorwärm-Liste
+	 * (warm_list: feste Liste, meistbesuchte), dann alle übrigen. «Schon gerechnet» heisst: Merker «Auswahl leer»
+	 * (ak_emp_last_<id>) der aktuellen Version. store_result() schreibt ihn mit derselben Version zusammen mit der
+	 * Sicherung ak_opt_db_<id>, drop_weapon() löscht beide. So muss für eine fertige Waffe weder der Transient (live im
+	 * vollen APCu meist verdrängt) noch die Sicherung gelesen und entpackt werden. Bis 1.0.26.1 lud jede Etappe die
+	 * ganze Vorwärm-Liste neu und schrieb sie in den APCu zurück.
+	 *
+	 * @return int[] Zu rechnende Waffen; leer = alles aktuell.
+	 */
+	public static function warm_todo() {
+		if ( ! class_exists( 'AK_Frontend' ) ) {
+			return array();
+		}
+		$missing = array();
+		self::known_empty_map( AK_Frontend::weapons(), $missing );
+		if ( ! $missing ) {
+			return array();
+		}
+		$first = array_values( array_intersect( self::warm_list(), $missing ) );
+		return array_merge( $first, array_values( array_diff( $missing, $first ) ) );
+	}
+
+	/**
+	 * Ab 1.0.26.2: alle Teile (products_by_role je Rolle) mit wenigen Sammelabfragen laden (Beiträge, Felder, Begriffe).
+	 * Sonst lädt die erste Waffe einer Etappe jedes Teil einzeln (lokal rund 2000 Abfragen, 2–4 s je Etappe).
+	 */
+	public static function prime_parts() {
+		if ( ! function_exists( '_prime_post_caches' ) ) {
+			return;
+		}
+		$ids = array();
+		foreach ( array_diff( self::ROLES, array( 'waffe' ) ) as $role ) {
+			$ids = array_merge( $ids, self::products_by_role( $role ) );
+		}
+		$ids = array_values( array_unique( array_map( 'intval', $ids ) ) );
+		_prime_post_caches( $ids, true, true );
+		$parents = array();
+		foreach ( $ids as $id ) {
+			$parent = (int) wp_get_post_parent_id( $id ); // aus dem eben geladenen Beitrag, ohne Abfrage
+			if ( $parent ) {
+				$parents[] = $parent;
+			}
+		}
+		if ( $parents ) {
+			_prime_post_caches( array_values( array_unique( $parents ) ), true, true );
+		}
+	}
+
 	/** Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache). */
 	public static function warm_stage() {
 		$start = microtime( true );
 		$n     = 0;
 		$done  = 0;
+		$left  = 0;
 		self::log( 'Vorrechnen: Etappe Start (' . self::peak_mb() . ' MB)' ); // 1.0.26.1
+		self::bulk( true ); // 1.0.26.2: Ergebnisse nur in die Datenbank, nicht in den (vollen) APCu.
 		try {
 			// 1.0.20: Filter-Speicher der Waffenauswahl (fehlende Einträge) im Hintergrund füllen.
 			if ( class_exists( 'AK_Frontend' ) ) {
 				AK_Frontend::facets_for( AK_Frontend::weapons() );
 			}
-			foreach ( self::warm_list() as $w ) {
+			// 1.0.26.2: nur Waffen ohne aktuellen Stand (warm_todo), Vorwärm-Liste zuerst. Fortsetzen ergibt sich aus den
+			// Merkern: was eine Etappe gerechnet hat, fehlt in der nächsten. Ist nichts mehr offen, endet der Lauf.
+			$todo = self::warm_todo();
+			$left = count( $todo );
+			if ( $todo ) {
+				self::prime_parts();
+			}
+			foreach ( $todo as $w ) {
 				// 1.0.26.1: Speicherbremse wie die Zeitgrenze der Etappe.
 				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::memory_high() ) {
-					wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
+					self::schedule_next_stage();
 					return;
 				}
-				self::options_for_weapon( $w );
+				$o = self::options_for_weapon( $w, false );
+				// 1.0.26.2: Kam die Auswahl aus einer aktuellen Sicherung (ohne store_result), den Merker nachführen, sonst
+				// bliebe die Waffe in warm_todo() und der Lauf endete nie.
+				self::mark_empty( $w, $o );
+				unset( $o );
 				self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
-				self::memory_tick( $n ); // 1.0.26.1
 				++$done;
-			}
-			// 1.0.20 (Funnel 14.12.): danach alle übrigen Waffen ohne gültigen Merker «Auswahl leer» nachrechnen, damit die
-			// Waffenauswahl Sackgassen (Waffe ohne passendes Zubehör) sicher ausblenden kann. Etappen wie oben.
-			if ( class_exists( 'AK_Frontend' ) ) {
-				$missing = array();
-				self::known_empty_map( AK_Frontend::weapons(), $missing );
-				foreach ( $missing as $w ) {
-					if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::memory_high() ) {
-						wp_schedule_single_event( time() + 30, 'ak_warm_cache' );
-						return;
-					}
-					self::options_for_weapon( $w, false );
-					self::release( $w );
-					self::memory_tick( $n );
-					++$done;
+				--$left;
+				// 1.0.26.2: nur alle MEM_FREE_EVERY Waffen freigeben (nicht schon ab MEM_SOFT bei jeder Waffe wie memory_tick):
+				// im Vorrechnen wächst der Speicher nicht mehr mit jeder Auswahl (bulk, kein Transient), und jedes Freigeben
+				// verwirft die geladenen Teile (danach lud die nächste Waffe sie einzeln, lokal rund 1600 Abfragen).
+				// Danach die Teile gleich wieder gesammelt laden. Die Speicherbremse (memory_high) gilt weiter.
+				if ( 0 === ++$n % self::MEM_FREE_EVERY && $left > 0 ) {
+					self::free_memory();
+					self::prime_parts();
 				}
 			}
 		} finally {
-			self::log( 'Vorrechnen: Etappe Ende, ' . $done . ' Waffen, ' . round( microtime( true ) - $start, 1 ) . ' s, Peak ' . self::peak_mb() . ' MB' );
+			self::bulk( false );
+			self::log( 'Vorrechnen: Etappe Ende, ' . $done . ' Waffen gerechnet, ' . $left . ' offen, ' . round( microtime( true ) - $start, 1 ) . ' s, Peak ' . self::peak_mb() . ' MB' );
 		}
 	}
 
@@ -1938,16 +2015,39 @@ class AK_Data {
 		}
 		// Liste je Rolle zwischenspeichern (gleiche Version wie die Optionen): spart bei der ersten Berechnung
 		// je Waffe das Laden und Prüfen aller Teile. Änderungen an Teilen erhöhen die Version.
-		$ver = self::cache_version();
+		$ver   = self::cache_version();
+		$fresh = function ( $e ) use ( $ver ) {
+			return is_array( $e ) && isset( $e['v'], $e['ids'] ) && $ver === (int) $e['v'] && is_array( $e['ids'] );
+		};
 		$hit = get_transient( 'ak_role_' . $role );
-		if ( is_array( $hit ) && isset( $hit['v'], $hit['ids'] ) && $ver === (int) $hit['v'] && is_array( $hit['ids'] ) ) {
+		if ( ! $fresh( $hit ) ) {
+			// 1.0.26.2: Sicherung in der Datenbank wie ak_opt_db_<id> (live verdrängt der volle APCu den Transient, dann
+			// lud jede Etappe des Vorrechnens alle Teile neu: rund 3000 Abfragen und 4–7 s, bevor die erste Waffe rechnete).
+			$hit = self::stored_role( $role );
+			if ( $fresh( $hit ) && ! self::$bulk ) {
+				set_transient( 'ak_role_' . $role, $hit, self::CACHE_TTL );
+			}
+		}
+		if ( $fresh( $hit ) ) {
 			$ids = array_map( 'intval', $hit['ids'] );
 		} else {
-			$ids = self::query_role( $role );
-			set_transient( 'ak_role_' . $role, array( 'v' => $ver, 'ids' => $ids ), self::CACHE_TTL );
+			$ids   = self::query_role( $role );
+			$entry = array( 'v' => $ver, 'ids' => $ids );
+			set_transient( 'ak_role_' . $role, $entry, self::CACHE_TTL );
+			self::write_stored( self::ROLE_STORE . $role, $entry );
 		}
+		unset( $hit );
 		self::$role_memo[ $role ] = $ids;
 		return $ids;
+	}
+
+	/** Ab 1.0.26.2: Sicherung der Teile-Liste je Rolle in wp_options (ak_role_db_<rolle>, ohne Autoload, gepackt). */
+	const ROLE_STORE = 'ak_role_db_';
+
+	/** Ab 1.0.26.2: Sicherung ak_role_db_<rolle> lesen (direkt aus der Datenbank), array( 'v', 'ids' ) oder null. */
+	public static function stored_role( $role ) {
+		$v = self::read_stored( self::ROLE_STORE . $role );
+		return is_array( $v ) && isset( $v['v'], $v['ids'] ) ? $v : null;
 	}
 
 	private static function query_role( $role ) {
@@ -1962,6 +2062,10 @@ class AK_Data {
 			)
 		);
 		$out = array();
+		if ( $ids && function_exists( '_prime_post_caches' ) ) {
+			// 1.0.26.2: Beiträge, Felder und Begriffe aller Teile mit wenigen Sammelabfragen statt drei je Teil.
+			_prime_post_caches( array_map( 'intval', $ids ), true, true );
+		}
 		foreach ( $ids as $id ) {
 			$p = wc_get_product( $id );
 			if ( ! $p || ! self::is_ready( $id ) ) {
@@ -2053,11 +2157,30 @@ class AK_Data {
 	/** Ab 1.0.26: Ergebnis speichern (Transient, Sicherung in der Datenbank, Merker «Auswahl leer»), vor dem Freigeben der Sperre. */
 	private static function store_result( $weapon_id, $ver, $o ) {
 		$entry = array( 'v' => $ver, 'o' => $o );
-		// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
-		set_transient( 'ak_opt_' . $weapon_id, $entry, self::CACHE_TTL );
+		if ( self::$bulk && function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) {
+			// 1.0.26.2: in Schleifen über viele Waffen (Vorrechnen) mit externem Objektcache (live APCu, voll) nur die
+			// Sicherung: rund 50 KB je Waffe in den APCu verdrängten sonst laufend andere Einträge. Ein alter Transient
+			// gilt nicht (Version), der erste Aufruf der Waffe liest die Sicherung und füllt ihn.
+			delete_transient( 'ak_opt_' . $weapon_id );
+		} else {
+			// Gültigkeit regelt die Version; die Ablaufzeit ist nur Aufräumen (7 Tage statt 12 h, damit nichts von selbst kalt wird).
+			set_transient( 'ak_opt_' . $weapon_id, $entry, self::CACHE_TTL );
+		}
 		self::write_stored_options( $weapon_id, $entry ); // 1.0.26 (Ivo Punkt 2)
 		// 1.0.20: kleiner Merker daneben, damit die Waffenauswahl nicht jede Auswahl laden muss (known_empty_map).
 		update_option( self::EMPTY_MARK . $weapon_id, array( 'v' => $ver, 'e' => self::options_empty( $o ) ? 1 : 0 ), false );
+	}
+
+	/** Ab 1.0.26.2: Merker «Auswahl leer» der aktuellen Version setzen, falls er fehlt oder veraltet ist. */
+	public static function mark_empty( $weapon_id, $o ) {
+		if ( ! is_array( $o ) ) {
+			return;
+		}
+		$want = array( 'v' => self::cache_version(), 'e' => self::options_empty( $o ) ? 1 : 0 );
+		$have = get_option( self::EMPTY_MARK . (int) $weapon_id );
+		if ( ! is_array( $have ) || ! isset( $have['v'], $have['e'] ) || (int) $have['v'] !== $want['v'] || (int) $have['e'] !== $want['e'] ) {
+			update_option( self::EMPTY_MARK . (int) $weapon_id, $want, false );
+		}
 	}
 
 	/** Ab 1.0.26: Eintrag array( 'v', 'o' ) der aktuellen Version? */
@@ -2135,16 +2258,22 @@ class AK_Data {
 		if ( ! ( $wpdb instanceof wpdb ) ) {
 			return null;
 		}
-		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPT_STORE . (int) $weapon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		if ( null === $raw ) {
-			return null;
-		}
-		$v = self::unpack_value( $raw );
+		$v = self::read_stored( self::OPT_STORE . (int) $weapon_id );
 		return self::entry_any( $v ) && isset( $v['v'] ) ? $v : null;
 	}
 
-	/** Ab 1.0.26: Sicherung schreiben (ohne Autoload, am Objektcache vorbei). */
-	private static function write_stored_options( $weapon_id, $entry ) {
+	/** Ab 1.0.26.2: gepackten Wert direkt aus wp_options lesen (am Objektcache vorbei), null wenn nicht da. */
+	private static function read_stored( $name ) {
+		global $wpdb;
+		if ( ! ( $wpdb instanceof wpdb ) ) {
+			return null;
+		}
+		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return null === $raw ? null : self::unpack_value( $raw );
+	}
+
+	/** Ab 1.0.26.2: Wert gepackt direkt in wp_options schreiben (ohne Autoload, am Objektcache vorbei). */
+	private static function write_stored( $name, $value ) {
 		global $wpdb;
 		if ( ! ( $wpdb instanceof wpdb ) ) {
 			return;
@@ -2152,10 +2281,15 @@ class AK_Data {
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)",
-				self::OPT_STORE . (int) $weapon_id,
-				self::pack_value( $entry )
+				$name,
+				self::pack_value( $value )
 			)
 		);
+	}
+
+	/** Ab 1.0.26: Sicherung schreiben (ohne Autoload, am Objektcache vorbei). */
+	private static function write_stored_options( $weapon_id, $entry ) {
+		self::write_stored( self::OPT_STORE . (int) $weapon_id, $entry );
 	}
 
 	/** Ab 1.0.26: Sicherung einer Waffe löschen (drop_weapon). */
