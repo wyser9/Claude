@@ -249,6 +249,18 @@ Grundlage: Messung 24.12. (`/mnt/project-files/konfigurator/handy-ladezeit-2026-
 - **Optisch gleich (Playwright, alt 1.0.26.2 gegen neu, iPhone 13 und Desktop 1440, ohne und mit `?teile=`):** Lage und Grösse aller Ebenen gleich (auf 0.1 px), Kartenpreise (Text und Screenreader-Text), Auswahl, Häkchen, ausgeblendete Kettenglieder und Total gleich; ganze Seite pixelgleich ausser der Vorschau (verkleinerte Bilddatei, Kanten). Preis-HTML aus dem JavaScript gegen `get_price_html()` der lokalen WooCommerce geprüft: gleicher Aufbau (inkl. `translate="no" dir="auto"`), nur die Sprache des Screenreader-Texts (live Deutsch). Hinweis: live setzt das Staffelpreis-Plugin einen Wrapper um den Preis und in der Store-API typografische Apostrophe (’); im Konfigurator steht neu das Trennzeichen aus den WooCommerce-Einstellungen (') wie schon im Total.
 - Tests: neu `wordpress/tests/ak-ladezeit-test.php` (26, AK_WP_LOAD: srcset nur proportional, kleines Bild ohne srcset, priceHtml nur ohne Betrag, Streichpreis, Wrapper, Preload-Tag, JSON-Block); `ak-mobile/gen.php` mit `AK_LZ=1` (Daten wie 1.0.27 mit verkleinerten Bildkopien); Tests, die `data-config` lasen, lesen den JSON-Block; `ak-speicher-test.php` prüft `code_version()` unabhängig von der Version; die `gen.php` der Browser-Tests haben die seit 1.0.26 fehlenden Platzhalter (`prime_items`, `check_time`).
 
+## Neu in 1.0.26.3 (Speicherbremse im Vorrechnen, 25.12.)
+
+Live nach 1.0.26.2 (Ivo 25.12., 08:04–08:34 UTC): jede Etappe «Speicherbremse bei 200–220 MB», «0 Waffen gerechnet» nach 2–3 s; «Waffenauswahl g: Neubau im Hintergrund abgebrochen (Speicher)» nach fast jeder Etappe, danach baute ein Besucher sie (rund 8 s).
+
+- **Ursache (lokal nachgestellt, 925 Waffen, rund 3900 Teile, Objektcache wie APCu Manager):** `prime_parts()` lud alle Teile in einer Abfrage (+168 MB vom System belegt), die Speicherbremse wurde danach **vor der ersten Waffe** geprüft und griff sofort (lokal «Speicherbremse bei 234 MB», 0 Waffen, wie live). `memory_ratio()` misst den vom System belegten Speicher; nach dem Freigeben blieb er ohne `gc_mem_caches()` hoch (288 MB → nach gc_mem_caches 86 MB), darum griff auch die Bremse der Waffenauswahl danach.
+- `prime_parts()` und `query_role()` laden in Häppchen zu 200 Teilen (`PRIME_CHUNK`), lokal +104 MB statt +168 MB; Filter `ak_prime_parts` (false = Teile einzeln laden wie bis 1.0.26.1).
+- Etappe: Waffen-Speicher vor den Teilen freigeben; vor der ersten Waffe nur die obere Grenze `MEM_PICKER` (85 %), danach Stand nach der ersten Waffe + 10 % (`MEM_GROW`, mindestens 70 %, höchstens 85 %). Kein Freigeben und Neuladen alle 25 Waffen mehr.
+- `free_memory()`/`memory_high()` geben freie Speicherblöcke zurück (`gc_mem_caches`). Vor dem Neubau der Waffenauswahl im Cron wird freigegeben.
+- `/ak/v1/stats`: neu `cache` = `version`, `ak_code_ver`, `ak_cache_ver`, `waffen`, `offen`, `naechste_etappe` (Ivo T1).
+- Lokal (256 MB memory_limit): 1.0.26.2 je Etappe 0 Waffen (Peak 238 MB), Waffenauswahl abgebrochen; 1.0.26.3 je Etappe 176–230 Waffen (Peak 132 MB), mit 90 MB Grundlast 23–36 Waffen (Bremse bei 218 MB, kein Fatal), Waffenauswahl gebaut (0,6 s).
+- Test `wordpress/tests/ak-speicher-etappe-test.php`.
+
 ## Neu in 1.0.26.2 (Vorrechnen, 24.12.)
 
 Live nach 1.0.26.1: «[AK] Vorrechnen: Etappe» ab 07:14 UTC über eine Stunde ohne Ende, alle 30–80 s eine Etappe mit 10 s CPU und 145–178 MB.

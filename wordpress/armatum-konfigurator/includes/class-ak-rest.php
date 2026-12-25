@@ -14,6 +14,7 @@
  *                      positiv = im Uhrzeigersinn in der Vorschau). Antwort: state.werks_griff(_aktiv, _hinweis).
  * POST /ak/v1/check     { ids:[], checked:true } → als geprüft markieren
  * GET  /ak/v1/stats     ?monat=JJJJ-MM (Standard: laufender Monat) → Pakete in den Warenkorb je Tag (ab 1.0.20)
+ *                      Ab 1.0.26.3: cache = { version, ak_code_ver, ak_cache_ver, waffen, offen, naechste_etappe } (Vorrechnen).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -118,7 +119,25 @@ class AK_Rest {
 				'pakete' => $pakete,
 				'chf'    => round( $chf, 2 ),
 				'tage'   => (object) $tage,
+				'cache'  => self::cache_state(), // 1.0.26.3 (Ivo T1)
 			)
+		);
+	}
+
+	/**
+	 * Ab 1.0.26.3 (Ivo, Live-Prüfung 25.12., T1): Stand des Vorrechnens, nur lesen. offen = Waffen ohne aktuellen
+	 * Stand (AK_Data::warm_todo, wie das Vorrechnen), naechste_etappe = geplante Etappe (UTC, ISO 8601) oder null.
+	 */
+	public static function cache_state() {
+		$weapons = class_exists( 'AK_Frontend' ) ? AK_Frontend::weapons() : array();
+		$next    = function_exists( 'wp_next_scheduled' ) ? wp_next_scheduled( 'ak_warm_cache' ) : false;
+		return array(
+			'version'         => defined( 'AK_VERSION' ) ? AK_VERSION : '',
+			'ak_code_ver'     => (string) get_option( 'ak_code_ver', '' ),
+			'ak_cache_ver'    => AK_Data::cache_version(),
+			'waffen'          => count( $weapons ),
+			'offen'           => count( AK_Data::warm_todo() ),
+			'naechste_etappe' => $next ? gmdate( 'c', (int) $next ) : null,
 		);
 	}
 

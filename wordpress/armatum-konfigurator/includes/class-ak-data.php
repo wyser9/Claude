@@ -683,6 +683,9 @@ class AK_Data {
 				return;
 			}
 			if ( class_exists( 'AK_Frontend' ) ) {
+				// 1.0.26.3: Teile des Vorrechnens vorher freigeben (live 25.12.: «Waffenauswahl g: Neubau im Hintergrund
+				// abgebrochen (Speicher)» nach jeder Etappe, danach baute ein Besucher sie neu, rund 8 s).
+				self::free_memory();
 				AK_Frontend::refresh_picker(); // Rechnet nur, wenn der Gäste-Stand veraltet ist und niemand sonst rechnet.
 			}
 		} finally {
@@ -749,9 +752,19 @@ class AK_Data {
 	/**
 	 * Ab 1.0.26.2: alle Teile (products_by_role je Rolle) mit wenigen Sammelabfragen laden (Beiträge, Felder, Begriffe).
 	 * Sonst lädt die erste Waffe einer Etappe jedes Teil einzeln (lokal rund 2000 Abfragen, 2–4 s je Etappe).
+	 *
+	 * 1.0.26.3 (live 25.12.: jede Etappe «Speicherbremse bei 200–220 MB», «0 Waffen gerechnet»): in Häppchen zu
+	 * PRIME_CHUNK Teilen. Eine einzige Abfrage über alle rund 4000 Teile hielt das ganze Ergebnis (Beiträge mit Text,
+	 * rund 180 000 Felder) zusätzlich zum Objektcache im Speicher; lokal (4000 Teile) +168 MB statt +100 MB belegt.
+	 * Filter ak_prime_parts (false = Teile einzeln laden wie bis 1.0.26.1).
 	 */
+	const PRIME_CHUNK = 200;
+
 	public static function prime_parts() {
 		if ( ! function_exists( '_prime_post_caches' ) ) {
+			return;
+		}
+		if ( function_exists( 'apply_filters' ) && ! apply_filters( 'ak_prime_parts', true ) ) {
 			return;
 		}
 		$ids = array();
@@ -759,25 +772,49 @@ class AK_Data {
 			$ids = array_merge( $ids, self::products_by_role( $role ) );
 		}
 		$ids = array_values( array_unique( array_map( 'intval', $ids ) ) );
-		_prime_post_caches( $ids, true, true );
+		self::prime_chunked( $ids );
 		$parents = array();
 		foreach ( $ids as $id ) {
 			$parent = (int) wp_get_post_parent_id( $id ); // aus dem eben geladenen Beitrag, ohne Abfrage
 			if ( $parent ) {
-				$parents[] = $parent;
+				$parents[ $parent ] = $parent;
 			}
 		}
 		if ( $parents ) {
-			_prime_post_caches( array_values( array_unique( $parents ) ), true, true );
+			self::prime_chunked( array_values( $parents ) );
 		}
 	}
 
-	/** Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache). */
+	/** Ab 1.0.26.3: _prime_post_caches in Häppchen, Ergebnis der letzten Abfrage danach freigeben. */
+	private static function prime_chunked( $ids ) {
+		global $wpdb;
+		foreach ( array_chunk( $ids, self::PRIME_CHUNK ) as $chunk ) {
+			_prime_post_caches( $chunk, true, true );
+			if ( is_object( $wpdb ) && method_exists( $wpdb, 'flush' ) ) {
+				$wpdb->flush();
+			}
+		}
+	}
+
+	/**
+	 * Eine Etappe des Vorrechnens (bis 1.0.20 warm_cache).
+	 *
+	 * 1.0.26.3 (live 25.12. mit 1.0.26.2: jede Etappe «Speicherbremse bei 200–220 MB», «0 Waffen gerechnet» nach 2–3 s):
+	 * Die Speicherbremse wurde vor der ersten Waffe geprüft, also direkt nach prime_parts(), das alle Teile in den
+	 * Speicher der Anfrage lädt (mit APCu Manager bleiben sie dort bis zum Ende). Damit lag jede Etappe schon vor der
+	 * ersten Waffe über MEM_HARD, gab frei (die Teile waren verloren) und brach ab. Jetzt:
+	 *  - Speicher der Waffen (facets_for) vor dem Laden der Teile freigeben.
+	 *  - Bis zur ersten Waffe gilt nur die obere Grenze MEM_PICKER (Schutz vor dem Fatal), danach die Grenze
+	 *    stage_cap(): der Stand nach der ersten Waffe (Teile geladen) plus MEM_GROW, mindestens MEM_HARD, höchstens
+	 *    MEM_PICKER. Die Bremse fängt so Wachstum ab, nicht die einmal geladenen Teile.
+	 *  - Kein Freigeben alle MEM_FREE_EVERY Waffen mehr (im bulk wächst der Speicher nicht mit jeder Waffe, jedes
+	 *    Freigeben lud danach alle Teile neu und schrieb sie erneut in den APCu); nur noch über der Grenze.
+	 */
 	public static function warm_stage() {
 		$start = microtime( true );
-		$n     = 0;
 		$done  = 0;
 		$left  = 0;
+		$prev  = self::$mem_cap;
 		self::log( 'Vorrechnen: Etappe Start (' . self::peak_mb() . ' MB)' ); // 1.0.26.1
 		self::bulk( true ); // 1.0.26.2: Ergebnisse nur in die Datenbank, nicht in den (vollen) APCu.
 		try {
@@ -790,11 +827,13 @@ class AK_Data {
 			$todo = self::warm_todo();
 			$left = count( $todo );
 			if ( $todo ) {
+				self::free_memory(); // 1.0.26.3: Waffen (facets_for, warm_todo) vor den Teilen freigeben.
+				self::$mem_cap = self::MEM_PICKER; // 1.0.26.3: bis zur ersten Waffe nur die obere Grenze (check_time).
 				self::prime_parts();
 			}
 			foreach ( $todo as $w ) {
-				// 1.0.26.1: Speicherbremse wie die Zeitgrenze der Etappe.
-				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::memory_high() ) {
+				// 1.0.26.1: Speicherbremse wie die Zeitgrenze der Etappe; 1.0.26.3: Grenze $mem_cap (siehe oben).
+				if ( ( microtime( true ) - $start ) > self::WARM_STAGE_SECONDS || self::stage_memory_high( $done ) ) {
 					self::schedule_next_stage();
 					return;
 				}
@@ -806,19 +845,43 @@ class AK_Data {
 				self::release( $w ); // 1.0.19: nicht alle Waffen im Speicher halten.
 				++$done;
 				--$left;
-				// 1.0.26.2: nur alle MEM_FREE_EVERY Waffen freigeben (nicht schon ab MEM_SOFT bei jeder Waffe wie memory_tick):
-				// im Vorrechnen wächst der Speicher nicht mehr mit jeder Auswahl (bulk, kein Transient), und jedes Freigeben
-				// verwirft die geladenen Teile (danach lud die nächste Waffe sie einzeln, lokal rund 1600 Abfragen).
-				// Danach die Teile gleich wieder gesammelt laden. Die Speicherbremse (memory_high) gilt weiter.
-				if ( 0 === ++$n % self::MEM_FREE_EVERY && $left > 0 ) {
-					self::free_memory();
-					self::prime_parts();
+				if ( 1 === $done ) {
+					self::$mem_cap = self::stage_cap( self::memory_ratio() );
 				}
 			}
 		} finally {
+			self::$mem_cap = $prev;
 			self::bulk( false );
 			self::log( 'Vorrechnen: Etappe Ende, ' . $done . ' Waffen gerechnet, ' . $left . ' offen, ' . round( microtime( true ) - $start, 1 ) . ' s, Peak ' . self::peak_mb() . ' MB' );
 		}
+	}
+
+	/** Ab 1.0.26.3: Spielraum der Speicherbremse im Vorrechnen über dem Stand nach der ersten Waffe (Anteil am memory_limit). */
+	const MEM_GROW = 0.1;
+
+	/** Ab 1.0.26.3: Grenze der Speicherbremse im Vorrechnen aus dem Stand nach der ersten Waffe (Anteil, siehe warm_stage). */
+	public static function stage_cap( $base ) {
+		return max( self::MEM_HARD, min( self::MEM_PICKER, (float) $base + self::MEM_GROW ) );
+	}
+
+	/**
+	 * Ab 1.0.26.3: Speicherbremse im Vorrechnen. Vor der ersten Waffe nur über MEM_PICKER (dann freigeben, reicht das,
+	 * rechnet die Waffe mit einzeln geladenen Teilen), danach über $mem_cap ohne Freigeben: Wachstum über den Stand
+	 * nach der ersten Waffe beendet die Etappe, die nächste beginnt mit leerem Speicher.
+	 */
+	private static function stage_memory_high( $done ) {
+		if ( ! $done ) {
+			return self::memory_high( self::MEM_PICKER );
+		}
+		$cap = self::$mem_cap > 0 ? self::$mem_cap : self::MEM_HARD;
+		if ( self::memory_ratio() <= $cap ) {
+			return false;
+		}
+		if ( ! self::$mem_logged ) {
+			self::$mem_logged = true;
+			self::log( 'Speicherbremse bei ' . round( memory_get_usage( true ) / 1048576 ) . ' MB (' . self::request_label() . ', Vorrechnen nach ' . (int) $done . ' Waffen)' );
+		}
+		return true;
 	}
 
 	const ROLES = array( 'waffe', 'montage', 'optik', 'magnifier', 'zubehoer' );
@@ -2142,7 +2205,8 @@ class AK_Data {
 		$out = array();
 		if ( $ids && function_exists( '_prime_post_caches' ) ) {
 			// 1.0.26.2: Beiträge, Felder und Begriffe aller Teile mit wenigen Sammelabfragen statt drei je Teil.
-			_prime_post_caches( array_map( 'intval', $ids ), true, true );
+			// 1.0.26.3: in Häppchen (siehe prime_parts).
+			self::prime_chunked( array_map( 'intval', $ids ) );
 		}
 		foreach ( $ids as $id ) {
 			$p = wc_get_product( $id );
@@ -2420,7 +2484,7 @@ class AK_Data {
 			throw new AK_Busy( 'zeit' );
 		}
 		// 1.0.26.1: Speicherbremse (nur mit guard()): über MEM_HARD des memory_limit, auch nach dem Freigeben.
-		if ( self::$mem_guard && self::memory_high() ) {
+		if ( self::$mem_guard && self::memory_high( self::$mem_cap > 0 ? self::$mem_cap : self::MEM_HARD ) ) { // 1.0.26.3: Grenze des Vorrechnens
 			throw new AK_Busy( 'speicher' );
 		}
 	}
@@ -2441,6 +2505,8 @@ class AK_Data {
 	const MEM_PICKER = 0.85;
 
 	private static $mem_guard = false;
+	/** Ab 1.0.26.3: > 0 = Grenze der Speicherbremse für check_time() (nur im Vorrechnen, siehe warm_stage). */
+	private static $mem_cap = 0.0;
 	private static $mem_limit = null;
 	private static $mem_logged = false;
 	/** Ab 1.0.26.1: > 0 in Schleifen über viele Waffen (bulk()): Sicherung aus der Datenbank nicht in den Transient zurückschreiben. */
@@ -2477,14 +2543,30 @@ class AK_Data {
 		if ( ! function_exists( 'wp_using_ext_object_cache' ) || ! wp_using_ext_object_cache() ) {
 			return false;
 		}
+		$done = false;
 		if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_runtime' ) && function_exists( 'wp_cache_flush_runtime' ) ) {
-			return (bool) wp_cache_flush_runtime();
+			$done = (bool) wp_cache_flush_runtime();
+		} else {
+			global $wp_object_cache;
+			if ( is_object( $wp_object_cache ) && method_exists( $wp_object_cache, 'flush_runtime' ) ) {
+				$done = (bool) $wp_object_cache->flush_runtime(); // APCu Manager: eigene Funktion, meldet wp_cache_supports() nicht.
+			}
 		}
-		global $wp_object_cache;
-		if ( is_object( $wp_object_cache ) && method_exists( $wp_object_cache, 'flush_runtime' ) ) {
-			return (bool) $wp_object_cache->flush_runtime(); // APCu Manager: eigene Funktion, meldet wp_cache_supports() nicht.
+		if ( $done ) {
+			self::return_memory(); // 1.0.26.3
 		}
-		return false;
+		return $done;
+	}
+
+	/**
+	 * Ab 1.0.26.3: freie Speicherblöcke an das System zurückgeben (gc_mem_caches). memory_ratio() misst den vom System
+	 * belegten Speicher (memory_get_usage( true )); ohne das blieb er nach dem Freigeben hoch (lokal 4000 Teile:
+	 * 288 MB vor, 86 MB nach gc_mem_caches), und die Speicherbremse griff weiter, obwohl kaum noch etwas belegt war.
+	 */
+	public static function return_memory() {
+		if ( function_exists( 'gc_mem_caches' ) ) {
+			gc_mem_caches();
+		}
 	}
 
 	/** Ab 1.0.26.1: in Schleifen nach jeder Waffe aufrufen: alle MEM_FREE_EVERY Waffen (bzw. über MEM_SOFT jedes Mal) freigeben. */
@@ -2504,6 +2586,7 @@ class AK_Data {
 		if ( function_exists( 'gc_collect_cycles' ) ) {
 			gc_collect_cycles();
 		}
+		self::return_memory();
 		if ( self::memory_ratio() <= $hard ) {
 			return false;
 		}
