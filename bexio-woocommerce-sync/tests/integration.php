@@ -1679,6 +1679,13 @@ t( 'Fremder Artikel gleicher Nummer: nicht überschrieben', false !== strpos( $e
 $gp = wc_get_product( $gp->get_id() ); $gp->update_meta_data( '_bws_link_confirmed', 'yes' ); $gp->save_meta_data();
 try { BWS_Product_Sync::sync( wc_get_product( $gp->get_id() ) ); $eg = ''; } catch ( BWS_Exception $e ) { $eg = $e->getMessage(); }
 t( 'Mit Freigabe verknüpft', '' === $eg && 1395 === (int) get_post_meta( $gp->get_id(), '_bws_article_id', true ), $eg );
+// Ivo B3 (1.16.6): Zahlen, Kaliber, Farben, Artikelnummer zählen nicht; Umlaute gleich.
+t( 'Namensvergleich: nur Zahlen/Farben/Code -> kein Treffer', ! BWS_Product_Sync::names_match( 'Magazin 9mm schwarz B240', 'Hülsen 9mm Schwarz B240', 'B240' ) );
+t( 'Namensvergleich: Umlaute', BWS_Product_Sync::names_match( 'Gehörschutz Sordin', 'Gehoerschutz Supreme', 'X' ) );
+// Ivo B1: Bestellung verknüpft nicht mit fremdem Artikel.
+$gq = wc_get_product( $gp->get_id() ); $gq->delete_meta_data( '_bws_link_confirmed' ); $gq->delete_meta_data( '_bws_article_id' ); $gq->save_meta_data(); delete_post_meta( $gq->get_id(), '_bws_article_id' );
+try { BWS_Product_Sync::ensure_article( wc_get_product( $gq->get_id() ), false ); $e1 = ''; } catch ( BWS_Exception $e ) { $e1 = $e->getMessage(); }
+t( 'Bestellung: fremder Artikel nicht verknüpft (Ivo B1)', false !== strpos( $e1, 'passt nicht' ) && ! get_post_meta( $gq->get_id(), '_bws_article_id', true ), $e1 );
 t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );

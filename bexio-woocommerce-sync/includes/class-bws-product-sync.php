@@ -210,6 +210,7 @@ class BWS_Product_Sync {
 			} catch ( BWS_Exception $e ) {
 				$taken = 422 === $e->getCode() && false !== strpos( $e->getMessage(), 'intern_code' ) ? self::find_article_id( $payload['intern_code'] ) : null;
 				if ( $taken && $taken !== $article_id ) {
+					self::guard_first_link( $product, $taken, $payload ); // Ivo B2.
 					// Die neue Artikelnummer gehört in bexio schon einem anderen Artikel -> mit diesem verknüpfen.
 					bws_log( 'notice', sprintf( 'Produkt #%d: Artikelnummer %s gehört in bexio zu Artikel %d – Verknüpfung von %d auf %d geändert.', $product->get_id(), $payload['intern_code'], $taken, $article_id, $taken ) );
 					$result = $client->post( '2.0/article/' . $taken, $update );
@@ -218,6 +219,7 @@ class BWS_Product_Sync {
 					// (z. B. nach Doubletten-Bereinigung), erst wenn keiner existiert neu anlegen.
 					$found = self::find_article_id( $payload['intern_code'] );
 					if ( $found && $found !== $article_id ) {
+						self::guard_first_link( $product, $found, $payload ); // Ivo B2.
 						bws_log( 'notice', sprintf( 'Produkt #%d: bexio-Artikel %d gelöscht, Artikelnummer %s gehört zu Artikel %d – neu verknüpft.', $product->get_id(), $article_id, $payload['intern_code'], $found ) );
 						$result = $client->post( '2.0/article/' . $found, $update );
 					} else {
@@ -407,6 +409,8 @@ class BWS_Product_Sync {
 		if ( '' !== $sku ) {
 			$article_id = self::find_article_id( $sku );
 			if ( $article_id ) {
+				// Ivo B1 (1.16.6): auch hier nur bei passendem Namen verknüpfen (sonst freie Position).
+				self::guard_first_link( $product, $article_id, array( 'intern_code' => $sku, 'intern_name' => wp_strip_all_tags( $product->get_name() ) ) );
 				update_post_meta( $product->get_id(), self::META_ARTICLE_ID, $article_id );
 				$product->update_meta_data( self::META_ARTICLE_ID, $article_id );
 				bws_log( 'info', sprintf( 'Produkt #%d mit bestehendem bexio-Artikel %d (%s) verknüpft.', $product->get_id(), $article_id, $sku ) );
@@ -511,7 +515,7 @@ class BWS_Product_Sync {
 		}
 		$hit = self::find_article( $payload['intern_code'] );
 		$theirs = (string) ( $hit['intern_name'] ?? '' );
-		if ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs ) ) {
+		if ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs, (string) $payload['intern_code'] ) ) {
 			return;
 		}
 		throw new BWS_Exception( sprintf( 'Artikelnummer %s gehört in bexio zu «%s», das passt nicht zu «%s». Nicht verknüpft, damit der bexio-Artikel nicht überschrieben wird. Artikelnummer in bexio oder im Shop eindeutig machen oder Meta %s=yes setzen.', $payload['intern_code'], $theirs, $payload['intern_name'], self::META_LINK_OK ) );
@@ -520,15 +524,36 @@ class BWS_Product_Sync {
 	/**
 	 * Haben zwei Artikelnamen mindestens ein gemeinsames Wort (ab 3 Zeichen, ohne Allerweltswörter)?
 	 */
-	public static function names_match( $a, $b ) {
-		$words = function ( $s ) {
-			$s = function_exists( 'mb_strtolower' ) ? mb_strtolower( html_entity_decode( $s, ENT_QUOTES, 'UTF-8' ) ) : strtolower( $s );
-			$w = preg_split( '/[^\p{L}\p{N}]+/u', $s, -1, PREG_SPLIT_NO_EMPTY );
-			$stop = array( 'und', 'mit', 'für', 'fuer', 'der', 'die', 'das', 'schwarz', 'black', 'the', 'and', 'for' );
-			return array_diff( array_filter( $w, function ( $x ) { return mb_strlen( $x ) >= 3; } ), $stop );
+	public static function names_match( $a, $b, $code = '' ) {
+		$norm = function ( $s ) use ( $code ) {
+			$s = html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' );
+			$s = function_exists( 'mb_strtolower' ) ? mb_strtolower( $s ) : strtolower( $s );
+			if ( '' !== (string) $code ) {
+				$c = function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) $code ) : strtolower( (string) $code );
+				$s = str_replace( $c, ' ', $s ); // Ivo B3: die Artikelnummer selbst zählt nicht.
+			}
+			return strtr( $s, array( 'ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss', 'é' => 'e', 'è' => 'e', 'à' => 'a' ) );
+		};
+		// Ivo B3: Zahlen, Kaliber, Masse und Allerweltswörter zählen nicht als Gemeinsamkeit.
+		$stop = array(
+			'und', 'mit', 'fuer', 'der', 'die', 'das', 'den', 'von', 'the', 'and', 'for', 'with',
+			'munition', 'kaliber', 'kal', 'mag', 'magnum', 'magazin', 'schuss', 'stueck', 'stk', 'set', 'pack', 'neu', 'new',
+			'schwarz', 'black', 'fde', 'oliv', 'olive', 'gruen', 'green', 'tan', 'coyote', 'grau', 'grey', 'gray', 'weiss', 'white',
+			'rot', 'red', 'blau', 'blue', 'braun', 'brown', 'farbe',
+		);
+		$words = function ( $s ) use ( $norm, $stop ) {
+			$w = preg_split( '/[^\p{L}\p{N}]+/u', $norm( $s ), -1, PREG_SPLIT_NO_EMPTY );
+			$w = array_filter(
+				$w,
+				function ( $x ) {
+					return ( function_exists( 'mb_strlen' ) ? mb_strlen( $x ) : strlen( $x ) ) >= 3 && ! preg_match( '/\d/', $x );
+				}
+			);
+			return array_diff( $w, $stop );
 		};
 		return (bool) array_intersect( $words( $a ), $words( $b ) );
 	}
+
 
 	/**
 	 * Artikel-Nr. für bexio (SKU, sonst "WC-<ID>").
