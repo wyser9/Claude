@@ -254,7 +254,7 @@
 "on_sale": false,
 "price": "18990",
 "regular": "18990",
-"short": "1.000 Lumen (Hoch-Modus) Multi-Fuel – Verwendet ein aufladbares Streamlight SL-B26 ® -geschütztes Li-Ion-USB-Batteriepack oder zwei CR123A-Lithiumbatterien Der SL-B26-Batteriepack verwandelt den ProTac HL-X in ein per USB aufladbares System Die integrierte Sicherheitsschaltung schützt die Batterie v",
+"short": "Streamlight ProTac HL-X USB: taktische Taschenlampe mit 1000 Lumen, USB-ladbarem Akku SL-B26 oder zwei CR123A, Endkappenschalter mit drei Programmen und IP68. Mit Ladekabel und Holster.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/streamlight-taschenlampe-protac-hl-x-mit-usb-batterie/"
 },
@@ -718,7 +718,7 @@
 "on_sale": true,
 "price": "199900",
 "regular": "224900",
-"short": "Die Springfield Armory Prodigy mit Hex Dragonfly ist eine hochpräzise Pistole, die durch ihre robuste Konstruktion und die fortschrittliche Hex Dragonfly Optik überzeugt. Ideal für Wettkämpfe und taktische Einsätze.",
+"short": "Springfield Armory 1911 DS Prodigy im Kaliber 9x19mm mit doppelreihigem Magazin, Polymer-Griffmodul, beidseitiger Sicherung und ab Werk montiertem Rotpunktvisier HEX Dragonfly. Ausführungen mit 4.25″ oder 5″ Lauf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/springfield-prodigy-1911-mit-hex-dragonfly-2/"
 },
@@ -987,7 +987,7 @@
 "on_sale": true,
 "price": "4990",
 "regular": "5990",
-"short": "Magazinbehälter von MTM Case-Gard in Coyote für bis zu 15 AR15-Magazine .223 / 5.56, mit Schaumstoff, O-Ring-Dichtung, zwei Verschlüssen und Lasche für ein Vorhängeschloss.",
+"short": "MTM Tactical Mag Can in Coyote für 15 AR-15-Magazine .223 / 5.56 (20 oder 30 Schuss), mit vorgeschnittenem Schaumstoff, O-Ring-Dichtung, zwei Verschlüssen, Laschen für drei Vorhängeschlösser und Stapelrippen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-tactical-mag-can-223/"
 },
@@ -1142,7 +1142,7 @@
 "on_sale": false,
 "price": "5750",
 "regular": "5750",
-"short": "Der B&T Vordergriff zur Festmontage bietet maximale Stabilität und Kontrolle für deine Waffe. Mit seiner robusten Bauweise, dem ergonomischen Design und der einfachen Installation ist er die ideale Wahl für professionelle Anwender und anspruchsvolle Schützen.",
+"short": "Vordergriff von B&T zur festen Montage auf NAR- und Picatinny-Schienen, mit Rändelschraube befestigt. Hohl, mit abschraubbarem Deckel als Staufach, aus schwarzem Kunststoff, 130mm hoch und 96g leicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-vordergriff-zur-festmontage/"
 },
@@ -1256,7 +1256,7 @@
 "on_sale": false,
 "price": "75350",
 "regular": "75350",
-"short": "Aimpoint ® Zielgerät Micro H-2 Schwarz Das Aimpoint ® Zielgerät Micro H-2 Schwarz ist ein hochpräzises und zuverlässiges Reflexvisier, das speziell für den Einsatz auf Kurzwaffen, Langwaffen und Schrotflinten entwickelt wurde. Mit seiner kompakten Bauweise, robusten Konstruktion und hervorragenden L",
+"short": "Aimpoint Micro H-2 Rotpunktvisier mit 2 MOA Punkt, 12 Helligkeitsstufen und CR2032-Batterie für rund 50 000 Stunden. Mit LRP-Picatinny-Montage und 39 mm Distanzstück, wasserdicht bis 5 m, 190 g mit Montage.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/aimpoint-zielgeraet-micro-h-2/"
 },
@@ -1361,7 +1361,7 @@
 "on_sale": false,
 "price": "51990",
 "regular": "51990",
-"short": "Holosun SCS MOS GR Der Holosun SCS MOS GR ist ein fortschrittliches Reflexvisier, das speziell für moderne Schusswaffen entwickelt wurde und eine aussergewöhnliche Präzision sowie Benutzerfreundlichkeit bietet. Dieses Visier ist ideal für Jäger, Sportschützen und taktische Einsatzkräfte, die auf höc",
+"short": "Holosun SCS MOS GR: Solar-Leuchtpunktvisier mit Titangehäuse für Glock-MOS-Schlitten, grünes Multi-Absehen mit 2 MOA Punkt und 32 MOA Kreis, automatische Helligkeit, eingebauter Akku und IP67.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/holosun-scs-mos-gr/"
 },
@@ -1523,7 +1523,7 @@
 "on_sale": false,
 "price": "152900",
 "regular": "152900",
-"short": "Der Eotech HHS II kombiniert das EXPS2-2 Holographic Sight mit dem G33.STS Magnifier für schnelle Zielerfassung und präzise Vergrösserung auf kurze und lange Distanzen.",
+"short": "Holografisches Hybridsystem aus dem Visier EXPS2-2 (68-MOA-Ring mit 2 Punkten, CR123) und dem 3-fach-Magnifier G33 mit STS-Schwenkmontage. Komplett 635 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hhs-ii-hws-exps2-2-mit-g33-magnifier/"
 },
@@ -1538,7 +1538,7 @@
 "on_sale": false,
 "price": "149900",
 "regular": "149900",
-"short": "Das Eotech Vudu 1-6×24 bietet eine flexible 1-6x Vergrösserung, robuste Bauweise und herausragende Optik, perfekt für schnelle Zielerfassung und präzises Schiessen.",
+"short": "Variables Zielfernrohr 1-6×24 mit Absehen in der ersten Bildebene (SR1 MRAD, SR2 oder SR3 MOA), 30-mm-Mittelrohr aus Aluminium, 570 g, mit Schnellverstellhebel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-vudu-1-6x24-ffp/"
 },
@@ -1711,7 +1711,7 @@
 "on_sale": false,
 "price": "179900",
 "regular": "179900",
-"short": "Die Beretta PMXs ist ein halbautomatischer Karabiner (zivile Version der PMX) im Kaliber 9x19mm mit robuster Bauweise, ausklappbarem Schaft und Picatinny-Schiene. Magazin mit 30 Schuss.",
+"short": "Die Beretta PMXs ist ein halbautomatischer Karabiner (zivile Version der PMX) im Kaliber 9x19mm mit Masseverschluss, Klappschaft, Picatinny-Schiene und beidseitiger Bedienung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-pmxs/"
 },
@@ -1795,7 +1795,7 @@
 "on_sale": false,
 "price": "91800",
 "regular": "91800",
-"short": "Die Beretta 92FS Bronze-Cerakote vereint präzise Schussleistung und Zuverlässigkeit mit einer eleganten Bronze-Cerakote-Beschichtung. Perfekt für Schützen, Sammler und professionelle Anwender.",
+"short": "Die Beretta 92FS Bronze-Cerakote ist die klassische 92FS im Kaliber 9x19mm mit bronzefarbener Cerakote-Beschichtung (Burnt Bronze), 15-Schuss-Magazin und Single/Double-Action-Abzug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92fs-bronze-cerakote/"
 },
@@ -1809,7 +1809,7 @@
 "on_sale": false,
 "price": "91800",
 "regular": "91800",
-"short": "Die Beretta 92FS Grey Cerakote vereint präzise Schussleistung und Zuverlässigkeit mit einer modernen grauen Cerakote-Beschichtung. Perfekt für Schützen, Sammler und professionelle Anwender.",
+"short": "Die Beretta 92FS Grey Cerakote ist die klassische 92FS im Kaliber 9x19mm mit grauer Cerakote-Beschichtung (Sniper Gray), 15-Schuss-Magazin und Single/Double-Action-Abzug.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92fs-grey-cerakote/"
 },
@@ -2358,7 +2358,7 @@
 "on_sale": false,
 "price": "14400",
 "regular": "14400",
-"short": "Die Springfield Armory AOS Mounting Plate ermöglicht eine präzise Optikmontage auf 1911 DS-Modellen. Kompatibel mit gängigen Rotpunktvisieren, leicht zu installieren und robust für jede Situation.",
+"short": "Adapterplatte des Agency Optic System (AOS) von Springfield Armory für die 1911 DS. Damit montierst du ein Rotpunktvisier auf den Optics-Ready-Schlitten, in sechs Ausführungen je nach Footprint deines Visiers.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/springfield-armory-aos-mounting-plate-1911-ds/"
 },
@@ -2796,7 +2796,7 @@
 "on_sale": false,
 "price": "23990",
 "regular": "23990",
-"short": "Der Strike Industries OPPRESSOR Universal ist ein vielseitiger Mündungsaufsatz, der Rückstoss und Mündungsfeuer reduziert. Kompatibel mit verschiedenen Strike Industries Kompensatoren, ideal für taktische Anwendungen.",
+"short": "Aufsatz von Strike Industries, der Knall und Druckwelle deines Kompensators nach vorne umlenkt. Für Mündungsgeräte bis 25.00mm Aussendurchmesser auf 1/2″- und 5/8″-Gewinde, in .223/5.56, .308/7.62 und 9mm, mit 3-Lug-QD-Basis.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-oppressor-universal-muendungsaufsatz-fuer-reduzierte-rueckstosskraefte/"
 },
@@ -2992,7 +2992,7 @@
 "on_sale": false,
 "price": "2580",
 "regular": "2580",
-"short": "Strike Industries AR15 Magazin in Smoke mit 32 Schuss Kapazität. Transparent getönte Ausführung zur visuellen Kontrolle des Magazinstands.",
+"short": "Strike Industries AR15 Magazin in Smoke mit 32 Schuss für .223 Rem / 5.56 NATO. Leichtes Polymergehäuse, transparent getönt zur Kontrolle des Füllstands, mit Anti-Tilt-Zubringer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-strike-ar15-magazine-32-rounds-smoke-hochwertiges-32-schuss-magazin/"
 },
@@ -3641,7 +3641,7 @@
 "on_sale": false,
 "price": "49900",
 "regular": "49900",
-"short": "Die Stoeger STR-9 Combat X bietet Präzision und Zuverlässigkeit im Kaliber 9 mm, perfekt für Sport und Verteidigung. Mit erweiterter Magazinkapazität und Rotpunkt-Montageoption.",
+"short": "Die Stoeger STR-9 Combat X ist eine Polymerpistole im Kaliber 9x19mm mit 17-Schuss-Magazin, 108 mm Lauf und Optic-Ready-Schlitten für ein Rotpunktvisier mit Adapterplatte. Für Sportschützen und das Training auf dem Stand.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/str-9-combat-x-stoeger-9x19-pistole/"
 },
@@ -4733,7 +4733,7 @@
 "on_sale": false,
 "price": "7900",
 "regular": "7900",
-"short": "Das G-Code RTI Accessory Kit (SERPA Holsters) ermöglicht die Integration von SERPA-Holstern in G-Code RTI-Systeme. Robust, leicht und vielseitig einsetzbar.",
+"short": "Das G-Code RTI Accessory Kit (GCA98) bindet Blackhawk SERPA Holster in das G-Code RTI System ein. Adapter aus Polymer für Gürtel, MOLLE und Beinplattform.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-accessory-kit-adapter-fuer-serpa-holster-gca98/"
 },
@@ -4775,7 +4775,7 @@
 "on_sale": false,
 "price": "4490",
 "regular": "4490",
-"short": "Der G-Code RTI H-MAR MOLLE Adapter bietet eine stabile und flexible Holster-Montage auf MOLLE-Plattformen. Perfekt für professionelle Nutzer, die schnellen Zugriff benötigen.",
+"short": "Adapter für RTI-kompatible Holster an MOLLE-Westen, Plattenträgern und MOLLE-Gürteln, aus Polymer, in Coyote, OD Green und Schwarz.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/g-code-rti-h-mar-molle-adapter-sichere-holster-montage/"
 },
@@ -4817,7 +4817,7 @@
 "on_sale": false,
 "price": "5190",
 "regular": "5190",
-"short": "Der G-Code RTI Paddle Adapter ist eine praktische und komfortable Lösung zur Befestigung von RTI-kompatiblen Holstern. Robust, ergonomisch und vielseitig einsetzbar.",
+"short": "Paddle-Aufnahme für Holster und Zubehör mit RTI-Schnittstelle, wird an der Hose oder am Gürtel getragen. In OD Green, Schwarz und Tan.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/g-code-rti-paddle-adapter-komfortable-holster-befestigung/"
 },
@@ -4915,7 +4915,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Magpul QD Sling Swivel in Schwarz: Riemenbügel aus gehärtetem Stahl mit Druckknopf, 360 Grad drehbar, für Push-Button-QD-Sockel an Schaft, Schiene und Zubehör.",
+"short": "Magpul QD Sling Swivel in Schwarz: Riemenbügel aus manganphosphatiertem Stahl mit Druckknopf, für Gurtband mit 1-1/4″ Breite und Push-Button-QD-Sockel an Schaft, Schiene und Zubehör.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-qd-sling-swivel-hochwertige-schnellverschlussloesung/"
 },
@@ -5237,7 +5237,7 @@
 "on_sale": false,
 "price": "1800",
 "regular": "1800",
-"short": "Fiocchi Rubber Baton cal. 12/70: Schrotpatrone mit Gummigeschoss, Kal. 12, Packung mit 10 Patronen.",
+"short": "Fiocchi Rubber Baton cal. 12/70: Patrone mit bleifreiem Gummigeschoss 4.7g, Hülse 12/70/27, Rundbördel, Packung mit 10 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/fiocchi-rubber-baton-cal-12-70-zuverlaessige-gummigeschoss-patronen/"
 },
@@ -5771,7 +5771,7 @@
 "on_sale": false,
 "price": "79900",
 "regular": "79900",
-"short": "Das EOTECH HWS 552 bietet holografische Präzision, Nachtsichtkompatibilität und Robustheit – optimal für taktische Einsätze und Sportschützen.",
+"short": "Holografisches Visier mit 68-MOA-Ring und 1-MOA-Punkt, Nachtsichtmodus (Gen I bis III+), 2 AA-Batterien mit bis 2500 h Laufzeit und Wasserdichtigkeit bis 10 m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-552-praezision-und-nachtsichtkompatibilitaet/"
 },
@@ -5786,7 +5786,7 @@
 "on_sale": false,
 "price": "156900",
 "regular": "156900",
-"short": "Das Eotech Vudu 1-8×24 SFP überzeugt mit hochwertiger Optik, HC3 MOA-Absehen und robuster Bauweise. Ideal für Präzision und schnelle Zielerfassung.",
+"short": "Variables Zielfernrohr 1-8×24 mit beleuchtetem HC3-Absehen in der zweiten Bildebene, 30-mm-Mittelrohr aus Flugzeugaluminium, 590 g, mit Schnellverstellhebel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-vudu-1-8x24-sfp-hochwertiges-zielfernrohr-mit-hc3-reticle/"
 },
@@ -5801,7 +5801,7 @@
 "on_sale": false,
 "price": "89900",
 "regular": "89900",
-"short": "Das EOTECH HWS 558 ist ein robustes, nachsichtfähiges holografisches Visier mit 1 MOA Punkt und werkzeugloser Montage. Ideal für taktische Anwendungen.",
+"short": "Holografisches Visier mit 68-MOA-Ring und 1-MOA-Punkt, Nachtsichtmodus (Gen I bis III+), Schnellspannmontage für Picatinny, 2 AA-Batterien und Wasserdichtigkeit bis 10 m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-558-hochwertiges-holografisches-visier-mit-nv-kompatibilitaet/"
 },
@@ -5903,7 +5903,7 @@
 "on_sale": false,
 "price": "66900",
 "regular": "66900",
-"short": "Das EOTECH HWS 300 Blackout wurde speziell für das Kaliber .300 BLK entwickelt. Mit zweifachem Ballistik-Absehen für Subsonic & Supersonic Munition, 20 Helligkeitsstufen und robuster Bauweise ideal für anspruchsvolle Einsätze.",
+"short": "Kompaktes holografisches Visier der XPS2-Reihe mit zwei Haltepunkten für .300 Blackout (Unterschall und Überschall), CR123-Batterie mit bis 1000 h Laufzeit, 20 Helligkeitsstufen und 255 g Gewicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-300-blackout-holografisches-visier-fuer-300-blk/"
 },
@@ -5918,7 +5918,7 @@
 "on_sale": false,
 "price": "60690",
 "regular": "60690",
-"short": "Das EOTECH HWS 512 ist ein holografisches Visier mit schneller Zielerfassung , robuster Bauweise und AA-Batteriebetrieb . Ideal für den professionellen Einsatz und sportliches Schiessen.",
+"short": "Holografisches Visier mit 68-MOA-Ring und 1-MOA-Punkt, Betrieb mit 2 AA-Batterien (bis 2500 h mit Lithium), 20 Helligkeitsstufen und Montage auf Weaver- oder Picatinny-Schiene. Ohne Nachtsichtmodus.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/otech-hws-512-robustes-holografisches-visier-mit-aa-betrieb/"
 },
@@ -5933,7 +5933,7 @@
 "on_sale": false,
 "price": "175990",
 "regular": "175990",
-"short": "Das EOTECH HHS V bietet ein kompaktes holografisches Visier mit 4-Punkt-Absehen , kombiniert mit einem G45 Magnifier für 5x Vergrösserung . Perfekt für dynamische Einsätze mit schnellem Wechsel zwischen Nah- und Distanzzielen.",
+"short": "Das EOTech HHS V kombiniert das holografische Visier EXPS3-4 mit 4-Dot Speed Ring Absehen und den klappbaren Magnifier G45 mit 5-facher Vergrösserung, nachtsichtkompatibel und für Picatinny-Schienen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hhs-v-holografisches-visier-mit-g45-magnifier-fuer-1-5x-vergroesserung/"
 },
@@ -6846,7 +6846,7 @@
 "on_sale": false,
 "price": "175900",
 "regular": "175900",
-"short": "Die Beretta 1301 Tactical Gen2 ist eine blitzschnelle Selbstladeflinte mit dem revolutionären BLINK-Gassystem , optimaler Ergonomie und hoher Modularität – perfekt für den professionellen Einsatz.",
+"short": "Die Beretta 1301 Tactical Gen2 ist eine halbautomatische Flinte im Kaliber 12/76 mit B-LINK-Gassystem, 47cm Lauf, OCHP-Chokeaufnahme, M-LOK-Vorderschaft, Mesa Tactical Schaft und Ghost-Ring-Visierung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-1301-tactical-gen-2-selbstladeflinte-mit-m-lok-vorderschaft/"
 },
@@ -7200,7 +7200,7 @@
 "on_sale": false,
 "price": "23990",
 "regular": "23990",
-"short": "Robustes und gepolstertes AIM Gewehrfutteral in Grün für Langwaffen bis 100 cm. Mit Rucksackgurten, Aussentasche und strapazierfähigem Cordura.",
+"short": "Kompaktes, gepolstertes Gewehrfutteral in Grün für Karabiner und kurze Gewehre bis 99 cm Gesamtlänge. Als Rucksack tragbar, aus 1000D Cordura.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/aim-gewehrfutteral-gruen-mod-40-fuer-langwaffen-bis-100-cm/"
 },
@@ -7214,7 +7214,7 @@
 "on_sale": false,
 "price": "24590",
 "regular": "24590",
-"short": "Widerstandsfähiges AIM Gewehrfutteral für Langwaffen bis 114 cm. Mit Polsterung, Aussentasche und Rucksackträgern – in robuster Cordura-Qualität.",
+"short": "Gepolstertes Futteral für Karabiner und kurze Gewehre bis 109 cm Gesamtlänge. Mit Rucksackträgern und zwei Aussentaschen, aus 1000D Cordura.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/aim-gewehrfutteral-45-mod-45-fuer-waffen-bis-114-cm/"
 },
@@ -7332,7 +7332,7 @@
 "on_sale": true,
 "price": "22900",
 "regular": "24990",
-"short": "AIM 50 Tactical Drag Bag für Langwaffen bis 124 cm. Robuste, gepolsterte Tasche mit Rucksackfunktion, 3 Aussentaschen & viel Stauraum.",
+"short": "Gepolsterte Gewehrtasche für Gewehre bis 125 cm Gesamtlänge. Mit Rucksackträgern, Putzstockfach und zwei grossen Aussentaschen, aus 1000D Cordura.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/tactical-drag-bag-aim-50-gewehrtasche-fuer-profis-bis-124-cm/"
 },
@@ -7346,7 +7346,7 @@
 "on_sale": false,
 "price": "25990",
 "regular": "25990",
-"short": "AIM 55 Tactical Drag Bag für Gewehre bis 134 cm. Mit Rucksackfunktion, Polsterung & 3 Aussentaschen – ideal für Profis & taktischen Einsatz.",
+"short": "Gewehrtasche für lange Präzisionsgewehre bis 135 cm Gesamtlänge. Gepolstert, als Rucksack tragbar, mit zwei Aussentaschen, aus 1000D Cordura.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tactical-drag-bag-aim-55-gewehrtasche-fuer-waffen-bis-134-cm/"
 },
@@ -7360,7 +7360,7 @@
 "on_sale": false,
 "price": "26990",
 "regular": "26990",
-"short": "AIM 60 Tactical Drag Bag für Gewehre bis 139 cm. Extrem robust, gepolstert, mit Rucksackfunktion – ideal für Profis und lange Waffen.",
+"short": "Die längste Gewehrtasche von AIM: für Gewehre bis 150 cm Gesamtlänge, auch mit Schalldämpfer oder Mündungsbremse. Als Rucksack tragbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tactical-drag-bag-aim-60-gewehrtasche-fuer-lange-waffen-bis-139-cm/"
 },
@@ -9349,7 +9349,7 @@
 "on_sale": false,
 "price": "169900",
 "regular": "169900",
-"short": "Die Beretta 92X Dark Series ist eine moderne 9mm Pistole mit taktischem Look, ergonomischem Griff, Picatinny-Schiene und höchster Zuverlässigkeit.",
+"short": "Beretta 92X Dark Series im Kaliber 9mm Para: Stahlrahmen Vertec, Brigadier-Schlitten mit Optikschnitt, Xtreme-S Abzug, Fiberoptik-Korn, 18 Schuss und Aluminium-Griffschalen in Blau, Gelb, Rot oder Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92x-dark-series-9mm-pistole-mit-modernem-taktischem-design/"
 },
@@ -9378,7 +9378,7 @@
 "on_sale": false,
 "price": "61900",
 "regular": "61900",
-"short": "Die Stoeger STR-9 Combat SX Smoked Bronze ist eine 9mm Optic-Ready Pistole mit Kompensator-Option, drei Magazinen, Holster und Picatinny-Schiene.",
+"short": "Die Stoeger STR-9 Combat SX Smoked Bronze ist eine 9mm Pistole mit Optic-Ready-Schlitten und vier Plattensätzen, Laufgewinde 1/2×28 für einen Kompensator, Picatinny-Schiene, drei Magazinen und Holster.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-str-9-combat-sx-smoked-bronze-9mm-optic-ready-pistole-mit-3-magazinen/"
 },
@@ -9421,7 +9421,7 @@
 "on_sale": false,
 "price": "46900",
 "regular": "46900",
-"short": "Die Stoeger P3000 Tactical 12/76 ist eine robuste Pump-Action Schrotflinte mit 7-Schuss-Magazin, Picatinny-Schiene, M-LOK und verstellbarer Visierung.",
+"short": "Die Stoeger P3000 Tactical ist eine Pump-Action-Flinte im Kaliber 12/76 mit 480mm Lauf, 7-Schuss-Magazin, Picatinny-Schiene, M-LOK-Einsätzen und verstellbarer Ghost-Ring-Visierung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-p3000-tactical-12-76-pump-action-schrotflinte-7-schuss/"
 },
@@ -9435,7 +9435,7 @@
 "on_sale": false,
 "price": "62900",
 "regular": "62900",
-"short": "Die Stoeger M3000 Tactical 12/76 ist eine halbautomatische Schrotflinte mit 7-Schuss-Magazin, Picatinny-Schiene, M-LOK-System und verstellbarer Visierung.",
+"short": "Die Stoeger M3000 Tactical ist eine halbautomatische Flinte im Kaliber 12/76 mit 480mm Lauf, 7-Schuss-Magazin, Picatinny-Schiene, M-LOK-Einsätzen und verstellbarer Ghost-Ring-Visierung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-m3000-tactical-12-76-halbautomatische-schrotflinte-7-schuss/"
 },
@@ -9746,7 +9746,7 @@
 "on_sale": false,
 "price": "75900",
 "regular": "75900",
-"short": "Eotech XPS2-1 – kompaktes holographisches Visier mit 1-MOA Punktabsehen. Perfekt für schnelle Zielerfassung und präzise Treffer auf mittlere Distanzen.",
+"short": "Eotech XPS2-1: kompaktes holografisches Visier mit einzelnem 1-MOA-Punkt, einer CR123-Batterie, 255g Gewicht und Montage für Weaver- und Picatinny-Schienen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-xps2-1-holographisches-visier-mit-1-moa-punkt/"
 },
@@ -9761,7 +9761,7 @@
 "on_sale": false,
 "price": "75900",
 "regular": "75900",
-"short": "Eotech XPS2-0 (68 MOA Ring und 1 MOA Dot) – kompaktes, robustes holographisches Visier für schnelle Zielerfassung und zuverlässigen Dauereinsatz auf MSR/AR-Plattformen.",
+"short": "Eotech XPS2-0: kompaktes holografisches Visier mit 68-MOA-Ring und 1-MOA-Punkt, einer CR123-Batterie, 255g Gewicht und Montage für Weaver- und Picatinny-Schienen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-xps2-0-holographisches-visier-kompakt-robust/"
 },
@@ -10380,7 +10380,7 @@
 "on_sale": false,
 "price": "99900",
 "regular": "99900",
-"short": "Das Eotech HWS EXPS3 DCR TAN ist ein kompaktes holografisches Visier mit NV-Kompatibilität, 68 MOA Absehen und robuster Schnellmontage. Ideal für taktische und sportliche Anwendungen.",
+"short": "Eotech EXPS3 DCR Tan: holografisches Visier mit DCR-Absehen (68-MOA-Ring mit Chevron), Seitentasten, Nachtsichtkompatibilität, Schnellspannmontage für Picatinny und 317.5g Gewicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-exps3-dcr-tan-kompaktes-holografisches-visier/"
 },
@@ -11242,7 +11242,7 @@
 "on_sale": false,
 "price": "43900",
 "regular": "43900",
-"short": "Das EOTech EFLX Mini Reflex Sight mit 3 MOA Punkt ist ein kompaktes, robustes Rotpunktvisier für Pistolen und Langwaffen mit DeltaPoint Pro Footprint.",
+"short": "EOTech EFLX Mini Reflex Sight 3 MOA in Tan: offenes Rotpunktvisier mit 3-MOA-Punkt, Leupold DeltaPoint Pro Footprint, 6061-Aluminium, 35g und Batteriefach oben (CR2032).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-eflx-mini-reflex-sight-3-moa-tan/"
 },
@@ -11257,7 +11257,7 @@
 "on_sale": false,
 "price": "43900",
 "regular": "43900",
-"short": "Das EOTech EFLX Mini Reflex Sight mit 6 MOA Punkt ist ein kompaktes Rotpunktvisier für Pistolen und Langwaffen mit Fokus auf maximale Zielgeschwindigkeit und Zuverlässigkeit.",
+"short": "EOTech EFLX Mini Reflex Sight 6 MOA in Schwarz: offenes Rotpunktvisier mit 6-MOA-Punkt, Leupold DeltaPoint Pro Footprint, 6061-Aluminium, 35g und Batteriefach oben (CR2032).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-eflx-mini-reflex-6-moa-rotpunktvisier/"
 },
@@ -11272,7 +11272,7 @@
 "on_sale": false,
 "price": "43900",
 "regular": "43900",
-"short": "Das EOTech EFLX Mini Reflex Sight in Tan mit 6 MOA Punkt ist ein kompaktes Rotpunktvisier für Pistolen und Langwaffen mit Fokus auf maximale Zielgeschwindigkeit und Zuverlässigkeit.",
+"short": "EOTech EFLX Mini Reflex Sight 6 MOA in Tan: offenes Rotpunktvisier mit 6-MOA-Punkt, Leupold DeltaPoint Pro Footprint, 6061-Aluminium, 35g und Batteriefach oben (CR2032).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-eflx-mini-reflex-sight-6-moa-tan/"
 },
@@ -25720,7 +25720,7 @@
 "on_sale": false,
 "price": "750",
 "regular": "750",
-"short": "Gestickter Armatum Patch in Schildform mit Kettelrand und Hakenklett. 9.3 × 6.8 cm, robust und ideal für Ausrüstung mit Flauschfläche.",
+"short": "Gestickter Armatum Patch in Schildform mit Kettelrand und Hakenklett, 9.3 × 6.8 cm, für Ausrüstung mit Flauschfläche.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-patch-schildform-9-3-x-6-8-cm-mit-hakenklett/"
 },
@@ -26472,7 +26472,7 @@
 "on_sale": false,
 "price": "158900",
 "regular": "158900",
-"short": "Taktische Beretta 9mm Pistole mit RDO, Gewindelauf, Tritiumvisier und Overlanding Kit in Lunar Cerakote.",
+"short": "Beretta M9A4 Overlanding Lunar im Kaliber 9mm Para: RDO-kompatibler Schlitten, Gewindelauf 1/2×28, Tritium-Visiere, Picatinny-Schiene, 18 Schuss, Cerakote in Lunar und Overlanding-Kit mit Taschenlampe und Kompass.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-m9a4-overlanding-kaufen-lunar-cerakote-pistole/"
 },
@@ -26486,7 +26486,7 @@
 "on_sale": false,
 "price": "158900",
 "regular": "158900",
-"short": "Beretta, M9A4 Overlanding, Terra Cerakote, 9mm Pistole, Tactical Pistol, RDO Pistole, Gewindelauf 1/2×28, Tritium Visier, SA DA Pistole, Outdoor Pistole",
+"short": "Beretta M9A4 Overlanding Terra im Kaliber 9mm Para: RDO-kompatibler Schlitten, Gewindelauf 1/2×28, Tritium-Visiere, Picatinny-Schiene, 18 Schuss, Cerakote in Terra und Overlanding-Kit mit Taschenlampe und Kompass.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-m9a4-overlanding-kaufen-terra-cerakote-pistole/"
 },
@@ -39170,7 +39170,7 @@
 "on_sale": false,
 "price": "2490",
 "regular": "2490",
-"short": "Schutzhaube für Holosun 407, 507 und 508. Schützt Optik zuverlässig vor Schmutz und Beschädigungen.",
+"short": "Holosun Schutzhaube HS-PROTECTION-COVER-507-508 aus Gummi für die Reflexvisiere HS507C-X2, HS407C-X2, HE407C-GR-X2 und HE508T-X2. 3.8g leicht, nicht für 407K/507K.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/holosun-407-schutz-schutzhaube/"
 },
@@ -39671,7 +39671,7 @@
 "on_sale": false,
 "price": "115900",
 "regular": "115900",
-"short": "Kompakte Tactical Pistole im Kaliber .380 Auto mit Kompensator, G10 Griff und Optik-Ready System.",
+"short": "Die Beretta 80X Cheetah Tactical Special Edition ist eine kompakte Pistole im Kaliber .380 Auto mit werkseitigem Kompensator, G10-Griffschalen, SA/DA-Abzug, 15-Schuss-Magazin und RDO-Ready-Schlitten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-80x-tactical-cheetah-special-edition/"
 },
@@ -39925,7 +39925,7 @@
 "on_sale": false,
 "price": "38900",
 "regular": "38900",
-"short": "Kompaktes Red Dot mit 2 MOA Punkt. Schnell, präzise und ideal für Pistolen und Carbine.",
+"short": "Holosun HS407C-X3 RD: offenes Rotpunktvisier mit 2 MOA Punkt für RMR-Footprint, 8 Tag- und 4 Nachtsichtstufen, CR1632 mit seitlicher Batterieschublade, IP67 und Gehäuse aus 7075-T6-Aluminium.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/holosun-hs407c-x3-red-dot/"
 },
@@ -41586,7 +41586,7 @@
 "on_sale": false,
 "price": "153900",
 "regular": "153900",
-"short": "Moderne 9×19 Pistole mit Optic-Ready Plattform, ergonomischer Bauweise und klassischer Beretta Zuverlässigkeit für Sport und Einsatz.",
+"short": "Beretta M9A4 im Kaliber 9mm Para: Schlitten für Rotpunktvisiere (Platten separat), Xtreme-Abzug mit kurzem Reset, Tritium-Visiere, dünne 92X-Griffschalen und 18-Schuss-Magazin.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-m9a4-9x19-optic-ready-pistole/"
 },
@@ -44307,7 +44307,7 @@
 "on_sale": false,
 "price": "1250",
 "regular": "1250",
-"short": "Die B&P F2 Legend 20/70 mit 28g Vorlage und Schrotgrösse Nr. 7.5 überzeugt durch hohe Geschwindigkeit, konstante Garbenverteilung und die bewährte F2-Technologie. Ideal für Wettkampf, Training und sportliches Flintenschiessen.",
+"short": "B&P F2 Legend 20/70 mit 28 g Vorlage und Schrotgrösse Nr. 7.5, Kunststoffhülse mit 16 mm Bodenkappe, für Trap, Sporting und Training. Packung mit 25 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bp-f2-legend-20-70-28g-nr-7-5/"
 },
@@ -44713,7 +44713,7 @@
 "on_sale": false,
 "price": "108900",
 "regular": "108900",
-"short": "Die Beretta 92FS OD Green kombiniert die bewährte Zuverlässigkeit und Präzision der legendären 92FS mit einer hochwertigen Cerakote-Beschichtung in OD Green. Eine ideale Pistole für Sportschützen, Sammler und Liebhaber klassischer Dienstwaffen.",
+"short": "Die Beretta 92FS OD Green ist die klassische 92FS im Kaliber 9mm Para mit SA/DA-Abzug, 15-Schuss-Magazin und Cerakote-Finish in OD Green, für Sportschützen und Sammler.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92fs-od-green-pistole-9x19/"
 },
@@ -44727,7 +44727,7 @@
 "on_sale": false,
 "price": "156900",
 "regular": "156900",
-"short": "Die Beretta 94X Performance Production wurde für IPSC und anspruchsvollen Wettkampfsport entwickelt. Mit Xtreme-S Abzug, Vertec Pro Ergonomie, 20-Schuss-Magazin und RDO Ready Plattform bietet sie maximale Geschwindigkeit, Präzision und Kontrolle.",
+"short": "Die Beretta 94X Performance Production ist eine 9mm Wettkampfpistole für die IPSC Production Division: Xtreme-S Abzug, Vertec-Pro-Griffstück, 20-Schuss-Magazin, RDO Ready und 1350g Gewicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-94x-performance-production-9x19/"
 },
@@ -44741,7 +44741,7 @@
 "on_sale": false,
 "price": "33490",
 "regular": "33490",
-"short": "Das Beretta Terrain Futteral für Flinten mit einer Länge von 134 cm bietet zuverlässigen Schutz beim Transport und bei der Lagerung. Die robuste Konstruktion und die praktische Ausstattung machen es zum idealen Begleiter für Jagd und Schiessstand.",
+"short": "Beretta Terrain Futteral (Terrain EVO Leather Gun Case 132cm): Einzelfutteral aus Leder für Bockflinten bis 81cm und Halbautomaten bis 76cm Lauf, mit Kunstfell-Futter, seitlichem SBS-Reissverschluss und verstellbarem Ledergurt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-terrain-futteral-flinte-134-cm/"
 },
@@ -44755,7 +44755,7 @@
 "on_sale": false,
 "price": "22390",
 "regular": "22390",
-"short": "Das Beretta Terrain EVO Canvas Gun Case 132 cm bietet zuverlässigen Schutz für Langwaffen und Optiken. Die robuste Canvas-Konstruktion und die gepolsterte Innenausstattung machen es zur idealen Transportlösung für Jagd und Schiesssport.",
+"short": "Beretta Terrain EVO Canvas Gun Case 132cm: Einzelfutteral für Flinten aus Baumwoll-Canvas mit Leder, weissem Kunstfell-Futter, SBS Zwei-Wege-Reissverschluss und verstellbarem Ledergurt. Für Bockflinten bis 81cm und Halbautomaten bis 76cm Lauf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-terrain-evo-canvas-gun-case-132-cm/"
 },
@@ -45072,7 +45072,7 @@
 "on_sale": false,
 "price": "179900",
 "regular": "179900",
-"short": "Die Beretta 92G Elite LTT verbindet die legendäre Zuverlässigkeit der 92er-Serie mit leistungssteigernden Verbesserungen von Langdon Tactical Technology. Ideal für anspruchsvolle Sportschützen und Wettkämpfer.",
+"short": "Beretta 92G Elite LTT im Kaliber 9mm Para: Full-Size-Pistole mit Vertec/M9A3-Schlitten, G-Abzugsgruppe mit reiner Entspannfunktion, Fiberoptik-Korn und dünnen LTT-Griffschalen. 18 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92g-elite-ltt-full-size-sportpistole/"
 },
@@ -45086,7 +45086,7 @@
 "on_sale": false,
 "price": "330900",
 "regular": "330900",
-"short": "Die Beretta 92G Elite LTT Full Size RDO Ready kombiniert bewährte Beretta-Technik mit moderner Rotpunktvisier-Kompatibilität. Eine erstklassige Sportpistole für höchste Ansprüche.",
+"short": "Die Beretta 92G Elite LTT Full Size RDO Ready verbindet die Technik der 92-Serie mit RDO-Ready-Schlitten für Rotpunktvisiere, Match-Abzug und Entspannhebel (G-Modell). Kaliber 9×19, 18 Schuss, 119mm Lauf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92g-elite-ltt-rdo-full-size-9mm-pistole/"
 },
@@ -45100,7 +45100,7 @@
 "on_sale": false,
 "price": "89900",
 "regular": "89900",
-"short": "Die Beretta 92 FS ist eine der bekanntesten Pistolen der Welt und überzeugt durch Zuverlässigkeit, Präzision und eine komfortable Handhabung. Ideal für Sport, Training und anspruchsvolle Schützen.",
+"short": "Beretta 92 FS im Kaliber 9×19 mm: Ganzmetallpistole mit DA/SA-Abzug, beidseitiger Sicherung mit Entspannfunktion, umsteckbarem Magazinauslöser, 124mm Lauf und 15-Schuss-Magazin.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92-fs-bewaehrte-9mm-sportpistole/"
 },
@@ -45212,7 +45212,7 @@
 "on_sale": false,
 "price": "8490",
 "regular": "8490",
-"short": "Vielseitiges Level-2-Holster für mehr als 150 Pistolen mit montierter SureFire X300 oder X300U-A Waffenlampe. Robuste Konstruktion, schneller Zugriff und sicherer Halt für Sport und Einsatz.",
+"short": "Level-2-Holster für mehr als 150 Pistolen mit montierter SureFire X300 oder X300U-A. Es verriegelt an der Waffenlampe, der Daumenhebel ist in drei Höhen einstellbar. Ausführung für Rechtshänder.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/omnivore-holster-surefire-x300-blackhawk-level-2-rh/"
 },
@@ -48749,7 +48749,7 @@
 "on_sale": false,
 "price": "16990",
 "regular": "16990",
-"short": "Der Strike Industries Aluminium Handguard SPD 6.5″ ist ein speziell für kompatible KRISS Vector Modelle entwickelter Handschutz. Die robuste Aluminiumkonstruktion bietet ein schlankes Design und zusätzliche M-LOK-Schnittstellen für eine individuelle Konfiguration.",
+"short": "Einteiliger, frei schwingender Handschutz von Strike Industries aus 6061-T6-Aluminium für die KRISS Vector SDP mit 6.5″ Lauf, mit M-LOK auf 3, 6 und 9 Uhr und Drop-in-Montage am Lower Receiver.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-kriss-vector-handguard-spd-6-5-aluminium/"
 },
@@ -48875,7 +48875,7 @@
 "on_sale": false,
 "price": "27990",
 "regular": "27990",
-"short": "Die Streamlight TLR-7 HL-X Sub USB 69503 für GLOCK 43X/48 MOS und 43X/48 Rail liefert mit dem mitgelieferten SL-B9 USB-C Akku bis zu 1’000 Lumen, 13’000 Candela und 228 m Reichweite. Multi-Fuel-kompatibel mit SL-B9 oder CR123A, kompakt, IPX7-wasserdicht und inklusive Montageset, Multi-Tool und USB-C",
+"short": "Die Streamlight TLR-7 HL-X Sub USB für GLOCK 43X/48 MOS und Rail liefert bis zu 1000 Lumen und 228m Leuchtweite. SL-B9-Akku und Montageset sind dabei, alternativ läuft sie mit einer CR123A.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tlr-7-hl-x-sub-streamlight-1000-lumen/"
 },
@@ -48889,7 +48889,7 @@
 "on_sale": false,
 "price": "29500",
 "regular": "29500",
-"short": "Die Streamlight TLR-7 HL-X 69459 in Flat Dark Earth liefert mit dem mitgelieferten SL-B9 USB-C Akku bis zu 1’000 Lumen und 22’000 Candela. Kompakte Aluminium-Waffenlampe mit Multi-Fuel-Funktion, beidseitiger Bedienung und Kompatibilität mit CR123A.",
+"short": "Die Streamlight TLR-7 HL-X USB in Flat Dark Earth ist eine kompakte Waffenlampe mit bis zu 1100 Lumen und 303m Leuchtweite. SL-B9-Akku und USB-C-Kabel sind dabei, alternativ läuft sie mit einer CR123A.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7-hl-x-1000-lumen-fde/"
 },
@@ -49140,7 +49140,7 @@
 "on_sale": false,
 "price": "2900",
 "regular": "2900",
-"short": "Das Real Avid Prime-223 ist ein kompaktes, kaliberspezifisches Waffenreinigungsset für Büchsen in .223 Remington und 5.56×45 NATO. Ideal für die regelmässige Laufreinigung und Pflege von AR-15-Plattformen und anderen kompatiblen Büchsen.",
+"short": "Das Real Avid Prime-223 ist ein Reinigungsset für .223 Rem und 5.56mm mit Bronzebürsten für Lauf und Patronenlager, vierteiligem Putzstock, 30 Patches und einem Koffer, der sich flach zur Arbeitsfläche aufklappen lässt.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/real-avid-prime-223-reinigungsset-223-5-56/"
 },
@@ -54978,7 +54978,7 @@
 "on_sale": false,
 "price": "79900",
 "regular": "79900",
-"short": "Eotech HWS EXPS2-0 holografisches Zielgerät mit 68 MOA Ring und 1 MOA Dot. 1x Vergrösserung, 20 Helligkeitsstufen, seitliche Bedienelemente und QD-Montage für Picatinny. CR123-Batterie, 317.5g, Farbe Schwarz. Nicht nachsichtkompatibel.",
+"short": "Eotech HWS EXPS2-0 holografisches Zielgerät mit 68 MOA Ring und 1 MOA Dot. 1x Vergrösserung, 20 Helligkeitsstufen, seitliche Bedienelemente und QD-Montage für Picatinny. CR123-Batterie, 317.5g, Farbe Schwarz. Nicht nachtsichtkompatibel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-hws-exps2-0-red-dot-schwarz/"
 },
@@ -62823,7 +62823,7 @@
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "350 Lumen (Hoch-Modus, mit CR123A), Reichweite bis 160 Meter Multi-Fuel: nimmt eine einzelne AA-Alkaline-, AA-Lithium- oder CR123A-Lithiumbatterie auf TEN-TAP®-Programmierung mit drei wählbaren Betriebsprogrammen Ultrakompakt: nur 10.8 cm lang, ideal als Alltagstaschenlampe (EDC)",
+"short": "Die Streamlight ProTac 1L-1AA ist eine 10.8cm kurze Taschenlampe für eine AA- oder CR123A-Batterie. Sie liefert bis zu 350 Lumen, bietet drei TEN-TAP-Programme und ist nach IPX7 wasserdicht.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-taschenlampe-protac-1l-1aa-schwarz/"
 },
@@ -64273,7 +64273,7 @@
 "on_sale": false,
 "price": "36640",
 "regular": "36640",
-"short": "Die Streamlight TLR-1 HL-X USB ist eine kompakte Waffenlampe mit 1500 Lumen, wiederaufladbaren SL-B9-Akkus und USB-C-Ladekabel im Lieferumfang. Gehäuse aus Flugzeugaluminium, Farbe Schwarz.",
+"short": "Die Streamlight TLR-1 HL-X USB ist eine Waffenlampe mit bis zu 1500 Lumen und 283m Leuchtweite. Im Lieferumfang sind zwei SL-B9-Akkus und ein USB-C-Kabel, der Akkuwechsel gelingt von vorne ohne Demontage.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/streamlight-tlr-1-hl-x-usb-waffenlampe-schwarz/"
 },
@@ -65662,7 +65662,7 @@
 "on_sale": false,
 "price": "3490",
 "regular": "3490",
-"short": "Magazin mit 22 Schuss im Kaliber 9mm Para für die Pistolen HS Produkt XDM und SF19 Elite. Erwerb mit kantonaler Ausnahmebewilligung für Sportschützen oder Sammler und Ausweiskopie.",
+"short": "Magazin mit 22 Schuss im Kaliber 9mm Para für die Pistolen HS Produkt XDM und SF19 Elite.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hs-produkt-xdm-sf19-elite-magazin-22-schuss-9mm-para/"
 },
@@ -77812,7 +77812,7 @@
 "on_sale": false,
 "price": "42900",
 "regular": "42900",
-"short": "Aluminium-Griffmodul von Sharps Bros. für die Springfield Echelon, komplett schwarz.",
+"short": "Sharps Bros. Griffmodul aus 7075-T6-Aluminium für die Springfield Armory Echelon, komplett schwarz mit Aluminium-Griffschalen. Griffwinkel ca. 13°, Picatinny-Schiene mit 3 Slots und ausgestellter Magazinschacht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sharps-bros-echelon-griffmodul-aluminium-schwarz-griffschalen-schwarz/"
 },
@@ -86519,7 +86519,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Robuste Schiessstandtasche mit 38 Liter Volumen für Pistolen, Magazine, Munition und Zubehör. Strapazierfähiges Polyester, YKK-Reissverschlüsse, Farbe Coyote Brown.",
+"short": "Beretta Tactical Range Bag in Coyote Brown: Schiessstandtasche mit 38 Litern, verstellbaren Klett-Einteilungen, Seitentaschen, YKK-Reissverschlüssen, Tragegriffen und abnehmbarem Schultergurt aus wasserabweisendem Polyester.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-tactical-range-bag-coyote-brown/"
 },
@@ -87040,7 +87040,7 @@
 "on_sale": false,
 "price": "16900",
 "regular": "16900",
-"short": "Walker’s Razor X-TRM: flacher elektronischer Kapselgehörschutz mit Digitalschaltung, NRR 23 dB, Gel-Ohrpolster und Cool-Mesh-Kopfband.",
+"short": "Walker’s Razor X-TRM: flacher elektronischer Kapselgehörschutz mit Digitalschaltung, Gel-Ohrpolster und Cool-Mesh-Kopfband.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walkers-razor-x-trm-digital-gehoerschutz-schwarz/"
 },
@@ -87053,7 +87053,7 @@
 "on_sale": false,
 "price": "19900",
 "regular": "19900",
-"short": "Walker’s FireMax: elektronischer Kapselgehörschutz mit Akku (USB-C, bis 200 h), 4 Klangmodi und IP54-Schutz.",
+"short": "Walker’s FireMax: elektronischer Kapselgehörschutz mit 2000-mAh-Akku (USB-C, bis 150 h), 4 Klangmodi, IP54-Schutz und NRR 20 dB.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walkers-firemax-digital-gehoerschutz-akku-schwarz/"
 },
@@ -87066,7 +87066,7 @@
 "on_sale": false,
 "price": "12900",
 "regular": "12900",
-"short": "Walker’s Razor Slim mit Akku: flacher elektronischer Kapselgehörschutz, NRR 21 dB, USB-Ladung, in Flat Dark Earth.",
+"short": "Flacher elektronischer Kapselgehörschutz mit 300-mAh-Akku (ca. 80 h), USB-C-Ladung, zwei Mikrofonen und NRR 21 dB, in Flat Dark Earth.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walkers-razor-rechargeable-gehoerschutz-akku-fde/"
 },
@@ -88220,7 +88220,7 @@
 "on_sale": false,
 "price": "27900",
 "regular": "27900",
-"short": "Hawke Reflexvisier Vantage Micro 1×34 mit 2 MOA Rotpunkt.",
+"short": "Hawke Vantage Reflexvisier 1×34 mit Circle Dot: 2 MOA Punkt im 35 MOA Kreis, 8 Helligkeitsstufen, automatischer Standby, Weaver-/Picatinny-Montage.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-micro-1x34-reflexvisier-circle-dot-2-moa/"
 },
@@ -88234,7 +88234,7 @@
 "on_sale": false,
 "price": "26900",
 "regular": "26900",
-"short": "Hawke Reflexvisier Vantage Micro 1×34 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage Reflexvisier 1×34 «Wide View» mit 3 MOA Punkt, 8 Helligkeitsstufen und automatischem Standby. Batteriewechsel ohne Demontage, Weaver-/Picatinny-Montage.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-micro-1x34-reflexvisier-3-moa-weaver/"
 },
@@ -88262,7 +88262,7 @@
 "on_sale": false,
 "price": "31900",
 "regular": "31900",
-"short": "Hawke Rotpunktvisier Endurance 1×30 mit 3 MOA Rotpunkt.",
+"short": "Hawke Endurance 1×30 Leuchtpunktvisier mit weitem Sehfeld, 3 MOA Punkt, 8 Helligkeitsstufen und automatischem Standby. Niedrige und hohe Weaver-Montage inklusive.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x30-rotpunktvisier-3-moa/"
 },
@@ -88276,7 +88276,7 @@
 "on_sale": false,
 "price": "27900",
 "regular": "27900",
-"short": "Hawke Rotpunktvisier Endurance 1×25 mit 3 MOA Rotpunkt.",
+"short": "Hawke Endurance 1×25 Leuchtpunktvisier mit 3 MOA Punkt, 8 Helligkeitsstufen und automatischem Standby. Zwei Weaver-Montagen dabei: niedrig und hoch mit Schnellspanner.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x25-rotpunktvisier-3-moa/"
 },
@@ -88290,7 +88290,7 @@
 "on_sale": false,
 "price": "17900",
 "regular": "17900",
-"short": "Hawke Rotpunktvisier Vantage 1×30 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×30 Leuchtpunktvisier mit grossem Sehfeld und integrierter Montage für 9-11mm Prismenschienen. 3 MOA Punkt, 11 Helligkeitsstufen, wasserdicht, mit Batterie.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x30-rotpunktvisier-3-moa-11-mm-prisma/"
 },
@@ -88304,7 +88304,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Rotpunktvisier Vantage 1×25 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×25 Leuchtpunktvisier mit integrierter Montage für 9-11mm Prismenschienen. 3 MOA Punkt, 11 Helligkeitsstufen, wasserdicht, mit Batterie CR2032.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x25-rotpunktvisier-3-moa-11-mm-prisma/"
 },
@@ -88318,7 +88318,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Hawke Rotpunktvisier Vantage 1×20 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×20 Leuchtpunktvisier mit integrierter Montage für 9-11mm Prismenschienen. 3 MOA Punkt, 11 Helligkeitsstufen, wasserdicht, mit Batterie CR2032.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x20-rotpunktvisier-3-moa-11-mm-prisma/"
 },
@@ -88332,7 +88332,7 @@
 "on_sale": false,
 "price": "17900",
 "regular": "17900",
-"short": "Hawke Rotpunktvisier Vantage 1×30 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×30 Leuchtpunktvisier mit grossem Sehfeld, 3 MOA Punkt, 11 Helligkeitsstufen und integrierter Weaver-/Picatinny-Montage. Wasserdicht, mit Batterie CR2032.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x30-rotpunktvisier-3-moa-weaver/"
 },
@@ -88346,7 +88346,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Rotpunktvisier Vantage 1×25 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×25 Leuchtpunktvisier mit 3 MOA Punkt, 11 Helligkeitsstufen und integrierter Weaver-/Picatinny-Montage. Wasserdicht, stickstoffgefüllt, mit Batterie CR2032.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x25-rotpunktvisier-3-moa-weaver/"
 },
@@ -88360,7 +88360,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Hawke Rotpunktvisier Vantage 1×20 mit 3 MOA Rotpunkt.",
+"short": "Hawke Vantage 1×20 Leuchtpunktvisier mit 3 MOA Punkt, 11 Helligkeitsstufen und integrierter Weaver-/Picatinny-Montage. Wasserdicht, stickstoffgefüllt, mit Batterie CR2032.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-1x20-rotpunktvisier-3-moa-weaver/"
 },
@@ -88458,7 +88458,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Swivel & Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Schwenk- und neigbar, mit Hebelverriegelung, Beine federbelastet und in der Höhe verstellbar von 15-23 cm. Der Riemen kann montiert bleiben.",
+"short": "Zweibein von Hawke mit schwenk- und neigbarem Kopf und Hebelverriegelung für die Montage am Riemenbügel (Sling Swivel Stud). Die gefederten Beine sind von 15 bis 23 cm verstellbar, und der Riemen kann montiert bleiben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-swivel-tilt-zweibein-15-23-cm-fuer-riemenbuegel-mit-hebel/"
 },
@@ -88472,7 +88472,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Neigbar, Beine federbelastet und in der Höhe verstellbar von 23-33 cm. Der Riemen kann montiert bleiben.",
+"short": "Zweibein von Hawke mit neigbarem Kopf für die Montage am Riemenbügel (Sling Swivel Stud). Die gefederten Beine sind von 23 bis 33 cm verstellbar, und der Riemen kann montiert bleiben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tilt-zweibein-23-33-cm-fuer-riemenbuegel/"
 },
@@ -88486,7 +88486,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Hawke Tilt Zweibein für die Montage am Riemenbügel (Sling Swivel Stud). Neigbar, Beine federbelastet und in der Höhe verstellbar von 15-23 cm. Der Riemen kann montiert bleiben.",
+"short": "Zweibein von Hawke mit neigbarem Kopf für die Montage am Riemenbügel (Sling Swivel Stud). Die gefederten Beine sind von 15 bis 23 cm verstellbar, und der Riemen kann montiert bleiben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tilt-zweibein-15-23-cm-fuer-riemenbuegel/"
 },
@@ -88500,7 +88500,7 @@
 "on_sale": false,
 "price": "10900",
 "regular": "10900",
-"short": "Hawke Zweibein fix, 23-33 cm mit Feder.",
+"short": "Zweibein von Hawke mit festem Kopf für die Montage am Riemenbügel (Sling Swivel Stud). Die gefederten Beine sind von 23 bis 33 cm verstellbar, und der Riemen kann montiert bleiben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-zweibein-fix-23-33-cm-mit-feder/"
 },
@@ -88514,7 +88514,7 @@
 "on_sale": false,
 "price": "9900",
 "regular": "9900",
-"short": "Hawke Zweibein verstellbar, 15-23 cm mit Feder.",
+"short": "Zweibein von Hawke mit festem Kopf für die Montage am Riemenbügel (Sling Swivel Stud). Die gefederten Beine sind von 15 bis 23 cm verstellbar, und der Riemen kann montiert bleiben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-zweibein-verstellbar-15-23-cm-mit-feder/"
 },
@@ -88528,7 +88528,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Hawke Fenstermontage für Spektive.",
+"short": "Hawke Fenstermontage: klemmt dein Hawke Spektiv an die Autoscheibe. Schnell aufgesetzt, Klemmbacken mit Schutzpolstern, ruhiges Bild ohne Stativ.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-fenstermontage-fuer-spektive/"
 },
@@ -88538,11 +88538,11 @@
 "Spektive"
 ],
 "images": 1,
-"name": "Hawke Kompaktes Tischstativ, verstellbar von 26-34 cm",
+"name": "Hawke Kompaktes Tischstativ, verstellbar von 24-29.5 cm",
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Kompaktes Tischstativ, verstellbar von 26-34 cm.",
+"short": "Hawke Tischstativ für Spektive und Ferngläser: kompakt, in der Höhe von 24 bis 29.5cm verstellbar, praktisch auf dem Schiesstisch und auf Reisen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-kompaktes-tischstativ-verstellbar-von-26-34-cm/"
 },
@@ -88556,7 +88556,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hawke Wasserwaage für Picatinny-Schiene.",
+"short": "Hawke Wasserwaage für Weaver- und Picatinny-Schienen: 56mm lang, nur 14g schwer. Zeigt dir im Anschlag, ob die Waffe verkantet ist.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wasserwaage-fuer-picatinny-schiene/"
 },
@@ -88570,7 +88570,7 @@
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
-"short": "Hawke Wabenfilter Objektive 56 mm.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 56mm Durchmesser. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-objektive-56-mm/"
 },
@@ -88584,7 +88584,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Wabenfilter für 50 mm Objektive.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 50mm Durchmesser. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-fuer-50-mm-objektive/"
 },
@@ -88598,7 +88598,7 @@
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Hawke Wabenfilter Objektiv, 44 mm.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 44mm Durchmesser. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-objektiv-44-mm/"
 },
@@ -88612,7 +88612,7 @@
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Hawke Wabenfilter Objektiv, 40 mm.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 40mm Durchmesser. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-objektiv-40-mm/"
 },
@@ -88622,11 +88622,11 @@
 "Visiere / Optik"
 ],
 "images": 1,
-"name": "Hawke Wabenfilter für 32 mm Objektive",
+"name": "Hawke Wabenfilter für 32 mm AO Objektive",
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Hawke Wabenfilter für 32 mm Objektive.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 32mm Durchmesser in der Ausführung AO. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-fuer-32-mm-objektive/"
 },
@@ -88640,7 +88640,7 @@
 "on_sale": false,
 "price": "3790",
 "regular": "3790",
-"short": "Hawke Wabenfilter für 24 mm Objektive.",
+"short": "Wabenfilter von Hawke für Zielfernrohr-Objektive mit 24mm Durchmesser. Die nur 9mm tiefe Wabenstruktur hält schräg einfallendes Licht ab und verringert Reflexe der Frontlinse, ohne das Zielfernrohr nennenswert zu verlängern.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-wabenfilter-fuer-24-mm-objektive/"
 },
@@ -88654,7 +88654,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Hawke Sonnenblende Objektiv 60 mm, für Sidewinder 17370.",
+"short": "Hawke Sonnenblende für Zielfernrohre mit 60mm Objektiv: 100mm lang, Gewinde vorne und hinten, stapelbar und mit weiterem Zubehör kombinierbar. Für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-sonnenblende-objektiv-60-mm-fuer-sidewinder-17370/"
 },
@@ -88664,11 +88664,11 @@
 "Visiere / Optik"
 ],
 "images": 1,
-"name": "Hawke Objektiv Sonnenblende 56 mm, für Sidewinder vor 2015",
+"name": "Hawke Objektiv Sonnenblende 56 mm",
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Hawke Objektiv Sonnenblende 56 mm, für Sidewinder vor 2015.",
+"short": "Hawke Sonnenblende für Zielfernrohre mit 56mm Objektiv: 100mm lang, Gewinde vorne und hinten, stapelbar. Für Modelle ab 2015, ältere Sidewinder mit Gewindeadapter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-objektiv-sonnenblende-56-mm-fuer-sidewinder-vor-2015/"
 },
@@ -88682,7 +88682,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Hawke Sonnenblende Objektiv 50 mm.",
+"short": "Hawke Sonnenblende für Zielfernrohre mit 50mm Objektiv: 100mm lang, Gewinde vorne und hinten, stapelbar und mit Klappdeckel kombinierbar. Für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-sonnenblende-objektiv-50-mm/"
 },
@@ -88696,7 +88696,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hawke Sonnenblende Objektiv 40 mm.",
+"short": "Hawke Sonnenblende für Zielfernrohre mit 40mm Objektiv: 100mm lang, Gewinde vorne und hinten, stapelbar und mit Klappdeckel kombinierbar. Für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-sonnenblende-objektiv-40-mm/"
 },
@@ -88706,11 +88706,11 @@
 "Visiere / Optik"
 ],
 "images": 1,
-"name": "Hawke Klappdeckel Okular, für Frontier und Airmax",
+"name": "Hawke Klappdeckel Okular 44 mm, für Frontier und Airmax",
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Klappdeckel Okular, für Frontier und Airmax.",
+"short": "Hawke Professional Klappdeckel für Okulare mit 44mm Aussendurchmesser. Wird aufgeklemmt, mit Raststellungen, aus Aluminium.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-okular-fuer-frontier-und-airmax/"
 },
@@ -88720,11 +88720,11 @@
 "Visiere / Optik"
 ],
 "images": 1,
-"name": "Hawke Klappdeckel Okular, für Sidewinder, Endurance + 30 mm Vantage",
+"name": "Hawke Klappdeckel Okular 46 mm, für Sidewinder, Endurance + 30 mm Vantage",
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Klappdeckel Okular, für Sidewinder, Endurance + 30 mm Vantage.",
+"short": "Hawke Professional Klappdeckel für Okulare mit 46mm Aussendurchmesser. Wird aufgeklemmt, mit Raststellungen, aus Aluminium.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-okular-fuer-sidewinder-endurance-30-mm-vantage/"
 },
@@ -88738,7 +88738,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Hawke Klappdeckel Objektiv 56 mm, passend zu Sidewinder und Endurance.",
+"short": "Hawke Professional Klappdeckel für 56mm Objektive mit Gewinde. Hochwertiges Aluminium, Raststellungen, Öffnungsrichtung frei wählbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-56-mm-passend-zu-sidewinder-und-endurance/"
 },
@@ -88752,7 +88752,7 @@
 "on_sale": false,
 "price": "8790",
 "regular": "8790",
-"short": "Hawke Klappdeckel Objektiv 50 mm, passend zu Frontier, Endurance, Sidewinder.",
+"short": "Hawke Professional Klappdeckel für 50mm Objektive mit Gewinde. Hochwertiges Aluminium, Raststellungen, Öffnungsrichtung frei wählbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-50-mm-passend-zu-frontier-endurance-sidewinder/"
 },
@@ -88766,7 +88766,7 @@
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Klappdeckel Objektiv 44 mm, passend zu Frontier und Endurance.",
+"short": "Hawke Professional Klappdeckel für 44mm Objektive mit Gewinde. Hochwertiges Aluminium, Raststellungen, Öffnungsrichtung frei wählbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-44-mm-passend-zu-frontier-und-endurance/"
 },
@@ -88780,7 +88780,7 @@
 "on_sale": false,
 "price": "6190",
 "regular": "6190",
-"short": "Hawke Klappdeckel Objektiv 24 mm, passend zu Frontier und Endurance.",
+"short": "Hawke Professional Klappdeckel für 24mm Objektive mit Gewinde. Hochwertiges Aluminium, Raststellungen, Öffnungsrichtung frei wählbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-24-mm-passend-zu-frontier-und-endurance/"
 },
@@ -88790,11 +88790,11 @@
 "Visiere / Optik"
 ],
 "images": 1,
-"name": "Hawke Klappdeckel Okular Size 2, für Vantage 30 WA, Metall",
+"name": "Hawke Klappdeckel Okular Size 2, für Vantage 30 WA und Airmax, Metall",
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Klappdeckel Okular Size 2, für Vantage 30 WA, Metall.",
+"short": "Hawke Klappdeckel für das Okular, Size 2, aus Aluminium. Für Vantage 30 WA, Vantage 30 WA SF, Airmax 1″, Airmax 30 SF und XB30 Pro ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-okular-size-2-fuer-vantage-30-wa-metall/"
 },
@@ -88808,7 +88808,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Klappdeckel Okular Size 1, Metall.",
+"short": "Hawke Klappdeckel für das Okular, Size 1, aus Aluminium. Für Airmax 30 Compact, Vantage IR, Vantage SF und Vantage ab 2015. Mit einer Hand zu öffnen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-okular-size-1-metall/"
 },
@@ -88822,7 +88822,7 @@
 "on_sale": false,
 "price": "4590",
 "regular": "4590",
-"short": "Hawke Klappdeckel Objektiv Metall 56 mm.",
+"short": "Hawke Klappdeckel aus Aluminium für Hawke Zielfernrohre mit 56mm Objektiv. Mit einer Hand zu öffnen, Öffnungsrichtung frei wählbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-metall-56-mm/"
 },
@@ -88836,7 +88836,7 @@
 "on_sale": false,
 "price": "4590",
 "regular": "4590",
-"short": "Hawke Klappdeckel Objektiv Metall 50 mm AO.",
+"short": "Hawke Klappdeckel aus Aluminium für Hawke Zielfernrohre mit 50mm Objektiv und AO-Ring. Mit einer Hand zu öffnen, Richtung frei wählbar, für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-metall-50-mm-ao/"
 },
@@ -88850,7 +88850,7 @@
 "on_sale": false,
 "price": "4590",
 "regular": "4590",
-"short": "Hawke Klappdeckel Objektiv Metall 50 mm.",
+"short": "Hawke Klappdeckel aus Aluminium für Hawke Zielfernrohre mit 50mm Objektiv. Mit einer Hand zu öffnen, Öffnungsrichtung frei wählbar, für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-metall-50-mm/"
 },
@@ -88864,7 +88864,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Klappdeckel Objektiv 40 mm AO, Metall.",
+"short": "Hawke Klappdeckel aus Aluminium für Hawke Zielfernrohre mit 40mm Objektiv und AO-Ring. Mit einer Hand zu öffnen, Richtung frei wählbar, für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-40-mm-ao-metall/"
 },
@@ -88878,7 +88878,7 @@
 "on_sale": false,
 "price": "3990",
 "regular": "3990",
-"short": "Hawke Klappdeckel Objektiv Metall 40 mm.",
+"short": "Hawke Klappdeckel aus Aluminium für Hawke Zielfernrohre mit 40mm Objektiv. Mit einer Hand zu öffnen, Öffnungsrichtung frei wählbar, für Modelle ab 2015.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-klappdeckel-objektiv-metall-40-mm/"
 },
@@ -88892,7 +88892,7 @@
 "on_sale": false,
 "price": "120900",
 "regular": "120900",
-"short": "Hawke Endurance Spektiv 25-75×85 mit ED-Glas.",
+"short": "Hawke Endurance Spektiv 25-75×85 in Grün: grosses 85mm Objektiv, ED-Glas, drehbarer Tubus und doppelter Fokusknopf. Wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-spektiv-25-75x85-gruen/"
 },
@@ -88906,7 +88906,7 @@
 "on_sale": false,
 "price": "106900",
 "regular": "106900",
-"short": "Hawke Endurance Spektiv 20-60×68.",
+"short": "Hawke Endurance Spektiv 20-60×68 in Grün mit ED-Glas, drehbarem Tubus und doppeltem Fokusknopf. Wasserdicht und stickstoffgefüllt, scharf ab 5m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-spektiv-20-60x68-gruen/"
 },
@@ -88920,7 +88920,7 @@
 "on_sale": false,
 "price": "79900",
 "regular": "79900",
-"short": "Hawke Endurance Kompakt Spektiv 15-45×60.",
+"short": "Hawke Endurance Spektiv 15-45×60 mit ED-Glas und doppeltem Fokusknopf. Kompakt, wasserdicht und stickstoffgefüllt, mit Schutzhülle und Sonnenblende.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-kompakt-spektiv-15-45x60/"
 },
@@ -88934,7 +88934,7 @@
 "on_sale": false,
 "price": "65900",
 "regular": "65900",
-"short": "Hawke Endurance Kompakt Spektiv 13-39×50.",
+"short": "Hawke Endurance Spektiv 13-39×50 mit ED-Glas und doppeltem Fokusknopf. Kompaktes, wasserdichtes Gehäuse, stickstoffgefüllt, scharf ab 2.5m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-kompakt-spektiv-13-39x50/"
 },
@@ -88948,7 +88948,7 @@
 "on_sale": false,
 "price": "45900",
 "regular": "45900",
-"short": "Hawke Kompakt Nature-Trek Spektiv 9-27×56.",
+"short": "Hawke Nature-Trek Spektiv 9-27×56 in Grün: sehr kompakt, mit Scharfstellung am Tubus und Neopren-Hülle. BAK-4-Porroprismen, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-kompakt-nature-trek-spektiv-9-27x56-gruen/"
 },
@@ -88962,7 +88962,7 @@
 "on_sale": false,
 "price": "60900",
 "regular": "60900",
-"short": "Hawke Nature-Trek Spektiv 20-60×80.",
+"short": "Hawke Nature-Trek Spektiv 20-60×80 in Grün mit lichtstarkem 80mm Objektiv, BAK-4-Porroprismen und drehbarem Tubus. Wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-spektiv-20-60x80-gruen/"
 },
@@ -88976,7 +88976,7 @@
 "on_sale": false,
 "price": "54900",
 "regular": "54900",
-"short": "Hawke Nature-Trek Spektiv 16-48×65.",
+"short": "Hawke Nature-Trek Spektiv 16-48×65 in Grün mit BAK-4-Porroprismen und drehbarem Tubus. Kurz gebaut, wasserdicht und stickstoffgefüllt, scharf ab 3.5m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-spektiv-16-48x65-gruen/"
 },
@@ -88990,7 +88990,7 @@
 "on_sale": false,
 "price": "35900",
 "regular": "35900",
-"short": "Hawke Vantage Spektiv 24-72×70.",
+"short": "Hawke Vantage Spektiv 24-72×70 als Set mit Hartschalenkoffer, Schutzhülle und Ministativ samt Fensterhalterung. Voll mehrfachvergütet, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-spektiv-24-72x70/"
 },
@@ -89004,7 +89004,7 @@
 "on_sale": false,
 "price": "36900",
 "regular": "36900",
-"short": "Hawke Endurance Laser-Entfernungsmesser, bis 1500 m.",
+"short": "Hawke Endurance Laser-Entfernungsmesser 1500 mit 6-facher Vergrösserung und roter OLED-Anzeige: misst Distanz, Horizontaldistanz und Winkel von 5 bis 1500m. 170g, IPX5.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-laser-entfernungsmesser-bis-1500-m/"
 },
@@ -89018,7 +89018,7 @@
 "on_sale": false,
 "price": "22900",
 "regular": "22900",
-"short": "Hawke Laser-Entfernungsmesser, bis 800 m.",
+"short": "Hawke Laser-Entfernungsmesser 800 mit 6-facher Vergrösserung: misst von 6 bis 800m auf ±1m genau. Nur 130g leicht, spritzwassergeschützt nach IPX5, mit Batterie CR2.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-laser-entfernungsmesser-bis-800-m/"
 },
@@ -89032,7 +89032,7 @@
 "on_sale": false,
 "price": "97900",
 "regular": "97900",
-"short": "Hawke Frontier ED Fernglas 10×42 Birdwatching APO mit ED-Glas.",
+"short": "Hawke Frontier APO Fernglas 10×42 in Grün mit apochromatischen Linsen und ED-Glas. Flaches Bildfeld, Magnesiumgehäuse, 740g, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-ed-fernglas-10x42-birdwatching-apo/"
 },
@@ -89046,7 +89046,7 @@
 "on_sale": false,
 "price": "71900",
 "regular": "71900",
-"short": "Hawke Frontier ED Fernglas 8×42 mit ED-Glas.",
+"short": "Hawke Frontier ED Fernglas 8×42 in Grau mit ED-Glas, Magnesiumgehäuse und dielektrisch beschichteten BAK-4-Prismen. 725g, wasserdicht, scharf ab 2m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-ed-fernglas-8x42-grau/"
 },
@@ -89060,7 +89060,7 @@
 "on_sale": false,
 "price": "71900",
 "regular": "71900",
-"short": "Hawke Frontier ED Fernglas 8×42 mit ED-Glas.",
+"short": "Hawke Frontier ED Fernglas 8×42 in Grün mit ED-Glas, Magnesiumgehäuse und dielektrisch beschichteten BAK-4-Prismen. 725g, wasserdicht, scharf ab 2m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-ed-fernglas-8x42-gruen/"
 },
@@ -89074,7 +89074,7 @@
 "on_sale": false,
 "price": "67900",
 "regular": "67900",
-"short": "Hawke Frontier Fernglas 8×32 mit ED-Glas.",
+"short": "Hawke Frontier Fernglas 8×32 in Grau mit ED-Glas, Magnesiumgehäuse und dielektrisch beschichteten BAK-4-Prismen. 540g leicht, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-fernglas-8x32-grau/"
 },
@@ -89088,7 +89088,7 @@
 "on_sale": false,
 "price": "46900",
 "regular": "46900",
-"short": "Hawke Frontier HDX Fernglas 8×32.",
+"short": "Hawke Frontier HDX Fernglas 8×32 in Grün mit Magnesiumgehäuse, dielektrisch beschichteten BAK-4-Prismen und wasserabweisenden Linsen. Nur 540g, wasserdicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-hdx-fernglas-8x32-gruen/"
 },
@@ -89102,7 +89102,7 @@
 "on_sale": false,
 "price": "21900",
 "regular": "21900",
-"short": "Hawke Endurance Monokular 10×42 mit ED-Glas.",
+"short": "Hawke Endurance Monokular 10×42 mit ED-Glas, phasenkorrigierten BAK-4-Prismen und 325g Gewicht. Wasserdicht, stickstoffgefüllt, scharf ab 2m, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-monokular-10x42-gruen/"
 },
@@ -89116,7 +89116,7 @@
 "on_sale": false,
 "price": "57900",
 "regular": "57900",
-"short": "Hawke Endurance Fernglas 8×56.",
+"short": "Hawke Endurance Fernglas 8×56 in Grün: lichtstarkes 56mm Objektiv, 7mm Austrittspupille und phasenkorrigierte BAK-4-Prismen. Wasserdicht, stickstoffgefüllt, 1005g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-fernglas-8x56/"
 },
@@ -89130,7 +89130,7 @@
 "on_sale": false,
 "price": "48900",
 "regular": "48900",
-"short": "Hawke Endurance Fernglas 8×42 mit ED-Glas.",
+"short": "Hawke Endurance Fernglas 8×42 mit ED-Glas und BAK4-Prismen. Wasserdicht und mit Stickstoff gefüllt, 8-fache Vergrösserung, 42mm Objektiv, Farbe Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-fernglas-8x42-schwarz/"
 },
@@ -89144,7 +89144,7 @@
 "on_sale": false,
 "price": "41900",
 "regular": "41900",
-"short": "Hawke Endurance Fernglas 8×32 mit ED-Glas.",
+"short": "Hawke Endurance Fernglas 8×32 mit ED-Glas und BAK4-Prismen. Wasserdicht und mit Stickstoff gefüllt, 8-fache Vergrösserung, 32mm Objektiv, Farbe Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-fernglas-8x32-schwarz/"
 },
@@ -89158,7 +89158,7 @@
 "on_sale": false,
 "price": "28900",
 "regular": "28900",
-"short": "Hawke Endurance Fernglas 10×25 mit ED-Glas.",
+"short": "Hawke Endurance 10×25 Fernglas: 10-fache Vergrösserung, 25mm Objektiv, ED-Glas und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 315g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-fernglas-10x25-gruen/"
 },
@@ -89172,7 +89172,7 @@
 "on_sale": false,
 "price": "27900",
 "regular": "27900",
-"short": "Hawke Endurance Fernglas 8×25 mit ED-Glas.",
+"short": "Hawke Endurance 8×25 Fernglas: 8-fache Vergrösserung, 25mm Objektiv, ED-Glas und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 310g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-fernglas-8x25-gruen/"
 },
@@ -89186,7 +89186,7 @@
 "on_sale": false,
 "price": "17900",
 "regular": "17900",
-"short": "Hawke Nature Trek Monokular 10×42.",
+"short": "Hawke Nature Trek Monokular 10×42: 10-fache Vergrösserung, 42mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 320g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-monokular-10x42-gruen/"
 },
@@ -89200,7 +89200,7 @@
 "on_sale": false,
 "price": "37900",
 "regular": "37900",
-"short": "Hawke Nature Trek Fernglas 10×50.",
+"short": "Hawke Nature Trek 10×50 Fernglas: 10-fache Vergrösserung, 50mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 829g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-fernglas-10x50-gruen/"
 },
@@ -89214,7 +89214,7 @@
 "on_sale": false,
 "price": "35900",
 "regular": "35900",
-"short": "Hawke Nature Trek Fernglas 10×42.",
+"short": "Hawke Nature Trek 10×42 Fernglas: 10-fache Vergrösserung, 42mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 638g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-fernglas-10x42-gruen/"
 },
@@ -89228,7 +89228,7 @@
 "on_sale": false,
 "price": "34900",
 "regular": "34900",
-"short": "Hawke Nature Trek Fernglas 8×42.",
+"short": "Hawke Nature Trek 8×42 Fernglas: 8-fache Vergrösserung, 42mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 638g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-fernglas-8x42-gruen/"
 },
@@ -89242,7 +89242,7 @@
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "Hawke Nature Trek Fernglas 8×32.",
+"short": "Hawke Nature Trek 8×32 Fernglas: 8-fache Vergrösserung, 32mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 521g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-fernglas-8x32-gruen/"
 },
@@ -89256,7 +89256,7 @@
 "on_sale": false,
 "price": "18900",
 "regular": "18900",
-"short": "Hawke Nature Trek Fernglas 8×25.",
+"short": "Hawke Nature Trek 8×25 Fernglas: 8-fache Vergrösserung, 25mm Objektiv und BAK-4-Dachkantprismen. Wasserdicht, stickstoffgefüllt, Gewicht 295g, Farbe Grün.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-fernglas-8x25-gruen/"
 },
@@ -89270,7 +89270,7 @@
 "on_sale": false,
 "price": "12900",
 "regular": "12900",
-"short": "Hawke Tactical Cantilever-Montage Weaver, 30 mm, hoch.",
+"short": "Einteilige Tactical-Cantilever-Montage von Hawke für Zielfernrohre mit 30mm Mittelrohr, mit 2″ Versatz für Flat-Top-Weaver-Schienen. Aluminium, mattschwarz eloxiert, Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-cantilever-montage-weaver-30-mm-hoch/"
 },
@@ -89284,7 +89284,7 @@
 "on_sale": false,
 "price": "9590",
 "regular": "9590",
-"short": "Hawke Tactical Montage Weaver, 34 mm, hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 34mm Mittelrohr, Höhe hoch, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-34-mm-hoch/"
 },
@@ -89298,7 +89298,7 @@
 "on_sale": false,
 "price": "9190",
 "regular": "9190",
-"short": "Hawke Tactical Montage Weaver, 34 mm, mittel.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 34mm Mittelrohr, Höhe mittel, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-34-mm-mittel/"
 },
@@ -89312,7 +89312,7 @@
 "on_sale": false,
 "price": "8190",
 "regular": "8190",
-"short": "Hawke Tactical Montage Weaver, 30 mm, extra hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe extra hoch, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-30-mm-extra-hoch/"
 },
@@ -89326,7 +89326,7 @@
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "Hawke Tactical Montage Picatinny, 30 mm, hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe hoch, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-picatinny-30-mm-hoch/"
 },
@@ -89340,7 +89340,7 @@
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Tactical Montage Picatinny / Weaver, 30 mm, mittel.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe mittel, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-picatinny-weaver-30-mm-mittel/"
 },
@@ -89354,7 +89354,7 @@
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "Hawke Tactical Montage Weaver, 1″, extra hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 1″ Mittelrohr, Höhe extra hoch, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-1-extra-hoch/"
 },
@@ -89368,7 +89368,7 @@
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Tactical Montage Weaver, 1″, hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 1″ Mittelrohr, Höhe hoch, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-1-hoch/"
 },
@@ -89382,7 +89382,7 @@
 "on_sale": false,
 "price": "7190",
 "regular": "7190",
-"short": "Hawke Tactical Montage Weaver, 1″, mittel.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 1″ Mittelrohr, Höhe mittel, für Weaver-Schienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-weaver-1-mittel/"
 },
@@ -89396,7 +89396,7 @@
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "Hawke Tactical Montage 11 mm Prisma, 30 mm, extra hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe extra hoch, für 9-11mm Prismenschienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-30-mm-extra-hoch/"
 },
@@ -89410,7 +89410,7 @@
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Tactical Montage 11 mm Prisma, 30 mm, hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe hoch, für 9-11mm Prismenschienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-30-mm-hoch/"
 },
@@ -89424,7 +89424,7 @@
 "on_sale": false,
 "price": "7190",
 "regular": "7190",
-"short": "Hawke Tactical Montage 11 mm Prisma, 30 mm, mittel.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr, Höhe mittel, für 9-11mm Prismenschienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-30-mm-mittel/"
 },
@@ -89438,7 +89438,7 @@
 "on_sale": false,
 "price": "7390",
 "regular": "7390",
-"short": "Hawke Tactical Montage 11 mm Prisma, 1″, extra hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 1″ Mittelrohr, Höhe extra hoch, für 9-11mm Prismenschienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-1-extra-hoch/"
 },
@@ -89452,7 +89452,7 @@
 "on_sale": false,
 "price": "7190",
 "regular": "7190",
-"short": "Hawke Tactical Montage 11 mm Prisma, 1″, hoch.",
+"short": "Zweiteilige Tactical-Ringmontage von Hawke für Zielfernrohre mit 1″ Mittelrohr, Höhe hoch, für 9-11mm Prismenschienen. Ringdeckel mit drei Torx-Schrauben (T15) und Innenpolster gegen Druckstellen am Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-1-hoch/"
 },
@@ -89466,7 +89466,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Hawke Tactical Montage 11 mm Prisma, 1″, mittel.",
+"short": "Die Hawke Tactical Montage 11 mm Prisma, 1″, mittel ist eine zweiteilige Ringmontage aus schwarz eloxiertem Aluminium für Zielfernrohre mit 1″ Mittelrohr. Sie passt auf 9-11mm Prismenschienen, hat ein Innenpolster, einen versenkbaren Rückstossstift und Deckel mit Triple-Torx-Verschraubung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-tactical-montage-11-mm-prisma-1-mittel/"
 },
@@ -89480,7 +89480,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Profi Stahlmontage Picatinny, 30 mm, hoch, Schnellspannhebel.",
+"short": "Die Hawke Profi Stahlmontage Picatinny, 30 mm, hoch, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf, baut hoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-profi-stahlmontage-picatinny-30-mm-hoch-schnellspannhebel/"
 },
@@ -89494,7 +89494,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Profi Stahlmontage Picatinny, 30 mm, mittel, Schnellspannhebel.",
+"short": "Die Hawke Profi Stahlmontage Picatinny, 30 mm, mittel, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf, baut mittelhoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-profi-stahlmontage-picatinny-30-mm-mittel-schnellspannhebel/"
 },
@@ -89508,7 +89508,7 @@
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "Hawke Profi Stahlmontage Picatinny, 30 mm, niedrig, Schnellspannhebel.",
+"short": "Die Hawke Profi Stahlmontage Picatinny, 30 mm, niedrig, Schnellspannhebel ist eine zweiteilige Ringmontage aus massivem Stahl für Zielfernrohre mit 30mm Mittelrohr. Innenpolster schützen das Mittelrohr, und du befestigst sie wahlweise mit Schnellspannhebel oder Sechskantmutter auf Weaver- und Picati",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-profi-stahlmontage-picatinny-30-mm-niedrig-schnellspannhebel/"
 },
@@ -89522,7 +89522,7 @@
 "on_sale": false,
 "price": "8990",
 "regular": "8990",
-"short": "Hawke Stahlmontage Weaver, 34 mm, hoch, Schnellspannhebel.",
+"short": "Die Hawke Stahlmontage Weaver, 34 mm, hoch, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Weaver-Schienen. Sie nimmt Zielfernrohre mit 34mm Mittelrohr auf, baut hoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-stahlmontage-weaver-34-mm-hoch-schnellspannhebel/"
 },
@@ -89536,7 +89536,7 @@
 "on_sale": false,
 "price": "8390",
 "regular": "8390",
-"short": "Hawke Präzision Stahlmontage Picatinny, 34 mm, hoch.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 34 mm, hoch ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 34mm Mittelrohr auf und baut hoch.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-34-mm-hoch/"
 },
@@ -89550,7 +89550,7 @@
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "Hawke Präzision Stahlmontage Picatinny, 34 mm, mittel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 34 mm, mittel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 34mm Mittelrohr auf und baut mittelhoch.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-34-mm-mittel/"
 },
@@ -89564,7 +89564,7 @@
 "on_sale": false,
 "price": "5990",
 "regular": "5990",
-"short": "Hawke Präzision Stahlmontage Picatinny, 30 mm, hoch, Schnellspannhebel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 30 mm, hoch, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf, baut hoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-30-mm-hoch-schnellspannhebel/"
 },
@@ -89578,7 +89578,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Präzision Stahlmontage Picatinny, 30 mm, mittel, Schnellspannhebel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 30 mm, mittel, Schnellspannhebel ist eine zweiteilige Ringmontage aus massivem Stahl für Zielfernrohre mit 30mm Mittelrohr. Dank Schnellspannhebel setzt du sie ohne Werkzeug auf Weaver- und Picatinny-Schienen und nimmst sie ebenso schnell wieder ab.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-30-mm-mittel-schnellspannhebel/"
 },
@@ -89592,7 +89592,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Präzision Stahlmontage Picatinny, 30 mm, niedrig, Schnellspannhebel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 30 mm, niedrig, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf, baut niedrig und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-30-mm-niedrig-schnellspannhebel/"
 },
@@ -89606,7 +89606,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Präzision Stahlmontage Picatinny, 1″, hoch, Schnellspannhebel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 1″, hoch, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 1″ Mittelrohr auf, baut hoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-1-hoch-schnellspannhebel/"
 },
@@ -89620,7 +89620,7 @@
 "on_sale": false,
 "price": "5590",
 "regular": "5590",
-"short": "Hawke Präzision Stahlmontage Picatinny, 1″, mittel, Schnellspannhebel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 1″, mittel, Schnellspannhebel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 1″ Mittelrohr auf, baut mittelhoch und wird mit Schnellspannhebel befestigt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-1-mittel-schnellspannhebel/"
 },
@@ -89634,7 +89634,7 @@
 "on_sale": false,
 "price": "5990",
 "regular": "5990",
-"short": "Hawke Präzision Stahlmontage Picatinny, 30 mm, hoch.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 30 mm, hoch ist eine zweiteilige Ringmontage aus massivem Stahl für Zielfernrohre mit 30mm Mittelrohr. Sie passt auf Weaver- und Picatinny-Schienen, wird mit Sechskantmuttern befestigt und hält das Zielfernrohr mit Doppel-Torx-Deckeln (T15).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-30-mm-hoch/"
 },
@@ -89648,7 +89648,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Präzision Stahlmontage Picatinny, 30 mm, mittel.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 30 mm, mittel ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf und baut mittelhoch.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-30-mm-mittel/"
 },
@@ -89662,7 +89662,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Stahlmontage Weaver, 30 mm, niedrig.",
+"short": "Die Hawke Stahlmontage Weaver, 30 mm, niedrig ist eine Zielfernrohrmontage aus Stahl für Weaver-Schienen. Sie nimmt Zielfernrohre mit 30mm Mittelrohr auf und baut niedrig.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-stahlmontage-weaver-30-mm-niedrig/"
 },
@@ -89676,7 +89676,7 @@
 "on_sale": false,
 "price": "5790",
 "regular": "5790",
-"short": "Hawke Präzision Stahlmontage Picatinny, 1″, hoch.",
+"short": "Die Hawke Präzision Stahlmontage Picatinny, 1″, hoch ist eine Zielfernrohrmontage aus Stahl für Picatinny-Schienen. Sie nimmt Zielfernrohre mit 1″ Mittelrohr auf und baut hoch.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-praezision-stahlmontage-picatinny-1-hoch/"
 },
@@ -89690,7 +89690,7 @@
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Red Dot Riser Picatinny mit Schnellspanner.",
+"short": "Der Hawke Red Dot Riser Picatinny mit Schnellspanner hebt dein Rotpunktvisier um 13mm an. Er klemmt per Schnellspanner auf Picatinny- oder Weaver-Schienen und bietet oben eine Picatinny-Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-red-dot-riser-picatinny-mit-schnellspanner/"
 },
@@ -89704,7 +89704,7 @@
 "on_sale": false,
 "price": "4590",
 "regular": "4590",
-"short": "Hawke Riser Picatinny, 0,5″ Erhöhung, 127 mm lang.",
+"short": "Der Hawke Riser Picatinny, 0,5″ Erhöhung, 127 mm lang hebt deine Optik um 13mm an. Er wird auf eine Picatinny- oder Weaver-Schiene gesetzt und bietet oben wieder eine Picatinny-Schiene mit 127mm Länge.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-riser-picatinny-05-erhoehung-127-mm-lang/"
 },
@@ -89714,11 +89714,11 @@
 "Montagen"
 ],
 "images": 1,
-"name": "Hawke Riser Picatinny, 0,5″ Erhöhung, 63 mm lang",
+"name": "Hawke Riser Picatinny, 0,5″ Erhöhung, 64 mm lang",
 "on_sale": false,
 "price": "3390",
 "regular": "3390",
-"short": "Hawke Riser Picatinny, 0,5″ Erhöhung, 63 mm lang.",
+"short": "Hawke Riser für Picatinny- und Weaver-Schienen: hebt die Optik um 13mm (0.5″) an, 64mm lang, oben mit Picatinny-Schiene. Klemmschraube mit 3mm Innensechskant.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-riser-picatinny-05-erhoehung-63-mm-lang/"
 },
@@ -89732,7 +89732,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hawke Universal Weaver Basis mit M4 Schrauben.",
+"short": "Die Hawke Universal Weaver Basis mit M4 Schrauben ist eine einteilige Weaver-Schiene mit 122mm Länge. Auf ihr befestigst du Zielfernrohre, Laser, Lampen und anderes Zubehör mit Weaver-Aufnahme.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-universal-weaver-basis-mit-m4-schrauben/"
 },
@@ -89746,7 +89746,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Adapterschiene 11 mm auf Weaver, zweiteilig.",
+"short": "Hawke Adapterschiene 11mm auf Weaver, zweiteilig, aus mattschwarz eloxiertem Aluminium. Mehr Spielraum bei Augenabstand und Ringposition, je zwei Schrauben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-adapterschiene-11-mm-auf-weaver-zweiteilig/"
 },
@@ -89760,7 +89760,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Adapterschiene 11 mm auf Picatinny, neigbar.",
+"short": "Hawke Adapterschiene, neigbar und verlängert: setzt eine 11mm Prismenschiene auf Picatinny um. Neigung über die hintere Stellschraube, mit vorderem Anschlag.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-adapterschiene-11-mm-auf-picatinny-neigbar/"
 },
@@ -89774,7 +89774,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Adapterschiene 11 mm auf Picatinny mit Winkelverstellung.",
+"short": "Hawke Adapterschiene mit Winkelverstellung: setzt eine 11mm Prismenschiene auf Picatinny um. Neigung über die hintere Stellschraube, vorderer Anschlag gegen Verrutschen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-adapterschiene-11-mm-auf-picatinny-mit-winkelverstellung/"
 },
@@ -89788,7 +89788,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Adapterschiene 11 mm auf Picatinny, einteilig, 155 mm.",
+"short": "Die Hawke Adapterschiene 11 mm auf Picatinny, einteilig, 155 mm macht aus einer 9-11mm oder 3/8″ Prismenschiene eine Weaver/Picatinny-Schiene. So montierst du Optiken mit Picatinny-Aufnahme auch auf Kleinkaliber- und Luftgewehren mit Prismenschiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-adapterschiene-11-mm-auf-picatinny-einteilig-155-mm/"
 },
@@ -89802,7 +89802,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Adapterschiene 11 mm auf Picatinny / Weaver, zweiteilig.",
+"short": "Hawke Adapterschiene 11mm auf Picatinny und Weaver, zweiteilig. Passt auf 9-11mm Prismenschienen (3/8″), je zwei Schrauben mit 3mm Innensechskant.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-adapterschiene-11-mm-auf-picatinny-weaver-zweiteilig/"
 },
@@ -89816,7 +89816,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Hawke Ring-Einsätze 30 mm, 25 MOA Neigung.",
+"short": "Hawke Ring-Einsätze für 30mm Ringe: neigen dein Zielfernrohr um 25 MOA. Für Hawke Montagen, rutschfestes Material, Abstand der Ringe 110mm.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-ring-einsaetze-30-mm-25-moa-neigung/"
 },
@@ -89830,7 +89830,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hawke Ringdeckel 30 mm für Tactical Montagen.",
+"short": "Hawke Ringdeckel für Tactical Montagen mit 30mm Durchmesser: ein Paar Deckel mit Picatinny-Schiene für leichtes Zubehör, Bauform «Triple Screw».",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-ringdeckel-30-mm-fuer-tactical-montagen/"
 },
@@ -89844,7 +89844,7 @@
 "on_sale": false,
 "price": "2390",
 "regular": "2390",
-"short": "Hawke Ringdeckel 30 mm.",
+"short": "Hawke Ringdeckel für Hawke Zielfernrohrringe mit 30mm Durchmesser: ein Paar Deckel mit Picatinny-Schiene für leichtes Zubehör, Bauform «Double Screw».",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-ringdeckel-30-mm/"
 },
@@ -89858,7 +89858,7 @@
 "on_sale": false,
 "price": "2390",
 "regular": "2390",
-"short": "Hawke Ringdeckel 1″.",
+"short": "Hawke Ringdeckel für Hawke Zielfernrohrringe mit 1″ (25.4mm) Durchmesser: ein Paar Deckel mit Picatinny-Schiene für leichtes Zubehör, Bauform «Double Screw».",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-ringdeckel-1/"
 },
@@ -89872,7 +89872,7 @@
 "on_sale": false,
 "price": "5590",
 "regular": "5590",
-"short": "Hawke Match Mount 11 mm Prismenschiene, 30 mm, hoch, neigbar.",
+"short": "Hawke Match Mount neigbar in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen, als verstellbare Adjustable-Ausführung. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-match-mount-11-mm-prismenschiene-30-mm-hoch-neigbar/"
 },
@@ -89886,7 +89886,7 @@
 "on_sale": false,
 "price": "5590",
 "regular": "5590",
-"short": "Hawke Montage Weaver, 30 mm, 2″ Versatz.",
+"short": "Hawke Weaver-Versatzmontage 30mm in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf Weaver-Schienen, mit 50mm Versatz nach vorne. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-30-mm-2-versatz/"
 },
@@ -89900,7 +89900,7 @@
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Montage Weaver, 30 mm, 1″ Versatz.",
+"short": "Hawke Weaver-Versatzmontage 30mm in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf Weaver-Schienen, mit 25mm Versatz nach vorne. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-30-mm-1-versatz/"
 },
@@ -89910,11 +89910,11 @@
 "Montagen"
 ],
 "images": 1,
-"name": "Hawke Montage Weaver, 1″, hoch",
+"name": "Hawke Montage Weaver, 1″, 1″ Versatz",
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Montage Weaver, 1″, hoch.",
+"short": "Hawke Weaver-Versatzmontage 1 Zoll in hoher Ausführung: zweiteilige Ringmontage für Zielfernrohre mit 25.4mm Mittelrohr auf Weaver-Schienen, mit 25mm Versatz nach vorne. Ein Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-1-hoch/"
 },
@@ -89928,7 +89928,7 @@
 "on_sale": false,
 "price": "5590",
 "regular": "5590",
-"short": "Hawke Montage 11 mm Prisma, 30 mm, 2″ Versatz.",
+"short": "Hawke Versatzmontage 30mm in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen, mit 50mm Versatz nach vorne. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-30-mm-2-versatz/"
 },
@@ -89942,7 +89942,7 @@
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Montage 11 mm Prisma, 30 mm, hoch, 1″ Versatz.",
+"short": "Hawke Versatzmontage 30mm in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen, mit 25mm Versatz nach vorne. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-30-mm-hoch-1-versatz/"
 },
@@ -89956,7 +89956,7 @@
 "on_sale": false,
 "price": "5590",
 "regular": "5590",
-"short": "Hawke Montage 11 mm Prisma, 1″, 2″ Versatz.",
+"short": "Hawke Versatzmontage 1 Zoll in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf 9-11mm Prismenschienen, mit 50mm Versatz nach vorne. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-1-2-versatz/"
 },
@@ -89970,7 +89970,7 @@
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Hawke Montage 11 mm Prisma, 1″, 1″ Versatz.",
+"short": "Hawke Versatzmontage 1 Zoll in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf 9-11mm Prismenschienen, mit 25mm Versatz nach vorne. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-1-1-versatz/"
 },
@@ -89984,7 +89984,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Montage Weaver, 30 mm, hoch.",
+"short": "Hawke Weaver-Montage 30mm in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-30-mm-hoch/"
 },
@@ -89998,7 +89998,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Montage Weaver, 30 mm, mittel.",
+"short": "Hawke Weaver-Montage 30mm in mittlerer Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-30-mm-mittel/"
 },
@@ -90012,7 +90012,7 @@
 "on_sale": false,
 "price": "4190",
 "regular": "4190",
-"short": "Hawke Montage Weaver, 30 mm, niedrig.",
+"short": "Hawke Weaver-Montage 30mm in niedriger Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-30-mm-niedrig/"
 },
@@ -90026,7 +90026,7 @@
 "on_sale": false,
 "price": "3790",
 "regular": "3790",
-"short": "Hawke Montage Weaver, 1″, hoch.",
+"short": "Hawke Weaver-Montage 1 Zoll in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-1-hoch-2/"
 },
@@ -90040,7 +90040,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Hawke Montage Weaver, 1″, mittel.",
+"short": "Hawke Weaver-Montage 1 Zoll in mittlerer Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-1-mittel/"
 },
@@ -90054,7 +90054,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Hawke Montage Weaver, 1″, niedrig.",
+"short": "Hawke Weaver-Montage 1 Zoll in niedriger Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf Weaver-Schienen. Innenpolster schont das Mittelrohr.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-weaver-1-niedrig/"
 },
@@ -90068,7 +90068,7 @@
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
-"short": "Hawke Einblockmontage 11 mm Prisma, 30 mm, hoch.",
+"short": "Hawke Einblockmontage 30mm in hoher Ausführung: einteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-einblockmontage-11-mm-prisma-30-mm-hoch/"
 },
@@ -90082,7 +90082,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Montage 11 mm Prisma, 30 mm, hoch.",
+"short": "Hawke Montage 30mm Prisma in hoher Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-30-mm-hoch/"
 },
@@ -90096,7 +90096,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Montage 11 mm Prisma, 30 mm, mittel.",
+"short": "Hawke Montage 30mm Prisma in mittlerer Ausführung: zweiteilige Ringmontage von Hawke für Zielfernrohre mit 30mm Mittelrohr auf 9-11mm Prismenschienen. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-30-mm-mittel/"
 },
@@ -90110,7 +90110,7 @@
 "on_sale": false,
 "price": "4790",
 "regular": "4790",
-"short": "Hawke Einblockmontage 11 mm Prisma, 1″, hoch.",
+"short": "Hawke Einblockmontage 1 Zoll in hoher Ausführung: einteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf 9-11mm Prismenschienen. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-einblockmontage-11-mm-prisma-1-hoch/"
 },
@@ -90124,7 +90124,7 @@
 "on_sale": false,
 "price": "4390",
 "regular": "4390",
-"short": "Hawke Einblockmontage 11 mm Prisma, 1″, mittel.",
+"short": "Hawke Einblockmontage 1 Zoll in mittlerer Ausführung: einteilige Ringmontage von Hawke für Zielfernrohre mit 1″ (25.4mm) Mittelrohr auf 9-11mm Prismenschienen. Innenpolster schont das Mittelrohr, ein versenkbarer Rückstossstift hält die Montage auf der Schiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-einblockmontage-11-mm-prisma-1-mittel/"
 },
@@ -90138,7 +90138,7 @@
 "on_sale": false,
 "price": "3790",
 "regular": "3790",
-"short": "Hawke Montage 11 mm Prisma, 1″, hoch.",
+"short": "Hawke Montage 11 mm Prisma, 1″, hoch. Zielfernrohrmontage in hoher Ausführung für Zielfernrohre mit 1″ Mittelrohr auf der 11mm Prismenschiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-1-hoch/"
 },
@@ -90152,7 +90152,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Hawke Montage 11 mm Prisma, 1″, mittel.",
+"short": "Hawke Montage 11 mm Prisma, 1″, mittel. Zielfernrohrmontage in mittlerer Höhe für Zielfernrohre mit 1″ Mittelrohr auf der 11mm Prismenschiene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-1-mittel/"
 },
@@ -90166,7 +90166,7 @@
 "on_sale": false,
 "price": "3590",
 "regular": "3590",
-"short": "Hawke Montage 11 mm Prisma, 1″, niedrig.",
+"short": "Die Hawke Match Mount 1″ 2-teilig 9-11mm niedrig ist eine Ringmontage für Zielfernrohre mit 1 Zoll Mittelrohr auf 9-11mm Prismenschienen. Sie ist aus schwarz eloxiertem Aluminium gefertigt und hat einen Rückstossstift.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-montage-11-mm-prisma-1-niedrig/"
 },
@@ -90180,7 +90180,7 @@
 "on_sale": false,
 "price": "54900",
 "regular": "54900",
-"short": "Hawke Nature-Trek Spektiv 13-39×56.",
+"short": "Das Hawke Nature-Trek 13-39×56 ist ein kompaktes Spektiv mit 13- bis 39-facher Vergrösserung, Porroprismen aus BAK4 und voll mehrfachvergüteter Optik. Mit 243mm Länge und 944 g ist es leicht zu transportieren, am Schiessstand wie bei der Naturbeobachtung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-nature-trek-spektiv-13-39x56/"
 },
@@ -90194,7 +90194,7 @@
 "on_sale": false,
 "price": "30900",
 "regular": "30900",
-"short": "Hawke Vantage Fernglas 12×50.",
+"short": "Das Hawke Vantage 12×50 ist ein wasserdichtes Fernglas in Grün mit 12-facher Vergrösserung, 50mm Objektiv und BAK-4 Dachkantprismen. Es zeigt dir Details auf grössere Distanz und lässt sich über das Stativgewinde ruhig aufstellen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-fernglas-12x50-gruen/"
 },
@@ -90208,7 +90208,7 @@
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "Hawke Vantage Fernglas 10×50.",
+"short": "Hawke Vantage Fernglas 10×50 in Grün mit 10-facher Vergrösserung, 50 mm Objektiv und BAK4-Prismen. Das Gehäuse ist wasserdicht und mit Stickstoff gefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-fernglas-10x50-gruen/"
 },
@@ -90222,7 +90222,7 @@
 "on_sale": false,
 "price": "22900",
 "regular": "22900",
-"short": "Hawke Vantage Fernglas 8×32.",
+"short": "Das Hawke Vantage 8×32 ist ein kompaktes, wasserdichtes Fernglas in Grün mit BAK-4 Dachkantprismen und 418 g Gewicht. Es eignet sich für Beobachtung unterwegs, Ausflüge und den Schiessstand.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-fernglas-8x32-gruen/"
 },
@@ -90236,7 +90236,7 @@
 "on_sale": false,
 "price": "119900",
 "regular": "119900",
-"short": "Hawke Frontier Laser-Entfernungsmesser 10×42, bis 2300 m.",
+"short": "Der Hawke Frontier LRF 10×42 ist ein Fernglas mit eingebautem Laser-Entfernungsmesser für 10 bis 2300m. Er misst auf ±1m genau, zeigt die Distanz auf einem roten OLED-Display und ist nach IPX7 wasserdicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-laser-entfernungsmesser-10x42-bis-2300-m/"
 },
@@ -90250,7 +90250,7 @@
 "on_sale": false,
 "price": "107900",
 "regular": "107900",
-"short": "Hawke Frontier Laser-Entfernungsmesser 8×42, bis 1800 m.",
+"short": "Der Hawke Frontier LRF 8×42 ist ein Fernglas mit eingebautem Laser-Entfernungsmesser für 10 bis 1800m. Er misst auf ±1m genau, zeigt die Distanz auf einem roten OLED-Display und ist nach IPX7 wasserdicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-laser-entfernungsmesser-8x42-bis-1800-m/"
 },
@@ -90306,7 +90306,7 @@
 "on_sale": false,
 "price": "25900",
 "regular": "25900",
-"short": "Hawke Vantage 3-9×42 Zielfernrohr mit 30 mm Mittelrohr und Absehen L4A Dot, beleuchtet.",
+"short": "Das Hawke Vantage 30 WA 3-9×42 ist ein Zielfernrohr mit 30mm Mittelrohr und beleuchtetem Absehen L4A Dot in der zweiten Bildebene. Mit dem klassischen 3-9-fach-Zoom ist es eine solide Wahl für den Schiessstand und mittlere Distanzen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-3-9x42-zielfernrohr-30-mm-l4a-dot-beleuchtet/"
 },
@@ -90320,7 +90320,7 @@
 "on_sale": false,
 "price": "30900",
 "regular": "30900",
-"short": "Hawke Endurance ED Marine Fernglas 7×42 Kompass mit ED-Glas.",
+"short": "Das Hawke Endurance ED Marine 7×42 Kompass ist ein wasserdichtes Monokular in Blau mit eingebautem, beleuchtetem Kompass und Entfernungsskala im Bild. ED-Glas und phasenkorrigierte BAK-4 Dachkantprismen liefern ein klares Bild bei nur 405 g Gewicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-ed-marine-fernglas-7x42-mit-kompass/"
 },
@@ -90334,7 +90334,7 @@
 "on_sale": false,
 "price": "25900",
 "regular": "25900",
-"short": "Hawke Endurance ED Marine Monokular 7×42 mit ED-Glas.",
+"short": "Das Hawke Endurance ED Marine 7×42 ist ein wasserdichtes Monokular in Blau mit ED-Glas und phasenkorrigierten BAK-4 Dachkantprismen. Mit 405 g passt es in jede Jackentasche und ist auf dem Wasser wie an Land schnell zur Hand.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-ed-marine-monokular-7x42-blau/"
 },
@@ -90348,7 +90348,7 @@
 "on_sale": false,
 "price": "57900",
 "regular": "57900",
-"short": "Hawke Endurance ED Marine Fernglas 7×50 mit Kompass mit ED-Glas.",
+"short": "Das Hawke Endurance ED Marine 7×50 Kompass ist ein wasserdichtes Fernglas in Blau mit eingebautem, beleuchtetem Kompass und Entfernungsskala im Bild. ED-Glas und phasenkorrigierte BAK-4 Dachkantprismen sorgen für ein klares Bild auf dem Wasser.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-ed-marine-fernglas-7x50-mit-kompass/"
 },
@@ -90362,7 +90362,7 @@
 "on_sale": false,
 "price": "51900",
 "regular": "51900",
-"short": "Hawke Endurance ED Marine Fernglas 7×50 mit ED-Glas.",
+"short": "Das Hawke Endurance ED Marine 7×50 ist ein wasserdichtes Fernglas in Blau mit ED-Glas, phasenkorrigierten BAK-4 Dachkantprismen und grosser Austrittspupille von 7.1mm. Es eignet sich besonders für Segeln, Wassersport und Beobachtung bei wenig Licht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-ed-marine-fernglas-7x50-blau/"
 },
@@ -90376,7 +90376,7 @@
 "on_sale": false,
 "price": "39900",
 "regular": "39900",
-"short": "Hawke Endurance ED Marine Fernglas 7×32 mit ED-Glas.",
+"short": "Das Hawke Endurance ED Marine 7×32 ist ein kompaktes, wasserdichtes Fernglas in Blau mit ED-Glas und phasenkorrigierten BAK-4 Dachkantprismen. Mit 545 g und schwimmfähigem Trageriemen ist es gut geeignet für Wassersport, Segeln und Beobachtung unterwegs.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-ed-marine-fernglas-7x32-blau/"
 },
@@ -90432,7 +90432,7 @@
 "on_sale": false,
 "price": "77900",
 "regular": "77900",
-"short": "Hawke Endurance 30 WA 1.7-10×44 Zielfernrohr mit 30 mm Mittelrohr und Absehen LR2FD, beleuchtet.",
+"short": "Das Hawke Endurance 30 FD 1.7-10×44 ist ein variables Zielfernrohr mit 30mm Mittelrohr und rot beleuchtetem Faseroptik-Absehen LR2 FD in der zweiten Bildebene. Es passt zu dir, wenn du ein vielseitiges Glas für kurze bis mittlere Distanzen suchst.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-30-wa-1-7-10x44-zielfernrohr-30-mm-lr2fd-beleuchtet/"
 },
@@ -90474,7 +90474,7 @@
 "on_sale": false,
 "price": "24900",
 "regular": "24900",
-"short": "Hawke Vantage HD Fernglas 8×34.",
+"short": "Hawke Vantage HD 8×34 Fernglas in Grün: weites Sehfeld von 124 m auf 1000 m, BAK-4-Dachkantprismen mit Phasenkorrektur, 430 g, wasserdicht, stickstoffgefüllt, mit Stativgewinde.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-hd-fernglas-8x34-gruen/"
 },
@@ -90488,7 +90488,7 @@
 "on_sale": false,
 "price": "37900",
 "regular": "37900",
-"short": "Hawke Frontier ED X Fernglas 8×25 mit ED-Glas.",
+"short": "Hawke Frontier ED X Fernglas 8×25 in Grün: kompaktes Format mit ED-Glas, dielektrisch beschichteten BAK4-Prismen, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-ed-x-fernglas-8x25-gruen/"
 },
@@ -90502,7 +90502,7 @@
 "on_sale": false,
 "price": "38900",
 "regular": "38900",
-"short": "Hawke Rotpunktvisier Frontier 1×22 mit 2 MOA Rotpunkt.",
+"short": "Hawke Frontier 1×22 Rotpunktvisier mit rotem 2-MOA-Punkt, 22 mm Objektiv und automatischer Helligkeitsregelung. Passt auf Montagen mit Aimpoint-Micro-Footprint.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1x22-rotpunktvisier-2-moa-aimpoint-micro/"
 },
@@ -90516,7 +90516,7 @@
 "on_sale": false,
 "price": "22900",
 "regular": "22900",
-"short": "Hawke Vantage HD Fernglas 8×26.",
+"short": "Hawke Vantage HD 8×26 Kompaktfernglas in Grün: 285 g leicht, weites Sehfeld von 119 m auf 1000 m, BAK-4-Dachkantprismen mit Phasenkorrektur, wasserdicht und mit Stativgewinde.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-hd-fernglas-8x26-gruen/"
 },
@@ -90530,7 +90530,7 @@
 "on_sale": false,
 "price": "100900",
 "regular": "100900",
-"short": "Hawke Frontier 1-8×24 Zielfernrohr mit 30 mm Mittelrohr und Absehen L4RX Tactical Fiber Dot, beleuchtet.",
+"short": "Hawke Frontier 1-8×24 Zielfernrohr mit 30 mm Mittelrohr, beleuchtetem Absehen L4RX Tactical Fiber Dot in der zweiten Bildebene und Zero Lock ’n‘ Stop.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1-8x24-zielfernrohr-30-mm-l4rx-tactical-fiber-dot-beleuchtet/"
 },
@@ -90544,7 +90544,7 @@
 "on_sale": false,
 "price": "121900",
 "regular": "121900",
-"short": "Hawke Frontier 1-10×24 Zielfernrohr mit 30 mm Mittelrohr und Absehen Mil Fiber Dot, beleuchtet.",
+"short": "Hawke Frontier 30 FD 1-10×24 Mil Zielfernrohr mit 30mm Mittelrohr, beleuchtetem Mil-Absehen in der 2. Bildebene, Zero Lock ’n‘ Stop Höhenturm und 1/10 MRAD Klickwert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1-10x24-zielfernrohr-30-mm-mil-fiber-dot-beleuchtet/"
 },
@@ -90558,7 +90558,7 @@
 "on_sale": false,
 "price": "23900",
 "regular": "23900",
-"short": "Hawke Vantage HD Fernglas 10×26.",
+"short": "Hawke Vantage HD 10×26 Kompaktfernglas in Grün: 270 g leicht, BAK-4-Dachkantprismen mit Phasenkorrektur, vollständig mehrschichtvergütet, wasserdicht und mit Stativgewinde.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-hd-fernglas-10x26-gruen/"
 },
@@ -90572,7 +90572,7 @@
 "on_sale": false,
 "price": "37900",
 "regular": "37900",
-"short": "Hawke Reflexvisier Frontier Slimline 1×24 mit 3 MOA Rotpunkt.",
+"short": "Hawke Frontier Slimline 1×24 Reflexvisier mit rotem 3-MOA-Punkt, 10 Helligkeitsstufen und automatischer Helligkeit. Mit Weaver-Basis, RMSc-Footprint und Schutzhaube aus Stahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-slimline-1x24-reflexvisier-3-moa-weaver-shield-rmsc/"
 },
@@ -90586,7 +90586,7 @@
 "on_sale": false,
 "price": "19900",
 "regular": "19900",
-"short": "Hawke Carbon Pro Zweibein für Picatinny, verstellbar 20-28 cm gekerbtes Bein zum einrasten.",
+"short": "Hawke Carbon Pro Zweibein aus Carbon für Picatinny, Höhe verstellbar von 20 bis 28 cm mit gekerbten, einrastenden Beinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-carbon-pro-zweibein-fuer-picatinny-verstellbar-20-28-cm-gekerbtes-bein-zum-einrasten/"
 },
@@ -90600,7 +90600,7 @@
 "on_sale": false,
 "price": "38900",
 "regular": "38900",
-"short": "Hawke Prismenvisier Frontier 1×15.",
+"short": "Hawke Frontier 1×15 Prismenvisier mit geätztem Absehen PR2 Dot. Das Absehen bleibt auch ohne Beleuchtung sichtbar und leuchtet zugeschaltet rot.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1x15-prismenvisier-pr2-dot/"
 },
@@ -90614,7 +90614,7 @@
 "on_sale": false,
 "price": "66900",
 "regular": "66900",
-"short": "Hawke Endurance 30 WA 1-6×24 Zielfernrohr mit 30 mm Mittelrohr und Absehen L4A, beleuchtet.",
+"short": "Hawke Endurance 1-6×24 Zielfernrohr mit 30mm Mittelrohr, Absehen L4A FD in der 2. Bildebene, 11 Leuchtstufen, 1/2 MOA Klick und abnehmbarem Zoomhebel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-30-wa-1-6x24-zielfernrohr-30-mm-l4a-beleuchtet/"
 },
@@ -90628,7 +90628,7 @@
 "on_sale": false,
 "price": "31900",
 "regular": "31900",
-"short": "Hawke Reflexvisier Endurance 1×21 mit 3 MOA Rotpunkt.",
+"short": "Hawke Endurance 1×21 Reflexvisier mit rotem Absehen: 3-MOA-Punkt, 30-MOA-Kreis oder beides, 10 Helligkeitsstufen, Weaver-Basis und RMSc-Footprint, Standby-Funktion A.I.M.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x21-reflexvisier-circle-dot-3-moa-weaver-shield-rmsc/"
 },
@@ -90642,7 +90642,7 @@
 "on_sale": false,
 "price": "60900",
 "regular": "60900",
-"short": "Hawke Vantage HD 34 WA 3-15×44 Zielfernrohr mit 34 mm Mittelrohr und Absehen Mil Pro II, beleuchtet.",
+"short": "Hawke Vantage HD 34 WA 3-15×44 FFP Zielfernrohr mit 34 mm Mittelrohr und beleuchtetem Absehen Mil Pro II in der ersten Bildebene.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-hd-34-wa-3-15x44-ffp-zielfernrohr-34-mm-mil-pro-ii-beleuchtet/"
 },
@@ -90656,7 +90656,7 @@
 "on_sale": false,
 "price": "121900",
 "regular": "121900",
-"short": "Hawke Frontier 1-10×24 Zielfernrohr mit 30 mm Mittelrohr und Absehen MOA Fiber Dot, beleuchtet.",
+"short": "Hawke Frontier 30 FD 1-10×24 MOA Zielfernrohr mit 30mm Mittelrohr, beleuchtetem MOA-Absehen in der 2. Bildebene, Zero Lock ’n‘ Stop Höhenturm und 1/4 MOA Klickwert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1-10x24-zielfernrohr-30-mm-moa-fiber-dot-beleuchtet/"
 },
@@ -90670,7 +90670,7 @@
 "on_sale": false,
 "price": "84900",
 "regular": "84900",
-"short": "Hawke Endurance 30 WA 2-12×50 Zielfernrohr mit 30 mm Mittelrohr und Absehen LR2 FD, beleuchtet.",
+"short": "Hawke Endurance 2-12×50 Zielfernrohr mit 30mm Mittelrohr, Absehen LR2 FD in der 2. Bildebene mit 11 Leuchtstufen, 1/4 MOA Klick und 140 MOA Verstellbereich.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-30-wa-2-12x50-zielfernrohr-30-mm-lr2-fd-beleuchtet/"
 },
@@ -90684,7 +90684,7 @@
 "on_sale": false,
 "price": "28900",
 "regular": "28900",
-"short": "Hawke Reflexvisier Endurance 1×21 mit 3 MOA Grünpunkt.",
+"short": "Hawke Endurance 1×21 Reflexvisier mit grünem Absehen: 3-MOA-Punkt, 30-MOA-Kreis oder beides, 10 Helligkeitsstufen, Weaver-Basis und RMSc-Footprint, Standby-Funktion A.I.M.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x21-reflexvisier-circle-dot-3-moa-weaver-shield-rmsc-gruen/"
 },
@@ -90698,7 +90698,7 @@
 "on_sale": false,
 "price": "2790",
 "regular": "2790",
-"short": "Hawke Fernglas Stativmontage, um ein Fernglas auf einem Stativ zu montieren.",
+"short": "Hawke Fernglas Stativmontage: verbindet Hawke Ferngläser und Monokulare mit 26, 32, 34 oder 42mm Objektiv mit einem Stativ. Gewinde 1/4″-20 UNC am Fernglas.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-fernglas-stativmontage-um-ein-fernglas-auf-einem-stativ-zu-montieren/"
 },
@@ -90712,7 +90712,7 @@
 "on_sale": false,
 "price": "98900",
 "regular": "98900",
-"short": "Hawke Endurance 30 WA 4.5-27×56 Zielfernrohr mit 30 mm Mittelrohr und Absehen LR2 FD, beleuchtet.",
+"short": "Hawke Endurance 4.5-27×56 Zielfernrohr mit 30mm Mittelrohr, Seitenfokus, Absehen LR2 FD in der 2. Bildebene mit 11 Leuchtstufen und Zero Lock ’n‘ Stop Höhenturm.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-30-wa-4-5-27x56-zielfernrohr-30-mm-lr2-fd-beleuchtet/"
 },
@@ -90726,7 +90726,7 @@
 "on_sale": false,
 "price": "38900",
 "regular": "38900",
-"short": "Hawke Reflexvisier Frontier 1×30 mit 3 MOA Rotpunkt.",
+"short": "Hawke Frontier 1×30 Reflexvisier mit rotem 3-MOA-Punkt, 30 mm Objektiv und automatischer Helligkeitsregelung. Passt auf Weaver-Schienen und den Footprint Leupold DeltaPoint Pro.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1x30-reflexvisier-3-moa-weaver-leupold-deltapoint-pro/"
 },
@@ -90740,7 +90740,7 @@
 "on_sale": false,
 "price": "66900",
 "regular": "66900",
-"short": "Hawke Frontier ED X Gen 2 Fernglas 10×42 mit ED-Glas.",
+"short": "Hawke Frontier ED X Gen 2 Fernglas 10×42 in Grün mit ED-Glas, dielektrisch beschichteten BAK4-Prismen, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-ed-x-gen-2-fernglas-10x42-gruen/"
 },
@@ -90754,7 +90754,7 @@
 "on_sale": false,
 "price": "55900",
 "regular": "55900",
-"short": "Hawke Frontier HD X Gen2 Fernglas 10×34 mit ED-Glas.",
+"short": "Hawke Frontier HD X Gen2 Fernglas 10×34 in Grün mit ED-Glas, dielektrisch beschichteten BAK4-Prismen, wasserdicht und stickstoffgefüllt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-hd-x-gen2-fernglas-10x34-gruen/"
 },
@@ -90768,7 +90768,7 @@
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "Hawke Vantage HD Fernglas 8×42.",
+"short": "Hawke Vantage HD 8×42 Fernglas in Grün mit phasenkorrigierten BAK-4-Dachkantprismen, vollständiger Mehrschichtvergütung und 5.3mm Austrittspupille. Wasserdicht, stickstoffgefüllt, mit Stativgewinde.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-vantage-hd-fernglas-8x42-gruen/"
 },
@@ -90782,7 +90782,7 @@
 "on_sale": false,
 "price": "27900",
 "regular": "27900",
-"short": "Hawke Rotpunktvisier Endurance 1×25 mit 3 MOA Grünpunkt.",
+"short": "Hawke Endurance 1×25 Rotpunktvisier mit grünem 3-MOA-Punkt, 8 Helligkeitsstufen und 25mm Objektiv. Mit flacher und hoher Weaver-Montage, parallaxefrei ab 9 m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x25-rotpunktvisier-3-moa-gruen/"
 },
@@ -90796,7 +90796,7 @@
 "on_sale": false,
 "price": "31900",
 "regular": "31900",
-"short": "Hawke Rotpunktvisier Endurance 1×30 mit 3 MOA Grünpunkt.",
+"short": "Hawke Endurance 1×30 Rotpunktvisier mit grünem 3-MOA-Punkt, 8 Helligkeitsstufen und 30mm Objektiv. Mit flacher und hoher Weaver-Montage, parallaxefrei ab 9 m.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-endurance-1x30-rotpunktvisier-3-moa-gruen/"
 },
@@ -122172,6 +122172,71 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-gewehrriemen-standard-schwarz/"
 },
+"46076": {
+"cats": [
+"Upper"
+],
+"images": 1,
+"name": "SIG Sauer SG560 Handschutz-Upgrade für SG550 und SG750",
+"on_sale": false,
+"price": "64900",
+"regular": "64900",
+"short": "Upgrade für dein SG550 oder SG750: SG560-Handschutz mit M-LOK, einteilig und freischwingend, dazu ein Low-Profile-Gasblock. Montage und Neubeschuss erfolgen durch die SIG Sauer AG.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg560-handschutz-upgrade-fuer-sg550-und-sg750/"
+},
+"46077": {
+"cats": [
+"Upper"
+],
+"images": 1,
+"name": "SIG Sauer SG560 Handschutz-Upgrade FDE für SG550 und SG750",
+"on_sale": false,
+"price": "67900",
+"regular": "67900",
+"short": "Upgrade für dein SG550 oder SG750: SG560-Handschutz in FDE mit M-LOK, einteilig und freischwingend, dazu ein Low-Profile-Gasblock. Montage und Neubeschuss erfolgen durch die SIG Sauer AG.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg560-handschutz-upgrade-fde-fuer-sg550-und-sg750/"
+},
+"46078": {
+"cats": [
+"Upper"
+],
+"images": 1,
+"name": "SIG Sauer SG560 Handschutz-Upgrade Grün für SG550 und SG750",
+"on_sale": false,
+"price": "67900",
+"regular": "67900",
+"short": "Upgrade für dein SG550 oder SG750: SG560-Handschutz in Grün mit M-LOK, einteilig und freischwingend, dazu ein Low-Profile-Gasblock. Montage und Neubeschuss erfolgen durch die SIG Sauer AG.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg560-handschutz-upgrade-gruen-fuer-sg550-und-sg750/"
+},
+"46079": {
+"cats": [
+"Upper"
+],
+"images": 1,
+"name": "SIG Sauer SG563 LB Handschutz-Upgrade für SG553 LB",
+"on_sale": false,
+"price": "64900",
+"regular": "64900",
+"short": "Upgrade für dein SG553 LB: SG563-LB-Handschutz mit M-LOK, einteilig und freischwingend, dazu ein Low-Profile-Gasblock. Montage und Neubeschuss erfolgen durch die SIG Sauer AG.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg563-lb-handschutz-upgrade-fuer-sg553-lb/"
+},
+"46080": {
+"cats": [
+"Upper"
+],
+"images": 1,
+"name": "SIG Sauer SG563 SB Handschutz-Upgrade für SG553 SB",
+"on_sale": false,
+"price": "64900",
+"regular": "64900",
+"short": "Upgrade für dein SG553 SB: SG563-SB-Handschutz mit M-LOK, einteilig und freischwingend, dazu ein Low-Profile-Gasblock. Montage und Neubeschuss erfolgen durch die SIG Sauer AG.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg563-sb-handschutz-upgrade-fuer-sg553-sb/"
+},
 "46081": {
 "cats": [
 "Ladehebel / Charging Handle",
@@ -122429,6 +122494,201 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-synthetikkoffer-universal-1240-mm-schwarz/"
 },
+"46099": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "Sig Sauer SG563-R 12″ 7.62×39 Schwarz",
+"on_sale": false,
+"price": "444900",
+"regular": "444900",
+"short": "Das SIG SG563-R Schwarz ist ein kompakter Schweizer Halbautomat im Kaliber 7.62x39mm mit 12″-Lauf, Langhub-Gassystem, MAKtrigger DRS (1.1–3kg) und klappbarem Magpul CTR Schaft. Beidseitig bedienbar, ca. 3470g ohne Magazin.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg563-r-12-7-62x39-schwarz/"
+},
+"46100": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "Sig Sauer SG563-BK 12″ .300 Blackout Schwarz",
+"on_sale": false,
+"price": "474900",
+"regular": "474900",
+"short": "Das SIG SG563-BK Schwarz ist ein kompakter Schweizer Halbautomat im Kaliber .300 Blackout mit 12″-Lauf, Langhub-Gassystem, MAKtrigger DRS (1.1–3kg) und klappbarem Magpul CTR Schaft. Beidseitig bedienbar, ca. 3580g ohne Magazin.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg563-bk-12-300-blackout-schwarz/"
+},
+"46101": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 2,
+"name": "Sig Sauer SG560 20″ 5.56×45 Grün",
+"on_sale": false,
+"price": "464900",
+"regular": "464900",
+"short": "Das SIG SG560 Grün ist der Nachfolger des SG 550 in voller Länge: Halbautomat in 5.56×45 mit 20″-Lauf, M-LOK-Handschutz, einstellbarem Match-Abzug und klappbarer Schaftaufnahme. Für Stgw-90- und STANAG-Magazine.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-sg560-20-5-56x45-gruen/"
+},
+"46102": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "SIG PE90 Standard 5.56×45 Bronze",
+"on_sale": false,
+"price": "387900",
+"regular": "387900",
+"short": "Halbautomatische Zivilversion des Stgw 90 im Kaliber 5.56×45 in Bronze, mit 20″-Lauf. Lieferumfang: Magazin, Koffer, Zweibein und Putzzeug CH.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-pe90-standard-5-56x45-bronze/"
+},
+"46103": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "SIG PE90 Standard 5.56×45 Mint",
+"on_sale": false,
+"price": "387900",
+"regular": "387900",
+"short": "Halbautomatische Zivilversion des Stgw 90 im Kaliber 5.56×45 in Mint, mit 20″-Lauf. Lieferumfang: Magazin, Koffer, Zweibein und Putzzeug CH.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-pe90-standard-5-56x45-mint/"
+},
+"46104": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "SIG PE90 Standard 5.56×45 Lava",
+"on_sale": false,
+"price": "387900",
+"regular": "387900",
+"short": "Halbautomatische Zivilversion des Stgw 90 im Kaliber 5.56×45 in Lava, mit 20″-Lauf. Lieferumfang: Magazin, Koffer, Zweibein und Putzzeug CH.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-pe90-standard-5-56x45-lava/"
+},
+"46105": {
+"cats": [
+"SIG Sauer",
+"Sturmgewehre"
+],
+"images": 1,
+"name": "SIG PE90 Standard 5.56×45 Sunburst",
+"on_sale": false,
+"price": "387900",
+"regular": "387900",
+"short": "Halbautomatische Zivilversion des Stgw 90 im Kaliber 5.56×45 in Sunburst, mit 20″-Lauf. Lieferumfang: Magazin, Koffer, Zweibein und Putzzeug CH.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-pe90-standard-5-56x45-sunburst/"
+},
+"46106": {
+"cats": [
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "SIG Sauer Schiebeschaft schwarz",
+"on_sale": false,
+"price": "26900",
+"regular": "26900",
+"short": "Verstellbarer Original-Kolben von SIG Sauer in Schwarz für Stgw 90, SG55x und SG75x. Lässt sich um 2 oder 4 cm verkürzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-schiebeschaft-schwarz/"
+},
+"46110": {
+"cats": [
+"Magazine",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer Magazin SG55x 5 Schuss ohne Nocken",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Kurzes Original-Magazin von SIG Sauer mit 5 Schuss für Stgw 90, PE90 und SG55x im Kaliber 5.56×45. Ohne Nocken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-magazin-sg55x-5-schuss-ohne-nocken/"
+},
+"46111": {
+"cats": [
+"Magazine",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer Magazin SG55x 10 Schuss ohne Nocken",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Kurzes Original-Magazin von SIG Sauer mit 10 Schuss für Stgw 90, PE90 und SG55x im Kaliber 5.56×45. Ohne Nocken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-magazin-sg55x-10-schuss-ohne-nocken/"
+},
+"46113": {
+"cats": [
+"Magazine",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer Magazin SG750 / SG751 10 Schuss ohne Nocken",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Original-Magazin von SIG Sauer mit 10 Schuss für SG751 SAPR und SG750 Creedmoor. Ohne Nocken.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-magazin-sg750-sg751-10-schuss-ohne-nocken/"
+},
+"46114": {
+"cats": [
+"Magazine",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer Magazin SG750 / SG751 20 Schuss mit Nocken",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Original-Magazin von SIG Sauer mit 20 Schuss und Nocken zum Koppeln, für SG751 SAPR und SG750 Creedmoor.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-magazin-sg750-sg751-20-schuss-mit-nocken/"
+},
+"46115": {
+"cats": [
+"Magazine",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer Magazin SG750 / SG751 20 Schuss ohne Nocken",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Original-Magazin von SIG Sauer mit 20 Schuss ohne Nocken, für SG751 SAPR und SG750 Creedmoor.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-magazin-sg750-sg751-20-schuss-ohne-nocken/"
+},
+"46117": {
+"cats": [
+"CZ",
+"Griffe"
+],
+"images": 1,
+"name": "CZ Shadow 2 Alu-Griffschalen Turquoise",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
+"short": "Original CZ Alu-Griffschalen aus der Shadow-2-Serie in Turquoise. Hart eloxiertes Aluminium mit Fischhaut-Struktur, passend für CZ Shadow 2, CZ TS 2, CZ 75 B und SP-01. Zwei Schrauben sind dabei.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/cz-shadow-2-alu-griffschalen-turquoise/"
+},
 "46163": {
 "cats": [
 "DPM Systems",
@@ -122681,6 +122941,34 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/dpm-systems-recoil-reduction-system-fuer-ak-5-45x39-und-7-62x39/"
 },
+"46214": {
+"cats": [
+"DPM Systems",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "DPM Systems Recoil Buffer für AR-9 PCC 9mm, einstellbar",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "Einstellbarer, rückstossreduzierender Buffer von DPM Systems für AR-Karabiner in 9mm mit geschlossenem Verschlussträger (Closed Bolt Carrier).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/dpm-systems-recoil-buffer-fuer-ar-9-pcc-9mm-einstellbar/"
+},
+"46215": {
+"cats": [
+"DPM Systems",
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "DPM Systems Universaladapter mit Feder für AR-15 Rifle-Schaftröhre",
+"on_sale": false,
+"price": "3390",
+"regular": "3390",
+"short": "Adapter mit Feder von DPM Systems. Damit läuft ein Carbine-Buffer in einer langen Rifle-Schaftröhre oder in einer VLTOR-Schaftröhre mit 7 Positionen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/dpm-systems-universaladapter-mit-feder-fuer-ar-15-rifle-schaftroehre/"
+},
 "46277": {
 "cats": [
 "Handschutz",
@@ -122736,6 +123024,20 @@
 "short": "Adapter von KPYK Industries, um ein Zweibein mit Harris-Klemmung an einem M-LOK-Handschutz zu befestigen. Zusätzlich mit vier Picatinny-Slots.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/kpyk-industries-m-lok-adapter-fuer-harris-zweibein-crc-9029/"
+},
+"46281": {
+"cats": [
+"Hinterschäfte / Stock",
+"KPYK Industries"
+],
+"images": 1,
+"name": "KPYK Industries Klappmechanismus CRC-9038 für Schäfte mit AR-Gewinde",
+"on_sale": false,
+"price": "13900",
+"regular": "13900",
+"short": "Klappmechanismus von KPYK Industries für Repetiergewehre im Chassis mit AR-Schaftgewinde. Aus Aluminium und Stahl, mit Cerakote beschichtet.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kpyk-industries-klappmechanismus-crc-9038-fuer-schaefte-mit-ar-gewinde/"
 },
 "46282": {
 "cats": [
@@ -122821,6 +123123,62 @@
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/kpyk-industries-pistolengriff-crc-9u081-fuer-ak/"
 },
+"46288": {
+"cats": [
+"Hinterschäfte / Stock",
+"KPYK Industries"
+],
+"images": 1,
+"name": "KPYK Industries Chassis CRC-7U001 für Mosin-Nagant",
+"on_sale": false,
+"price": "64900",
+"regular": "64900",
+"short": "Aluminiumchassis von KPYK Industries für den Mosin-Nagant. Mit achteckigem M-LOK-Handschutz und Aufnahmen für AR-Griff und AR-Schaft.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kpyk-industries-chassis-crc-7u001-fuer-mosin-nagant/"
+},
+"46350": {
+"cats": [
+"Lampen / Laser",
+"Unity Tactical"
+],
+"images": 3,
+"name": "Unity Tactical AXON Kabelschalter SureFire / Crane Laser, 4.5 Zoll",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "Kabelschalter mit zwei Tasten für Waffenlampe mit SureFire-Anschluss und Laser mit Crane-Stecker. Kabellänge 4.5 Zoll, in Schwarz oder FDE.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/unity-tactical-axon-kabelschalter-surefire-crane-laser-4-5-zoll/"
+},
+"46351": {
+"cats": [
+"Lampen / Laser",
+"Unity Tactical"
+],
+"images": 3,
+"name": "Unity Tactical AXON SYNC Kabelschalter SureFire / Crane Laser, 4.5 Zoll",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "Kabelschalter, der Lampe und Laser mit einem Druck gemeinsam schaltet. SureFire-Anschluss und Crane-Stecker, Kabellänge 4.5 Zoll.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/unity-tactical-axon-sync-kabelschalter-surefire-crane-laser-4-5-zoll/"
+},
+"46352": {
+"cats": [
+"Lampen / Laser",
+"Unity Tactical"
+],
+"images": 2,
+"name": "Unity Tactical ModButton Lite SYNC Kabelschalter SureFire / Crane Laser",
+"on_sale": false,
+"price": "18900",
+"regular": "18900",
+"short": "Kleiner Kabelschalter mit einem Taster und zwei Kabeln für SureFire-Lampe und Crane Laser. Kabellänge 4.5 oder 7 Zoll, in Schwarz oder FDE.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/unity-tactical-modbutton-lite-sync-kabelschalter-surefire-crane-laser/"
+},
 "46353": {
 "cats": [
 "Lampen / Laser",
@@ -122890,5 +123248,1741 @@
 "short": "Picatinny-Schiene aus Polymer mit 7 Slots für M-LOK-Handschutze aus Aluminium oder Polymer. 84 mm lang, mit Befestigungsmaterial.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-m-lok-polymer-rail-section-7-slots/"
+},
+"46391": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Speed Brush – Laufbürste Bore-Max mit doppelter Borstendichte",
+"on_sale": false,
+"price": "890",
+"regular": "890",
+"short": "Laufbürste mit doppelter Borstendichte, Borsten aus vernickelter Phosphorbronze, 8/32-Zoll-Gewinde. Für Kurzwaffen, Gewehre und Flinten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-brush-laufbuerste-bore-max-mit-doppelter-borstendichte/"
+},
+"46393": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Speed Jag – Bore-Max Patchhalter mit 25 Patches",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Langer Patchhalter für die Laufreinigung mit 25 passenden Patches. Nur mit Speed Jag Patches verwenden.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-jag-bore-max-patchhalter-mit-25-patches/"
+},
+"46395": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Speed Clean Set – Bore-Max mit Bürste, Jag und Patches",
+"on_sale": false,
+"price": "1790",
+"regular": "1790",
+"short": "Laufbürste, Patchhalter und 75 Patches, genau auf ein Kaliber abgestimmt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-clean-set-bore-max-mit-buerste-jag-und-patches/"
+},
+"46397": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Speed Patches – Nachfüllpackung für Bore-Max Speed Jag, 250 Stück",
+"on_sale": false,
+"price": "1590",
+"regular": "1590",
+"short": "250 fusselfreie Patches aus Kunstfaser als Nachschub für den Bore-Max Speed Jag.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-patches-nachfuellpackung-fuer-bore-max-speed-jag-250-stueck/"
+},
+"46399": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Accu-Punch – Durchschlagset, 11-teilig",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Elf Durchschläge von 1/16 bis 9/32 Zoll im beschrifteten Etui. Für volle Stifte, für Spannstifte oder mit Messing.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-accu-punch-durchschlagset-11-teilig/"
+},
+"46402": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart Bench Block – Montageblock mit Magnet",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Rutschfester Montageblock mit Magnet und Nut für Läufe und Verschlüsse.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-bench-block-montageblock-mit-magnet/"
+},
+"46405": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Smart Mat AR15 – Reinigungsmatte mit Teileschale",
+"on_sale": false,
+"price": "4990",
+"regular": "4990",
+"short": "Reinigungsmatte 109 x 41 cm mit Teileschale, Magnetfach und aufgedruckter Zerlegeanleitung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-mat-ar15-reinigungsmatte-mit-teileschale/"
+},
+"46408": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid AR15 Scraper – Schaber für den Verschlussträger",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Schaber für zwölf Flächen an Verschluss, Schlagbolzen und Verschlussträger des AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-ar15-scraper-schaber-fuer-den-verschlusstraeger/"
+},
+"46490": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid 4-in-1 Glock Tool – Klappwerkzeug für Glock",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Klappwerkzeug mit Durchschlag, Steckschlüssel, Inbus und Schraubendreher für Glock-Pistolen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-4-in-1-glock-tool-klappwerkzeug-fuer-glock/"
+},
+"46492": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Accu-Punch Hammer Set – Hammer mit Durchschlägen im Aufstelletui",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Hammer mit Wechselköpfen, Durchschläge und Ansetzhilfe im Aufstelletui. Für AR-15, für Spannstifte oder mit Messing.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-accu-punch-hammer-set-hammer-mit-durchschlaegen-im-aufstelletui/"
+},
+"46495": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Bolt Catch Punch Set – Durchschläge für den Verschlussfang am AR-15",
+"on_sale": false,
+"price": "2790",
+"regular": "2790",
+"short": "Zwei Spezialdurchschläge für den Stift des Verschlussfangs am AR-15, einer davon magnetisch zum Einsetzen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-bolt-catch-punch-set-durchschlaege-fuer-den-verschlussfang-am-ar-15/"
+},
+"46498": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Bench Block AR15 – Montageblock für AR-15-Teile",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Montageblock mit Aussparungen für fünf AR-15-Teile, Magneten für Stifte und Werkzeug für den Auswerfer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-bench-block-ar15-montageblock-fuer-ar-15-teile/"
+},
+"46501": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Bench Block Pro – universeller Montageblock mit Klemmen",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Grosser Montageblock mit zwei Klemmen, 14 Bohrungen und zwei Nuten für Kurz- und Langwaffen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-bench-block-pro-universeller-montageblock-mit-klemmen/"
+},
+"46504": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Smart-Fit Bore Guide – Putzstockführung für .223 bis .375",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Gefederte Putzstockführung mit auswechselbaren Spitzen für Gewehre von .223 bis .375, auch für AR-15 und AR-10.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-fit-bore-guide-putzstockfuehrung-fuer-223-bis-375/"
+},
+"46507": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Chamber Boss AR15 – Reinigungswerkzeug für das Patronenlager",
+"on_sale": false,
+"price": "5990",
+"regular": "5990",
+"short": "Selbstzentrierendes Werkzeug mit Schaber, Bürste und fünf Filzsternen für das Patronenlager des AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-chamber-boss-ar15-reinigungswerkzeug-fuer-das-patronenlager/"
+},
+"46509": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid AR15 Brush Combo – Bürsten und Filze für Lauf und Patronenlager",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Laufbürste, Lagerbürste, Wollwischer und fünf Filzsterne für AR-15 in .223 / 5.56 mm, Gewinde 8-32.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-ar15-brush-combo-buersten-und-filze-fuer-lauf-und-patronenlager/"
+},
+"46512": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Smart Brush – 8 Reinigungsbürsten mit Schaber",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Acht schmale Reinigungsbürsten aus Nylon und Phosphorbronze mit Schaber am anderen Ende, 14 cm lang.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-brush-8-reinigungsbuersten-mit-schaber/"
+},
+"46515": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart Mag Tool – Magazinwerkzeug für Glock",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Werkzeug zum sicheren Zerlegen von Glock-Magazinen, mit eingebauter Entladehilfe.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-mag-tool-magazinwerkzeug-fuer-glock/"
+},
+"46518": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Smart Mat Glock – Reinigungsmatte mit Teileschale",
+"on_sale": false,
+"price": "4190",
+"regular": "4190",
+"short": "Gepolsterte Reinigungsmatte 48 x 41 cm mit Zerlegeanleitung für Glock, Teileschale und Magnetfach.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-mat-glock-reinigungsmatte-mit-teileschale/"
+},
+"46521": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Accu-Grip Steel Picks – 5 Reinigungshaken aus Edelstahl",
+"on_sale": false,
+"price": "7490",
+"regular": "7490",
+"short": "Fünf doppelseitige Reinigungshaken aus Edelstahl mit zehn verschiedenen Spitzen und griffigen Dreikantgriffen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-accu-grip-steel-picks-5-reinigungshaken-aus-edelstahl/"
+},
+"46524": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Accu-Grip Picks und Brushes – Haken und Bürsten für die Waffenpflege",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Sechs doppelseitige Werkzeuge mit acht Haken aus Kunstharz und vier Bürsten für die Feinreinigung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-accu-grip-picks-und-brushes-haken-und-buersten-fuer-die-waffenpflege/"
+},
+"46526": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Smart Rod – Putzstock aus Carbon für Kurzwaffen, 23 cm",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "Putzstock aus Carbon für Kurzwaffen von .22 bis .45 mit senkrechtem Griff, Kugellager und Wandhalter.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-rod-putzstock-aus-carbon-fuer-kurzwaffen-23-cm/"
+},
+"46534": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Smart-Torq Limiter – Drehmomentbegrenzer mit festem Wert",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Drehmomentbegrenzer mit festem Wert und spürbarem Klick für Bits mit 1/4 Zoll Sechskant. 14 Werte von 7 bis 100 in-lb.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-torq-limiter-drehmomentbegrenzer-mit-festem-wert/"
+},
+"46536": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Master-Fit Schlüsselkopf – Aufsatz für AR-15-Muttern",
+"on_sale": false,
+"price": "6790",
+"regular": "6790",
+"short": "Schlüsselkopf mit 1/2-Zoll-Antrieb für Laufmutter, Castle Nut oder Mündungsgerät am AR-15. 13 Ausführungen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-fit-schluesselkopf-aufsatz-fuer-ar-15-muttern/"
+},
+"46538": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Master Cleaning Station – Reinigungsmatte mit Werkzeugkoffer",
+"on_sale": false,
+"price": "9090",
+"regular": "9090",
+"short": "Gepolsterte Reinigungsmatte mit befestigtem Werkzeugkoffer. Für AR-15, für Kurzwaffen oder universell mit Flinten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-cleaning-station-reinigungsmatte-mit-werkzeugkoffer/"
+},
+"46541": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Pivot Pin Tool AR15 – Montagehilfe für den vorderen Haltebolzen",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Montagehilfe für den vorderen Haltebolzen am AR-15. Hält Feder und Raststift fest, bis der Bolzen sitzt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-pivot-pin-tool-ar15-montagehilfe-fuer-den-vorderen-haltebolzen/"
+},
+"46544": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Pivot Pin Tool Pro – Montagehilfe aus Metall für AR-15",
+"on_sale": false,
+"price": "5890",
+"regular": "5890",
+"short": "Montagehilfe ganz aus Metall zum Ein- und Ausbauen des vorderen Haltebolzens am AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-pivot-pin-tool-pro-montagehilfe-aus-metall-fuer-ar-15/"
+},
+"46547": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Pivot Pin Tool AR10 – Montagehilfe für den vorderen Haltebolzen",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Montagehilfe aus Metall für den vorderen Haltebolzen am AR-10. Nicht passend für AR-10B.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-pivot-pin-tool-ar10-montagehilfe-fuer-den-vorderen-haltebolzen/"
+},
+"46550": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Front Sight Adjuster – Kornschlüssel für A1- und A2-Korne",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Kleiner Kornschlüssel aus rostfreiem Stahl für AR-15 mit A1- oder A2-Korn.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-front-sight-adjuster-kornschluessel-fuer-a1-und-a2-korne/"
+},
+"46553": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Front Sight Adjuster Pro – Kornschlüssel mit Griff und Hülle",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Langer Kornschlüssel mit breitem Griff und Schutzhülle für A1- und A2-Korne, auch bei H&K, Troy und Magpul.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-front-sight-adjuster-pro-kornschluessel-mit-griff-und-huelle/"
+},
+"46556": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Handguard Removal Tool – Zange für den Delta-Ring am AR-15",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Zange zum Zurückziehen des Delta-Rings am AR-15. Handschutz mit einer Hand abnehmen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-handguard-removal-tool-zange-fuer-den-delta-ring-am-ar-15/"
+},
+"46559": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Wrench – Kombischlüssel für AR-15 mit Hammerköpfen",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Kombischlüssel aus rostfreiem Stahl mit fünf Schlüsseln, 1/2-Zoll-Aufnahme und drei Hammerköpfen für AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-wrench-kombischluessel-fuer-ar-15-mit-hammerkoepfen/"
+},
+"46562": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Hammer – Hammer mit Wechselköpfen und Stifthalter",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Geschmiedeter Hammer mit Wechselköpfen aus Stahl, Messing, Nylon und Gummi und magnetischem Stifthalter im Griff.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-hammer-hammer-mit-wechselkoepfen-und-stifthalter/"
+},
+"46565": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart-Torq Adjustable Limiter – verstellbarer Drehmomentbegrenzer",
+"on_sale": false,
+"price": "8790",
+"regular": "8790",
+"short": "Verstellbarer Drehmomentbegrenzer von 15 bis 65 in-lb für Bits mit 1/4 Zoll Sechskant.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-torq-adjustable-limiter-verstellbarer-drehmomentbegrenzer/"
+},
+"46567": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Master-Fit Set – AR-15-Schlüsselköpfe mit Drehmomentschlüssel im Koffer",
+"on_sale": false,
+"price": "24890",
+"regular": "24890",
+"short": "Drehmomentschlüssel 10 bis 150 ft-lb mit 12 oder 4 Schlüsselköpfen für AR-15 im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-fit-set-ar-15-schluesselkoepfe-mit-drehmomentschluessel-im-koffer/"
+},
+"46633": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid X3 Driver Set – Ratsche, T-Griff und Schraubendreher mit Bits",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Bithalter als Ratsche, T-Griff oder Schraubendreher mit 13, 52 oder 57 Teilen im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-x3-driver-set-ratsche-t-griff-und-schraubendreher-mit-bits/"
+},
+"46636": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart-Fit Vise Block – Schraubstockblock für AR-15 und AR-10",
+"on_sale": false,
+"price": "8790",
+"regular": "8790",
+"short": "Spreizbarer Block für den Magazinschacht zum Einspannen im Schraubstock, mit Hülse für AR-10 und Pivot Lock.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-fit-vise-block-schraubstockblock-fuer-ar-15-und-ar-10/"
+},
+"46638": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Vise Block Sleeve AR10 – Hülse für den Smart-Fit Block",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Hülse, mit der dein Smart-Fit AR15 Vise Block auch in den Magazinschacht eines AR-10 passt. Ohne Block.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-vise-block-sleeve-ar10-huelse-fuer-den-smart-fit-block/"
+},
+"46641": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Vise Block AR9 – Schraubstockblock für Glock-Pistolen und AR-9",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Spreizbarer Schraubstockblock für AR-9 und Glock mit doppelreihigem Magazin in 9 mm, .357 und .40, mit Pivot Lock.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-vise-block-ar9-schraubstockblock-fuer-glock-und-ar-9/"
+},
+"46643": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Lug-Lok Vise Block – Upper-Halter für AR-15 und AR-10",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Upper-Halter aus Aluminium für den Schraubstock, greift in die Verriegelungswarzen. Für AR-15 oder AR-10.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-lug-lok-vise-block-upper-halter-fuer-ar-15-und-ar-10/"
+},
+"46645": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Gun Boss Reinigungsset – kompaktes Putzset im Etui",
+"on_sale": false,
+"price": "4390",
+"regular": "4390",
+"short": "Kompaktes Putzset im Etui mit Reissverschluss. Für AR-15, AK-47 oder Kurzwaffen von .22 bis .45.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-boss-reinigungsset-kompaktes-putzset-im-etui/"
+},
+"46647": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Gun Boss Pro – Reinigungsset im Aufstellkoffer",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Reinigungsset im Aufstellkoffer mit Putzstock aus Messing. Für Kurzwaffen oder universell von .22 bis Kaliber 12.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-boss-pro-reinigungsset-im-aufstellkoffer/"
+},
+"46650": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Gun Boss Pro AR15 Max – Reinigungsset mit Schaber für den Verschluss",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Reinigungsset für AR-15 in .223 / 5.56 mm mit AR15 Scraper, Putzstock aus Messing und Aufstellkoffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-boss-pro-ar15-max-reinigungsset-mit-schaber-fuer-den-verschluss/"
+},
+"46653": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Precision Cleaning Tools – Feinwerkzeug zur Waffenreinigung",
+"on_sale": false,
+"price": "4290",
+"regular": "4290",
+"short": "Haken, Schaber, Bürste, Ölpinsel und Durchschläge mit T-Griff im Aufstellkoffer für die Feinreinigung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-precision-cleaning-tools-feinwerkzeug-zur-waffenreinigung/"
+},
+"46655": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Gun Boss Multi-Kit – Reinigungsset nach Kaliber",
+"on_sale": false,
+"price": "6490",
+"regular": "6490",
+"short": "Reinigungsset im Klappkoffer mit Laufreinigungsschnur, Putzstock und Bürsten. Für .270 / 7 mm oder 9 mm / .38 / .357.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-boss-multi-kit-reinigungsset-nach-kaliber/"
+},
+"46685": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Accu-Punch Master Set – 37-teiliges Durchschlagset",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "37-teiliges Durchschlagset aus vernickeltem Stahl und Messing mit Ansetzzange im beschrifteten Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-accu-punch-master-set-37-teiliges-durchschlagset/"
+},
+"46688": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Hammer Set – Hammer mit 11 Durchschlägen",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "Geschmiedeter Hammer mit Wechselköpfen und magnetischem Stifthalter, dazu elf flache Durchschläge im Etui.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-hammer-set-hammer-mit-11-durchschlaegen/"
+},
+"46692": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Speed Brush Set – 10 Laufbürsten im Koffer",
+"on_sale": false,
+"price": "8390",
+"regular": "8390",
+"short": "Zehn Laufbürsten mit doppelter Borstendichte für gängige Pistolen- und Gewehrkaliber im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-brush-set-10-laufbuersten-im-koffer/"
+},
+"46695": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Speed Jag Set – 10 Patchhalter mit 500 Patches",
+"on_sale": false,
+"price": "9890",
+"regular": "9890",
+"short": "Zehn vernickelte Patchhalter für Kurz- und Langwaffen von .22 bis .45 mit 500 passenden Patches im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-jag-set-10-patchhalter-mit-500-patches/"
+},
+"46698": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Carbon Boss AR15 – Schaber-Multitool für den Verschluss",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Multitool mit Schabern, Bürsten und Durchschlag gegen Russ am Verschluss des AR-15, mit Nylontasche.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-carbon-boss-ar15-schaber-multitool-fuer-den-verschluss/"
+},
+"46701": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Gun Tool Pro – Multitool für Gewehre und Flinten",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Multitool mit 30 Funktionen für Gewehre und Flinten, mit Bits, Choke-Schlüssel und magnetischem Fach.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-tool-pro-multitool-fuer-gewehre-und-flinten/"
+},
+"46704": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Gun Tool Pro AR15 – Multitool mit Schabern und Kornschlüssel",
+"on_sale": false,
+"price": "8890",
+"regular": "8890",
+"short": "Multitool mit 35 Funktionen für AR-15: Schaber, Verschlusshebel, Bits und Kornschlüssel, mit Tasche.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-tool-pro-ar15-multitool-mit-schabern-und-kornschluessel/"
+},
+"46707": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Gun Tool Core AR15 – kompaktes Multitool zum Einhängen",
+"on_sale": false,
+"price": "7190",
+"regular": "7190",
+"short": "Kompaktes Multitool für AR-15 mit Schaber, Verschlusshebel, Durchschlag und Kornschlüssel, zum Einhängen an MOLLE.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-gun-tool-core-ar15-kompaktes-multitool-zum-einhaengen/"
+},
+"46710": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid 2-in-1 Tool Glock – Durchschlag und Kornschlüssel",
+"on_sale": false,
+"price": "3390",
+"regular": "3390",
+"short": "Durchschlag 3 mm und Kornschlüssel 3/16 Zoll für Glock in einem kompakten Werkzeug mit Schlüsselring.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-2-in-1-tool-glock-durchschlag-und-kornschluessel/"
+},
+"46713": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Sight Pusher Glock – Visierwerkzeug für Kimmen",
+"on_sale": false,
+"price": "14890",
+"regular": "14890",
+"short": "Werkzeug zum Wechseln und Ausmitteln der Kimme an Glock-Pistolen, mit Kornschlüssel und Durchschlag im Griff.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-sight-pusher-glock-visierwerkzeug-fuer-kimmen/"
+},
+"46715": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Real Avid Smart Mat 1911 – Reinigungsmatte mit Zerlegeanleitung",
+"on_sale": false,
+"price": "4190",
+"regular": "4190",
+"short": "Ölbeständige Reinigungsmatte mit Zerlegeanleitung für die 1911 und seitlicher Teileschale.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-mat-1911-reinigungsmatte-mit-zerlegeanleitung/"
+},
+"46718": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid FINI Choke-Schlüssel – universell von .410 bis Kaliber 10",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Klappbarer Choke-Schlüssel für Kaliber .410 bis 10 aus rostfreiem Stahl und Aluminium, mit Schlüsselring.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-fini-choke-schluessel-universell-von-410-bis-kaliber-10/"
+},
+"46721": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Bench Block Pro-Kit – Montageblock mit Hammer und Durchschlägen",
+"on_sale": false,
+"price": "11890",
+"regular": "11890",
+"short": "Montageblock mit Klemmen, Hammer und 18 Durchschlägen, alles im Block verstaut.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-bench-block-pro-kit-montageblock-mit-hammer-und-durchschlaegen/"
+},
+"46723": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Smart-Torq Kit – Drehmomentset mit X3 Driver und Bits",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "Drehmomentset für die Optikmontage: verstellbarer Begrenzer oder sechs feste Werte, X3 Driver und Bits.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-torq-kit-drehmomentset-mit-x3-driver-und-bits/"
+},
+"46726": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart-Torq Drehmomentschrauber – 10 bis 70 in-lb mit Bits",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Drehmomentschrauber von 10 bis 70 in-lb mit Zusatzhebel und zwölf Bits im Etui, für Optik und Montagen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-torq-drehmomentschrauber-10-bis-70-in-lb-mit-bits/"
+},
+"46729": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart-Torq Master Set – Drehmomentschrauber, LED-Schrauber und 83 Bits",
+"on_sale": false,
+"price": "24890",
+"regular": "24890",
+"short": "Drehmomentschrauber 10 bis 70 in-lb, Schraubendreher mit LED, Zusatzhebel und 83 Bits im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-torq-master-set-drehmomentschrauber-led-schrauber-und-83-bits/"
+},
+"46732": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Smart Drive 90 – Schraubendreherset mit LED und 87 Bits",
+"on_sale": false,
+"price": "15890",
+"regular": "15890",
+"short": "90-teiliges Schraubendreherset für Waffen mit LED, Zusatzhebel und 87 Bits im Koffer.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-drive-90-schraubendreherset-mit-led-und-87-bits/"
+},
+"46735": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Level-Right Pro – Ausrichthilfe für das Absehen",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Ausrichthilfe, die das Absehen des Zielfernrohrs auf eine Tafel projiziert, damit es genau senkrecht steht.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-level-right-pro-ausrichthilfe-fuer-das-absehen/"
+},
+"46738": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Magnetic Bore Light – Laufleuchte mit biegsamem Hals",
+"on_sale": false,
+"price": "1890",
+"regular": "1890",
+"short": "Kleine LED-Leuchte mit Magnet und biegsamem Hals zur Kontrolle von Lauf und Patronenlager.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-magnetic-bore-light-laufleuchte-mit-biegsamem-hals/"
+},
+"46741": {
+"cats": [
+"Real Avid",
+"Waffenreinigung & Pflege"
+],
+"images": 2,
+"name": "Real Avid Speed Stand – klappbarer Gewehrhalter zum Reinigen",
+"on_sale": false,
+"price": "8790",
+"regular": "8790",
+"short": "Klappbarer Halter für Gewehre und Flinten mit weichen Backen, Breite verstellbar von 25 bis 41 cm.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-speed-stand-klappbarer-gewehrhalter-zum-reinigen/"
+},
+"46744": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Gun Vise – Waffenschraubstock mit Kugelgelenk",
+"on_sale": false,
+"price": "42890",
+"regular": "42890",
+"short": "Schraubstock für Waffen mit Kugelgelenk, weichen Aufsätzen und Feineinstellung für die Zielfernrohrmontage.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-gun-vise-waffenschraubstock-mit-kugelgelenk/"
+},
+"46746": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Smart-Jaws – Backen für den Master Gun Vise",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Wendbare Backen für den Master Gun Vise. Multi-Fit für Waffen und Teile, Tube-Fit für Läufe und Rohre.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-smart-jaws-backen-fuer-den-master-gun-vise/"
+},
+"46749": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Armorer’s Master Kit AR15 – Werkzeugkoffer für den AR-15-Aufbau",
+"on_sale": false,
+"price": "42890",
+"regular": "42890",
+"short": "Werkzeugkoffer mit Spezialschlüsseln, Montageblöcken, Durchschlägen und Drehmomentschlüssel für das AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-armorers-master-kit-ar15-werkzeugkoffer-fuer-den-ar-15-aufbau/"
+},
+"46752": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Real Avid Master Armorer’s Mat – grosse Montagematte für AR-15",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Grosse Montagematte 120 x 50 cm für AR-15 mit Explosionszeichnung, Werkzeugschale und abnehmbarer Teilebox.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-master-armorers-mat-grosse-montagematte-fuer-ar-15/"
+},
+"46763": {
+"cats": [
+"Ladebücher / Literatur",
+"Real Avid"
+],
+"images": 2,
+"name": "Real Avid Top AR15 Mods – bebildertes Umbau-Handbuch (Englisch)",
+"on_sale": false,
+"price": "5290",
+"regular": "5290",
+"short": "Handbuch mit Spiralbindung: 18 Umbauten am AR-15, Schritt für Schritt mit Fotos erklärt. Text in Englisch.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/real-avid-top-ar15-mods-bebildertes-umbau-handbuch-englisch/"
+},
+"46778": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 2,
+"name": "Burris AR-P.E.P.R. Montage – einteilige Zielfernrohrmontage für AR-15",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Einteilige Zielfernrohrmontage für AR-15, 25,4, 30 oder 34 mm, verschraubt oder mit Schnellverschluss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-ar-p-e-p-r-montage-einteilige-zielfernrohrmontage-fuer-ar-15/"
+},
+"46779": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 2,
+"name": "Burris Signature QD P.E.P.R. – Schnellspannmontage 30 mm für AR-15",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "Schnellspannmontage für 30 mm Mittelrohr mit Einsätzen für bis zu 40 MOA Vorneigung, für AR-15.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-signature-qd-p-e-p-r-schnellspannmontage-30-mm-fuer-ar-15/"
+},
+"46780": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 2,
+"name": "Burris XTR Signature Rings – Zielfernrohrringe mit Vorneigung, 2er-Set",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
+"short": "Zielfernrohrringe als Paar für 25,4, 30 oder 34 mm, mit Einsätzen für bis zu 40 MOA Vorneigung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-xtr-signature-rings-zielfernrohrringe-mit-vorneigung-2er-set/"
+},
+"46781": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 1,
+"name": "Burris Xtreme Tactical Rings – Zielfernrohrringe 30 mm, 2er-Set",
+"on_sale": false,
+"price": "8090",
+"regular": "8090",
+"short": "Leichte Aluminiumringe als Paar für 30 mm Mittelrohr auf Picatinny, in vier Höhen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-xtreme-tactical-rings-zielfernrohrringe-30-mm-2er-set/"
+},
+"46782": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 1,
+"name": "Burris Picatinny Riser – Schienenerhöhung 12,7 mm",
+"on_sale": false,
+"price": "2090",
+"regular": "2090",
+"short": "Kurze Picatinny-Erhöhung um 12,7 mm für Rotpunktvisiere und Ringe, 38 mm lang.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-picatinny-riser-schienenerhoehung-127-mm/"
+},
+"46783": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 1,
+"name": "Burris FastFire Montageplatte – Adapter für Pistolen und Gewehre",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "Adapterplatte für Burris FastFire Rotpunktvisiere, passend für viele Pistolen und Gewehre ohne Optikfräsung.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-fastfire-montageplatte-adapter-fuer-pistolen-und-gewehre/"
+},
+"46784": {
+"cats": [
+"Burris",
+"Montagen"
+],
+"images": 1,
+"name": "Burris Picatinny Protector – Montage mit Schutzflügeln für FastFire",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "Picatinny-Montage mit seitlichen Schutzflügeln für Burris FastFire, FastFire II und FastFire III.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-picatinny-protector-montage-mit-schutzfluegeln-fuer-fastfire/"
+},
+"46785": {
+"cats": [
+"Burris",
+"Zielfernrohre / Scopes"
+],
+"images": 2,
+"name": "Burris XTR III 3.3-18×50 – FFP-Zielfernrohr mit SCR2 MIL Absehen, beleuchtet",
+"on_sale": false,
+"price": "198900",
+"regular": "198900",
+"short": "Kompaktes FFP-Zielfernrohr 3.3-18×50 mit beleuchtetem SCR2 MIL Absehen, 34 mm Rohr und Nullstopp.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-xtr-iii-3-3-18x50-ffp-zielfernrohr-mit-scr2-mil-absehen-beleuchtet/"
+},
+"46786": {
+"cats": [
+"Burris",
+"Zielfernrohre / Scopes"
+],
+"images": 2,
+"name": "Burris XTR Pro 5.5-30×56 – FFP-Zielfernrohr für PRS und Longrange",
+"on_sale": false,
+"price": "365900",
+"regular": "365900",
+"short": "Wettkampf-Zielfernrohr 5.5-30×56 mit abnehmbarer Race Dial, werkzeuglosem Nullstopp und drei Absehen zur Wahl.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/burris-xtr-pro-5-5-30x56-ffp-zielfernrohr-fuer-prs-und-longrange/"
+},
+"46829": {
+"cats": [
+"Gehörschutz",
+"Sordin"
+],
+"images": 1,
+"name": "Sordin SoftEar Ohrstöpsel – Schaumstoff, mit oder ohne Kordel",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Ohrstöpsel aus Schaumstoff mit SNR 33 oder 37 dB in der Schachtel oder als Nachfüllbeutel, mit oder ohne Kordel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sordin-softear-ohrstoepsel-schaumstoff-mit-oder-ohne-kordel/"
+},
+"46831": {
+"cats": [
+"Gehörschutz",
+"Sordin"
+],
+"images": 1,
+"name": "Sordin Supreme Hygieneset – Ersatzpolster für Pro, Pro-X und SFA",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Ersatzpolster und Einlagen für Sordin Supreme Pro, Pro-X und Pro-X SFA, aus Schaumstoff oder Gel.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sordin-supreme-hygieneset-ersatzpolster-fuer-pro-pro-x-und-sfa/"
+},
+"46833": {
+"cats": [
+"Gehörschutz",
+"Sordin"
+],
+"images": 1,
+"name": "Sordin Supreme Kopfbandpolster – Ersatz aus Leder oder Textil",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Ersatzbezug mit Klettverschluss für das Kopfband von Sordin Supreme Pro und Pro-X, Leder oder Textil.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sordin-supreme-kopfbandpolster-ersatz-aus-leder-oder-textil/"
+},
+"46858": {
+"cats": [
+"Die / Matrizen",
+"Hornady"
+],
+"images": 1,
+"name": "Hornady Setzstempel für ELD Match, ELD-X und A-Tip",
+"on_sale": false,
+"price": "2390",
+"regular": "2390",
+"short": "Setzstempel von Hornady für Custom-Grade-Matrizen, passend zum Profil der Geschosse ELD Match, ELD-X, A-Tip, ELD-VT, CX und AEROMATCH. Wähle Kaliber und Geschoss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-setzstempel-eld-match-eld-x-a-tip/"
+},
+"46859": {
+"cats": [
+"Die / Matrizen",
+"Hornady"
+],
+"images": 1,
+"name": "Hornady FTX Setzstempel für FTX und MonoFlex",
+"on_sale": false,
+"price": "790",
+"regular": "790",
+"short": "Setzstempel von Hornady für FTX- und MonoFlex-Geschosse, zum Beispiel für .30-30 Win, .45-70 Govt oder .450 Bushmaster. Für Custom-Grade-Matrizen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-ftx-setzstempel-monoflex/"
+},
+"46895": {
+"cats": [
+"Hornady",
+"Zubehör"
+],
+"images": 1,
+"name": "Hornady HIT Target Trefferanzeige für Stahlziele",
+"on_sale": false,
+"price": "2490",
+"regular": "2490",
+"short": "Leuchtanzeige für Stahlziele: Ein Sensor spürt den Treffer, helle LEDs blinken «HIT» im Morsecode. Über Micro-USB aufladbar, als 2er- oder 5er-Set.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-hit-target-trefferanzeige/"
+},
+"46897": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Hygrometer digital für den Waffenschrank",
+"on_sale": false,
+"price": "2990",
+"regular": "2990",
+"short": "Digitales Thermometer und Hygrometer für Tresor und Waffenraum, mit grossem Touchscreen und Anzeige von Höchst- und Tiefstwert.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-hygrometer-digital-waffenschrank-95909/"
+},
+"46899": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Funk-Hygrometer mit Fernsensor für den Waffenschrank",
+"on_sale": false,
+"price": "4590",
+"regular": "4590",
+"short": "Drahtloses Hygrometer mit Fernsensor: Der Sensor misst Temperatur und Feuchtigkeit im Tresor, das Display steht dort, wo du es siehst.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-funk-hygrometer-waffenschrank-95907/"
+},
+"46901": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Square-Lok Vertical Gun Rack für 3 Langwaffen",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Gewehrhalter für das Lochwandsystem Square-Lok: Tablar und beschichtete Laufauflage für drei Langwaffen, dazwischen Platz für bis zu vier Faustfeuerwaffen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-square-lok-vertical-gun-rack-95785/"
+},
+"46903": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Square-Lok Horizontal Gun Rack für 1 Langwaffe",
+"on_sale": false,
+"price": "1090",
+"regular": "1090",
+"short": "Zwei beschichtete Haken für das Lochwandsystem Square-Lok, um eine Langwaffe waagrecht aufzuhängen. Auch für Taschen, Kleidung oder Werkzeug.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-square-lok-horizontal-gun-rack-95786/"
+},
+"46905": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Square-Lok Gun Rack für Lang- und Kurzwaffen",
+"on_sale": false,
+"price": "1690",
+"regular": "1690",
+"short": "Beschichtete Stahlhalter für das Lochwandsystem Square-Lok. Sie tragen Kurzwaffen und stützen gleichzeitig die Läufe von Langwaffen. In drei Breiten.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-square-lok-gun-rack-lang-kurzwaffen/"
+},
+"46907": {
+"cats": [
+"Aufbewahrung",
+"Hornady"
+],
+"images": 1,
+"name": "Hornady TSA Kabelschloss mit 4-stelligem Code, 2 Stück",
+"on_sale": false,
+"price": "3390",
+"regular": "3390",
+"short": "Zwei Zahlenschlösser aus Metall mit flexiblem Kabelbügel und 4-stelligem Code, von der TSA anerkannt. Für Koffer, Waffenkoffer und Taschen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-tsa-kabelschloss-96022/"
+},
+"46909": {
+"cats": [
+"Aufbewahrung",
+"Hornady"
+],
+"images": 1,
+"name": "Hornady Flex Micro TSA Schloss mit 3-stelligem Code",
+"on_sale": false,
+"price": "990",
+"regular": "990",
+"short": "Kleines Zahlenschloss mit Stahlgehäuse, 3-stelligem Code und flexiblem, vinylummanteltem Bügel. Von der TSA anerkannt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-flex-micro-tsa-schloss-96023/"
+},
+"46911": {
+"cats": [
+"Hornady",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Hornady Premium Safe Anchoring Kit – Tresorverankerung für Betonboden",
+"on_sale": false,
+"price": "2090",
+"regular": "2090",
+"short": "Set zum Verankern eines Tresors im Betonboden: Ankerbolzen, Hartmetallbohrer, Steckschlüsseleinsatz, vier Ausgleichsplatten und Staubtuch.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/hornady-premium-safe-anchoring-kit-95851/"
+},
+"46920": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM FS-42 Folding Stock Bag – Gewehrfutteral für rechts klappende Schäfte",
+"on_sale": false,
+"price": "26900",
+"regular": "26900",
+"short": "Gepolstertes Gewehrfutteral für Präzisionsgewehre mit Klappschaft, der nach rechts zum Verschluss klappt. Bis 103 cm Länge im geklappten Zustand, mit Rucksackträgern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-fs-42-folding-stock-bag/"
+},
+"46922": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM FSX-42 Reverse Folding Stock Bag – Gewehrfutteral für links klappende Schäfte",
+"on_sale": false,
+"price": "26900",
+"regular": "26900",
+"short": "Gewehrfutteral für Präzisionsgewehre, deren Schaft nach links vom Verschluss weg klappt. Bis 103 cm Länge im geklappten Zustand, als Rucksack tragbar.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-fsx-42-reverse-folding-stock-bag/"
+},
+"46924": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM FT-100 Mk2 Drag Bag – extra tiefes Gewehrfutteral, schwarz",
+"on_sale": false,
+"price": "25900",
+"regular": "25900",
+"short": "Rechteckiges Gewehrfutteral mit 37 cm Innentiefe für Field-Target-Gewehre und andere Waffen mit hoher Optik. Bis 117 cm Waffenlänge, als Rucksack tragbar.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-ft-100-mk2-drag-bag-26824/"
+},
+"46926": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM Drag Bag Raincover – Regenhülle für AIM Gewehrfutterale, grün",
+"on_sale": false,
+"price": "2190",
+"regular": "2190",
+"short": "Wasserdichte Regenhülle aus 420D Nylon für AIM Drag Bags. In zwei Grössen, die Rucksackträger bleiben frei.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-drag-bag-raincover/"
+},
+"46928": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM FT-100 Raincover – Regenhülle für das FT-100 Futteral, schwarz",
+"on_sale": false,
+"price": "3390",
+"regular": "3390",
+"short": "Wasserdichte Regenhülle aus 420D Nylon für das AIM FT-100. Grosse Klettöffnung für den schnellen Zugriff aufs Gewehr.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-ft-100-raincover-26825/"
+},
+"46930": {
+"cats": [
+"AIM Field Sports",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "AIM FT-100 Range Liner – Innenhülle für das FT-100 Futteral, grau",
+"on_sale": false,
+"price": "3290",
+"regular": "3290",
+"short": "Herausnehmbare Innenhülle für das AIM FT-100 Mk2. Schützt Gewehr und Optik beim Ein- und Auspacken vor Kratzern.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/aim-ft-100-range-liner-26826/"
+},
+"46943": {
+"cats": [
+"Handschutz",
+"RAD Solutions"
+],
+"images": 2,
+"name": "RAD Solutions Tikka ARCA-Schiene für Tikka T3x TAC A1",
+"on_sale": false,
+"price": "16900",
+"regular": "16900",
+"short": "ARCA-Swiss-Schiene für den Handschutz des Tikka T3x TAC A1. Wird in den vorhandenen M-LOK-Schlitzen befestigt und verbindet das Gewehr mit Stativ oder Zweibein.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/rad-solutions-tikka-arca-schiene-t3x-tac-a1/"
+},
+"46945": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Griffmodul Compact",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Original-Griffmodul Compact aus Polymer für die SIG P320 in 9mm Para, .40 S&W und .357 SIG. Wählbar nach Griffgrösse, Farbe und Sicherung. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-griffmodul-compact/"
+},
+"46947": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Griffmodul Carry",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Original-Griffmodul Carry aus Polymer für die SIG P320 in 9mm Para, .40 S&W und .357 SIG. Wählbar in S, M und L, Schwarz oder Coyote, mit oder ohne manuelle Sicherung. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-griffmodul-carry/"
+},
+"46949": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Griffmodul Full Size",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Original-Griffmodul Full Size aus Polymer für die SIG P320 in 9mm Para, .40 S&W und .357 SIG. Drei Griffgrössen, Schwarz oder Coyote. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-griffmodul-full-size/"
+},
+"46951": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 X-Series Griffmodul XCompact",
+"on_sale": false,
+"price": "13890",
+"regular": "13890",
+"short": "X-Series-Griffmodul XCompact für die SIG P320 in 9mm Para, .40 S&W und .357 SIG. Drei Griffgrössen, Schwarz oder Coyote, mit oder ohne manuelle Sicherung. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-x-series-griffmodul-xcompact/"
+},
+"46953": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 X-Series Griffmodul XCarry",
+"on_sale": false,
+"price": "13890",
+"regular": "13890",
+"short": "X-Series-Griffmodul XCarry für die SIG P320 in 9mm Para, .40 S&W und .357 SIG. Vorbereitet für Griffgewicht und Magazintrichter. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-x-series-griffmodul-xcarry/"
+},
+"46955": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 X-Series Griffmodul XFull",
+"on_sale": false,
+"price": "13890",
+"regular": "13890",
+"short": "X-Series-Griffmodul XFull für die grosse SIG P320 in 9mm Para, .40 S&W und .357 SIG. Schwarz oder Coyote, in S, M und L. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-x-series-griffmodul-xfull/"
+},
+"46957": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Griffmodul .45 ACP",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Original-Griffmodul aus Polymer für die SIG P320 im Kaliber .45 ACP, in Compact und Carry, Schwarz. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-griffmodul-45-acp/"
+},
+"46959": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 X-Five Griffmodul Full Size mit Griffgewicht und Magazintrichter",
+"on_sale": false,
+"price": "20890",
+"regular": "20890",
+"short": "Griffmodul der SIG P320 X-Five in Medium, mit herausnehmbarem Griffgewicht und abnehmbarem Magazintrichter. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-x-five-griffmodul/"
+},
+"46961": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 TXG Griffmodul Wolfram-Polymer",
+"on_sale": false,
+"price": "36890",
+"regular": "36890",
+"short": "Schweres Griffmodul TXG aus wolframhaltigem Polymer für die SIG P320, in Full Size und Carry. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-txg-griffmodul/"
+},
+"46963": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 LTXG Griffmodul Wolfram-Polymer mit gravierter Griffstruktur",
+"on_sale": false,
+"price": "44890",
+"regular": "44890",
+"short": "Schweres Griffmodul LTXG aus wolframhaltigem Polymer mit gravierter Griffstruktur für die SIG P320, Full Size oder Carry, Griffgrösse Medium. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-ltxg-griffmodul/"
+},
+"46965": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 LXG Griffmodul mit gravierter Griffstruktur",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
+"short": "X-Series-Griffmodul LXG mit gravierter Griffstruktur für die SIG P320, XCompact oder XCarry, Griffgrösse Medium, schwarz. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-lxg-griffmodul/"
+},
+"46967": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 AXG Griffmodul Carry Aluminium",
+"on_sale": false,
+"price": "44890",
+"regular": "44890",
+"short": "Griffmodul AXG aus Aluminium für die SIG P320 Carry, mit wechselbaren Griffschalen aus G10 oder Polymer. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-axg-griffmodul-carry/"
+},
+"46969": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365 Griffmodul Standard",
+"on_sale": false,
+"price": "10890",
+"regular": "10890",
+"short": "Original-Griffmodul aus Polymer für die SIG P365 und P365X in 9mm Para und .380 Auto, in drei Farben, mit oder ohne manuelle Sicherung. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365-griffmodul/"
+},
+"46971": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365XL Griffmodul",
+"on_sale": false,
+"price": "13890",
+"regular": "13890",
+"short": "Original-Griffmodul aus Polymer für die SIG P365XL und P365X, in Schwarz, Coyote oder Grau, mit oder ohne manuelle Sicherung. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365xl-griffmodul/"
+},
+"46973": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365-XMacro Griffmodul mit Picatinny-Schiene",
+"on_sale": false,
+"price": "14890",
+"regular": "14890",
+"short": "Original-Griffmodul der SIG P365-XMacro mit Picatinny-Schiene und drei wechselbaren Griffrücken (S, M, L), für 17-Schuss-Magazine. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365-xmacro-griffmodul/"
+},
+"46975": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365XL LXG Griffmodul mit gravierter Griffstruktur Schwarz",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
+"short": "Griffmodul LXG mit gravierter Griffstruktur für die SIG P365XL, Polymer, schwarz. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365xl-lxg-griffmodul/"
+},
+"46977": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365-XMacro AXG Griffmodul Aluminium Schwarz",
+"on_sale": false,
+"price": "44890",
+"regular": "44890",
+"short": "Griffmodul AXG aus Aluminium für die SIG P365-XMacro, mit Picatinny-Schiene und wechselbaren Griffschalen aus Polymer. Lieferung ohne Fire Control Unit (Abzugseinheit mit Seriennummer).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365-xmacro-axg-griffmodul/"
+},
+"46979": {
+"cats": [
+"Ladehebel / Charging Handle",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer TREAD 716i Ladehebel beidseitig",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Original-Ladehebel für das SIG 716i TREAD, beidseitig bedienbar, aus Flugzeugaluminium, schwarz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-tread-716i-ladehebel/"
+},
+"46981": {
+"cats": [
+"Abzüge / Trigger",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Flat Trigger – gerader Abzug Schwarz",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Gerader Original-Abzug für die SIG P320, M17, M18 und X-Five. Ersetzt den gebogenen Abzug. Einbau durch eine Fachperson.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-flat-trigger/"
+},
+"46983": {
+"cats": [
+"Abzüge / Trigger",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Skeletonized Flat Trigger Edelstahl Schwarz",
+"on_sale": false,
+"price": "12890",
+"regular": "12890",
+"short": "Gerader, durchbrochener Abzug aus Edelstahl für die SIG P320, M17, M18 und X-Five. Laut Hersteller 30 % weniger Abzugsgewicht. Einbau durch eine Fachperson.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-skeletonized-flat-trigger/"
+},
+"46985": {
+"cats": [
+"Abzüge / Trigger",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365 Flat Trigger Kit – gerader Abzug Schwarz",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Gerader Original-Abzug für die SIG P365-Familie, als Satz mit Stift und Feder. Einbau durch eine Fachperson.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365-flat-trigger-kit/"
+},
+"47086": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P320 Slide Completion Kit – Verschluss-Kleinteile",
+"on_sale": false,
+"price": "16890",
+"regular": "16890",
+"short": "Originale Verschluss-Kleinteile für die SIG P320 in 9mm Para und .357 SIG: Schlagbolzengruppe, Auszieher und Abschlussplatte, korrosionsbeständig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p320-slide-completion-kit-verschluss-kleinteile/"
+},
+"47088": {
+"cats": [
+"Pistolen Upgrade",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer P365 Slide Completion Kit – Verschluss-Kleinteile",
+"on_sale": false,
+"price": "16890",
+"regular": "16890",
+"short": "Originale Verschluss-Kleinteile für die SIG P365-Familie: Schlagbolzengruppe, Schlagbolzensicherung, Auszieher und Abschlussplatte, korrosionsbeständig.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-p365-slide-completion-kit-verschluss-kleinteile/"
+},
+"47090": {
+"cats": [
+"Abzüge / Trigger",
+"SIG Sauer"
+],
+"images": 1,
+"name": "SIG Sauer TREAD M400 Two-Stage Abzugsset Flat Blade Schwarz",
+"on_sale": false,
+"price": "19890",
+"regular": "19890",
+"short": "Zweistufiges Match-Abzugsset von SIG Sauer für M400, TREAD, MCX, SIG516 und AR-15, Abzugsgewicht rund 5 lbs (ca. 2,3 kg), schwarz.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/sig-sauer-tread-m400-two-stage-abzugsset-flat-blade-schwarz/"
 }
 }

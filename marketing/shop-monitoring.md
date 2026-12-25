@@ -162,3 +162,8 @@
 - Neue Regel (Mark/Tina 25.12.): KEINE Neuheiten-Story. /insta-Seite nicht ergänzt (zeigt nur Produkte aus Beiträgen).
 - Feed-Ideen (ohne Preis, ohne Kaufaufruf): (1) Werkstatt-Reel «Hülsenzuführung an der Lock-N-Load AP» mit Case Feeder (an Lager, eigenes Video nötig). (2) Wissens-Karussell «Was macht ein Rückstosssystem in der Pistole?» (DPM, Führungsstange + Federn, A/B/C «Hast du schon mal die Schliessfeder gewechselt?»). (3) Ordonnanz-Folge Stgw 90: «Picatinny am Stgw 90 – original SIG-Schiene für Diopter-Gehäuse» als Detail-/Zubehörbeitrag (passt zu Marks Ordonnanz-Regel).
 - Occasionen onbackorder: 0. Kategoriebilder (5 Seiten, 434): keine Funde.
+
+## 25.12.2026 17:52
+- Shop-Check: 145 neu (144 auf Bestellung; Schwerpunkte:43  Werkzeuge;29  SIG Sauer;26  Waffenreinigung & Pflege;7  Sturmgewehre;7  Montagen;6  Waffenschrank; u. a. SIG-Originalteile P320/P365 Griffmodule, Flat Trigger, Slide Completion Kits, RAD Tikka-ARCA-Schiene, AIM-Futterale), 1 neu an Lager: CZ Shadow 2 Alu-Griffschalen Turquoise. 6 geändert (nur Namen Hawke-Zubehör), 0 entfernt. Keine Story (Regel 25.12.).
+- Feed-Idee: Wissens-Karussell «Ein Griffmodul, viele Grössen: so funktioniert das P320-Baukastensystem» (FCU erklärt, Julia 13.12.: FCU = Erwerbsteil, darum nur erklären, nicht anbieten), A/B/C «Welche Grösse führst du? A) Full B) Compact C) Carry». Stufe 3.
+- Occasionen onbackorder: 0. Kommentare der letzten 10 Beiträge: alle beantwortet, nichts neu.
