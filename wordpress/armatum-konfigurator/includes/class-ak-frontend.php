@@ -25,6 +25,13 @@ class AK_Frontend {
 	/** Breite, bis zu der die Handy-Leiste erscheint (gleich wie das einspaltige Layout). */
 	const BAR_MAX = 860;
 
+	/**
+	 * Ab 1.0.27 (Handy-Ladezeit): sizes des Waffenbilds in der Vorschau, gleich im Preload (Kopf) und im JavaScript,
+	 * damit der Browser beide Male dieselbe Datei aus dem srcset nimmt (sonst doppelter Download). Handy: Vorschau
+	 * höchstens ~87 % der Breite, meist weniger (Höhe begrenzt); Desktop: Vorschau-Spalte ~3/5 von höchstens ~1300 px.
+	 */
+	const STAGE_SIZES = '(max-width: 860px) 75vw, 800px';
+
 	public static function init() {
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_filter( 'woocommerce_add_to_cart_fragments', array( __CLASS__, 'cart_fragment' ) );
@@ -35,6 +42,32 @@ class AK_Frontend {
 		add_action( 'wc_ajax_ak_erwerb', array( __CLASS__, 'ajax_erwerb' ) );
 		add_shortcode( 'armatum_konfigurator', array( __CLASS__, 'shortcode' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'early_picker' ), 5 ); // 1.0.23 (Ivo H5, H6)
+		add_action( 'wp_head', array( __CLASS__, 'preload_weapon' ), 2 ); // 1.0.27 (Handy-Ladezeit)
+	}
+
+	/**
+	 * Ab 1.0.27 (Handy-Ladezeit, Punkt 2): Auf ?waffe= das Waffenbild der Vorschau schon im Kopf laden lassen
+	 * (fetchpriority high), statt erst wenn das JavaScript die Vorschau zeichnet. Gleiche Kandidaten (srcset) und gleiche
+	 * sizes wie im JavaScript (STAGE_SIZES). Nur wenn early_weapon() die Waffe zeigt (nicht beim Hinweis «wird berechnet»).
+	 */
+	public static function preload_weapon() {
+		if ( ! self::$early_weapon || 'ok' !== self::$early_weapon_st ) {
+			return;
+		}
+		echo self::preload_tag( self::$early_weapon ); // phpcs:ignore WordPress.Security.EscapeOutput -- in preload_tag maskiert
+	}
+
+	/** Ab 1.0.27: <link rel="preload"> für das Vorschau-Bild der Waffe ('' ohne Bild). */
+	public static function preload_tag( $weapon_id ) {
+		$image_id = AK_Data::image_id( $weapon_id );
+		$src      = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
+		if ( ! $src || empty( $src[0] ) ) {
+			return '';
+		}
+		$set = AK_Data::img_srcset_full( $src[0], AK_Data::img_srcset( $image_id, $src ) );
+		return '<link rel="preload" as="image" href="' . esc_url( $src[0] ) . '"' .
+			( '' !== $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="' . esc_attr( self::STAGE_SIZES ) . '"' : '' ) .
+			' fetchpriority="high">' . "\n";
 	}
 
 	/** Ab 1.0.23: Entscheid über die Waffenauswahl vor der ersten Ausgabe: null (nicht entschieden), 'built' (gültig oder gerechnet), 'lock' (diese Anfrage hält die Sperre und rechnet im Shortcode), 'stale', 'wait'. */
@@ -1288,6 +1321,9 @@ class AK_Frontend {
 			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
+			'thouSep'   => wc_get_price_thousand_separator(), // 1.0.27: Kartenpreise im JavaScript (statt priceHtml)
+			'decSep'    => wc_get_price_decimal_separator(),
+			'stageSizes' => self::STAGE_SIZES, // 1.0.27: sizes des Waffenbilds wie im Preload
 		);
 
 		self::assets();
@@ -1297,7 +1333,9 @@ class AK_Frontend {
 
 		ob_start();
 		?>
-		<section class="ak-konfigurator" id="konfigurator" data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+		<section class="ak-konfigurator" id="konfigurator">
+			<?php // 1.0.27 (Handy-Ladezeit, Punkt 4): Daten als JSON-Block statt Attribut (ohne &quot;-Maskierung, ~30 % kleiner). ?>
+			<script type="application/json" class="ak-config"><?php echo self::config_json( $config ); // phpcs:ignore WordPress.Security.EscapeOutput -- JSON_HEX_TAG ?></script>
 			<div class="ak-head">
 				<?php echo self::testmode_badge(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<h2><?php echo esc_html( get_the_title( $weapon_id ) ); ?> konfigurieren</h2>
@@ -1354,5 +1392,13 @@ class AK_Frontend {
 		</section>
 		<?php
 		return ob_get_clean();
+	}
+
+	/**
+	 * Ab 1.0.27: Daten des Konfigurators für <script type="application/json">. JSON_HEX_TAG maskiert < und >, damit kein
+	 * Text (Name, Hinweis) den Block mit </script> oder <!-- beenden kann; Schrägstriche und Umlaute ungeschützt (kürzer).
+	 */
+	public static function config_json( $config ) {
+		return (string) wp_json_encode( $config, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	}
 }

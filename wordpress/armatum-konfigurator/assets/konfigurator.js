@@ -8,6 +8,47 @@
 		return cfg.currency + ' ' + parts.join('.');
 	}
 
+	/**
+	 * Ab 1.0.27 (Handy-Ladezeit): Kartenpreis aus price/reg statt priceHtml vom Server. Gleicher Aufbau wie wc_price()
+	 * und wc_format_sale_price() von WooCommerce (Streichpreis mit Text für Screenreader). Kommt priceHtml mit (kein Preis,
+	 * «Preis auf Anfrage», Preisspanne), gilt es wie bisher.
+	 */
+	function priceText(n, cfg) {
+		var parts = Number(n || 0).toFixed(cfg.decimals).split('.');
+		parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, esc(cfg.thouSep == null ? "'" : cfg.thouSep));
+		return cfg.currency + '&nbsp;' + parts.join(esc(cfg.decSep == null ? '.' : cfg.decSep));
+	}
+
+	function amountHtml(n, cfg) {
+		var t = priceText(n, cfg).split('&nbsp;');
+		return '<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">' + t[0] + '</span>&nbsp;' + t.slice(1).join('&nbsp;') + '</bdi></span>';
+	}
+
+	function priceHtml(item, cfg) {
+		if (item.priceHtml != null) { return item.priceHtml; }
+		if (item.reg > item.price) {
+			return '<del aria-hidden="true">' + amountHtml(item.reg, cfg) + '</del> <span class="screen-reader-text">Ursprünglicher Preis war: ' + priceText(item.reg, cfg) + '.</span>' +
+				'<ins aria-hidden="true">' + amountHtml(item.price, cfg) + '</ins><span class="screen-reader-text">Aktueller Preis ist: ' + priceText(item.price, cfg) + '.</span>';
+		}
+		return amountHtml(item.price, cfg);
+	}
+
+	/** Ab 1.0.27: srcset eines Vorschau-Bilds (imgSet: Dateinamen im Ordner des Originals oder ganze URLs), einmal je Artikel. */
+	function imgSrcset(item) {
+		if (!item.imgSet || !item.img) { return ''; }
+		if (item._srcset == null) {
+			var dir = item.img.slice(0, item.img.lastIndexOf('/') + 1);
+			item._srcset = String(item.imgSet).split(', ').map(function (c) { return /^(https?:)?\/\/|^\//.test(c) ? c : dir + c; }).join(', ');
+		}
+		return item._srcset;
+	}
+
+	/** Ab 1.0.27: Arbeit nach dem ersten Zeichnen der Vorschau (Safari kennt requestIdleCallback nicht). */
+	function afterPaint(cb) {
+		if (window.requestIdleCallback) { window.requestIdleCallback(cb, { timeout: 1500 }); return; }
+		(window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () { setTimeout(cb, 0); });
+	}
+
 	/** Herz für «Auf die Merkliste» (ab 1.0.15). */
 	var HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -140,6 +181,7 @@
 				}
 				ctx.putImageData(d, 0, 0);
 				CUT_CACHE[url] = c.toDataURL('image/png');
+				img.removeAttribute('srcset'); // 1.0.27: sonst gewänne das srcset über das freigestellte Bild
 				img.src = CUT_CACHE[url];
 				$(img).removeClass('ak-autocut').addClass('ak-cutout');
 			} catch (e) {
@@ -169,7 +211,9 @@
 
 	function Konfigurator($root) {
 		this.$root = $root;
-		this.cfg = $root.data('config');
+		// 1.0.27: Daten aus <script type="application/json" class="ak-config">, älteres HTML (Seiten-Cache) mit data-config.
+		var $json = $root.children('script.ak-config');
+		this.cfg = $json.length ? JSON.parse($json[0].textContent) : $root.data('config');
 		this.mountsById = {};
 		var self = this;
 		$.each(this.cfg.mounts, function (_, m) { self.mountsById[m.id] = m; });
@@ -204,6 +248,8 @@
 		this.update();
 		$(window).on('resize', function () { self.draw(); });
 		this.initStickyTop();
+		// 1.0.27 (Handy-Ladezeit, Punkt 3): Listen der übrigen Schritte erst nach dem Zeichnen der Vorschau bauen.
+		afterPaint(function (d) { self.fillLazy(d); });
 		var w = this.cfg.weapon;
 		track('konfigurator_start', {
 			waffe_id: w.id, waffe_name: w.name, artikelnummer: w.sku || '',
@@ -336,7 +382,7 @@
 			'<input type="radio" name="' + name + '" value="' + item.id + '">' +
 			'<img src="' + esc(item.thumb) + '" alt="" loading="lazy">' +
 			'<span class="ak-card-text"><span class="ak-card-name">' + esc(item.name) + '</span>' +
-			'<span class="ak-card-price">' + item.priceHtml + '</span>' +
+			'<span class="ak-card-price">' + priceHtml(item, this.cfg) + '</span>' +
 			'<span class="ak-card-stock">' + esc(item.stock) + (extra ? ' · ' + esc(extra) : '') + '</span>' +
 			(item.hinweis ? '<span class="ak-card-hint">' + esc(item.hinweis) + '</span>' : '') +
 			(item.erwerb ? '<span class="ak-card-erwerb">Erwerb: ' + esc(item.erwerb) + '</span>' : '') + '</span>' +
@@ -392,6 +438,20 @@
 		var self = this;
 		var html = '';
 		var pistol = this.isPistol();
+		// 1.0.27 (Handy-Ladezeit, Punkt 3): Sofort gebaut werden der offene erste Schritt und Schritte, die ?teil= oder
+		// ?teile= betreffen (bei der Mündungskette alle Kettenglieder). Die übrigen Listen kommen nach dem ersten Zeichnen
+		// (fillLazy) oder spätestens beim Aufklappen (fillStep). Der Kopf jedes Schritts steht immer sofort da.
+		var want = {};
+		$.each(this.cfg.restore || [], function (_, id) { want[parseInt(id, 10)] = true; });
+		if (parseInt(this.cfg.preselect, 10)) { want[parseInt(this.cfg.preselect, 10)] = true; }
+		var eager = {};
+		$.each(this.groups, function (_, g) {
+			if (g.items.some(function (it) { return want[it.id]; })) {
+				eager[g.key] = true;
+				if (CHAIN.indexOf(g.key) >= 0) { $.each(CHAIN, function (_, k) { eager[k] = true; }); }
+			}
+		});
+		this.lazy = {};
 		if (this.cfg.optics.length) {
 			var list = this.noneCard('ak_optic', this.noneOptic());
 			// 1.0.13: Art-Filter «Zielfernrohr» (Mittelrohr, braucht Montage) / «Rotpunkt / direkt» (eigene Halterung
@@ -415,18 +475,62 @@
 				'<div class="ak-step-magmount" hidden><h4>Halterung für den Magnifier</h4><div class="ak-list ak-magmounts" role="radiogroup"></div></div></div>', true);
 		}
 		$.each(this.groups, function (i, g) {
-			var list = self.noneCard('ak_g_' + g.key, NONE[g.key] || 'Kein ' + g.label);
-			$.each(g.items, function (_, it) { list += self.card(it, 'ak_g_' + g.key, it.adapters && it.adapters.length ? 'mit Adapterschiene' : ''); });
 			var note = g.key === 'schalldaempfer' ? 'Kein Schalldämpfer passt direkt auf das Mündungsgewinde. Wähle zuerst einen passenden HUB.' : g.key === 'hub' ? 'Für die gewählte Mündung ist kein HUB erfasst.' : '';
-			html += self.step(g.key, g.label, (note ? '<p class="ak-step-note">' + esc(note) + '</p>' : '') + self.filterBar(g.items) + '<div class="ak-list" role="radiogroup">' + list + '</div>' +
-				'<div class="ak-step-adapter" hidden><h4>Adapterschiene</h4><div class="ak-list ak-adapters" role="radiogroup"></div></div>', !html);
+			var inner = function () {
+				var list = self.noneCard('ak_g_' + g.key, NONE[g.key] || 'Kein ' + g.label);
+				$.each(g.items, function (_, it) { list += self.card(it, 'ak_g_' + g.key, it.adapters && it.adapters.length ? 'mit Adapterschiene' : ''); });
+				return (note ? '<p class="ak-step-note">' + esc(note) + '</p>' : '') + self.filterBar(g.items) + '<div class="ak-list" role="radiogroup">' + list + '</div>' +
+					'<div class="ak-step-adapter" hidden><h4>Adapterschiene</h4><div class="ak-list ak-adapters" role="radiogroup"></div></div>';
+			};
+			var open = !html;
+			if (open || eager[g.key]) {
+				html += self.step(g.key, g.label, inner(), open);
+			} else {
+				self.lazy[g.key] = inner;
+				html += self.step(g.key, g.label, '', false);
+			}
 		});
 		this.$root.find('.ak-steps').html(html);
+	};
+
+	/**
+	 * Ab 1.0.27: Liste eines später gebauten Schritts einsetzen und den Stand übernehmen (Auswahl, Adapterschiene,
+	 * Passung in der Mündungskette, Suchfilter). Ohne Wirkung, wenn der Schritt schon gebaut ist.
+	 */
+	Konfigurator.prototype.fillStep = function (key) {
+		if (!this.lazy || !this.lazy[key]) { return; }
+		var build = this.lazy[key];
+		delete this.lazy[key];
+		var $step = this.$root.find('.ak-step[data-group="' + key + '"]');
+		$step.children('.ak-step-body').html(build());
+		var it = this.parts[key];
+		$step.find('input[name="ak_g_' + key + '"][value="' + (it ? it.id : 0) + '"]').prop('checked', true);
+		if (it && it.adapters && it.adapters.length) { this.renderRails(key, this.rails[key] ? this.rails[key].id : 0); }
+		if (CHAIN.indexOf(key) >= 0) { this.filterMuzzle(); }
+	};
+
+	/** Ab 1.0.27: alle noch fehlenden Listen bauen, in Etappen (höchstens ein paar Schritte je Leerlauf). */
+	Konfigurator.prototype.fillLazy = function (deadline) {
+		var self = this;
+		var keys = Object.keys(this.lazy || {});
+		while (keys.length) {
+			this.fillStep(keys.shift());
+			if (deadline && deadline.timeRemaining && deadline.timeRemaining() < 4) { break; }
+		}
+		if (keys.length) { afterPaint(function (d) { self.fillLazy(d); }); }
 	};
 
 	Konfigurator.prototype.bind = function () {
 		var self = this;
 		var $steps = this.$root.find('.ak-steps');
+		// 1.0.27: Schritt vor dem Aufklappen bauen (Klick), sonst spätestens beim Öffnen (toggle, auch per Skript).
+		$steps.on('click', '.ak-step > summary', function () { self.fillStep($(this).parent().data('group')); });
+		if ($steps[0] && $steps[0].addEventListener) {
+			$steps[0].addEventListener('toggle', function (e) {
+				var d = e.target;
+				if (d && d.open && d.classList && d.classList.contains('ak-step')) { self.fillStep(d.getAttribute('data-group')); }
+			}, true);
+		}
 		$steps.on('change', '.ak-step[data-group="optik"] > .ak-step-body > .ak-list input', function () {
 			self.setOptic(parseInt(this.value, 10));
 			self.trackPick('optik', self.optic);
@@ -1352,6 +1456,7 @@
 	};
 
 	Konfigurator.prototype.draw = function () {
+		var self = this;
 		var $stage = this.$root.find('.ak-stage');
 		var layers = this.layers();
 		var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1406,8 +1511,16 @@
 				tf = 'transform:translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + Number(l.rot).toFixed(2) + 'deg) translate(' + (-px).toFixed(1) + 'px,' + (-py).toFixed(1) + 'px)' +
 					(l.item.flip || l.item.vflip ? ' scale(' + (l.item.flip ? -1 : 1) + ',' + (l.item.vflip ? -1 : 1) + ')' : '') + ';';
 			}
+			// 1.0.27 (Handy-Ladezeit, Punkt 1): kleinere Datei aus dem srcset (768/1024/Original), Grösse und Lage der Ebene
+			// bleiben gleich (Breite und, nur mit srcset, Höhe aus imgW/imgH des Originals im style, damit gerundete
+			// Zwischengrössen wie 1024×307 statt 307.2 die Höhe nicht um Bruchteile verschieben). Waffe mit den sizes des Preloads im Kopf,
+			// Teile mit ihrer Breite in px. Nicht bei der Freistellung im Browser (autoCut braucht das Original).
+			var set = l.autocut ? '' : imgSrcset(l.item);
+			var isWeapon = l.item === self.cfg.weapon;
+			var sizes = isWeapon && self.cfg.stageSizes ? self.cfg.stageSizes : Math.max(1, Math.ceil(l.w * k)) + 'px';
 			html += '<img class="ak-layer' + (l.item.flip ? ' ak-flip' : '') + (l.item.vflip ? ' ak-vflip' : '') + (cut ? ' ak-cutout' : '') + (l.autocut && !cut ? ' ak-autocut' : '') +
-				'" alt="' + esc(l.item.name) + '" src="' + esc(src) + '" data-src="' + esc(l.item.img) + '" style="' + box + tf + 'z-index:' + (l.z || (i + 1)) + '">';
+				'" alt="' + esc(l.item.name) + '"' + (set ? ' srcset="' + esc(set) + '" sizes="' + esc(sizes) + '"' : '') + (isWeapon ? ' fetchpriority="high"' : '') +
+				' src="' + esc(src) + '" data-src="' + esc(l.item.img) + '" style="' + box + (set ? 'height:' + (l.h * k).toFixed(1) + 'px;' : '') + tf + 'z-index:' + (l.z || (i + 1)) + '">';
 		});
 		$stage.css('height', ((maxY - minY) * k).toFixed(0) + 'px').html(html);
 		if (this.$root[0] && $stage[0]) { this.$root[0].style.setProperty('--ak-stage-h', $stage[0].offsetHeight + 'px'); }

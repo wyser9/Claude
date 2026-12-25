@@ -7,6 +7,7 @@
  * Drittes Argument 1 = mit theme-sim.css (Nachbildung typischer Blocksy-/WooCommerce-Regeln, nicht das Original).
  * jQuery: /usr/share/javascript/jquery/jquery.min.js oder Umgebungsvariable AK_JQUERY.
  * Optionen als JSON in AK_OPTS, z.B. AK_OPTS='{"ak_flycart_mode":"lift"}'.
+ * Ab 1.0.27: AK_LZ=1 = Daten wie 1.0.27 (ohne priceHtml, srcset mit verkleinerten Bildkopien im Ausgabe-Ordner).
  * Ab 1.0.11: Nachbau des schwebenden Warenkorb-Knopfs von «WooCommerce Modal Fly Cart PRO» (Markup wie live, CSS in theme-sim.css).
  */
 define( 'ABSPATH', __DIR__ . '/' );
@@ -32,6 +33,8 @@ function get_the_title( $id ) { return 'Daniel Defense DDM4 V7 Pro 5.56 NATO 16"
 function remove_query_arg() { return '?'; }
 function wc_get_cart_url() { return '/warenkorb/'; }
 function get_woocommerce_currency_symbol() { return 'CHF'; }
+function wc_get_price_thousand_separator() { return "'"; } // 1.0.27
+function wc_get_price_decimal_separator() { return '.'; } // 1.0.27
 function wc_get_price_decimals() { return 2; }
 function get_option( $k, $d = false ) { $o = array( 'ak_testmode' => 'yes' ); $o = array_merge( $o, json_decode( (string) getenv( 'AK_OPTS' ), true ) ?: array() ); return array_key_exists( $k, $o ) ? $o[ $k ] : $d; }
 if ( ! function_exists( 'get_privacy_policy_url' ) ) { function get_privacy_policy_url() { return '/datenschutz/'; } } // Ab 1.0.16.
@@ -67,6 +70,8 @@ function item( $id, $name, $brand, $reg, $sale, $extra = array() ) {
 }
 
 class AK_Data {
+	public static function prime_items( $ids ) { return 0; } // 1.0.26
+	public static function check_time() {} // 1.0.26
 	const SLOTS  = array( 'muendung' => 1, 'unten' => 1, 'seite' => 1, 'vorne' => 1, 'schaft' => 1, 'griff' => 1 );
 	const GROUPS = array(
 		'muendungsaufsatz' => array( 'muendung', 'Mündungsaufsatz', 2 ),
@@ -172,6 +177,33 @@ foreach ( range( 221, 229 ) as $i ) { $parts[ $i ] = 'Hausken JD184 XTRM MKII Sc
 foreach ( range( 231, 238 ) as $i ) { $parts[ $i ] = 'Magpul RVG Rail Vertical Grip ' . $i; }
 foreach ( $parts as $id => $n ) {
 	item( $id, $n, strtok( $n, ' ' ), 89 + $id, $id % 4 ? null : 70 + $id, array( 'ph' => true, 'length' => 60, 'group' => '', 'ifs' => array( '1/2x28' ) ) );
+}
+
+// Ab 1.0.27 (Handy-Ladezeit): AK_LZ=1 = Daten wie 1.0.27 (ohne priceHtml, Streichpreis in reg; srcset für Waffe und
+// Optiken mit verkleinerten Kopien im Ordner der Ausgabe). Ohne AK_LZ wie bisher (priceHtml, nur Original).
+if ( getenv( 'AK_LZ' ) ) {
+	$dir = dirname( realpath( dirname( $out ) ) . '/x' ) . '/';
+	foreach ( array( 'rifle' => array( 2000, 600 ), 'optic' => array( 900, 260 ) ) as $f => $wh ) {
+		copy( __DIR__ . '/' . $f . '.png', $dir . $f . '.png' );
+		$im = imagecreatefrompng( __DIR__ . '/' . $f . '.png' );
+		foreach ( array( 768, 1024 ) as $w ) {
+			if ( $w < $wh[0] ) {
+				imagepng( imagescale( $im, $w, (int) round( $wh[1] * $w / $wh[0] ), IMG_BICUBIC ), $dir . $f . '-' . $w . 'x' . (int) round( $wh[1] * $w / $wh[0] ) . '.png' );
+			}
+		}
+	}
+	$GLOBALS['items'][1]['img']    = 'file://' . $dir . 'rifle.png';
+	$GLOBALS['items'][1]['imgSet'] = 'rifle-768x230.png 768w, rifle-1024x307.png 1024w, rifle.png 2000w';
+	foreach ( $GLOBALS['items'] as $id => $it ) {
+		if ( $id > 100 && $id < 200 && false !== strpos( $it['img'], 'optic.png' ) ) {
+			$GLOBALS['items'][ $id ]['img']    = 'file://' . $dir . 'optic.png';
+			$GLOBALS['items'][ $id ]['imgSet'] = 'optic-768x222.png 768w, optic.png 900w';
+		}
+		if ( preg_match_all( '/&nbsp;([\d&#039;.]+)</', $it['priceHtml'], $m ) && count( $m[1] ) > 1 ) {
+			$GLOBALS['items'][ $id ]['reg'] = (float) str_replace( '&#039;', '', $m[1][0] );
+		}
+		unset( $GLOBALS['items'][ $id ]['priceHtml'] );
+	}
 }
 
 if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return $p; } } // Ab 1.0.25.

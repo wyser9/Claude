@@ -92,8 +92,9 @@ setup( $w, array( 'flip' => false, 'slot_muendung_anchor' => '1700,235' ) );
 // Vorschau: Feld in data-config der Waffe.
 wp_set_current_user( 1 );
 $html = AK_Frontend::render( $w, 0, array() );
-preg_match( '/data-config="([^"]*)"/', $html, $m );
-$cfg = json_decode( html_entity_decode( $m[1] ?? '', ENT_QUOTES ), true );
+// 1.0.27: Daten als <script type="application/json" class="ak-config"> statt Attribut data-config.
+preg_match( '#<script type="application/json" class="ak-config">(.*?)</script>#s', $html, $m );
+$cfg = json_decode( $m[1] ?? '', true );
 check( 'data-config: werksMuendung', $cfg['weapon']['werksMuendung'] ?? null, array( 1700, 205, 1845, 265 ) );
 check( 'data-config: Storno-Satz (Waffe auf Bestellung)', $cfg['bestellText'] ?? '', AK_Frontend::STORNO );
 

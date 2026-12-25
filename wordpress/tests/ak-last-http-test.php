@@ -72,7 +72,7 @@ function clear_state( $w ) {
 	AK_Data::delete_stored_options( $w );
 }
 function is_config( $body ) {
-	return false !== strpos( $body, 'data-config=' ) && false === strpos( $body, 'ak-picker-wait' );
+	return false !== strpos( $body, 'class="ak-config"' ) && false === strpos( $body, 'ak-picker-wait' );
 }
 
 // Waffe mit Auswahl (nicht leer), als Gast sichtbar.
@@ -114,7 +114,7 @@ foreach ( array( array( $theme0, $base ), array( 'twentytwentyone', add_query_ar
 	$t0                      = microtime( true );
 	list( $code, $h, $body ) = get( $u );
 	check( 'Sicherung + gesperrt: 200' . $t, $code, 200 );
-	check( 'Sicherung + gesperrt: gleiche Konfiguration' . $t, preg_match( '/data-config="[^"]*"/', $body, $a ) && preg_match( '/data-config="[^"]*"/', $ref, $b ) && $a[0] === $b[0], true );
+	check( 'Sicherung + gesperrt: gleiche Konfiguration' . $t, preg_match( '#class="ak-config">.*?</script>#s', $body, $a ) && preg_match( '#class="ak-config">.*?</script>#s', $ref, $b ) && $a[0] === $b[0], true );
 	check( 'Sicherung + gesperrt: ohne Warten' . $t, microtime( true ) - $t0 < 2.5, true );
 	check( 'Sicherung + gesperrt: kein no-cache' . $t, nocache( $h ), false );
 

@@ -35,6 +35,8 @@ function get_the_title( $id ) { return 'Pistole (Nachbildung)'; }
 function remove_query_arg() { return '?'; }
 function wc_get_cart_url() { return '/warenkorb/'; }
 function get_woocommerce_currency_symbol() { return 'CHF'; }
+function wc_get_price_thousand_separator() { return "'"; } // 1.0.27
+function wc_get_price_decimal_separator() { return '.'; } // 1.0.27
 function wc_get_price_decimals() { return 2; }
 function get_option( $k, $d = false ) { return 'ak_testmode' === $k ? 'yes' : $d; }
 function get_privacy_policy_url() { return ''; }
@@ -77,6 +79,8 @@ optic_png( "$outdir/optik.png" );
 plate_png( "$outdir/platte.png" );
 
 class AK_Data {
+	public static function prime_items( $ids ) { return 0; } // 1.0.26
+	public static function check_time() {} // 1.0.26
 	public static $pistol = true;
 	const SLOTS  = array( 'muendung' => 1, 'unten' => 1 );
 	const GROUPS = array();

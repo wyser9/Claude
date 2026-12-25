@@ -3528,41 +3528,129 @@ class AK_Data {
 			$tube_a = array( $tube_a ? $tube_a[0] : $anchor[0], $anchor[1] - self::own_axis( $product_id ) / self::scale( $product_id ) );
 		}
 
-		return array(
-			'id'         => $product_id,
-			'name'       => $product->get_name(),
-			'sku'        => (string) $product->get_sku(),
-			'erwerb'     => class_exists( 'AK_Erwerb' ) ? AK_Erwerb::product_text( $product_id ) : '',
-			'price'      => (float) wc_get_price_to_display( $product ),
-			'priceHtml'  => $product->get_price_html(),
-			// 1.0.20 (Ivo F2): drei Fälle statt zwei (ausverkauft war «An Lager»).
-			'stock'      => self::stock_label( $product->get_stock_status() ),
-			'lager'      => (string) $product->get_stock_status(),
-			'url'        => $product->get_permalink(),
-			'img'        => $src ? $src[0] : '',
-			'imgW'       => $src ? (int) $src[1] : 0,
-			'imgH'       => $src ? (int) $src[2] : 0,
-			'thumb'      => $thumb ? $thumb[0] : ( $src ? $src[0] : '' ),
-			'mmPerPx'    => self::scale( $product_id ),
-			'anchor'     => $anchor,
-			'tubeAnchor' => $tube_a,
-			'flip'       => 'yes' === self::meta( $product_id, 'flip', 'no' ),
-			'vflip'      => 'yes' === self::meta( $product_id, 'vflip', 'no' ),
-			'direct'     => self::is_direct( $product_id ),
-			'tube'       => self::tube( $product_id ),
-			'group'      => self::group( $product_id ),
-			'ifs'        => self::interfaces( $product_id ),
-			'outs'       => self::outputs( $product_id ),
-			'hinweis'    => (string) self::meta( $product_id, 'hinweis' ),
-			'cutout'     => 'yes' === self::meta( $product_id, 'freigestellt', 'no' ),
-			'brand'      => self::brand( $product_id ),
-			'ph'         => self::shows_placeholder( $product_id ),
-			'short'      => self::short_name( $product->get_name() ),
-			'length'     => self::length_mm( $product_id ),
-			'axis'       => self::own_axis( $product_id ),
-			'axisHeight' => 'montage' === self::role( $product_id ) ? self::axis_height( $product_id ) : 0,
-			'mountType'  => 'montage' === self::role( $product_id ) ? self::mount_type( $product_id ) : '',
-			'neigung'    => 'griff' === self::group( $product_id ) ? self::angle( $product_id, 'neigung' ) : 0, // 1.0.23
+		return array_merge(
+			self::price_fields( $product ),
+			array(
+				'id'         => $product_id,
+				'name'       => $product->get_name(),
+				'sku'        => (string) $product->get_sku(),
+				'erwerb'     => class_exists( 'AK_Erwerb' ) ? AK_Erwerb::product_text( $product_id ) : '',
+				'price'      => (float) wc_get_price_to_display( $product ),
+				// 1.0.20 (Ivo F2): drei Fälle statt zwei (ausverkauft war «An Lager»).
+				'stock'      => self::stock_label( $product->get_stock_status() ),
+				'lager'      => (string) $product->get_stock_status(),
+				'url'        => $product->get_permalink(),
+				'img'        => $src ? $src[0] : '',
+				'imgW'       => $src ? (int) $src[1] : 0,
+				'imgH'       => $src ? (int) $src[2] : 0,
+				'imgSet'     => $src ? self::img_srcset( $image_id, $src ) : '', // 1.0.27: kleinere Grössen fürs Handy
+				'thumb'      => $thumb ? $thumb[0] : ( $src ? $src[0] : '' ),
+				'mmPerPx'    => self::scale( $product_id ),
+				'anchor'     => $anchor,
+				'tubeAnchor' => $tube_a,
+				'flip'       => 'yes' === self::meta( $product_id, 'flip', 'no' ),
+				'vflip'      => 'yes' === self::meta( $product_id, 'vflip', 'no' ),
+				'direct'     => self::is_direct( $product_id ),
+				'tube'       => self::tube( $product_id ),
+				'group'      => self::group( $product_id ),
+				'ifs'        => self::interfaces( $product_id ),
+				'outs'       => self::outputs( $product_id ),
+				'hinweis'    => (string) self::meta( $product_id, 'hinweis' ),
+				'cutout'     => 'yes' === self::meta( $product_id, 'freigestellt', 'no' ),
+				'brand'      => self::brand( $product_id ),
+				'ph'         => self::shows_placeholder( $product_id ),
+				'short'      => self::short_name( $product->get_name() ),
+				'length'     => self::length_mm( $product_id ),
+				'axis'       => self::own_axis( $product_id ),
+				'axisHeight' => 'montage' === self::role( $product_id ) ? self::axis_height( $product_id ) : 0,
+				'mountType'  => 'montage' === self::role( $product_id ) ? self::mount_type( $product_id ) : '',
+				'neigung'    => 'griff' === self::group( $product_id ) ? self::angle( $product_id, 'neigung' ) : 0, // 1.0.23
+			)
 		);
+	}
+
+	/**
+	 * Ab 1.0.27 (Handy-Ladezeit): Preisfelder für die Karten. Statt des WooCommerce-Preis-HTML (je Artikel bis 400 Byte,
+	 * mit Wrapper des Staffelpreis-Plugins) nur der Streichpreis «reg», das JavaScript baut die Anzeige aus price/reg.
+	 * priceHtml bleibt nur, wenn die Anzeige nicht aus den Zahlen entsteht (kein Preis, «Preis auf Anfrage», Preisspanne,
+	 * Filter, der den Betrag ersetzt): dann wie bisher das HTML von WooCommerce.
+	 */
+	public static function price_fields( $product ) {
+		$html  = (string) $product->get_price_html();
+		$price = (float) wc_get_price_to_display( $product );
+		$reg   = 0.0;
+		if ( $product->is_on_sale() && '' !== (string) $product->get_regular_price() ) {
+			$reg = (float) wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) );
+		}
+		$dec    = wc_get_price_decimals();
+		$digits = function ( $n ) use ( $dec ) {
+			return preg_replace( '/\D/', '', number_format( (float) $n, $dec, '.', '' ) );
+		};
+		$text = preg_replace( '/\D/', '', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+		$type = $product->get_type();
+		$ok   = $price > 0 && in_array( $type, array( 'simple', 'variation' ), true ) && '' !== $text
+			&& false !== strpos( $text, $digits( $price ) ) && ( $reg <= $price || false !== strpos( $text, $digits( $reg ) ) );
+		if ( ! $ok ) {
+			return array( 'priceHtml' => $html );
+		}
+		return $reg > $price ? array( 'reg' => $reg ) : array();
+	}
+
+	/**
+	 * Ab 1.0.27 (Handy-Ladezeit): srcset der Vorschau-Bilder aus den Zwischengrössen medium_large (768) und large (1024)
+	 * plus Original. Nur Grössen mit gleichem Seitenverhältnis (nie beschnittene wie woocommerce_single/thumbnail) und
+	 * kleiner als das Original. Positionen rechnen weiter mit imgW/imgH des Originals, nur das geladene Bild wird kleiner.
+	 * Liegen die Grössen im gleichen Ordner wie das Original (WordPress-Standard), nur der Dateiname, sonst die ganze URL.
+	 * Leer, wenn es keine passende Zwischengrösse gibt (Bild bleibt wie bisher das Original).
+	 *
+	 * @param int   $image_id Anhang.
+	 * @param array $src      wp_get_attachment_image_src( $image_id, 'full' ).
+	 */
+	public static function img_srcset( $image_id, $src ) {
+		$full_w = (int) $src[1];
+		$full_h = (int) $src[2];
+		if ( ! $image_id || $full_w < 1 || $full_h < 1 ) {
+			return '';
+		}
+		$dir   = dirname( (string) $src[0] ) . '/';
+		$parts = array();
+		$seen  = array();
+		foreach ( array( 'medium_large', 'large' ) as $size ) {
+			$s = image_get_intermediate_size( $image_id, $size );
+			if ( ! $s || empty( $s['url'] ) || empty( $s['width'] ) || empty( $s['height'] ) ) {
+				continue;
+			}
+			$w = (int) $s['width'];
+			$h = (int) $s['height'];
+			if ( $w >= $full_w || isset( $seen[ $w ] ) || ! wp_image_matches_ratio( $w, $h, $full_w, $full_h ) ) {
+				continue;
+			}
+			$seen[ $w ] = true;
+			$url        = (string) $s['url'];
+			if ( preg_match( '/[\s,]/', $url ) ) {
+				return ''; // Dateiname mit Leerzeichen oder Komma: srcset wäre mehrdeutig, Original wie bisher.
+			}
+			$parts[]    = ( 0 === strpos( $url, $dir ) ? substr( $url, strlen( $dir ) ) : $url ) . ' ' . $w . 'w';
+		}
+		if ( ! $parts || preg_match( '/[\s,]/', (string) $src[0] ) || 0 !== strpos( (string) $src[0], $dir ) ) {
+			return '';
+		}
+		$parts[] = substr( (string) $src[0], strlen( $dir ) ) . ' ' . $full_w . 'w';
+		return implode( ', ', $parts );
+	}
+
+	/**
+	 * Ab 1.0.27: srcset mit ganzen URLs (für den Preload im Kopf), gleiche Kandidaten wie im JavaScript.
+	 */
+	public static function img_srcset_full( $img, $set ) {
+		if ( '' === (string) $set ) {
+			return '';
+		}
+		$dir = dirname( (string) $img ) . '/';
+		$out = array();
+		foreach ( explode( ', ', (string) $set ) as $c ) {
+			$out[] = ( preg_match( '#^(https?:)?//|^/#', $c ) ? '' : $dir ) . $c;
+		}
+		return implode( ', ', $out );
 	}
 }

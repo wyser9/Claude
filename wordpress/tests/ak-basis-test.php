@@ -185,8 +185,9 @@ new_request();
 // --- Vorschau: data-config -------------------------------------------------------------------------------
 wp_set_current_user( 1 );
 $html = AK_Frontend::render( $w, 0, array() );
-preg_match( '/data-config="([^"]*)"/', $html, $m );
-$cfg = json_decode( html_entity_decode( $m[1] ?? '', ENT_QUOTES ), true );
+// 1.0.27: Daten als <script type="application/json" class="ak-config"> statt Attribut data-config.
+preg_match( '#<script type="application/json" class="ak-config">(.*?)</script>#s', $html, $m );
+$cfg = json_decode( $m[1] ?? '', true );
 $byid = array();
 foreach ( $cfg['optics'] ?? array() as $it ) {
 	$byid[ $it['id'] ] = $it;

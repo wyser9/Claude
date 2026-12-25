@@ -107,8 +107,9 @@ setup( $g, array( 'neigung' => '-3.5' ) );
 // Vorschau: Felder in data-config.
 wp_set_current_user( 1 );
 $html = AK_Frontend::render( $w, 0, array() );
-preg_match( '/data-config="([^"]*)"/', $html, $m );
-$cfg = json_decode( html_entity_decode( $m[1] ?? '', ENT_QUOTES ), true );
+// 1.0.27: Daten als <script type="application/json" class="ak-config"> statt Attribut data-config.
+preg_match( '#<script type="application/json" class="ak-config">(.*?)</script>#s', $html, $m );
+$cfg = json_decode( $m[1] ?? '', true );
 check( 'data-config: werksGriff', $cfg['weapon']['werksGriff'] ?? null, array( array( 700, 300 ), array( 820, 300 ), array( 760, 540 ), array( 640, 540 ) ) );
 check( 'data-config: griffWinkel', $cfg['weapon']['griffWinkel'] ?? null, 14.04 );
 $grp = array_values( array_filter( $cfg['groups'] ?? array(), function ( $x ) { return 'griff' === $x['key']; } ) );

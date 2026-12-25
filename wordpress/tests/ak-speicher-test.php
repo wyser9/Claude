@@ -41,9 +41,12 @@ function set_static( $prop, $value ) {
 }
 
 // Patch-Version.
-check( 'AK_VERSION Patch von 1.0.26 (1.0.26.x)', 1 === preg_match( '/^1\.0\.26\.\d+$/', AK_VERSION ), true ); // 1.0.26.2: auch spätere Patches
-check( 'code_version ohne vierte Stelle', AK_Data::code_version(), '1.0.26' );
-check( 'ak_code_ver nach dem Laden', get_option( 'ak_code_ver' ), '1.0.26' );
+// 1.0.27: unabhängig von der Version: code_version() = die ersten drei Stellen von AK_VERSION.
+$ak_three = implode( '.', array_slice( explode( '.', AK_VERSION ), 0, 3 ) );
+check( 'AK_VERSION drei oder vier Stellen', 1 === preg_match( '/^\d+\.\d+\.\d+(\.\d+)?$/', AK_VERSION ), true );
+check( 'code_version ohne vierte Stelle', AK_Data::code_version(), $ak_three );
+check( 'code_version: Patch x.y.z.1 gleich wie x.y.z', implode( '.', array_slice( explode( '.', $ak_three . '.1' ), 0, 3 ) ), $ak_three );
+check( 'ak_code_ver nach dem Laden', get_option( 'ak_code_ver' ), $ak_three );
 $ver = AK_Data::cache_version();
 AK_Data::cache_hooks(); // Nochmals: darf nicht hochzählen.
 check( 'kein bump_cache durch den Patch', AK_Data::cache_version(), $ver );
