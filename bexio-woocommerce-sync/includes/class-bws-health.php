@@ -207,7 +207,29 @@ class BWS_Health {
 			$findings[] = sprintf( '%d Bestellung(en) nach der Übertragung geändert, bexio-Auftrag/Rechnung prüfen: %s', count( $changed ), implode( ', ', $changed ) );
 		}
 
+		// 9. Artikel als freie Position übertragen (kein Lagerabgang, keine Seriennummer in bexio).
+		$free = self::orders_with_free_items();
+		if ( $free ) {
+			$findings[] = sprintf( '%d Bestellung(en) mit freier Position statt bexio-Artikel (kein Lagerabgang, bei Waffen keine Seriennummer) – in bexio von Hand nachtragen: %s', count( $free ), implode( ', ', array_slice( $free, 0, 15 ) ) );
+		}
+
 		return $findings;
+	}
+
+	/**
+	 * Bestellungen der letzten 14 Tage mit freien Positionen (Artikel nicht verknüpfbar).
+	 *
+	 * @return string[]
+	 */
+	public static function orders_with_free_items() {
+		$out = array();
+		foreach ( wc_get_orders( array( 'limit' => 300, 'date_created' => '>' . ( time() - 14 * DAY_IN_SECONDS ) ) ) as $o ) {
+			$free = $o instanceof WC_Order ? (array) $o->get_meta( BWS_Order_Sync::META_FREE ) : array();
+			if ( array_filter( $free ) ) {
+				$out[] = sprintf( '#%s (%s)', $o->get_order_number(), implode( '; ', array_filter( $free ) ) );
+			}
+		}
+		return $out;
 	}
 
 	/**

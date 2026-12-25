@@ -38,7 +38,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( 'POST' === $m && preg_match( '#^2\.0/article/(\d+)$#', $path, $mm ) ) {
 		if ( 9404 === (int) $mm[1] ) return resp( array( 'message' => 'not found' ), 404 );
 		// Wie das echte bexio: Artikelart ist beim Bearbeiten nicht erlaubt.
-		if ( isset( $body['intern_code'] ) && 'VIS-TAKEN' === $body['intern_code'] && 4327 === (int) $mm[1] ) return resp( array( 'error_code' => 422, 'message' => 'The form could not be saved due to the following errors:', 'errors' => array( 'intern_code: Produktcode bereits in Gebrauch' ) ), 422 );
+		if ( isset( $body['intern_code'] ) && ( ( 'VIS-TAKEN' === $body['intern_code'] && 4327 === (int) $mm[1] ) || ( 'B240' === $body['intern_code'] && 4328 === (int) $mm[1] ) ) ) return resp( array( 'error_code' => 422, 'message' => 'The form could not be saved due to the following errors:', 'errors' => array( 'intern_code: Produktcode bereits in Gebrauch' ) ), 422 );
 		if ( isset( $body['article_type_id'] ) ) return resp( array( 'error_code' => 422, 'message' => 'The form could not be saved due to the following errors:', 'errors' => array( 'Widget schema does not include the following field(s): article_type_id' ) ), 422 );
 		return resp( array_merge( $body, array( 'id' => (int) $mm[1] ) ) );
 	}
@@ -812,7 +812,10 @@ BWS_Settings::save( array( 'refund_to_bexio' => 'yes' ) );
 // --- Tägliche Warn-Mail ---
 BWS_Settings::save( array( 'health_mail' => 'yes', 'stock_mode' => 'from_bexio', 'order_statuses' => array( 'processing', 'on-hold' ), 'notify_email' => 'shop@armatum.ch' ) );
 foreach ( wc_get_orders( array( 'limit' => -1, 'status' => array( 'processing', 'on-hold', 'completed' ) ) ) as $o ) { if ( ! $o->get_meta( '_bws_order_id' ) ) { $o->update_meta_data( '_bws_order_id', 1 ); $o->save(); } }
-global $wpdb; $wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key = '_bws_last_error'" );
+// 1.16.8: freie Positionen der früheren Tests als Befund
+$freef = BWS_Health::findings( time() - 60 );
+t( 'Tagesprüfung meldet freie Positionen (Ivo A2)', (bool) preg_grep( '/freier Position/', $freef ), wp_json_encode( $freef ) );
+global $wpdb; $wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ('_bws_last_error','_bws_free_items')" ); wp_cache_flush();
 update_option( BWS_Stock_Import::OPTION_LAST, array( 'time' => time() - HOUR_IN_SECONDS, 'errors' => 0 ) );
 update_option( BWS_Status_Import::OPTION_LAST, array( 'time' => time() - 600, 'checked' => 0, 'paid' => 0, 'completed' => 0, 'errors' => 0 ) );
 $since = time() - 60;
@@ -1686,6 +1689,18 @@ t( 'Namensvergleich: Umlaute', BWS_Product_Sync::names_match( 'Gehörschutz Sord
 $gq = wc_get_product( $gp->get_id() ); $gq->delete_meta_data( '_bws_link_confirmed' ); $gq->delete_meta_data( '_bws_article_id' ); $gq->save_meta_data(); delete_post_meta( $gq->get_id(), '_bws_article_id' );
 try { BWS_Product_Sync::ensure_article( wc_get_product( $gq->get_id() ), false ); $e1 = ''; } catch ( BWS_Exception $e ) { $e1 = $e->getMessage(); }
 t( 'Bestellung: fremder Artikel nicht verknüpft (Ivo B1)', false !== strpos( $e1, 'passt nicht' ) && ! get_post_meta( $gq->get_id(), '_bws_article_id', true ), $e1 );
+// 1.16.8: Name passt, Preis um Faktor > 5 daneben -> nicht verknüpft.
+try { BWS_Product_Sync::guard_first_link( wc_get_product( $gq->get_id() ), 1395, array( 'intern_code' => 'B240', 'intern_name' => 'Hornady Lock-N-Load Hülsen', 'sale_price' => 339 ), array( 'intern_name' => 'Modifizierte Hülsen Hornady Lock-N-Load 240 Wby Mag', 'sale_price' => 24.9 ) ); $e2 = ''; } catch ( BWS_Exception $e ) { $e2 = $e->getMessage(); }
+t( 'Erste Verknüpfung: Preisprüfung', false !== strpos( $e2, 'Preis in bexio' ), $e2 );
+t( 'Stoppliste: Hülsen/Wby zählen nicht', ! BWS_Product_Sync::names_match( 'GPO Hülsen Wby', 'Hornady Hülsen Wby Win', 'X' ) );
+// Ivo 1.16.7: 422- und 404-Weg hängen nicht auf fremden Artikel um.
+foreach ( array( 4328 => '422', 9404 => '404' ) as $old_id => $way ) {
+	$gw = wc_get_product( $gq->get_id() ); delete_post_meta( $gw->get_id(), '_bws_link_confirmed' );
+	update_post_meta( $gw->get_id(), '_bws_article_id', $old_id ); wp_cache_flush();
+	$GLOBALS['bws_requests'] = array(); $ew = '';
+	try { BWS_Product_Sync::sync( wc_get_product( $gw->get_id() ) ); } catch ( BWS_Exception $e ) { $ew = $e->getMessage(); }
+	t( "SKU-Wechsel {$way}: fremder Artikel nicht übernommen", false !== strpos( $ew, 'passt nicht' ) && $old_id === (int) get_post_meta( $gw->get_id(), '_bws_article_id', true ) && ! in_array( '2.0/article/1395', wp_list_pluck( $GLOBALS['bws_requests'], 1 ), true ), $ew . wp_json_encode( wp_list_pluck( $GLOBALS['bws_requests'], 1 ) ) );
+}
 t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );

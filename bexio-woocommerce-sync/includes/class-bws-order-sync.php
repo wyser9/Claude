@@ -16,6 +16,9 @@ class BWS_Order_Sync {
 
 	/** @var array Während build_positions gewählte Kopien: bexio-ID => Seriennummer. */
 	private static $serial_picks = array();
+	/** @var string[] Positionen, die als freie Position übertragen wurden (kein Lagerabgang in bexio). */
+	private static $free_items = array();
+	const META_FREE = '_bws_free_items';
 
 
 	const META_ORDER_ID  = '_bws_order_id';
@@ -191,6 +194,9 @@ class BWS_Order_Sync {
 			update_option( self::OPTION_SERIAL_ASSIGNED, $assigned, false );
 			$order->update_meta_data( '_bws_serials', array_values( self::$serial_picks ) );
 			$note .= ' Waffe aus dem Lager zugeordnet: Seriennummer ' . implode( ', ', self::$serial_picks ) . '.';
+		}
+		if ( self::$free_items ) {
+			$order->update_meta_data( self::META_FREE, self::$free_items );
 		}
 		if ( self::$warnings ) {
 			$note .= ' Hinweis: ' . implode( '; ', self::$warnings ) . '.';
@@ -445,6 +451,7 @@ class BWS_Order_Sync {
 	public static function build_positions( WC_Order $order ) {
 		self::$warnings     = array();
 		self::$serial_picks = array();
+		self::$free_items   = array();
 		$gross     = self::is_gross();
 		$unit_id   = BWS_Settings::id( 'unit_id' );
 		$account   = BWS_Settings::id( 'account_id' );
@@ -516,6 +523,7 @@ class BWS_Order_Sync {
 					}
 				} catch ( BWS_Exception $e ) {
 					// Ein Artikelproblem darf die Bestellung nicht blockieren -> freie Position.
+					self::$free_items[] = $item->get_name();
 					self::$warnings[] = sprintf( '„%s“ als freie Position übertragen (Artikel nicht verknüpfbar: %s)', $item->get_name(), $e->getMessage() );
 					bws_log( 'warning', sprintf( 'Bestellung #%s: %s', $order->get_order_number(), end( self::$warnings ) ) );
 				}

@@ -410,7 +410,7 @@ class BWS_Product_Sync {
 			$article_id = self::find_article_id( $sku );
 			if ( $article_id ) {
 				// Ivo B1 (1.16.6): auch hier nur bei passendem Namen verknüpfen (sonst freie Position).
-				self::guard_first_link( $product, $article_id, array( 'intern_code' => $sku, 'intern_name' => wp_strip_all_tags( $product->get_name() ) ) );
+				self::guard_first_link( $product, $article_id, array( 'intern_code' => $sku, 'intern_name' => wp_strip_all_tags( $product->get_name() ), 'sale_price' => self::current_price( $product ) ) );
 				update_post_meta( $product->get_id(), self::META_ARTICLE_ID, $article_id );
 				$product->update_meta_data( self::META_ARTICLE_ID, $article_id );
 				bws_log( 'info', sprintf( 'Produkt #%d mit bestehendem bexio-Artikel %d (%s) verknüpft.', $product->get_id(), $article_id, $sku ) );
@@ -509,14 +509,23 @@ class BWS_Product_Sync {
 	 *
 	 * @throws BWS_Exception Wenn die Namen nicht zusammenpassen.
 	 */
-	private static function guard_first_link( WC_Product $product, $article_id, array $payload ) {
+	public static function guard_first_link( WC_Product $product, $article_id, array $payload, $hit = null ) {
 		if ( 'yes' === $product->get_meta( self::META_LINK_OK ) ) {
 			return;
 		}
-		$hit = self::find_article( $payload['intern_code'] );
+		if ( null === $hit ) {
+			$hit = self::find_article( $payload['intern_code'] );
+		}
 		$theirs = (string) ( $hit['intern_name'] ?? '' );
-		if ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs, (string) $payload['intern_code'] ) ) {
+		// Ivo 1.16.7: zusätzlich Preisprüfung – Faktor > 5 zwischen Shop- und bexio-Verkaufspreis = fremder Artikel.
+		$mine_p  = (float) ( $payload['sale_price'] ?? 0 );
+		$their_p = (float) ( $hit['sale_price'] ?? 0 );
+		$price_off = $mine_p > 0 && $their_p > 0 && max( $mine_p, $their_p ) / min( $mine_p, $their_p ) > 5;
+		if ( ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs, (string) $payload['intern_code'] ) ) && ! $price_off ) {
 			return;
+		}
+		if ( $price_off && ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs, (string) $payload['intern_code'] ) ) ) {
+			throw new BWS_Exception( sprintf( 'Artikelnummer %s: Preis in bexio (%s) passt nicht zum Shop-Preis (%s). Nicht verknüpft. Prüfen und ggf. Meta %s=yes setzen.', $payload['intern_code'], number_format( $their_p, 2, '.', '' ), number_format( $mine_p, 2, '.', '' ), self::META_LINK_OK ) );
 		}
 		throw new BWS_Exception( sprintf( 'Artikelnummer %s gehört in bexio zu «%s», das passt nicht zu «%s». Nicht verknüpft, damit der bexio-Artikel nicht überschrieben wird. Artikelnummer in bexio oder im Shop eindeutig machen oder Meta %s=yes setzen.', $payload['intern_code'], $theirs, $payload['intern_name'], self::META_LINK_OK ) );
 	}
@@ -540,6 +549,7 @@ class BWS_Product_Sync {
 			'munition', 'kaliber', 'kal', 'mag', 'magnum', 'magazin', 'schuss', 'stueck', 'stk', 'set', 'pack', 'neu', 'new',
 			'schwarz', 'black', 'fde', 'oliv', 'olive', 'gruen', 'green', 'tan', 'coyote', 'grau', 'grey', 'gray', 'weiss', 'white',
 			'rot', 'red', 'blau', 'blue', 'braun', 'brown', 'farbe',
+			'huelsen', 'huelse', 'patronen', 'patrone', 'wby', 'win', 'rem', 'sand',
 		);
 		$words = function ( $s ) use ( $norm, $stop ) {
 			$w = preg_split( '/[^\p{L}\p{N}]+/u', $norm( $s ), -1, PREG_SPLIT_NO_EMPTY );
