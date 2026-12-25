@@ -85,7 +85,8 @@ class AK_Data {
 
 	/** _ak_-Felder, die die Auswahl nicht beeinflussen (nur Anzeige oder Prüfliste): kein Leeren des Caches. */
 	const CACHE_IGNORE_META = array( '_ak_warn', '_ak_checked', '_ak_auto', '_ak_hinweis', '_ak_freigestellt', '_ak_werks_muendung', // 1.0.20: Werks-Mündungsteil nur Bild
-		'_ak_werks_griff', '_ak_griff_winkel', '_ak_neigung' ); // 1.0.23: Werksgriff und Drehen nur Bild
+		'_ak_werks_griff', '_ak_griff_winkel', '_ak_neigung', // 1.0.23: Werksgriff und Drehen nur Bild
+		'_ak_fp' ); // 1.0.27: Fingerabdruck der gelesenen Attributwerte (siehe attr_fingerprint), schreibt das Plugin selbst
 
 	/**
 	 * Ab 1.0.26.2 (Ivo, Texter-Runde 24.12.): Taxonomien, die der Konfigurator liest (grep get_attribute, wp_get_post_terms,
@@ -182,10 +183,16 @@ class AK_Data {
 				$id  = (int) $object_id;
 				$old = array_key_exists( $id, self::$old_attrs ) ? self::$old_attrs[ $id ] : array();
 				unset( self::$old_attrs[ $id ] );
-				self::product_changed( $id, $key, self::config_attributes_changed( $old, get_post_meta( $id, '_product_attributes', true ) ) );
+				if ( self::config_attributes_changed( $old, get_post_meta( $id, '_product_attributes', true ) ) ) {
+					self::attr_changed( $id, $key ); // 1.0.27: Teile erst am Ende der Anfrage nach Fingerabdruck.
+				}
 			} elseif ( 0 === strpos( $key, 'attribute_pa_' ) ) {
 				// 1.0.26.2: Variantenattribut einer Taxonomie: bei Teilen nur die gelesenen. Eigene Attribute: wie bisher.
-				self::product_changed( (int) $object_id, $key, self::config_taxonomy( substr( $key, 10 ) ) );
+				if ( self::config_taxonomy( substr( $key, 10 ) ) ) {
+					self::attr_changed( (int) $object_id, $key ); // 1.0.27: Teile nach Fingerabdruck.
+				} else {
+					self::product_changed( (int) $object_id, $key, false );
+				}
 			} elseif ( in_array( $key, self::CACHE_SHOP_META, true ) || 0 === strpos( $key, 'attribute_' ) ) {
 				self::product_changed( (int) $object_id, $key );
 			}
@@ -218,7 +225,13 @@ class AK_Data {
 				sort( $old );
 				if ( $new !== $old ) {
 					// 1.0.26.2: bei Teilen nur gelesene Taxonomien (CONFIG_TAXONOMIES), z.B. nicht pa_material.
-					self::product_changed( (int) $object_id, $taxonomy, self::config_taxonomy( $taxonomy ) );
+					// 1.0.27: Attribute (pa_*) bei Teilen erst am Ende der Anfrage nach Fingerabdruck (attr_changed);
+					// Kategorie und Produkttyp wie bisher sofort.
+					if ( 0 === strpos( (string) $taxonomy, 'pa_' ) && self::config_taxonomy( $taxonomy ) ) {
+						self::attr_changed( (int) $object_id, $taxonomy );
+					} else {
+						self::product_changed( (int) $object_id, $taxonomy, self::config_taxonomy( $taxonomy ) );
+					}
 				}
 			},
 			10,
@@ -256,6 +269,11 @@ class AK_Data {
 		add_action( 'woocommerce_product_set_stock_status', $stock );
 		add_action( 'woocommerce_variation_set_stock_status', $stock );
 		add_action( 'ak_warm_cache', array( __CLASS__, 'warm_cache' ) );
+		add_action( 'ak_bump_flush', array( __CLASS__, 'bump_flush' ) ); // 1.0.27: gebündelter Neubau
+		add_action( 'ak_fp_fill', array( __CLASS__, 'fp_fill' ) );       // 1.0.27: Fingerabdrücke einmalig anlegen
+		if ( get_option( 'ak_fp_done' ) !== self::code_version() && function_exists( 'wp_next_scheduled' ) && ! wp_next_scheduled( 'ak_fp_fill' ) ) {
+			wp_schedule_single_event( time() + 120, 'ak_fp_fill' );
+		}
 		self::weapons_cache_hooks();
 		self::picker_cache_hooks();
 	}
@@ -466,7 +484,7 @@ class AK_Data {
 	public static function picker_meta_relevant( $meta_key ) {
 		$key = (string) $meta_key;
 		if ( 0 === strpos( $key, '_ak_' ) ) {
-			return '_ak_checked' !== $key;
+			return ! in_array( $key, array( '_ak_checked', '_ak_fp' ), true );
 		}
 		return in_array( $key, self::PICKER_META, true ) || 0 === strpos( $key, 'attribute_' );
 	}
@@ -530,7 +548,7 @@ class AK_Data {
 				}
 				return;
 			}
-			self::bump_cache();
+			self::request_bump( 'Rolle ' . $old . '->' . $new, $product_id, true );
 			return;
 		}
 		$role = self::role( $product_id );
@@ -548,7 +566,7 @@ class AK_Data {
 		if ( in_array( $what, self::STOCK_PRICE_KEYS, true ) ) {
 			// 1.0.20 (Ivo F1): Lager und Preis ändern die passenden Teile nicht (siehe STOCK_PRICE_KEYS).
 			if ( 'waffe' !== $role && '_price' === $what && self::purchasable_changed( $product_id, $role ) ) {
-				self::bump_cache();
+				self::request_bump( 'kaufbar', $product_id, true );
 			}
 			return;
 		}
@@ -557,7 +575,188 @@ class AK_Data {
 			self::drop_weapon( $parent ? $parent : $product_id );
 			return;
 		}
+		self::request_bump( (string) $what, $product_id, in_array( $what, array( 'status', 'delete' ), true ) );
+	}
+
+	// ------------------------------------------------------------------------------------------
+	// 1.0.27 (Kai, 26.12.): Neubau nur bei wirksamer Änderung, Grund im Log, gebündelt
+	// ------------------------------------------------------------------------------------------
+
+	/** Teile, deren gelesene Attribute in dieser Anfrage geändert wurden (ID => Auslöser). */
+	private static $attr_queue = array();
+	/** Teile, deren Fingerabdruck am Ende der Anfrage neu gespeichert wird (nach einem Neubau aus anderem Grund). */
+	private static $fp_refresh = array();
+	private static $attr_hooked = false;
+	private static $attr_busy   = false;
+
+	/** Sekunden zwischen zwei Neubauten aller Waffen (Filter ak_bump_debounce, 0 = sofort wie bis 1.0.26). */
+	const BUMP_DEBOUNCE = 600;
+
+	/**
+	 * Ab 1.0.27: Ein Attribut einer gelesenen Taxonomie (pa_montage, pa_laenge …) wurde gesetzt. Live 25.12. (Texter-Runde):
+	 * 73 Neubauten in 4,5 h, fast alle, weil Texter pa_laenge oder pa_montage an Teilen ergänzten, die ihre Länge oder
+	 * Schnittstelle schon im eigenen Feld (_ak_laenge, _ak_schnittstelle) haben: das Attribut ist dort nur Ersatz und
+	 * ändert nichts. Darum bei Teilen erst am Ende der Anfrage vergleichen, was der Konfigurator tatsächlich liest
+	 * (attr_fingerprint), und nur bei einem Unterschied neu bauen. Waffen: wie bisher sofort (nur diese Waffe).
+	 */
+	public static function attr_changed( $product_id, $what ) {
+		$product_id = (int) $product_id;
+		if ( ! $product_id || ! in_array( get_post_type( $product_id ), array( 'product', 'product_variation' ), true ) ) {
+			return;
+		}
+		$role = self::role( $product_id );
+		if ( '' === $role ) {
+			return;
+		}
+		if ( 'waffe' === $role ) {
+			self::product_changed( $product_id, $what );
+			return;
+		}
+		$id = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : $product_id;
+		self::$attr_queue[ $id ] = (string) $what;
+		if ( ! self::$attr_hooked ) {
+			self::$attr_hooked = true;
+			add_action( 'shutdown', array( __CLASS__, 'attr_flush' ), 5 );
+		}
+	}
+
+	/**
+	 * Ab 1.0.27: Was der Konfigurator an einem Teil aus Attributen liest (über dieselben Funktionen wie beim Rechnen),
+	 * bei variablen Teilen samt Varianten. Felder _ak_ haben Vorrang, darum ändert ein Attribut hinter einem eigenen
+	 * Feld den Abdruck nicht. Kategorie und Produkttyp sind nicht enthalten (lösen weiterhin direkt aus).
+	 */
+	public static function attr_fingerprint( $product_id ) {
+		$ids = array( (int) $product_id );
+		$p   = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $product_id ) : null;
+		if ( $p && $p->is_type( 'variable' ) ) {
+			$ids = array_merge( $ids, array_map( 'intval', $p->get_children() ) );
+		}
+		$out = array();
+		foreach ( $ids as $id ) {
+			$out[ $id ] = array(
+				self::role( $id ),
+				self::interfaces( $id ),
+				self::outputs( $id ),
+				self::tube( $id ),
+				self::length_mm( $id ),
+				self::caliber_mm( $id ),
+				self::caliber_text( $id ),
+				self::optic_depth( $id ),
+				self::hub_attribute( $id ),
+				self::thread_attribute( $id ),
+				self::brand( $id ),
+				class_exists( 'AK_Erwerb' ) ? AK_Erwerb::terms( $id ) : array(),
+				class_exists( 'AK_Erwerb' ) ? AK_Erwerb::magazine( $id ) : 0,
+			);
+		}
+		return md5( (string) wp_json_encode( $out ) );
+	}
+
+	/** Ab 1.0.27: Fingerabdruck still speichern (eigenes Feld, in CACHE_IGNORE_META). */
+	private static function store_fp( $id, $fp ) {
+		if ( get_post_meta( $id, '_ak_fp', true ) !== $fp ) {
+			update_post_meta( $id, '_ak_fp', $fp );
+		}
+	}
+
+	/** Ab 1.0.27: Warteschlange abarbeiten (Ende der Anfrage, vor dem Lesen von ak_cache_ver). */
+	public static function attr_flush() {
+		if ( self::$attr_busy ) {
+			return;
+		}
+		self::$attr_busy = true;
+		$queue            = self::$attr_queue;
+		$refresh          = self::$fp_refresh;
+		self::$attr_queue = array();
+		self::$fp_refresh = array();
+		foreach ( $queue as $id => $what ) {
+			if ( ! get_post( $id ) ) {
+				continue;
+			}
+			$old = (string) get_post_meta( $id, '_ak_fp', true );
+			$new = self::attr_fingerprint( $id );
+			if ( $old !== $new ) {
+				// Ohne gespeicherten Abdruck (erstes Mal) sicherheitshalber neu bauen.
+				self::request_bump( $what . ( '' === $old ? ' (erstmals)' : '' ), $id );
+			} elseif ( defined( 'AK_BUMP_LOG' ) && AK_BUMP_LOG ) {
+				error_log( '[AK] kein Neubau: ' . $what . ' ' . $id . ' (Konfigurator liest dasselbe)' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+			}
+			self::store_fp( $id, $new );
+			unset( $refresh[ $id ] );
+		}
+		foreach ( array_keys( $refresh ) as $id ) {
+			if ( get_post( $id ) && self::role( $id ) && 'waffe' !== self::role( $id ) ) {
+				self::store_fp( $id, self::attr_fingerprint( $id ) );
+			}
+		}
+		self::$attr_busy = false;
+	}
+
+	/**
+	 * Ab 1.0.27: Neubau aller Waffen anfordern. Schreibt «[AK] bump: <Grund> <Produkt>» ins Log und bündelt: liegt der
+	 * letzte Neubau weniger als BUMP_DEBOUNCE Sekunden zurück, wird er per Cron (ak_bump_flush) nachgeholt, so dass eine
+	 * Texter-Runde höchstens einen Neubau je 10 Minuten auslöst. Status, Löschen, Rolle und Kaufbarkeit: sofort.
+	 */
+	public static function request_bump( $reason, $product_id = 0, $now = false ) {
+		$product_id = (int) $product_id;
+		if ( $product_id && self::role( $product_id ) && 'waffe' !== self::role( $product_id ) ) {
+			$id                       = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : $product_id;
+			self::$fp_refresh[ $id ] = true;
+			if ( ! self::$attr_hooked ) {
+				self::$attr_hooked = true;
+				add_action( 'shutdown', array( __CLASS__, 'attr_flush' ), 5 );
+			}
+		}
+		if ( self::$bumped ) {
+			return;
+		}
+		$gap  = max( 0, (int) apply_filters( 'ak_bump_debounce', self::BUMP_DEBOUNCE ) );
+		$last = (int) get_option( 'ak_bump_last', 0 );
+		$wait = ( ! $now && $gap > 0 && $last > 0 && time() - $last < $gap ) ? $last + $gap : 0;
+		error_log( '[AK] bump: ' . $reason . ' ' . $product_id . ( $wait ? ' (gebündelt bis ' . gmdate( 'H:i', $wait ) . ' UTC)' : '' ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+		if ( $wait ) {
+			if ( ! get_option( 'ak_bump_pending' ) ) {
+				update_option( 'ak_bump_pending', time(), false );
+			}
+			if ( function_exists( 'wp_next_scheduled' ) && ! wp_next_scheduled( 'ak_bump_flush' ) ) {
+				wp_schedule_single_event( $wait, 'ak_bump_flush' );
+			}
+			return;
+		}
+		update_option( 'ak_bump_last', time(), false );
+		delete_option( 'ak_bump_pending' );
 		self::bump_cache();
+	}
+
+	/** Ab 1.0.27 (Cron ak_bump_flush): gebündelten Neubau ausführen. */
+	public static function bump_flush() {
+		if ( ! get_option( 'ak_bump_pending' ) ) {
+			return;
+		}
+		delete_option( 'ak_bump_pending' );
+		update_option( 'ak_bump_last', time(), false );
+		error_log( '[AK] bump: gebündelt ausgeführt' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+		self::bump_cache();
+	}
+
+	/** Ab 1.0.27 (Cron ak_fp_fill): Fingerabdrücke aller Teile einmalig anlegen, 300 je Lauf, ohne Neubau. */
+	public static function fp_fill() {
+		global $wpdb;
+		$after = (int) get_option( 'ak_fp_fill_pos', 0 );
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_ak_role' AND m.meta_value <> 'waffe' AND m.meta_value <> '' AND p.post_type = 'product' AND m.post_id > %d ORDER BY m.post_id LIMIT 300", $after ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			if ( '' === (string) get_post_meta( $id, '_ak_fp', true ) ) {
+				self::store_fp( $id, self::attr_fingerprint( $id ) );
+			}
+			$after = $id;
+		}
+		if ( count( $ids ) < 300 ) {
+			update_option( 'ak_fp_done', self::code_version(), false );
+			delete_option( 'ak_fp_fill_pos' );
+			return;
+		}
+		update_option( 'ak_fp_fill_pos', $after, false );
+		wp_schedule_single_event( time() + 60, 'ak_fp_fill' );
 	}
 
 	/**
@@ -2934,6 +3133,9 @@ class AK_Data {
 
 	/** Cache-Version: eine Änderung an einem Teil (oder neue Plugin-Version) macht alle Einträge ungültig. */
 	public static function cache_version() {
+		if ( ( self::$attr_queue || self::$fp_refresh ) && ! self::$attr_busy ) {
+			self::attr_flush(); // 1.0.27: ausstehende Attribut-Änderungen vor dem Lesen werten.
+		}
 		return (int) get_option( 'ak_cache_ver', 1 );
 	}
 

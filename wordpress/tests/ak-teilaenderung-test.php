@@ -22,6 +22,7 @@ define( 'DOING_CRON', true ); // Kein Seitenaufruf: keine Ausgabe-Haken.
 $_SERVER['HTTP_HOST']   = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : 'localhost';
 $_SERVER['REQUEST_URI'] = '/wp-cron.php';
 require $load;
+add_filter( 'ak_bump_debounce', '__return_zero' ); // 1.0.27: hier jede Änderung einzeln messen, nicht bündeln.
 
 $fail = 0;
 $n    = 0;
@@ -131,27 +132,46 @@ check( 'Zubehör Yoast-Felder: gleich', delta( function () use ( $part ) {
 } ), 0 );
 
 // --- Gelesene Taxonomien ---
-check( 'Zubehör pa_montage Begriff ändern: +1', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test M-LOK' ), 'pa_montage' ); } ), 1 );
+// 1.0.27: Bei Teilen zählt nur noch, was der Konfigurator wirklich liest (AK_Data::attr_fingerprint). Das Testteil hat
+// _ak_schnittstelle (Vorrang vor pa_montage), ein Begriff ohne Eintrag in _product_attributes liest WooCommerce nicht
+// (get_attribute), und «AK Test M-LOK» ist keine bekannte Schnittstelle: darum hier 0. Wirksame Fälle weiter unten.
+check( 'Zubehör pa_montage Begriff ändern (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test M-LOK' ), 'pa_montage' ); } ), 0 );
 check( 'Zubehör pa_montage gleich gesetzt: gleich', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test M-LOK' ), 'pa_montage' ); } ), 0 );
-check( 'Zubehör pa_muendungsgewinde Begriff ändern: +1', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test 1/2-28' ), 'pa_muendungsgewinde' ); } ), 1 );
+check( 'Zubehör pa_muendungsgewinde Begriff ändern (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test 1/2-28' ), 'pa_muendungsgewinde' ); } ), 0 );
 $attrs1 = get_post_meta( $part, '_product_attributes', true );
-check( 'Zubehör pa_montage neu in _product_attributes: +1', delta( function () use ( $part, $attrs1, $entry ) { update_post_meta( $part, '_product_attributes', array_merge( (array) $attrs1, array( 'pa_montage' => $entry( 'pa_montage', 91 ) ) ) ); } ), 1 );
+check( 'Zubehör pa_montage neu in _product_attributes (1.0.27 liest dasselbe): gleich', delta( function () use ( $part, $attrs1, $entry ) { update_post_meta( $part, '_product_attributes', array_merge( (array) $attrs1, array( 'pa_montage' => $entry( 'pa_montage', 91 ) ) ) ); } ), 0 );
 $attrs2 = get_post_meta( $part, '_product_attributes', true );
 check( 'Zubehör nur pa_material daneben geändert: gleich', delta( function () use ( $part, $attrs2, $entry ) { $a = (array) $attrs2; $a['pa_material']['position'] = 95; update_post_meta( $part, '_product_attributes', $a ); } ), 0 );
-check( 'Zubehör pa_montage aus _product_attributes entfernt: +1', delta( function () use ( $part, $attrs2 ) { $a = (array) $attrs2; unset( $a['pa_montage'] ); update_post_meta( $part, '_product_attributes', $a ); } ), 1 );
-check( 'Zubehör attribute_pa_muendungsgewinde (Variantenfeld): +1', delta( function () use ( $part ) { update_post_meta( $part, 'attribute_pa_muendungsgewinde', 'ak-test' ); } ), 1 );
+check( 'Zubehör pa_montage aus _product_attributes entfernt (1.0.27 liest dasselbe): gleich', delta( function () use ( $part, $attrs2 ) { $a = (array) $attrs2; unset( $a['pa_montage'] ); update_post_meta( $part, '_product_attributes', $a ); } ), 0 );
+check( 'Zubehör attribute_pa_muendungsgewinde (Variantenfeld) (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { update_post_meta( $part, 'attribute_pa_muendungsgewinde', 'ak-test' ); } ), 0 );
 delete_post_meta( $part, 'attribute_pa_muendungsgewinde' );
-check( 'Zubehör _product_attributes unlesbar: +1 (sicher)', delta( function () use ( $part ) { update_post_meta( $part, '_product_attributes', 'kaputt' ); } ), 1 );
-check( 'Zubehör _product_attributes gelöscht (vorher unlesbar): +1', delta( function () use ( $part ) { delete_post_meta( $part, '_product_attributes' ); } ), 1 );
+check( 'Zubehör _product_attributes unlesbar (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { update_post_meta( $part, '_product_attributes', 'kaputt' ); } ), 0 );
+check( 'Zubehör _product_attributes gelöscht (vorher unlesbar) (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { delete_post_meta( $part, '_product_attributes' ); } ), 0 );
 check( 'Zubehör eigenes Variantenfeld attribute_farbe: +1 (unbekannt, wie bisher)', delta( function () use ( $part ) { update_post_meta( $part, 'attribute_farbe', 'rot' ); } ), 1 );
 delete_post_meta( $part, 'attribute_farbe' );
 check( 'Zubehör _ak_ Feld: +1 (wie bisher)', delta( function () use ( $part ) { update_post_meta( $part, '_ak_test_feld', (string) wp_rand() ); } ), 1 );
 delete_post_meta( $part, '_ak_test_feld' );
 
+// 1.0.27: wirksame Attribut-Änderungen bauen neu.
+$ifs_saved = get_post_meta( $part, '_ak_schnittstelle', true );
+$grp_saved = get_post_meta( $part, '_ak_gruppe', true );
+delete_post_meta( $part, '_ak_schnittstelle' );
+update_post_meta( $part, '_ak_gruppe', 'muendungsaufsatz' );
+check( '1.0.27 Mündungsgewinde wirksam (Eintrag + Begriff, ohne eigenes Feld): +1', delta( function () use ( $part, $entry ) {
+	wp_set_object_terms( $part, array( 'AK Test 5/8-24' ), 'pa_muendungsgewinde' );
+	update_post_meta( $part, '_product_attributes', array( 'pa_muendungsgewinde' => $entry( 'pa_muendungsgewinde', 0 ) ) );
+} ), 1 );
+check( '1.0.27 dasselbe nochmal, nur Position: gleich', delta( function () use ( $part, $entry ) {
+	update_post_meta( $part, '_product_attributes', array( 'pa_muendungsgewinde' => $entry( 'pa_muendungsgewinde', 7 ) ) );
+} ), 0 );
+update_post_meta( $part, '_ak_schnittstelle', $ifs_saved );
+update_post_meta( $part, '_ak_gruppe', $grp_saved );
+check( '1.0.27 eigenes Feld _ak_schnittstelle zurück: Gewinde-Attribut wieder Ersatz, Abdruck neu gespeichert', '' !== (string) get_post_meta( $part, '_ak_fp', true ), true );
+
 // Filter.
 $f = function ( $list ) { $list[] = 'pa_material'; return $list; };
 add_filter( 'ak_config_taxonomies', $f );
-check( 'Filter ak_config_taxonomies + pa_material: +1', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test Aluminium' ), 'pa_material' ); } ), 1 );
+check( 'Filter ak_config_taxonomies + pa_material (1.0.27 liest dasselbe): gleich', delta( function () use ( $part ) { wp_set_object_terms( $part, array( 'AK Test Aluminium' ), 'pa_material' ); } ), 0 );
 remove_filter( 'ak_config_taxonomies', $f );
 
 // --- Waffe: wie bisher nur diese Waffe ---
