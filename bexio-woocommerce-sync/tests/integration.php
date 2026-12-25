@@ -30,8 +30,9 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	}
 	if ( 'POST' === $m && '2.0/article/search' === $path ) {
 		if ( 'KAPUTT-1' === $body[0]['value'] ) return resp( array( 'message' => 'Serverfehler' ), 400 );
-		$known = array( 'EXIST-1' => 55, 'BEXIO-2575' => 2575, 'VIS-TAKEN' => 6001, 'DEL-1' => 1980 );
-		return resp( isset( $known[ $body[0]['value'] ] ) ? array( array( 'id' => $known[ $body[0]['value'] ], 'intern_code' => $body[0]['value'] ) ) : array() );
+		$known = array( 'EXIST-1' => 55, 'BEXIO-2575' => 2575, 'VIS-TAKEN' => 6001, 'DEL-1' => 1980, 'B240' => 1395 );
+		$names = array( 'B240' => 'Modifizierte Hülsen Hornady Lock-N-Load 240 Wby Mag' );
+		return resp( isset( $known[ $body[0]['value'] ] ) ? array( array( 'id' => $known[ $body[0]['value'] ], 'intern_code' => $body[0]['value'], 'intern_name' => $names[ $body[0]['value'] ] ?? '' ) ) : array() );
 	}
 	if ( 'POST' === $m && '2.0/article' === $path ) return resp( array_merge( $body, array( 'id' => ++$GLOBALS['bws_next_id'] ) ) );
 	if ( 'POST' === $m && preg_match( '#^2\.0/article/(\d+)$#', $path, $mm ) ) {
@@ -97,6 +98,7 @@ WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'CH', 'tax_rate' => '8.1'
 WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'CH', 'tax_rate' => '2.6', 'tax_rate_name' => 'MWST red.', 'tax_rate_priority' => 1, 'tax_rate_shipping' => 0, 'tax_rate_class' => 'reduced-rate' ) );
 
 BWS_Settings::save( array( 'api_token' => 'test-token', 'unit_id' => '3', 'stock_id' => '1', 'stock_place_id' => '2', 'price_mode' => 'gross', 'stock_mode' => 'to_bexio' ) );
+update_option( 'bws_sales_installed', time() ); // Testumgebung: frisch installiert (sonst Befund «noch nie gelaufen», wenn die Basis-DB älter als 36 h ist).
 BWS_Lookup::flush();
 
 // --- Artikel ---
@@ -1667,6 +1669,16 @@ $rq->set_body( wp_json_encode( array( 'bank_account_id' => 5, 'enable_payments' 
 $r32 = BWS_Twint_Booking::rest_run( $rq );
 t( 'TWINT-Rechnung aus: nichts gespeichert (Ivo H32)', is_wp_error( $r32 ) && ! get_option( BWS_Twint_Booking::OPT_BANK ) );
 BWS_Settings::save( array( 'twint_invoice' => 'yes' ) );
+// 1.16.6: gleiche Artikelnummer, fremder Artikel (GPO B240 vs. Hornady-Hülsen B240) -> nicht verknüpfen.
+t( 'Namensvergleich', ! BWS_Product_Sync::names_match( 'GPO PASSION SD 8x42 schwarz – lichtstarkes Fernglas', 'Modifizierte Hülsen Hornady Lock-N-Load 240 Wby Mag' ) && BWS_Product_Sync::names_match( 'Hornady Lock-N-Load Hülsen 240 Wby', 'Modifizierte Hülsen Hornady Lock-N-Load 240 Wby Mag' ) );
+$gp = new WC_Product_Simple(); $gp->set_props( array( 'name' => 'GPO PASSION SD 8x42 schwarz – lichtstarkes Fernglas', 'sku' => 'B240', 'regular_price' => '339' ) ); $gp->save();
+$GLOBALS['bws_requests'] = array();
+try { BWS_Product_Sync::sync( wc_get_product( $gp->get_id() ) ); $eg = ''; } catch ( BWS_Exception $e ) { $eg = $e->getMessage(); }
+$wrote = array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'POST' === $r[0] && '2.0/article/1395' === $r[1]; } );
+t( 'Fremder Artikel gleicher Nummer: nicht überschrieben', false !== strpos( $eg, 'passt nicht' ) && ! $wrote && ! get_post_meta( $gp->get_id(), '_bws_article_id', true ), $eg );
+$gp = wc_get_product( $gp->get_id() ); $gp->update_meta_data( '_bws_link_confirmed', 'yes' ); $gp->save_meta_data();
+try { BWS_Product_Sync::sync( wc_get_product( $gp->get_id() ) ); $eg = ''; } catch ( BWS_Exception $e ) { $eg = $e->getMessage(); }
+t( 'Mit Freigabe verknüpft', '' === $eg && 1395 === (int) get_post_meta( $gp->get_id(), '_bws_article_id', true ), $eg );
 t( 'fee_account_id = Bankkonto abgelehnt (Ivo H16)', is_wp_error( $r16 ) && 68 === (int) get_option( BWS_Twint_Booking::OPT_FEE_ACCT ), is_wp_error( $r16 ) ? $r16->get_error_message() : wp_json_encode( $r16 ) );
 delete_option( BWS_Twint_Booking::OPT_FEES_SINCE );
 t( 'TWINT-Kommission: ohne Startdatum nichts fällig', ! BWS_Twint_Booking::due_fees() );

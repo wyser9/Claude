@@ -196,6 +196,9 @@ class BWS_Product_Sync {
 
 		if ( ! $article_id ) {
 			$article_id = self::find_article_id( $payload['intern_code'] );
+			if ( $article_id ) {
+				self::guard_first_link( $product, $article_id, $payload );
+			}
 		}
 
 		if ( $article_id ) {
@@ -472,13 +475,59 @@ class BWS_Product_Sync {
 	 * @return int|null
 	 */
 	public static function find_article_id( $intern_code ) {
+		$hit = self::find_article( $intern_code );
+		return $hit ? (int) $hit['id'] : null;
+	}
+
+	/**
+	 * bexio-Artikel mit genau dieser Artikelnummer.
+	 *
+	 * @param string $intern_code Artikel-Nr.
+	 * @return array|null
+	 */
+	public static function find_article( $intern_code ) {
 		$hits = BWS_Client::instance()->search( '2.0/article/search', 'intern_code', $intern_code );
 		foreach ( $hits as $hit ) {
 			if ( isset( $hit['intern_code'] ) && (string) $hit['intern_code'] === (string) $intern_code ) {
-				return (int) $hit['id'];
+				return $hit;
 			}
 		}
 		return null;
+	}
+
+	/** Produkt-Meta: «yes» = Verknüpfung trotz unterschiedlicher Namen erlauben. */
+	const META_LINK_OK = '_bws_link_confirmed';
+
+	/**
+	 * Erste Verknüpfung über die Artikelnummer (25.12.2026, GPO B240/B300 ↔ Hornady-Hülsen B240/B300):
+	 * Haben Shop-Produkt und bexio-Artikel keinen gemeinsamen Namensbestandteil, wird nicht verknüpft
+	 * (sonst überschreibt der Sync Name und Preis eines fremden Artikels). Freigabe per Meta _bws_link_confirmed=yes.
+	 *
+	 * @throws BWS_Exception Wenn die Namen nicht zusammenpassen.
+	 */
+	private static function guard_first_link( WC_Product $product, $article_id, array $payload ) {
+		if ( 'yes' === $product->get_meta( self::META_LINK_OK ) ) {
+			return;
+		}
+		$hit = self::find_article( $payload['intern_code'] );
+		$theirs = (string) ( $hit['intern_name'] ?? '' );
+		if ( '' === $theirs || self::names_match( (string) $payload['intern_name'], $theirs ) ) {
+			return;
+		}
+		throw new BWS_Exception( sprintf( 'Artikelnummer %s gehört in bexio zu «%s», das passt nicht zu «%s». Nicht verknüpft, damit der bexio-Artikel nicht überschrieben wird. Artikelnummer in bexio oder im Shop eindeutig machen oder Meta %s=yes setzen.', $payload['intern_code'], $theirs, $payload['intern_name'], self::META_LINK_OK ) );
+	}
+
+	/**
+	 * Haben zwei Artikelnamen mindestens ein gemeinsames Wort (ab 3 Zeichen, ohne Allerweltswörter)?
+	 */
+	public static function names_match( $a, $b ) {
+		$words = function ( $s ) {
+			$s = function_exists( 'mb_strtolower' ) ? mb_strtolower( html_entity_decode( $s, ENT_QUOTES, 'UTF-8' ) ) : strtolower( $s );
+			$w = preg_split( '/[^\p{L}\p{N}]+/u', $s, -1, PREG_SPLIT_NO_EMPTY );
+			$stop = array( 'und', 'mit', 'für', 'fuer', 'der', 'die', 'das', 'schwarz', 'black', 'the', 'and', 'for' );
+			return array_diff( array_filter( $w, function ( $x ) { return mb_strlen( $x ) >= 3; } ), $stop );
+		};
+		return (bool) array_intersect( $words( $a ), $words( $b ) );
 	}
 
 	/**
