@@ -1386,3 +1386,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 24.12.2026 10:58 | Reel + FB | #41 Wintercheck als Reel (Slideshow 01–05, 15.5 s, ohne Ton): https://www.instagram.com/reel/DhU7m8CAP-c/ , A/B/C-Frage statt offener Frage, Standort Fulenbach. FB 130239823495660_122331639026032290. | gepostet |
 | 24.12.2026 12:31 | Story | Konfig k2 «Rotpunkt plus Vergrösserer?» (Kurz-Link armatum.ch/konfig), 1080×1920 vor dem Posten angesehen, Story-ID 18149344312591403 | gepostet |
 | 25.12.2026 10:56 | Feed-Karussell | #45 Weihnachtsgruss (2 Folien, A/B/C) https://www.instagram.com/p/DhXgXBxIUGw/ + FB-Spiegel 130239823495660_122331847316032290 | gepostet |
+| 25.12.2026 12:30 | Story | Konfig k3 Umfrage «Was kommt auf deine Waffe?» A/B/C per DM, Story-ID 17914614315672016 | gepostet |
