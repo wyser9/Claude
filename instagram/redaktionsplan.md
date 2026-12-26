@@ -1393,3 +1393,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | Mi 30.12.2026 11:30 | Feed | #53 Karussell «Bremse oder Dämpfer?» (Pascals Werkstattfotos, Carla+Julia OK 26.12.) + FB | geplant |
 | 26.12.2026 16:30 | Feed | #51 «Ein Tag an der Werkbank» (6 Folien, A/B/C) https://www.instagram.com/p/DharecfIf7K/ ; FB 130239823495660_122331985064032290 (UTM 51) | gepostet |
 | 26.12.2026 16:44 | Story | Folge uns «Kydex oder Leder?» A/B per Nachricht, Story-ID 18475544521136539 | gepostet |
+| 26.12.2026 18:26 | Story | #38b Auflösung «Mauser 98 mit Rückstecher» (1080×1920, Laufinschrift-Detail), Story-ID 17929491855533967 | gepostet |
