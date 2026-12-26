@@ -1,0 +1,17 @@
+# #53 Werkstatt-Karussell «Bremse oder Dämpfer?» (Pascals Fotos 26.12.)
+
+Quelle: 3 Werkstattfotos von Pascal (26.12. 13:36). Nur Detailausschnitte, KEINE ganze Waffe (Julia 13.12.), Seriennummer nicht im Bild (Foto der ganzen Waffe nur für den Optik-Ausschnitt, Gehäuse abgeschnitten). EXIF entfernt.
+Kein Waffenmodell genannt, kein Preis, kein «an Lager», kein Link, keine Anleitung (nur Erklärung, Meta-Entscheid Pascal 27.11.).
+
+Folien: 01 Titel (Bremse + Dämpfer), 02 System, 03 Mündungsbremse, 04 Optik FFP, 05 Zweibein, 06 A/B/C.
+
+Caption:
+Bremse oder Dämpfer? 🔧 Frisch aus der Werkstatt in Fulenbach: Die Mündungsbremse bleibt auf dem Lauf, der Schalldämpfer kommt bei Bedarf direkt darauf. Dazu ein Zielfernrohr mit erster Bildebene und ein Zweibein an der M-LOK-Schiene.
+
+Wie schiesst du am liebsten? A) mit Mündungsbremse B) mit Schalldämpfer C) ganz ohne
+Schreib A, B oder C in die Kommentare 👇
+
+📩 Newsletter: armatum.ch/newsletter
+#werkstatt #schiesssport #longrange #armatum #fulenbach #solothurn #olten
+
+Stufe 3: Carla (CI) + Julia (Recht), dann Termin (Vorschlag Mi 30.12. oder freier KW1-Tag). Facebook-Spiegel wie üblich.

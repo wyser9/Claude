@@ -1,0 +1,8 @@
+{"slides":[
+ {"type":"fototitel","image":"p-titel.jpg","kicker":"Werkstatt Fulenbach","title":"Bremse oder\nDämpfer?","sub":"Zwei Teile für die Mündung, ein System","size":100},
+ {"type":"split","theme":"hell","image":"p-daempfer.jpg","photoH":760,"tag":"Mündung","title":"Zwei Teile, ein System","body":"Die Mündungsbremse bleibt auf dem Lauf. Der Schalldämpfer wird bei Bedarf direkt darauf gesetzt: Schnellverschluss statt Gewinde."},
+ {"type":"split","theme":"dunkel","image":"p-bremse.jpg","photoH":760,"tag":"Mündungsbremse","title":"Weniger Rückstoss","body":"Die Öffnungen lenken die Gase seitlich ab. Die Waffe springt weniger, du siehst deinen Treffer besser. Dafür wird es lauter."},
+ {"type":"split","theme":"oliv","image":"p-optik.jpg","photoH":760,"tag":"Optik","title":"Erste Bildebene","body":"Beim FFP-Zielfernrohr wächst das Absehen mit der Vergrösserung mit. Die Haltepunkte stimmen so auf jeder Stufe."},
+ {"type":"split","theme":"hell","image":"p-zweibein.jpg","photoH":760,"tag":"Auflage","title":"Ruhig liegen","body":"Ein Zweibein an der M-LOK-Schiene gibt eine stabile Auflage. Federbeine, schnell ausgeklappt."},
+ {"type":"zahl","theme":"dunkel","kicker":"Deine Wahl","zahl":"Wie schiesst du am liebsten?","size":104,"text":"**A)** mit Mündungsbremse\n**B)** mit Schalldämpfer\n**C)** ganz ohne\n\nSchreib A, B oder C in die Kommentare."}
+]}
