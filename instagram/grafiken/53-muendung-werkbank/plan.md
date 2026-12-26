@@ -6,7 +6,7 @@ Kein Waffenmodell genannt, kein Preis, kein «an Lager», kein Link, keine Anlei
 Folien: 01 Titel (Bremse + Dämpfer), 02 System, 03 Mündungsbremse, 04 Optik FFP, 05 Zweibein, 06 A/B/C.
 
 Caption:
-Bremse oder Dämpfer? 🔧 Frisch aus der Werkstatt in Fulenbach: Die Mündungsbremse bleibt auf dem Lauf, der Schalldämpfer kommt bei Bedarf direkt darauf. Dazu ein Zielfernrohr mit erster Bildebene und ein Zweibein an der M-LOK-Schiene.
+Bremse oder Dämpfer? 🔧 Frisch aus der Werkstatt in Fulenbach: Die Mündungsbremse bleibt auf dem Lauf, der Schalldämpfer kommt bei Bedarf direkt darauf. Und was sonst noch zum Aufbau gehört: ein Zielfernrohr mit erster Bildebene und ein Zweibein an der M-LOK-Schiene.
 
 Wie schiesst du am liebsten? A) mit Mündungsbremse B) mit Schalldämpfer C) ganz ohne
 Schreib A, B oder C in die Kommentare 👇
@@ -14,4 +14,4 @@ Schreib A, B oder C in die Kommentare 👇
 📩 Newsletter: armatum.ch/newsletter
 #werkstatt #schiesssport #longrange #armatum #fulenbach #solothurn #olten
 
-Stufe 3: Carla (CI) + Julia (Recht), dann Termin (Vorschlag Mi 30.12. oder freier KW1-Tag). Facebook-Spiegel wie üblich.
+Carla CI-OK 26.12. 13:38 (Caption-Brücke zu Folie 4/5 ergänzt). Stufe 3: Julia (Recht) offen, dann Termin (Vorschlag Mi 30.12. oder freier KW1-Tag). Facebook-Spiegel wie üblich.
