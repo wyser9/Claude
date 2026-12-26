@@ -14,4 +14,4 @@ Schreib A, B oder C in die Kommentare 👇
 📩 Newsletter: armatum.ch/newsletter
 #werkstatt #schiesssport #longrange #armatum #fulenbach #solothurn #olten
 
-Carla CI-OK 26.12. 13:38 (Caption-Brücke zu Folie 4/5 ergänzt). Stufe 3: Julia (Recht) offen, dann Termin (Vorschlag Mi 30.12. oder freier KW1-Tag). Facebook-Spiegel wie üblich.
+Carla CI-OK 26.12. 13:38 (Caption-Brücke ergänzt). Julia Recht-OK 26.12. 13:39 ohne Änderungen (Kommentare: nie «flüsterleise»/«unhörbar», Preis/Bezug -> info@armatum.ch). Termin Mi 30.12. 11:30 + FB.
