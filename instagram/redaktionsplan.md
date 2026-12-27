@@ -1395,3 +1395,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 26.12.2026 16:44 | Story | Folge uns «Kydex oder Leder?» A/B per Nachricht, Story-ID 18475544521136539 | gepostet |
 | 26.12.2026 18:26 | Story | #38b Auflösung «Mauser 98 mit Rückstecher» (1080×1920, Laufinschrift-Detail), Story-ID 17929491855533967 | gepostet |
 | 27.12.2026 12:30 | Story | Konfig k5 «Welche Montage für dein Visier?» (Montage, kurz, armatum.ch/konfig), Story-ID 18026796842729602 | gepostet |
+| 27.12.2026 16:45 | Story | Folge uns «Selber laden oder Fabrikmunition?» (A/B per Nachricht), Story-ID 18138866491848935 | gepostet |
