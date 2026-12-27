@@ -1,0 +1,9 @@
+{"slides":[
+ {"type":"fototitel","image":"p-titel.jpg","kicker":"Werkstatt-Tipp zum Speichern","title":"Optik richtig\nmontieren","sub":"In 5 Schritten zur sauberen Montage","size":100},
+ {"type":"split","theme":"hell","image":"p1-schiene.jpg","photoH":760,"tag":"Schritt 1","title":"Schiene und Montage sauber","body":"Picatinny-Schiene und Montagefläche entfetten. Öl und Schmutz lassen die Montage später wandern."},
+ {"type":"split","theme":"oliv","image":"p2-montage.jpg","photoH":760,"tag":"Schritt 2","title":"Nach vorne andrücken","body":"Montage in die Quernut setzen und nach vorne drücken, gegen die Rückstossrichtung. Schrauben erst nur handfest."},
+ {"type":"split","theme":"hell","image":"p3-augenabstand.jpg","photoH":760,"tag":"Schritt 3","title":"Augenabstand einstellen","body":"In Anschlag gehen und die Optik verschieben, bis das Bild ohne schwarzen Rand ganz ausgefüllt ist."},
+ {"type":"split","theme":"oliv","image":"p4-absehen.jpg","photoH":760,"tag":"Schritt 4","title":"Absehen senkrecht","body":"Waffe waagrecht stellen und das Absehen mit Wasserwaage oder Lot ausrichten. Ein schiefes Absehen kostet auf Distanz Präzision."},
+ {"type":"split","theme":"dunkel","image":"p5-festziehen.jpg","photoH":760,"tag":"Schritt 5","title":"Über Kreuz festziehen","body":"Schrauben über Kreuz in kleinen Schritten anziehen, mit dem Drehmomentschlüssel und nach Herstellerangabe von Montage und Optik."},
+ {"type":"zahl","theme":"oliv","kicker":"Und du?","zahl":"Wie ziehst du die Schrauben an?","size":88,"text":"**A)** mit Drehmomentschlüssel\n**B)** nach Gefühl\n**C)** das macht die Werkstatt\n\nSchreib A, B oder C in die Kommentare."}
+]}
