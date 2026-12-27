@@ -73,3 +73,6 @@ Vorrat (Ersatz am gleichen Tag): Hersteller-Reels Zubehör/Optik (Herstellervide
 Julia 23.12. zu den Save-Karussells: beide Ja.
 - #46 Optik montieren: Drehmoment nur «nach Herstellerangabe» oder konkrete Werte aus der Anleitung von Montage/Optik. Bild-Fokus Optik + Montage; ganze Waffe nur, wenn nicht aus unserem Angebot. Keine Arbeiten an der Waffe (Gewinde, Bohren, Abzug).
 - #49 Wiederlade-Checkliste: Sicherheits-/Ordnungsliste wie #37. Keine Ladeschritte in Reihenfolge (setzen, pressen, crimpen), keine Mengen, keine Pulver-/Geschosskombinationen, Waage nur «kontrollieren». Kein Preis, kein Link auf Pulver oder Zündhütchen.
+
+## Neu 27.12. (Viktor/Tina Trend des Tages)
+- Sa 16.01.2027 18:30: Reel «PRS im Winter: 50 m mit Pressluft» mit AIR-VIRTUS-22 und STPCP51004A (Herstellervideo/-bilder mit Credit oder eigene Aufnahmen), A/B/C-Frage zur Nachfrage («Würdest du im Winter mit Pressluft trainieren? A) ja, Indoor B) ja, draussen C) nein»). Ohne Preis, ohne Verfügbarkeit, ohne Link. Stufe 3 (Julia/Carla, Pressluftwaffen können je nach Leistung Waffen sein), Viktor gibt frei. Belege: /mnt/project-files/gesamtleitung/trends/2026-12-27-tina-trend-des-tages.md. Vorbereitung ab 11.01.
