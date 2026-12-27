@@ -325,7 +325,7 @@ Follower 2504 (29.11.: 2514, 13.12.: 2509). Tägliche Reichweite (Summe Tageswer
 - 26.12.2026 (Tageszahlen Festtage): Follower 2500 (±0), Reichweite Tag 349 (+34 % ggü. 25.12.), Views 1203, Profilaufrufe 7, Interaktionen 11. #51 Werkbank Reach 149/Views 329/1 Save/4 Interaktionen (in 1,5 h, bester Beitrag), #40 Gehörschutz Reach 127/Views 321/2 Interaktionen. Story k4 AR-15 Reach 125 (0 Antworten), Folge uns «Kydex oder Leder?» Reach 36 mit 1 Antwort. Kommentare: keine neuen (#38b 6/6 beantwortet). #53 «Bremse oder Dämpfer?» aus Pascals Fotos freigegeben, Mi 30.12. 11:30.
 
 ## Wochenauswertung KW 52 (21.–27.12.2026, Stand So 27.12. 16:50)
-- Follower 2500 (KW 51: 2509, −9 in der Woche; Ziel 2'515 bis 10.01. noch +15 offen). Beiträge total 379.
+- Follower 2500 (KW 51 am 20.12.: 2505, −5 in der Woche; Ziel 2'515 bis 10.01. noch +15 offen). Beiträge total 379.
 - Woche: Reichweite 2521, Views 9597, Profilaufrufe 123, Interaktionen 494.
 - Beste Beiträge: #38b Quiz (6 Kommentare, alle beantwortet), #51 Werkbank (Reach 149, 1 Save). Neue Regeln seit 25.12.: max. 1 Verkaufs-Story (Konfigurator), täglich Folge-uns-Story mit A/B-Frage, Ordonnanz-Beiträge.
 - KW 53 voll geplant und geprüft: #44 BUL (28.12.), #50 Setztiefe + #54 Top-9 (29.12.), #53 Mündung + #46 Optik montieren (30.12.), #47 Hersteller-Reel (31.12.), Neujahrs-Reel (01.01.), #48 Inventur (02.01.), #55 Ordonnanz (03.01.).
