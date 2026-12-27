@@ -44400,7 +44400,7 @@
 "GECO"
 ],
 "images": 1,
-"name": "Geco 7.65 Browning FMJ 73gr/4.7g",
+"name": "Geco 7.65 Browning FMJ 73gr/4.8g",
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
@@ -66363,7 +66363,7 @@
 "on_sale": false,
 "price": "26990",
 "regular": "26990",
-"short": "Lange Picatinny-Montage aus eloxiertem Aluminium von RAD Solutions für die SIG Sturmgewehre 550, 551, 552 und 553 sowie deren zivile Varianten (Stgw 90). Für Zielfernrohre und Rotpunktvisiere.",
+"short": "Lange Picatinny-Montage aus eloxiertem Aluminium AW-7075 von RAD Solutions für die SIG Sturmgewehre 550, 551, 552 und 553 sowie deren zivile Varianten (Stgw 90). Für Zielfernrohr und Rotpunktvisier, dank Länge auch für Vorsatzgeräte und Lasermodule.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/rad-solutions-sg55x-picatinny-montage-fuer-optik-lang/"
 },
@@ -119102,7 +119102,7 @@
 "on_sale": false,
 "price": "6490",
 "regular": "6490",
-"short": "Original CZ Zusatzgewicht für den Rahmen der CZ Shadow 2. Das Messinggewicht wiegt 100 g, beruhigt die Pistole im Schuss und lässt sich stapeln.",
+"short": "Original CZ Zusatzgewicht aus Messing für den Rahmen der CZ Shadow 2 Target (5″ und 6″). Das Gewicht wiegt 100g, wird unter dem Rahmen verschraubt, verringert den Hochschlag und lässt sich stapeln.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cz-shadow-2-target-zusatzgewicht-rahmengewicht/"
 },
@@ -124765,5 +124765,131 @@
 "short": "Hornady InterLock Jagdgeschoss SP (Spire Point) im Kaliber 45 Cal (.452″) mit 245gr für die .450 Bushmaster. Mit InterLock-Ring, einteiligem Kern und Cannelure, 50 Stk zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-45-cal-452-245gr-sp-interlock-450-bushmaster/"
+},
+"47207": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar SideSaddle Patronenhalter 6 Schuss – Remington 870, 1100 und 11-87",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "Seitlicher Patronenhalter für sechs Schrotpatronen Kaliber 12, passend zu Remington 870, 1100 und 11-87. Polymerhalter auf Aluminiumplatte, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-sidesaddle-patronenhalter-6-schuss-remington-870-1100-und-11-87/"
+},
+"47208": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar SideSaddle Patronenhalter 6 Schuss – Mossberg 500 und 590",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "Seitlicher Patronenhalter für sechs Schrotpatronen Kaliber 12, passend zu Mossberg 500 und 590. Polymerhalter auf Aluminiumplatte, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-sidesaddle-patronenhalter-6-schuss-mossberg-500-und-590/"
+},
+"47209": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar SideSaddle Patronenhalter 6 Schuss – Winchester 1200, 1300 und FN TPS",
+"on_sale": false,
+"price": "7090",
+"regular": "7090",
+"short": "Seitlicher Patronenhalter für sechs Schrotpatronen Kaliber 12, passend zu Winchester 1200, 1300 und FN TPS. Polymerhalter auf Aluminiumplatte, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-sidesaddle-patronenhalter-6-schuss-winchester-1200-1300-und-fn-tps/"
+},
+"47210": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar SideSaddle Patronenhalter 4 Schuss – Mossberg 500 und 590",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Seitlicher Patronenhalter für vier Schrotpatronen Kaliber 12, passend zu Mossberg 500 und 590. Polymerhalter auf Aluminiumplatte, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-sidesaddle-patronenhalter-4-schuss-mossberg-500-und-590/"
+},
+"47211": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar SideSaddle Patronenhalter 4 Schuss – Remington 870, 1100 und 11-87",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
+"short": "Seitlicher Patronenhalter für vier Schrotpatronen Kaliber 12, passend zu Remington 870, 1100 und 11-87. Polymerhalter auf Aluminiumplatte, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-sidesaddle-patronenhalter-4-schuss-remington-870-1100-und-11-87/"
+},
+"47212": {
+"cats": [
+"Montagen",
+"TacStar"
+],
+"images": 1,
+"name": "TacStar Schienenmontage mit SideSaddle – Remington 870, 6 Patronen",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Picatinny-Schiene und seitlicher Halter für sechs Schrotpatronen in einem Bauteil, passend zur Remington 870. Eloxiertes Aluminium, Schrauben inklusive.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-schienenmontage-mit-sidesaddle-remington-870-6-patronen/"
+},
+"47213": {
+"cats": [
+"Montagen",
+"TacStar"
+],
+"images": 1,
+"name": "TacStar Schienenmontage für Magazinrohr – 3 Picatinny-Schienen",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "Klemmmontage für Magazinverlängerungen mit 1 Zoll (2.5 cm) Durchmesser. Drei Picatinny-Schienen im 90-Grad-Winkel, 4.6 cm lang.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-schienenmontage-fuer-magazinrohr-3-picatinny-schienen/"
+},
+"47214": {
+"cats": [
+"Handschutz",
+"TacStar"
+],
+"images": 1,
+"name": "TacStar Laufschutz universal für Flinten Kaliber 12 – 34.9 cm",
+"on_sale": false,
+"price": "7790",
+"regular": "7790",
+"short": "Universeller Laufschutz aus Stahl für die meisten Flinten im Kaliber 12. 34.9 cm lang, schwarz, wird am Lauf befestigt.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-laufschutz-universal-fuer-flinten-kaliber-12-34-9-cm/"
+},
+"47215": {
+"cats": [
+"TacStar",
+"Waffenzubehör"
+],
+"images": 1,
+"name": "TacStar Hülsenfangsack für AR-15 – Picatinny",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Hülsenfangsack für AR-15 mit Picatinny-Schiene auf dem Gehäuse. Fasst bis zu 120 Hülsen .223, zum Entleeren abnehmbar.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/tacstar-huelsenfangsack-fuer-ar-15-picatinny/"
 }
 }
