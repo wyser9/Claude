@@ -23,6 +23,9 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( 'GET' === $m && '3.0/accounts' === $path ) return resp( array( array( 'id' => 43, 'account_no' => '3200', 'name' => 'Handelserlös' ), array( 'id' => 42, 'account_no' => '4200', 'name' => 'Einkauf Handelsware' ), array( 'id' => 68, 'account_no' => '6840', 'name' => 'Kommissionen' ), array( 'id' => 105, 'account_no' => '1091', 'name' => 'TWINT' ) ) );
 	if ( 'GET' === $m && '3.0/taxes' === $path ) return resp( array( array( 'id' => 11, 'value' => 8.1, 'name' => 'UN81' ), array( 'id' => 12, 'value' => 2.6, 'name' => 'UR26' ), array( 'id' => 14, 'value' => 0, 'name' => 'UN00' ) ) );
 	if ( 'GET' === $m && '2.0/country' === $path ) return resp( array( array( 'id' => 1, 'name' => 'Schweiz', 'name_short' => 'CH', 'iso3166_alpha2' => 'CH' ), array( 'id' => 2, 'name' => 'Deutschland', 'name_short' => 'DE', 'iso3166_alpha2' => 'DE' ) ) );
+	if ( 'GET' === $m && '3.0/purchase_orders' === $path ) return resp( array( array( 'id' => 501, 'document_nr' => 'LB-00501', 'contact_id' => 900, 'title' => 'Bestellung Arxma' ) ) );
+	if ( 'GET' === $m && '3.0/purchase_orders/501' === $path ) return resp( array( 'id' => 501, 'document_nr' => 'LB-00501', 'contact_id' => 900, 'is_valid_from' => '2026-03-01', 'positions' => array( array( 'id' => 1, 'type' => 'KbPositionArticle', 'article_id' => 77, 'text' => 'Adapter', 'amount' => '3', 'unit_price' => '12.50', 'position_total' => '37.50' ) ) ) );
+	if ( 'GET' === $m && '2.0/contact/900' === $path ) return resp( array( 'id' => 900, 'name_1' => 'Arxma', 'name_2' => 'AG' ) );
 	if ( 'GET' === $m && '3.0/currencies' === $path ) return resp( array( array( 'id' => 1, 'name' => 'CHF' ), array( 'id' => 2, 'name' => 'EUR' ) ) );
 	if ( 'GET' === $m && '2.0/article' === $path ) {
 		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $qa );
@@ -1717,5 +1720,14 @@ t( 'Total geändert: Notiz nur einmal', 1 === $cnt );
 t( 'Total geändert: Befund', in_array( '#' . $tc2->get_order_number() . ' (89.90 → 95.70)', BWS_Health::orders_changed_after_sync(), true ), wp_json_encode( BWS_Health::orders_changed_after_sync() ) );
 $tc3 = $mkinv( 971, 'bacs' ); $tc3->update_meta_data( '_bws_synced_total', '89.90' ); $tc3->save();
 t( 'Total unverändert: kein Befund', ! in_array( '#' . $tc3->get_order_number(), array_map( function ( $x ) { return strtok( $x, ' ' ); }, BWS_Health::orders_changed_after_sync() ), true ) );
+
+// 1.16.9: Einkaufsbestellungen lesen (Pascal 27.12.).
+update_option( 'bws_sales_articles', array( 77 => array( 'ADP-1', 'ADP-1', 'Adapter', 8.0 ) ), false );
+$GLOBALS['bws_requests'] = array();
+$preq = new WP_REST_Request( 'GET', '/bws/v1/purchase-orders' ); $preq->set_param( 'offset', 0 ); $preq->set_param( 'limit', 20 ); $preq->set_param( 'positions', true ); $preq->set_param( 'raw', false );
+$po = BWS_Purchase_Orders::rest_list( $preq )->get_data();
+t( 'Einkaufsbestellung mit Position und Lieferant', 1 === count( $po['positions'] ) && 'ADP-1' === $po['positions'][0]['article_code'] && 'Arxma AG' === $po['orders'][0]['supplier'] && '37.50' === $po['positions'][0]['position_total'], wp_json_encode( $po ) );
+t( 'Einkaufsbestellungen: nur lesend', ! array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'GET' !== $r[0]; } ) );
+t( 'Einkaufsbestellungen: letzte Seite', null === $po['next_offset'] );
 
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";
