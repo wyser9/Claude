@@ -1714,7 +1714,8 @@
 		var parts = lines.filter(function (l) { return l.role !== 'service'; });
 		track('paket_in_warenkorb', {
 			value: value, currency: 'CHF', anzahl_teile: parts.length || this.lineCount,
-			waffe_id: cfg.weapon.id, paket_id: (d && d.package) || ''
+			waffe_id: cfg.weapon.id, waffe_name: cfg.weapon.name || '', artikelnummer: cfg.weapon.sku || '',
+			paket_id: (d && d.package) || ''
 		});
 		if (!parts.length) { return; }
 		track('add_to_cart', {

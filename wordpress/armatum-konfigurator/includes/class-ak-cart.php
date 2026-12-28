@@ -432,6 +432,7 @@ class AK_Cart {
 		$packages = array();
 		$parts    = 0;
 		$value    = 0.0;
+		$weapon   = array();
 		foreach ( $order->get_items() as $item ) {
 			$group = (string) $item->get_meta( '_ak_group' );
 			if ( '' === $group ) {
@@ -441,6 +442,14 @@ class AK_Cart {
 			$value             += (float) $item->get_total() + (float) $item->get_total_tax();
 			if ( 'service' !== (string) $item->get_meta( '_ak_role' ) ) {
 				$parts++;
+			}
+			// 1.0.27 (Mark 28.12.): Waffe des Pakets mitsenden, damit GA4 zeigt, welche Waffen gekauft werden.
+			if ( 'waffe' === (string) $item->get_meta( '_ak_role' ) && empty( $weapon ) ) {
+				$prod   = $item->get_product();
+				$weapon = array(
+					'name' => wp_strip_all_tags( $item->get_name() ),
+					'sku'  => $prod ? (string) $prod->get_sku() : '',
+				);
 			}
 		}
 		if ( ! $packages ) {
@@ -454,6 +463,8 @@ class AK_Cart {
 			'currency'       => $order->get_currency(),
 			'pakete'         => count( $packages ),
 			'anzahl_teile'   => $parts,
+			'waffe_name'     => $weapon ? $weapon['name'] : '',
+			'artikelnummer'  => $weapon ? $weapon['sku'] : '',
 		);
 		echo '<script>if(typeof window.gtag==="function"){window.gtag("event","konfigurator_kauf",' . wp_json_encode( $params ) . ');}</script>';
 	}
