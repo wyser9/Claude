@@ -83,3 +83,4 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 - #55 Julia 28.12.: rechtlich OK ohne Änderungen (ganze Waffe aus dem Angebot nach Pascals Regel 28.12. bestätigt). Carla 28.12.: CI-OK ohne Änderungen. Viktor 28.12.: OK nach Julia + Carla. Kommentar-Kauffrage nur «Schreib uns direkt an info@armatum.ch».
 - #48 Salome 28.12.: Seite inventur-fulenbach live Sa 02.01. 09:00. Januarpreise ab 02.01.: TLR-7X 199.–, HS510C 339.–, Razor 77.90, Harris HAS-BRM-MLOK 179.–.
 - #56 Viktor 28.12.: Stgw-57-Fotos auf Pascals Liste für den nächsten Ladentag; Ersatzthema vorbereiten.
+- Mark 28.12. 13:10: Ab 02.01. weitere Inventur-Artikel aus Felix' Ladenhüter-Liste (u. a. FR100). Auf Instagram Waffen und Munition OHNE Preis, Preise nur bei Zubehör. Ideen für Inventur-Beiträge nach 02.01. von der live Inventur-Seite holen.
