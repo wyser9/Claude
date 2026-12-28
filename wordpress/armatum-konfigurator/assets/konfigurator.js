@@ -592,7 +592,7 @@
 
 	/**
 	 * 1.0.27 (Pascal 28.12., Julia 28.12.): Wunschtag für «Zurücklegen» wie auf dem Server (class-ak-zuruecklegen.php):
-	 * Montag bis Samstag, frühestens 2 Ladentage (Mo–Sa) nach heute, höchstens 30 Tage ab heute, Europe/Zurich.
+	 * Nur Donnerstag und Samstag (Julia 28.12.), frühestens erster Do/Sa ab heute + 2 Tage, höchstens 30 Tage ab heute, Europe/Zurich.
 	 * Die Seite kann im Cache liegen, darum rechnet der Browser min/max selbst. Feiertage nicht berücksichtigt.
 	 */
 	var WOTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
@@ -610,15 +610,17 @@
 	function zurYmd(d) { return d.toISOString().slice(0, 10); }
 	function zurPlus(d, n) { return new Date(d.getTime() + n * 86400000); }
 	function zurDatum(ymd) { var d = zurDate(ymd); return d ? WOTAG[d.getUTCDay()] + ', ' + ymd.slice(8, 10) + '.' + ymd.slice(5, 7) + '.' + ymd.slice(0, 4) : ''; }
+	/** Julia 28.12.: nur Donnerstag und Samstag (gleich wie AK_Zuruecklegen::LADENTAGE). */
+	function zurLadentag(d) { var w = d.getUTCDay(); return w === 4 || w === 6; }
 	function zurGrenzen() {
-		var heute = zurDate(zurHeute()), d = heute, n = 0;
-		while (n < 2) { d = zurPlus(d, 1); if (d.getUTCDay() !== 0) { n++; } }
+		var heute = zurDate(zurHeute()), d = zurPlus(heute, 2);
+		while (!zurLadentag(d)) { d = zurPlus(d, 1); }
 		return { min: zurYmd(d), max: zurYmd(zurPlus(heute, 30)) };
 	}
 	function zurTagFehler(ymd) {
 		var d = zurDate(ymd), g = zurGrenzen();
 		if (!d || zurYmd(d) !== ymd) { return 'Bitte wähle einen Wunschtag für die Abholung.'; }
-		if (d.getUTCDay() === 0) { return 'Am Sonntag ist der Laden geschlossen. Bitte wähle einen Tag von Montag bis Samstag.'; }
+		if (!zurLadentag(d)) { return 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.'; }
 		if (ymd < g.min) { return 'Bitte wähle einen Tag ab ' + zurDatum(g.min) + '. So haben wir Zeit, das Paket bereitzustellen.'; }
 		if (ymd > g.max) { return 'Bitte wähle einen Tag bis spätestens ' + zurDatum(g.max) + '.'; }
 		return '';

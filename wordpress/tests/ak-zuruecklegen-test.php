@@ -4,7 +4,7 @@
  * ohne WordPress (Platzhalter-Funktionen wie ak-anfrage-test.php).
  * Aufruf: php wordpress/tests/ak-zuruecklegen-test.php
  *
- * Geprüft: Wunschtag (Mo–Sa, frühestens 2 Ladentage nach heute, höchstens 30 Tage, Europe/Zurich, Sonntag, ungültige
+ * Geprüft: Wunschtag (nur Do/Sa, frühestens erster Do/Sa ab heute + 2 Tage, höchstens 30 Tage, Europe/Zurich, andere Wochentage, ungültige
  * Daten), Lagerprüfung (nur «instock», «onbackorder» abgelehnt, auch serverseitig), Betreff und Inhalt (Escaping,
  * Lagerstand, Art.-Nr., Wunschtag, Erwerb, Vorlage für Kevin mit Kauf-Satz und Erwerbsdokumenten), Empfänger nur info@,
  * Reply-To, Honeypot, Nonce, Sperre (gesalzen, 60 s, eigene), Pflichtfelder inkl. Telefon, kein «Reservation» in Texten.
@@ -120,28 +120,29 @@ $Z = 'AK_Zuruecklegen';
 check( 'heute Europe/Zurich (23:30 UTC = nächster Tag)', AK_Zuruecklegen::today( strtotime( '2026-12-28 23:30:00 UTC' ) ), '2026-12-29' );
 check( 'heute Europe/Zurich (Sommerzeit, 22:30 UTC)', AK_Zuruecklegen::today( strtotime( '2026-07-01 22:30:00 UTC' ) ), '2026-07-02' );
 check( 'heute Europe/Zurich (22:30 UTC Winter = gleicher Tag)', AK_Zuruecklegen::today( strtotime( '2026-12-28 22:30:00 UTC' ) ), '2026-12-28' );
-check( 'frühestens: Mo → Mi', AK_Zuruecklegen::earliest( '2026-12-28' ), '2026-12-30' );
+// Julia 28.12.: nur Donnerstag und Samstag; frühestens der erste solche Tag ab heute + 2 Kalendertage.
+check( 'frühestens: Mo → Do', AK_Zuruecklegen::earliest( '2026-12-28' ), '2026-12-31' );
+check( 'frühestens: Mi → Sa', AK_Zuruecklegen::earliest( '2026-12-30' ), '2027-01-02' );
 check( 'frühestens: Do → Sa', AK_Zuruecklegen::earliest( '2026-12-31' ), '2027-01-02' );
-check( 'frühestens: Fr → Mo (Sa zählt, So nicht)', AK_Zuruecklegen::earliest( '2027-01-01' ), '2027-01-04' );
-check( 'frühestens: Sa → Di', AK_Zuruecklegen::earliest( '2027-01-02' ), '2027-01-05' );
-check( 'frühestens: So → Di', AK_Zuruecklegen::earliest( '2027-01-03' ), '2027-01-05' );
+check( 'frühestens: Fr → nächster Do', AK_Zuruecklegen::earliest( '2027-01-01' ), '2027-01-07' );
+check( 'frühestens: Sa → Do', AK_Zuruecklegen::earliest( '2027-01-02' ), '2027-01-07' );
+check( 'frühestens: Di → Do', AK_Zuruecklegen::earliest( '2027-01-05' ), '2027-01-07' );
 check( 'spätestens: +30 Tage', AK_Zuruecklegen::latest( '2026-12-28' ), '2027-01-27' );
-check( 'Datum mit Wochentag', AK_Zuruecklegen::datum( '2026-12-30' ), 'Mittwoch, 30.12.2026' );
+check( 'Datum mit Wochentag', AK_Zuruecklegen::datum( '2026-12-31' ), 'Donnerstag, 31.12.2026' );
 $t = '2026-12-28';
-check( 'gültig: frühester Tag', AK_Zuruecklegen::tag_fehler( '2026-12-30', $t ), '' );
+check( 'gültig: frühester Tag (Do)', AK_Zuruecklegen::tag_fehler( '2026-12-31', $t ), '' );
 check( 'gültig: Samstag', AK_Zuruecklegen::tag_fehler( '2027-01-02', $t ), '' );
-check( 'gültig: genau 30 Tage (Mi)', AK_Zuruecklegen::tag_fehler( '2027-01-27', $t ), '' );
-check( 'Sonntag abgelehnt', AK_Zuruecklegen::tag_fehler( '2027-01-03', $t ), 'Am Sonntag ist der Laden geschlossen. Bitte wähle einen Tag von Montag bis Samstag.' );
-check( 'morgen zu früh', AK_Zuruecklegen::tag_fehler( '2026-12-29', $t ), 'Bitte wähle einen Tag ab Mittwoch, 30.12.2026. So haben wir Zeit, das Paket bereitzustellen.' );
-check( 'heute zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2026-12-28', $t ), 'ab Mittwoch' ), true );
-check( 'Vergangenheit zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2026-11-02', $t ), 'ab Mittwoch' ), true );
-check( '31 Tage zu spät', AK_Zuruecklegen::tag_fehler( '2027-01-28', $t ), 'Bitte wähle einen Tag bis spätestens Mittwoch, 27.01.2027.' );
-check( 'Fr: Sa zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2027-01-02', '2027-01-01' ), 'ab Montag, 04.01.2027' ), true );
-foreach ( array( '', '30.12.2026', '2026-02-30', '2026-13-01', '2026-12-30x', "2026-12-30\n" ) as $bad ) {
+check( 'gültig: letzter Do vor Grenze', AK_Zuruecklegen::tag_fehler( '2027-01-21', $t ), '' );
+foreach ( array( '2027-01-03' => 'So', '2027-01-04' => 'Mo', '2027-01-05' => 'Di', '2027-01-06' => 'Mi', '2027-01-08' => 'Fr' ) as $d => $w ) {
+	check( $w . ' abgelehnt', AK_Zuruecklegen::tag_fehler( $d, $t ), 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.' );
+}
+check( 'Do zu früh (Grenze erst ab +2)', AK_Zuruecklegen::tag_fehler( '2027-01-07', '2027-01-06' ), 'Bitte wähle einen Tag ab Samstag, 09.01.2027. So haben wir Zeit, das Paket bereitzustellen.' );
+check( 'Vergangenheit zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2026-12-26', $t ), 'ab Donnerstag' ), true );
+check( 'Sa nach 30 Tagen zu spät', AK_Zuruecklegen::tag_fehler( '2027-01-30', $t ), 'Bitte wähle einen Tag bis spätestens Mittwoch, 27.01.2027.' );
+foreach ( array( '', '30.12.2026', '2026-02-30', '2026-13-01', '2026-12-31x', "2026-12-31\n" ) as $bad ) {
 	check( 'ungültiges Datum: ' . var_export( $bad, true ), AK_Zuruecklegen::tag_fehler( $bad, $t ), 'Bitte wähle einen Wunschtag für die Abholung.' );
 }
-// Feiertage bewusst nicht (Auftrag 28.12.): Neujahr (Fr 01.01.2027) gilt als Ladentag.
-check( 'Feiertag nicht berücksichtigt', AK_Zuruecklegen::earliest( '2026-12-30' ), '2027-01-01' );
+// Feiertage bewusst nicht: ob ein Do/Sa offen ist, klärt Kevins Bestätigung.
 
 // --- Lagerprüfung ---
 check( 'alles an Lager', AK_Zuruecklegen::nicht_an_lager( array( array( 'name' => 'A', 'lager' => 'instock' ), array( 'name' => 'B', 'lager' => 'instock' ) ) ), array() );
@@ -285,9 +286,10 @@ check( 'Lager hat sich seit dem Laden der Seite geändert: abgelehnt', $r[2], 40
 $GLOBALS['lager'][20] = 'instock';
 
 // Wunschtag serverseitig
+$morgen = gmdate( 'Y-m-d', strtotime( AK_Zuruecklegen::today() . ' +1 day' ) );
 $cases = array(
 	'Wunschtag fehlt'    => array( array( 'tag' => '' ), 'Wunschtag' ),
-	'Wunschtag morgen'   => array( array( 'tag' => gmdate( 'Y-m-d', strtotime( AK_Zuruecklegen::today() . ' +1 day' ) ) ), 'ab ' ),
+	'Wunschtag morgen'   => array( array( 'tag' => $morgen ), AK_Zuruecklegen::ladentag( new DateTimeImmutable( $morgen ) ) ? 'ab ' : 'Donnerstag oder' ),
 	'Wunschtag zu spät'  => array( array( 'tag' => gmdate( 'Y-m-d', strtotime( AK_Zuruecklegen::today() . ' +40 days' ) ) ), 'spätestens' ),
 	'Name fehlt'         => array( array( 'name' => ' ' ), 'Namen' ),
 	'E-Mail umgebaut'    => array( array( 'email' => 'a@b.ch<x>' ), 'E-Mail' ),
@@ -298,10 +300,10 @@ $cases = array(
 	'fremder Link'       => array( array( 'url' => 'https://evil.example/?waffe=10' ), 'Zusammenstellung' ),
 );
 $so = strtotime( AK_Zuruecklegen::today() . ' 12:00 UTC' );
-while ( 7 !== (int) gmdate( 'N', $so ) || gmdate( 'Y-m-d', $so ) < AK_Zuruecklegen::earliest( AK_Zuruecklegen::today() ) ) {
+while ( 1 !== (int) gmdate( 'N', $so ) || gmdate( 'Y-m-d', $so ) < AK_Zuruecklegen::earliest( AK_Zuruecklegen::today() ) ) {
 	$so += 86400;
 }
-$cases['Wunschtag Sonntag'] = array( array( 'tag' => gmdate( 'Y-m-d', $so ) ), 'Sonntag' );
+$cases['Wunschtag Montag'] = array( array( 'tag' => gmdate( 'Y-m-d', $so ) ), 'Donnerstag oder' );
 foreach ( $cases as $name => $cs ) {
 	reset_all();
 	$r = zur( $cs[0] );

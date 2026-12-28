@@ -12,7 +12,7 @@
  * - Julia 28.12.: keine Umtriebskosten, darum nur, wenn ALLE Positionen (Waffe und Teile, nicht die Gratis-Montage)
  *   an Lager sind (stock_status «instock»; «onbackorder» zählt nicht). Im Browser ein-/ausgeblendet
  *   (assets/konfigurator.js, Feld «lager» aus AK_Data::item_payload), hier nochmals geprüft.
- * - Wunschtag: Montag bis Samstag, frühestens 2 Ladentage (Mo–Sa) nach heute, höchstens 30 Tage ab heute,
+ * - Wunschtag: nur Donnerstag oder Samstag (Julia 28.12.), frühestens der erste solche Tag 2 Kalendertage nach heute, höchstens 30 Tage ab heute,
  *   Zeitzone Europe/Zurich. Feiertage werden nicht berücksichtigt (Kevin klärt das bei der Bestätigung).
  * - Die Mail geht NUR an info@armatum.ch (fest), Reply-To = Kunde, der Kunde bekommt KEINE Mail.
  * - Spamschutz wie die Anfrage: Honeypot (website), frische Nonce, 1 Mal pro Minute je IP (eigene Sperre,
@@ -32,8 +32,11 @@ class AK_Zuruecklegen {
 	const SPERRE = 60; // Sekunden: 1 Mal pro Minute je IP.
 	const TZ     = 'Europe/Zurich';
 
-	/** Wunschtag: frühestens so viele Ladentage (Mo–Sa) nach heute. */
+	/** Wunschtag: frühestens so viele Kalendertage nach heute, dann der nächste Ladentag. */
 	const MIN_TAGE = 2;
+
+	/** Wählbare Wochentage (ISO, 4 = Donnerstag, 6 = Samstag), Julia 28.12. */
+	const LADENTAGE = array( 4, 6 );
 	/** Wunschtag: höchstens so viele Kalendertage ab heute. */
 	const MAX_TAGE = 30;
 	/** Haltefrist ab Kevins Bestätigung (Pascal/Julia 28.12., R5). */
@@ -96,20 +99,18 @@ class AK_Zuruecklegen {
 		return $d->setTimezone( new DateTimeZone( self::TZ ) )->format( 'Y-m-d' );
 	}
 
-	/** Montag bis Samstag (Ladentag)? */
+	/** Ladentag (Donnerstag oder Samstag)? */
 	public static function ladentag( DateTimeImmutable $d ) {
-		return (int) $d->format( 'N' ) <= 6;
+		// Julia 28.12. (UWG Art. 3 Abs. 1 Bst. b): Laden nur Donnerstag 17–21 Uhr und an einzelnen Samstagen offen.
+		// Darum nur Donnerstag (4) und Samstag (6) wählbar; ob der Samstag offen ist, klärt Kevins Bestätigung.
+		return in_array( (int) $d->format( 'N' ), self::LADENTAGE, true );
 	}
 
-	/** Frühester Wunschtag: MIN_TAGE Ladentage (Mo–Sa) nach $today (Y-m-d). */
+	/** Frühester Wunschtag: erster Ladentag (Do/Sa) mindestens MIN_TAGE Kalendertage nach $today (Y-m-d). */
 	public static function earliest( $today ) {
-		$d = new DateTimeImmutable( $today, new DateTimeZone( self::TZ ) );
-		$n = 0;
-		while ( $n < self::MIN_TAGE ) {
+		$d = ( new DateTimeImmutable( $today, new DateTimeZone( self::TZ ) ) )->modify( '+' . self::MIN_TAGE . ' days' );
+		while ( ! self::ladentag( $d ) ) {
 			$d = $d->modify( '+1 day' );
-			if ( self::ladentag( $d ) ) {
-				$n++;
-			}
 		}
 		return $d->format( 'Y-m-d' );
 	}
@@ -133,7 +134,7 @@ class AK_Zuruecklegen {
 			return 'Bitte wähle einen Wunschtag für die Abholung.';
 		}
 		if ( ! self::ladentag( $d ) ) {
-			return 'Am Sonntag ist der Laden geschlossen. Bitte wähle einen Tag von Montag bis Samstag.';
+			return 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.';
 		}
 		$min = self::earliest( $today );
 		if ( $ymd < $min ) {
