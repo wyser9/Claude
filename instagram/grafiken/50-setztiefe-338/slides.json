@@ -1,0 +1,9 @@
+{"slides":[
+ {"type":"fototitel","image":"p-titel.jpg","kicker":"Wiederladen · Werkbank","title":"Setztiefe für die .338 Lapua messen","sub":"So findest du heraus, wo die Felder beginnen. Speichern für die Werkbank.","size":84},
+ {"type":"split","theme":"hell","image":"p1-werkzeuge.jpg","photoH":760,"tag":"Das brauchst du","title":"Vier Werkzeuge","body":"OAL-Messgerät (gerade), Messhülse im passenden Kaliber, Comparator mit passendem Einsatz und ein Messschieber."},
+ {"type":"split","theme":"oliv","image":"p2-huelse.jpg","photoH":760,"tag":"Schritt 1","title":"Messhülse vorbereiten","body":"Messhülse auf das Messgerät schrauben, Geschoss locker in die Messhülse stecken. Gemessen an der Messhülse, ohne Pulver und Zündhütchen."},
+ {"type":"split","theme":"dunkel","image":"p3-gauge.jpg","photoH":760,"tag":"Schritt 2","title":"An die Felder führen","body":"Waffe entladen, Verschluss offen. Messgerät ins Patronenlager führen, Schieber sanft vorschieben, bis das Geschoss an den Feldern anliegt. Feststellschraube anziehen."},
+ {"type":"split","theme":"oliv","image":"p4-comparator.jpg","photoH":760,"tag":"Schritt 3","title":"Mit dem Comparator messen","body":"Messgerät herausziehen und mit dem Comparator vom Hülsenboden bis zur Ogive messen. Drei Mal wiederholen, Mittelwert notieren."},
+ {"type":"zahl","theme":"dunkel","kicker":"Wozu?","zahl":"Dein Wert","size":120,"text":"Er gilt nur für deine Waffe und dieses Geschoss.\nWie viel Abstand zu den Feldern du lässt, steht in den Angaben des Herstellers bzw. im Ladebuch."},
+ {"type":"zahl","theme":"oliv","kicker":"Und du?","zahl":"Misst du die Setztiefe?","size":84,"text":"**A)** Bei jedem neuen Geschoss\n**B)** Einmal pro Waffe\n**C)** Noch nie\n\nSchreib A, B oder C in die Kommentare."}
+]}
