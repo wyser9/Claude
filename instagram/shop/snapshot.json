@@ -3652,9 +3652,9 @@
 ],
 "images": 2,
 "name": "DiamondBack DB15 Trooper",
-"on_sale": true,
+"on_sale": false,
 "price": "99900",
-"regular": "101500",
+"regular": "99900",
 "short": "Die DiamondBack DB15 Trooper ist ein präzises und vielseitiges AR-15-Gewehr im Kaliber 5.56 NATO, ausgestattet mit einem M-LOK-Handschutz und einem 16-Zoll-Lauf für beste Leistung und Zuverlässigkeit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/diamondback-db15-trooper-praezises-und-vielseitiges-ar-15-im-kaliber-5-56-nato/"
@@ -6505,9 +6505,9 @@
 ],
 "images": 2,
 "name": "Daniel Defense H9",
-"on_sale": true,
+"on_sale": false,
 "price": "124900",
-"regular": "144900",
+"regular": "124900",
 "short": "Kompakte 9mm-Pistole von Daniel Defense: tiefe Laufachse, gerader Abzug im 1911-Stil, Rahmen aus 7075-Aluminium, kaltgehämmerter Edelstahllauf, optikbereit, mit drei Magazinen à 15 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/daniel-defense-h9-hochpraezise-9mm-pistole-mit-low-bore-axis/"
@@ -10614,9 +10614,9 @@
 ],
 "images": 2,
 "name": "Ruger American Rifle Predator 6.5 Creedmoor Moss Green",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "88900",
+"regular": "84900",
 "short": "Die Ruger American Rifle Predator 6.5 Creedmoor bietet ein verstellbares Abzugssystem, kaltgehämmerten Lauf, Power-Bedding, ergonomischen Schaft und hohe Präzision.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/ruger-american-rifle-predator-6-5-creedmoor-in-moss-green/"
@@ -29270,8 +29270,8 @@
 "images": 1,
 "name": "Magpul DT Carbine Stock – Mil-Spec – Schwarz",
 "on_sale": false,
-"price": "8990",
-"regular": "8990",
+"price": "9190",
+"regular": "9190",
 "short": "Magpul DT Carbine Stock in Schwarz für AR15 und AR10 mit Mil-Spec Buffer Tube: spielarme Dual-Tension-Verriegelung, ein beidseitiger Hebel, Verstellweg 3.3″, rutschfeste Schaftkappe und QD-Riemenaufnahme.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-dt-stock-mil-spec-kaufen-ar15-carbine-schaft-2/"
@@ -41411,9 +41411,9 @@
 ],
 "images": 2,
 "name": "Vaultek ViSN MXi Waffensafe",
-"on_sale": true,
-"price": "59990",
-"regular": "69900",
+"on_sale": false,
+"price": "62900",
+"regular": "62900",
 "short": "Vaultek ViSN MXi: elektronischer Waffensafe aus Stahl für bis zu 8 Pistolen und Wertsachen, mit Fingerabdruckscanner, Tastatur, Nano Key, LED-Innenlicht und ausziehbarem Tablar. 380 x 292 x 295mm, 14.5kg, Farbe Covert.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vaultek-visn-mxi-moderner-waffensafe/"
@@ -44430,9 +44430,9 @@
 ],
 "images": 2,
 "name": "SIG Sauer P320 X-Series 3.9″ 9mm Pistole Optics Ready",
-"on_sale": true,
+"on_sale": false,
 "price": "112900",
-"regular": "125900",
+"regular": "112900",
 "short": "Die SIG Sauer P320 X-Carry ist eine 9mm-Pistole in Carry-Grösse mit 3.9″-Lauf, vollem X-Series-Griff für Magazine à 17 Schuss, XRAY3-Visierung, flachem Abzug und Optic-Ready-Verschluss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-p320-x-series-3-9-zoll-9mm-pistole/"
@@ -92944,7 +92944,7 @@
 "cats": [
 "Flinten"
 ],
-"images": 1,
+"images": 2,
 "name": "Stoeger M3000 Tactical Synthetic Teleskopschaft Halbautomat 12/76, 48 cm",
 "on_sale": false,
 "price": "62900",
@@ -118226,6 +118226,19 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/acheron-ltx-schalldaempfer-7-62-mm/"
 },
+"44657": {
+"cats": [
+"Flinten"
+],
+"images": 3,
+"name": "Stoeger M3000 Synthetic Slug Pistolengriff Halbautomat 12/76, 48 cm",
+"on_sale": false,
+"price": "47900",
+"regular": "47900",
+"short": "Stoeger M3000 Synthetic Slug mit Pistolengriff: Halbautomat mit Inertia-System im Kaliber 12/76, 48-cm-Lauf mit festem Slug-Choke, 4-Schuss-Röhrenmagazin, Schaft und Vorderschaft aus Polymer in Schwarz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/stoeger-m3000-synthetic-slug-pistolengriff-halbautomat-12-76-48-cm/"
+},
 "44680": {
 "cats": [
 "Montagen"
@@ -118266,6 +118279,20 @@
 "short": "Gebrauchtes CMMG Kleinkaliber-Kit im Kaliber .22 LR für AR-15, inklusive drei CMMG-Magazinen. Einzelstück, die Fotos zeigen genau dieses Kit.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cmmg-kleinkaliber-kit-22-lr-fuer-ar-15-mit-3-magazinen-gebraucht-occasion-mit-originalfotos/"
+},
+"44844": {
+"cats": [
+"Marlin",
+"Unterhebelrepetierer"
+],
+"images": 3,
+"name": "Marlin 1894 Dark Series .44 Magnum 16.17″ – Satin Black",
+"on_sale": false,
+"price": "164900",
+"regular": "164900",
+"short": "Marlin 1894 Dark Series Unterhebelrepetierer im Kaliber .44 Magnum / .44 Special mit 16.17″ Lauf, Röhrenmagazin für 8 Patronen .44 Magnum, Picatinny-Schiene, M-LOK und Satin-Black-Finish. Einzelstück aus unserem Laden in Fulenbach.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/marlin-1894-dark-series-44-magnum-16-17-satin-black/"
 },
 "44885": {
 "cats": [
@@ -124891,5 +124918,19 @@
 "short": "Hülsenfangsack für AR-15 mit Picatinny-Schiene auf dem Gehäuse. Fasst bis zu 120 Hülsen .223, zum Entleeren abnehmbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tacstar-huelsenfangsack-fuer-ar-15-picatinny/"
+},
+"47237": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 5,
+"name": "Kimber 2K11 Pro Royal Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "327900",
+"regular": "327900",
+"short": "Kimber 2K11 Pro Royal in 9mm Para: doppelreihige 1911 in Bronze mit 4.25-Zoll-Lauf, GT-Match-Abzug und Optikplatte für den RMR-Footprint, inklusive zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-royal-pistole-9mm-para-4-25-optic-ready/"
 }
 }
