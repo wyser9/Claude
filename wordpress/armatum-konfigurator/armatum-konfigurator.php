@@ -26,6 +26,7 @@ require_once AK_DIR . 'includes/class-ak-cart.php';
 require_once AK_DIR . 'includes/class-ak-merkliste.php';
 require_once AK_DIR . 'includes/class-ak-mail.php';
 require_once AK_DIR . 'includes/class-ak-anfrage.php';
+require_once AK_DIR . 'includes/class-ak-zuruecklegen.php'; // 1.0.27 (Pascal 28.12., Julia 28.12.)
 require_once AK_DIR . 'includes/class-ak-settings.php';
 require_once AK_DIR . 'includes/class-ak-auto.php';
 require_once AK_DIR . 'includes/class-ak-report.php';
@@ -54,6 +55,7 @@ add_action(
 		AK_Merkliste::init();
 		AK_Mail::init();
 		AK_Anfrage::init();
+		AK_Zuruecklegen::init();
 		AK_Settings::init();
 		AK_Auto::init();
 		AK_Report::init();

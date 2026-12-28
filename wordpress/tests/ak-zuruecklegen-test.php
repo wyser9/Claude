@@ -1,0 +1,344 @@
+<?php
+/**
+ * CLI-Tests für AK_Zuruecklegen (ab 1.0.27, Pascal 28.12., Julia 28.12.: «Zurücklegen, im Laden bezahlen»),
+ * ohne WordPress (Platzhalter-Funktionen wie ak-anfrage-test.php).
+ * Aufruf: php wordpress/tests/ak-zuruecklegen-test.php
+ *
+ * Geprüft: Wunschtag (Mo–Sa, frühestens 2 Ladentage nach heute, höchstens 30 Tage, Europe/Zurich, Sonntag, ungültige
+ * Daten), Lagerprüfung (nur «instock», «onbackorder» abgelehnt, auch serverseitig), Betreff und Inhalt (Escaping,
+ * Lagerstand, Art.-Nr., Wunschtag, Erwerb, Vorlage für Kevin mit Kauf-Satz und Erwerbsdokumenten), Empfänger nur info@,
+ * Reply-To, Honeypot, Nonce, Sperre (gesalzen, 60 s, eigene), Pflichtfelder inkl. Telefon, kein «Reservation» in Texten.
+ */
+define( 'ABSPATH', __DIR__ . '/' );
+define( 'HOUR_IN_SECONDS', 3600 );
+define( 'DAY_IN_SECONDS', 86400 );
+
+class Json_Out extends Exception {
+	public $ok;
+	public $data;
+	public $status;
+	public function __construct( $ok, $data, $status ) {
+		parent::__construct( 'json' );
+		$this->ok     = $ok;
+		$this->data   = $data;
+		$this->status = $status;
+	}
+}
+$GLOBALS['mails']       = array();
+$GLOBALS['transients']  = array();
+$GLOBALS['options_set'] = array();
+$GLOBALS['mail_ok']     = true;
+$GLOBALS['filters']     = array();
+function add_action() {}
+function add_filter( $h, $f ) { $GLOBALS['filters'][ $h ][] = $f; }
+function remove_filter( $h, $f ) { $GLOBALS['filters'][ $h ] = array_filter( $GLOBALS['filters'][ $h ] ?? array(), function ( $x ) use ( $f ) { return $x !== $f; } ); }
+function apply_filters( $h, $v ) { foreach ( $GLOBALS['filters'][ $h ] ?? array() as $f ) { $v = $f( $v ); } return $v; }
+function wp_next_scheduled() { return 1; }
+function wp_parse_url( $u ) { return parse_url( $u ); }
+function wp_unslash( $v ) { return $v; }
+function sanitize_text_field( $v ) { return trim( (string) $v ); }
+function sanitize_email( $e ) { return preg_replace( '/[^a-z0-9+_.@-]/i', '', (string) $e ); }
+function is_email( $e ) { return (bool) filter_var( $e, FILTER_VALIDATE_EMAIL ); }
+function absint( $v ) { return abs( (int) $v ); }
+function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
+function esc_attr( $s ) { return esc_html( $s ); }
+function esc_url( $s ) { return esc_html( $s ); }
+function wp_kses_post( $s ) { return $s; }
+function wc_price( $n ) { return 'CHF ' . number_format( (float) $n, 2, '.', "'" ); }
+function home_url( $p = '' ) { return 'https://armatum.ch' . $p; }
+function nocache_headers() {}
+function get_option( $k, $d = false ) { $o = array( 'woocommerce_email_from_address' => 'shop@armatum.ch', 'woocommerce_email_from_name' => 'Armatum' ); return $o[ $k ] ?? $d; }
+function update_option( $k, $v ) { $GLOBALS['options_set'][] = $k; return true; }
+function wp_specialchars_decode( $s ) { return $s; }
+function get_transient( $k ) { $t = $GLOBALS['transients'][ $k ] ?? null; return ( $t && $t[1] > $GLOBALS['now'] ) ? $t[0] : false; }
+function set_transient( $k, $v, $ttl ) { $GLOBALS['transients'][ $k ] = array( $v, $GLOBALS['now'] + $ttl ); return true; }
+function delete_transient( $k ) { unset( $GLOBALS['transients'][ $k ] ); return true; }
+function wp_create_nonce( $a ) { return 'N-' . $a; }
+function wp_verify_nonce( $n, $a ) { return $n === 'N-' . $a ? 1 : false; }
+function wp_list_pluck( $l, $k ) { return array_map( function ( $x ) use ( $k ) { return $x[ $k ]; }, $l ); }
+function get_privacy_policy_url() { return 'https://armatum.ch/datenschutz/'; }
+function wp_hash( $d, $scheme = 'auth' ) { return hash_hmac( 'md5', (string) $d, 'test-salt-' . $scheme ); }
+function wp_send_json_success( $d = null, $s = null ) { throw new Json_Out( true, $d, $s ?: 200 ); }
+function wp_send_json_error( $d = null, $s = null ) { throw new Json_Out( false, $d, $s ?: 400 ); }
+function wp_mail( $to, $subject, $msg, $headers = array() ) {
+	$GLOBALS['mails'][] = array(
+		'to'      => $to,
+		'subject' => $subject,
+		'msg'     => $msg,
+		'headers' => $headers,
+		'from'    => apply_filters( 'wp_mail_from', 'wordpress@armatum.ch' ),
+	);
+	return $GLOBALS['mail_ok'];
+}
+// Produkte: 10 Waffe, 20 Optik, 21 Montage (Bestand 3), 22 Optik auf Bestellung, 23 nicht lieferbar, 11 Waffe auf Bestellung.
+$GLOBALS['lager'] = array( 10 => 'instock', 11 => 'onbackorder', 20 => 'instock', 21 => 'instock', 22 => 'onbackorder', 23 => 'outofstock' );
+class T_Prod {
+	public $id;
+	public function __construct( $id ) { $this->id = $id; }
+	public function get_parent_id() { return 0; }
+	public function get_name() { return array( 10 => 'SIG MCX Spear LT 11.5"', 11 => 'Ruger SFAR', 20 => 'Aimpoint <CompM5>', 21 => 'Unity FAST Micro', 22 => 'EOTech EXPS3', 23 => 'Leupold LCO' )[ $this->id ]; }
+	public function get_sku() { return array( 10 => 'MCX-LT-11B', 11 => '5613', 20 => '200715', 21 => 'FST-MCR', 22 => 'EXPS3-0', 23 => '' )[ $this->id ]; }
+	public function get_price() { return array( 10 => 3290.0, 11 => 1490.0, 20 => 949.0, 21 => 219.0, 22 => 799.0, 23 => 999.0 )[ $this->id ]; }
+	public function get_stock_status() { return $GLOBALS['lager'][ $this->id ]; }
+	public function managing_stock() { return 21 === $this->id; }
+	public function get_stock_quantity() { return 21 === $this->id ? 3 : null; }
+}
+function wc_get_product( $id ) { return in_array( (int) $id, array( 10, 11, 20, 21, 22, 23 ), true ) ? new T_Prod( (int) $id ) : false; }
+function get_post_status( $id ) { return 'publish'; }
+function wc_get_price_to_display( $p ) { return $p->get_price(); }
+function wp_strip_all_tags( $s ) { return trim( strip_tags( (string) $s ) ); }
+class AK_Data {
+	public static $visible = true;
+	public static function visible_for_current_user() { return self::$visible; }
+	public static function role( $id ) { return array( 10 => 'waffe', 11 => 'waffe', 20 => 'optik', 21 => 'montage', 22 => 'optik', 23 => 'optik' )[ (int) $id ] ?? ''; }
+	public static function sellable( $id ) { return true; }
+}
+class AK_Erwerb {
+	public static $sperre = array();
+	public static function for_selection( $w, $ids ) { return array( 'sperre' => self::$sperre, 'satz' => 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).' ); }
+	public static function kauf_liste( $r ) { return 'WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)'; }
+}
+require __DIR__ . '/../armatum-konfigurator/includes/class-ak-mail.php';
+require __DIR__ . '/../armatum-konfigurator/includes/class-ak-anfrage.php';
+require __DIR__ . '/../armatum-konfigurator/includes/class-ak-zuruecklegen.php';
+
+$fail = 0;
+$n    = 0;
+function check( $name, $got, $want ) {
+	global $fail, $n;
+	$n++;
+	if ( $got !== $want ) {
+		$fail++;
+		echo "FEHLER $name\n  erwartet: " . var_export( $want, true ) . "\n  erhalten: " . var_export( $got, true ) . "\n";
+	} else {
+		echo "ok   $name\n";
+	}
+}
+$Z = 'AK_Zuruecklegen';
+
+// --- Datumsregeln (28.12.2026 ist ein Montag) ---
+check( 'heute Europe/Zurich (23:30 UTC = nächster Tag)', AK_Zuruecklegen::today( strtotime( '2026-12-28 23:30:00 UTC' ) ), '2026-12-29' );
+check( 'heute Europe/Zurich (Sommerzeit, 22:30 UTC)', AK_Zuruecklegen::today( strtotime( '2026-07-01 22:30:00 UTC' ) ), '2026-07-02' );
+check( 'heute Europe/Zurich (22:30 UTC Winter = gleicher Tag)', AK_Zuruecklegen::today( strtotime( '2026-12-28 22:30:00 UTC' ) ), '2026-12-28' );
+check( 'frühestens: Mo → Mi', AK_Zuruecklegen::earliest( '2026-12-28' ), '2026-12-30' );
+check( 'frühestens: Do → Sa', AK_Zuruecklegen::earliest( '2026-12-31' ), '2027-01-02' );
+check( 'frühestens: Fr → Mo (Sa zählt, So nicht)', AK_Zuruecklegen::earliest( '2027-01-01' ), '2027-01-04' );
+check( 'frühestens: Sa → Di', AK_Zuruecklegen::earliest( '2027-01-02' ), '2027-01-05' );
+check( 'frühestens: So → Di', AK_Zuruecklegen::earliest( '2027-01-03' ), '2027-01-05' );
+check( 'spätestens: +30 Tage', AK_Zuruecklegen::latest( '2026-12-28' ), '2027-01-27' );
+check( 'Datum mit Wochentag', AK_Zuruecklegen::datum( '2026-12-30' ), 'Mittwoch, 30.12.2026' );
+$t = '2026-12-28';
+check( 'gültig: frühester Tag', AK_Zuruecklegen::tag_fehler( '2026-12-30', $t ), '' );
+check( 'gültig: Samstag', AK_Zuruecklegen::tag_fehler( '2027-01-02', $t ), '' );
+check( 'gültig: genau 30 Tage (Mi)', AK_Zuruecklegen::tag_fehler( '2027-01-27', $t ), '' );
+check( 'Sonntag abgelehnt', AK_Zuruecklegen::tag_fehler( '2027-01-03', $t ), 'Am Sonntag ist der Laden geschlossen. Bitte wähle einen Tag von Montag bis Samstag.' );
+check( 'morgen zu früh', AK_Zuruecklegen::tag_fehler( '2026-12-29', $t ), 'Bitte wähle einen Tag ab Mittwoch, 30.12.2026. So haben wir Zeit, das Paket bereitzustellen.' );
+check( 'heute zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2026-12-28', $t ), 'ab Mittwoch' ), true );
+check( 'Vergangenheit zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2026-11-02', $t ), 'ab Mittwoch' ), true );
+check( '31 Tage zu spät', AK_Zuruecklegen::tag_fehler( '2027-01-28', $t ), 'Bitte wähle einen Tag bis spätestens Mittwoch, 27.01.2027.' );
+check( 'Fr: Sa zu früh', false !== strpos( AK_Zuruecklegen::tag_fehler( '2027-01-02', '2027-01-01' ), 'ab Montag, 04.01.2027' ), true );
+foreach ( array( '', '30.12.2026', '2026-02-30', '2026-13-01', '2026-12-30x', "2026-12-30\n" ) as $bad ) {
+	check( 'ungültiges Datum: ' . var_export( $bad, true ), AK_Zuruecklegen::tag_fehler( $bad, $t ), 'Bitte wähle einen Wunschtag für die Abholung.' );
+}
+// Feiertage bewusst nicht (Auftrag 28.12.): Neujahr (Fr 01.01.2027) gilt als Ladentag.
+check( 'Feiertag nicht berücksichtigt', AK_Zuruecklegen::earliest( '2026-12-30' ), '2027-01-01' );
+
+// --- Lagerprüfung ---
+check( 'alles an Lager', AK_Zuruecklegen::nicht_an_lager( array( array( 'name' => 'A', 'lager' => 'instock' ), array( 'name' => 'B', 'lager' => 'instock' ) ) ), array() );
+check( 'Bestellware und nicht lieferbar', AK_Zuruecklegen::nicht_an_lager( array( array( 'name' => 'A', 'lager' => 'instock' ), array( 'name' => 'B', 'lager' => 'onbackorder' ), array( 'name' => 'C', 'lager' => 'outofstock' ) ) ), array( 'B', 'C' ) );
+check( 'ohne Lagerstatus = nicht an Lager', AK_Zuruecklegen::nicht_an_lager( array( array( 'name' => 'A' ) ) ), array( 'A' ) );
+check( 'Lagertext mit Bestand', AK_Zuruecklegen::lager_text( array( 'lager' => 'instock', 'menge' => 3 ) ), 'An Lager (3 Stk.)' );
+check( 'Lagertext ohne Bestandsführung', AK_Zuruecklegen::lager_text( array( 'lager' => 'instock', 'menge' => null ) ), 'An Lager' );
+$ln = AK_Zuruecklegen::lines( array( 10, 21, 22 ) );
+check( 'lines: Lagerstatus je Position', array_column( $ln, 'lager' ), array( 'instock', 'instock', 'onbackorder' ) );
+check( 'lines: Bestand nur bei Bestandsführung', array_column( $ln, 'menge' ), array( null, 3, null ) );
+
+// --- Betreff und Inhalt ---
+$lines = AK_Zuruecklegen::lines( array( 10, 20, 21 ) );
+check( 'Betreff', AK_Zuruecklegen::subject( $lines, 'Hans Muster', '2026-12-30' ), 'Zurücklegen: SIG MCX Spear LT 11.5" – Hans Muster – Abholung Mittwoch 30.12.2026' );
+check( 'Betreff einzeilig (Injection)', 0 === preg_match( "/[\r\n]/", AK_Zuruecklegen::subject( $lines, "Eva\r\nBcc: x@y.ch", '2026-12-30' ) ), true );
+check( 'Betreff ohne Tags', false === strpos( AK_Zuruecklegen::subject( $lines, '<b>Eva</b>', '2026-12-30' ), '<' ), true );
+$c    = array( 'name' => 'Eva <script>x</script>', 'email' => 'eva@example.ch', 'phone' => '079 123 45 67', 'message' => "Hallo\n<img src=x onerror=alert(1)>", 'tag' => '2026-12-30' );
+$body = AK_Zuruecklegen::body( $lines, 'https://armatum.ch/konfigurator/?waffe=10&teile=20,21', $c, 'Für diese Zusammenstellung brauchst du mindestens: WES.', 'WES (Waffenerwerbsschein) + Ausweis', 'wc_price' );
+check( 'Body: kein <script>', false === strpos( $body, '<script' ), true );
+check( 'Body: kein <img>', false === strpos( $body, '<img' ), true );
+check( 'Body: Name escaped', false !== strpos( $body, 'Eva &lt;script&gt;' ), true );
+check( 'Body: Teilename escaped', false !== strpos( $body, 'SIG MCX Spear LT 11.5&quot;' ) && false === strpos( $body, '<CompM5>' ), true );
+foreach ( array( 'MCX-LT-11B', '200715', 'FST-MCR', 'An Lager (3 Stk.)', 'CHF 3\'290.00', 'CHF 4\'458.00', 'Mittwoch, 30.12.2026', '079 123 45 67', 'eva@example.ch', 'waffe=10&amp;teile=20,21', 'Erwerb laut Konfigurator', 'Der Kauf kommt erst bei Bezahlung im Laden zustande.', 'WES (Waffenerwerbsschein) + Ausweis', '10 Tage', 'keine Lagerbuchung' ) as $want ) {
+	check( 'Body enthält: ' . $want, false !== strpos( $body, $want ), true );
+}
+$b = AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', '' );
+check( 'Vorlage ohne Dokumentliste: allgemeiner Satz', false !== strpos( $b, 'nötigen Erwerbsdokumente im Original' ), true );
+check( 'Vorlage: Kauf-Satz', false !== strpos( $b, AK_Zuruecklegen::KAUF_SATZ ), true );
+
+// --- Kein «Reservation»/«reservier» in Texten (Julia 28.12.) ---
+$f     = AK_Zuruecklegen::form_html();
+// Alle Zeichenketten im PHP-Code (Meldungen, Formular-HTML), ohne Kommentare.
+$lit = '';
+foreach ( token_get_all( file_get_contents( __DIR__ . '/../armatum-konfigurator/includes/class-ak-zuruecklegen.php' ) ) as $tok ) {
+	if ( is_array( $tok ) && in_array( $tok[0], array( T_CONSTANT_ENCAPSED_STRING, T_INLINE_HTML, T_ENCAPSED_AND_WHITESPACE ), true ) ) {
+		$lit .= $tok[1] . "\n";
+	}
+}
+check( 'PHP-Zeichenketten gelesen', false !== strpos( $lit, 'Wunschtag für die Abholung' ), true );
+$texts = array( $f, AK_Zuruecklegen::DANKE, $body, AK_Zuruecklegen::subject( $lines, 'Hans', '2026-12-30' ), $lit );
+$src   = file_get_contents( __DIR__ . '/../armatum-konfigurator/assets/konfigurator.js' );
+// Nur der Zurücklegen-Teil im JavaScript (ab dem Kommentar bis zur Mail-Funktion).
+$a     = strpos( $src, 'Wunschtag für «Zurücklegen»' );
+$texts[] = substr( $src, $a, strpos( $src, 'prototype.mailMe' ) - $a );
+foreach ( $texts as $i => $tx ) {
+	check( 'kein «reserv…» in Text ' . $i, preg_match( '/reserv/i', preg_replace( '#\s//.*|/\*[\s\S]*?\*/#', '', $tx ) ), 0 );
+}
+check( 'Formular: R1', false !== strpos( $f, '>Zurücklegen, im Laden bezahlen<' ), true );
+check( 'Formular: R2', false !== strpos( $f, 'Du möchtest das Paket ansehen und erst bei der Abholung bezahlen? Wir legen es dir zurück. Für die Waffe bringst du die nötigen Erwerbsdokumente im Original und einen Ausweis mit.' ), true );
+foreach ( array( '>Name<', '>E-Mail<', '>Telefon<', '>Wunschtag für die Abholung<', '>Nachricht (freiwillig)<' ) as $lab ) {
+	check( 'Formular: R3 ' . $lab, false !== strpos( $f, $lab ), true );
+}
+check( 'Formular: Telefon Pflicht', 1 === preg_match( '/class="ak-zur-tel"[^>]*required/', $f ), true );
+check( 'Formular: Datumsfeld Pflicht', 1 === preg_match( '/type="date"[^>]*required/', $f ), true );
+check( 'R4', AK_Zuruecklegen::DANKE, 'Danke. Wir prüfen die Verfügbarkeit und bestätigen dir innert 1 Arbeitstag, dass wir das Paket zurückgelegt haben.' );
+check( 'Formular: R5', false !== strpos( $f, 'Das Zurücklegen ist kostenlos und unverbindlich. Wir halten das Paket 10 Tage ab unserer Bestätigung bereit. Der Kauf kommt erst bei Bezahlung im Laden zustande.' ), true );
+check( 'Formular: R5 unter dem Knopf', strpos( $f, 'ak-zur-send' ) < strpos( $f, 'ak-zur-hinweis' ), true );
+check( 'Formular: Datenschutz-Satz', false !== strpos( $f, 'Mit dem Senden verwenden wir deine Angaben und die Zusammenstellung nur, um deine Anfrage zu beantworten. Mehr in der <a href="https://armatum.ch/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.' ), true );
+check( 'Formular: zuerst ausgeblendet', false !== strpos( $f, '<details class="ak-zur" hidden>' ), true );
+check( 'Formular: Honeypot', false !== strpos( $f, 'name="website" tabindex="-1"' ), true );
+check( 'Formular: keine Nonce im HTML', false === strpos( $f, 'N-ak_zuruecklegen' ), true );
+check( 'Formular: kein Häkchen', false === strpos( $f, 'type="checkbox"' ), true );
+check( 'Formular: eigene Klassen (nicht .ak-anfrage)', false === strpos( $f, 'class="ak-anfrage' ), true );
+
+// --- Ablauf (ajax) ---
+$GLOBALS['now'] = 2000000000;
+$tag            = AK_Zuruecklegen::earliest( AK_Zuruecklegen::today() );
+function zur( $post, $ip = '85.1.2.3', $cf = '' ) {
+	global $tag;
+	$_POST   = array_merge(
+		array(
+			'nonce'   => 'N-ak_zuruecklegen',
+			'name'    => 'Hans Muster',
+			'email'   => 'hans@example.ch',
+			'phone'   => '079 123 45 67',
+			'tag'     => $tag,
+			'message' => "Komme am Nachmittag\nGruss",
+			'website' => '',
+			'weapon'  => '10',
+			'ids'     => '20,21',
+			'url'     => 'https://armatum.ch/konfigurator/?waffe=10&teile=20,21&einstieg=teilen',
+		),
+		$post
+	);
+	$_SERVER = array( 'REMOTE_ADDR' => $ip );
+	if ( '' !== $cf ) {
+		$_SERVER['HTTP_CF_CONNECTING_IP'] = $cf;
+	}
+	try {
+		AK_Zuruecklegen::ajax();
+	} catch ( Json_Out $e ) {
+		return array( $e->ok, is_array( $e->data ) ? ( $e->data['message'] ?? '' ) : '', $e->status );
+	}
+	return array( null, 'keine Antwort', 0 );
+}
+function reset_all() {
+	$GLOBALS['mails']       = array();
+	$GLOBALS['transients']  = array();
+	$GLOBALS['options_set'] = array();
+	$GLOBALS['mail_ok']     = true;
+	$GLOBALS['now']        += 3600;
+	AK_Erwerb::$sperre      = array();
+}
+
+$r = zur( array() );
+check( 'Erfolg', array( $r[0], $r[1] ), array( true, AK_Zuruecklegen::DANKE ) );
+check( 'genau 1 Mail', count( $GLOBALS['mails'] ), 1 );
+$m = $GLOBALS['mails'][0];
+check( 'Empfänger nur info@', $m['to'], 'info@armatum.ch' );
+check( 'Konstante TO', AK_Zuruecklegen::TO, 'info@armatum.ch' );
+check( 'kein Cc/Bcc', count( preg_grep( '/^(cc|bcc)\s*:/i', $m['headers'] ) ), 0 );
+check( 'Reply-To Kunde', in_array( 'Reply-To: Hans Muster <hans@example.ch>', $m['headers'], true ), true );
+check( 'Absender Shop-Adresse', $m['from'], 'shop@armatum.ch' );
+check( 'Betreff mit Abholtag', $m['subject'], 'Zurücklegen: SIG MCX Spear LT 11.5" – Hans Muster – Abholung ' . str_replace( ',', '', AK_Zuruecklegen::datum( $tag ) ) );
+check( 'Mail: Lagerstand', false !== strpos( $m['msg'], 'An Lager (3 Stk.)' ), true );
+check( 'Mail: Link ohne fremde Parameter', false === strpos( $m['msg'], 'einstieg' ), true );
+check( 'nichts gespeichert ausser Sperre', $GLOBALS['options_set'], array() );
+check( 'Sperre gesalzen, eigene', array_keys( $GLOBALS['transients'] ), array( 'ak_zur_ip_' . wp_hash( 'ak_zuruecklegen|85.1.2.3' ) ) );
+check( 'Sperre 60 s', $GLOBALS['transients'][ AK_Zuruecklegen::sperre_key( '85.1.2.3' ) ][1] - $GLOBALS['now'], 60 );
+check( 'keine Personendaten im Transient', false === strpos( serialize( $GLOBALS['transients'] ), 'hans' ), true );
+$r = zur( array() );
+check( 'zweites Mal gleiche IP: 429', array( $r[0], $r[2], count( $GLOBALS['mails'] ) ), array( false, 429, 1 ) );
+check( 'Sperre der Anfrage unabhängig', AK_Anfrage::sperre_key( '85.1.2.3' ) !== AK_Zuruecklegen::sperre_key( '85.1.2.3' ), true );
+$GLOBALS['now'] += 61;
+$r = zur( array() );
+check( 'nach 61 s wieder möglich', $r[0], true );
+
+// Lager serverseitig
+reset_all();
+$r = zur( array( 'ids' => '22,21' ) );
+check( 'Teil auf Bestellung: abgelehnt 409', array( $r[0], $r[2] ), array( false, 409 ) );
+check( 'Teil auf Bestellung: klare Meldung', $r[1], 'Zurücklegen geht nur, wenn alles an Lager ist. Nicht an Lager: EOTech EXPS3. Du kannst das Paket in den Warenkorb legen oder als Anfrage senden.' );
+check( 'Teil auf Bestellung: keine Mail, keine Sperre', array( count( $GLOBALS['mails'] ), count( $GLOBALS['transients'] ) ), array( 0, 0 ) );
+$r = zur( array( 'weapon' => '11', 'ids' => '20', 'url' => 'https://armatum.ch/konfigurator/?waffe=11&teile=20' ) );
+check( 'Waffe auf Bestellung: abgelehnt', array( $r[2], false !== strpos( $r[1], 'Ruger SFAR' ) ), array( 409, true ) );
+$r = zur( array( 'ids' => '23' ) );
+check( 'nicht lieferbar: abgelehnt', $r[2], 409 );
+$GLOBALS['lager'][20] = 'onbackorder';
+$r = zur( array() );
+check( 'Lager hat sich seit dem Laden der Seite geändert: abgelehnt', $r[2], 409 );
+$GLOBALS['lager'][20] = 'instock';
+
+// Wunschtag serverseitig
+$cases = array(
+	'Wunschtag fehlt'    => array( array( 'tag' => '' ), 'Wunschtag' ),
+	'Wunschtag morgen'   => array( array( 'tag' => gmdate( 'Y-m-d', strtotime( AK_Zuruecklegen::today() . ' +1 day' ) ) ), 'ab ' ),
+	'Wunschtag zu spät'  => array( array( 'tag' => gmdate( 'Y-m-d', strtotime( AK_Zuruecklegen::today() . ' +40 days' ) ) ), 'spätestens' ),
+	'Name fehlt'         => array( array( 'name' => ' ' ), 'Namen' ),
+	'E-Mail umgebaut'    => array( array( 'email' => 'a@b.ch<x>' ), 'E-Mail' ),
+	'Telefon fehlt'      => array( array( 'phone' => '' ), 'Telefonnummer' ),
+	'Telefon mit Text'   => array( array( 'phone' => 'ruf an' ), 'Telefonnummer' ),
+	'nur Waffe'          => array( array( 'ids' => '' ), 'Zusammenstellung' ),
+	'Teil statt Waffe'   => array( array( 'weapon' => '20', 'ids' => '21' ), 'Zusammenstellung' ),
+	'fremder Link'       => array( array( 'url' => 'https://evil.example/?waffe=10' ), 'Zusammenstellung' ),
+);
+$so = strtotime( AK_Zuruecklegen::today() . ' 12:00 UTC' );
+while ( 7 !== (int) gmdate( 'N', $so ) || gmdate( 'Y-m-d', $so ) < AK_Zuruecklegen::earliest( AK_Zuruecklegen::today() ) ) {
+	$so += 86400;
+}
+$cases['Wunschtag Sonntag'] = array( array( 'tag' => gmdate( 'Y-m-d', $so ) ), 'Sonntag' );
+foreach ( $cases as $name => $cs ) {
+	reset_all();
+	$r = zur( $cs[0] );
+	check( $name . ': abgelehnt', array( $r[0], $r[2], false !== strpos( $r[1], $cs[1] ) ), array( false, 400, true ) );
+	check( $name . ': keine Mail', count( $GLOBALS['mails'] ), 0 );
+}
+reset_all();
+AK_Erwerb::$sperre = array( 'Gesperrt.' );
+$r = zur( array() );
+check( 'Erwerbssperre: abgelehnt', array( $r[2], count( $GLOBALS['mails'] ) ), array( 400, 0 ) );
+
+// Honeypot, Nonce, Testmodus, Versandfehler
+reset_all();
+$r = zur( array( 'website' => 'http://spam.example' ) );
+check( 'Honeypot: wie Erfolg, keine Mail', array( $r[0], count( $GLOBALS['mails'] ) ), array( true, 0 ) );
+$r = zur( array( 'nonce' => 'N-ak_anfrage' ) );
+check( 'Nonce der Anfrage gilt nicht: 403', array( $r[2], count( $GLOBALS['mails'] ), count( $GLOBALS['transients'] ) ), array( 403, 0, 0 ) );
+try {
+	AK_Zuruecklegen::ajax_nonce();
+} catch ( Json_Out $e ) {
+	check( 'Nonce-Endpunkt', $e->data['nonce'], 'N-ak_zuruecklegen' );
+}
+AK_Data::$visible = false;
+$r = zur( array() );
+check( 'Testmodus: 403', array( $r[2], count( $GLOBALS['mails'] ) ), array( 403, 0 ) );
+AK_Data::$visible = true;
+$GLOBALS['mail_ok'] = false;
+$r = zur( array() );
+check( 'Versandfehler: 500 mit info@, Sperre frei', array( $r[2], false !== strpos( $r[1], 'info@armatum.ch' ), count( $GLOBALS['transients'] ) ), array( 500, true, 0 ) );
+
+// Header-Injection
+reset_all();
+$r = zur( array( 'name' => "Eva\r\nBcc: alle@example.ch" ) );
+$m = $GLOBALS['mails'][0];
+check( 'Injection: Erfolg', $r[0], true );
+check( 'Injection: kein Zeilenumbruch in Headern', preg_grep( "/[\r\n]/", $m['headers'] ), array() );
+check( 'Injection: Betreff einzeilig', 0 === preg_match( "/[\r\n]/", $m['subject'] ), true );
+
+echo ( $fail ? "\n$fail von $n Prüfungen fehlgeschlagen\n" : "\nAlle $n Prüfungen ok\n" );
+exit( $fail ? 1 : 0 );

@@ -292,6 +292,29 @@
 .ak-anf-msg:empty { display: none; }
 .ak-anf-msg.ak-error { color: #555; font-weight: 600; } /* wie «per Mail» (Carla 07.12.): nicht rot */
 .ak-anf-danke { margin: 0; padding: .3em 0; color: #2e7d32; font-weight: 600; }
+/* 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen», gleich dezent wie die Anfrage. Nur sichtbar, wenn alles an Lager ist. */
+.ak-zur[hidden] { display: none !important; }
+.ak-zur { margin: .2em 0 .8em; }
+.ak-zur > summary.ak-zur-open {
+	display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .4em 1em; list-style: none; cursor: pointer;
+	border: 1px solid #b9bfae; border-radius: 4px; background: #fff; color: #4e5743; font-size: .95em; text-align: center;
+}
+.ak-zur > summary.ak-zur-open::-webkit-details-marker { display: none; }
+.ak-zur > summary.ak-zur-open:hover, .ak-zur > summary.ak-zur-open:focus-visible { border-color: #4e5743; }
+.ak-zur[open] > summary.ak-zur-open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ak-zur-form { padding: .6em .75em .75em; border: 1px solid #b9bfae; border-top: 0; border-radius: 0 0 4px 4px; font-size: .9em; }
+.ak-zur-intro { margin: 0 0 .5em; color: #555; }
+.ak-zur-form label { display: block; margin: .5em 0 .2em; font-weight: 600; }
+.ak-konfigurator .ak-zur-form input[type="text"], .ak-konfigurator .ak-zur-form input[type="email"], .ak-konfigurator .ak-zur-form input[type="tel"], .ak-konfigurator .ak-zur-form input[type="date"], .ak-konfigurator .ak-zur-form textarea {
+	display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; margin: 0;
+}
+.ak-zur-form .ak-zur-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; min-height: 0 !important; opacity: 0; }
+.ak-konfigurator .ak-zur-send { width: 100%; margin-top: .8em; background: #4e5743; border-color: #4e5743; color: #fff; }
+.ak-konfigurator .ak-zur-send:hover, .ak-konfigurator .ak-zur-send:focus-visible { background: #3e4535; border-color: #3e4535; color: #fff; }
+.ak-zur-hinweis { margin: .5em 0 0; color: #555; font-size: .92em; line-height: 1.4; }
+.ak-zur-msg { margin: .4em 0 0; color: #202020; }
+.ak-zur-msg:empty { display: none; }
+.ak-zur-msg.ak-error { color: #555; font-weight: 600; }
 @media (max-width: 860px) {
 	/* Erwerbshinweis und Link «Kaufablauf» in einer Zeile, beide mind. 44 px hoch. */
 	.ak-bar-hint-row { display: flex; align-items: center; gap: .4em; min-width: 0; }

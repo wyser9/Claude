@@ -584,6 +584,117 @@
 		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });		this.$root.find('.ak-mail-send').on('click', function () { self.mailMe($(this)); });
 		this.$root.find('.ak-anf-send').on('click', function () { self.anfrage($(this)); }); // 1.0.25
 		this.$root.find('.ak-anfrage').on('input change', 'input, textarea', function () { self.$root.find('.ak-anf-msg.ak-error').removeClass('ak-error').text(''); });
+		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen».
+		this.$root.find('.ak-zur-send').on('click', function () { self.zuruecklegen($(this)); });
+		this.$root.find('.ak-zur').on('toggle', function () { if (this.open) { self.zurTage(); } })
+			.on('input change', 'input, textarea', function () { self.$root.find('.ak-zur-msg.ak-error').removeClass('ak-error').text(''); });
+	};
+
+	/**
+	 * 1.0.27 (Pascal 28.12., Julia 28.12.): Wunschtag für «Zurücklegen» wie auf dem Server (class-ak-zuruecklegen.php):
+	 * Montag bis Samstag, frühestens 2 Ladentage (Mo–Sa) nach heute, höchstens 30 Tage ab heute, Europe/Zurich.
+	 * Die Seite kann im Cache liegen, darum rechnet der Browser min/max selbst. Feiertage nicht berücksichtigt.
+	 */
+	var WOTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+	function zurHeute() {
+		try {
+			var p = {};
+			new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+				.forEach(function (x) { p[x.type] = x.value; });
+			if (p.year && p.month && p.day) { return p.year + '-' + p.month + '-' + p.day; }
+		} catch (e) { /* alter Browser: lokales Datum */ }
+		var d = new Date();
+		return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+	}
+	function zurDate(ymd) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+	function zurYmd(d) { return d.toISOString().slice(0, 10); }
+	function zurPlus(d, n) { return new Date(d.getTime() + n * 86400000); }
+	function zurDatum(ymd) { var d = zurDate(ymd); return d ? WOTAG[d.getUTCDay()] + ', ' + ymd.slice(8, 10) + '.' + ymd.slice(5, 7) + '.' + ymd.slice(0, 4) : ''; }
+	function zurGrenzen() {
+		var heute = zurDate(zurHeute()), d = heute, n = 0;
+		while (n < 2) { d = zurPlus(d, 1); if (d.getUTCDay() !== 0) { n++; } }
+		return { min: zurYmd(d), max: zurYmd(zurPlus(heute, 30)) };
+	}
+	function zurTagFehler(ymd) {
+		var d = zurDate(ymd), g = zurGrenzen();
+		if (!d || zurYmd(d) !== ymd) { return 'Bitte wähle einen Wunschtag für die Abholung.'; }
+		if (d.getUTCDay() === 0) { return 'Am Sonntag ist der Laden geschlossen. Bitte wähle einen Tag von Montag bis Samstag.'; }
+		if (ymd < g.min) { return 'Bitte wähle einen Tag ab ' + zurDatum(g.min) + '. So haben wir Zeit, das Paket bereitzustellen.'; }
+		if (ymd > g.max) { return 'Bitte wähle einen Tag bis spätestens ' + zurDatum(g.max) + '.'; }
+		return '';
+	}
+
+	Konfigurator.prototype.zurTage = function () {
+		var g = zurGrenzen();
+		this.$root.find('.ak-zur-tag').attr({ min: g.min, max: g.max });
+	};
+
+	/**
+	 * 1.0.27 (Pascal 28.12., Julia 28.12.): Knopf nur, wenn alle Positionen an Lager sind (lager «instock», Waffe und
+	 * Teile, nicht die Gratis-Montage), das Paket in den Warenkorb dürfte und keine Erwerbssperre gilt.
+	 * Aufruf aus updateButton(), also bei jeder Teileänderung und nach dem Erwerbshinweis.
+	 */
+	Konfigurator.prototype.zurShow = function () {
+		var $box = this.$root.find('.ak-zur');
+		if (!$box.length || $box.data('gesendet')) { return; }
+		var show = !!this.cfg.zurUrl && !!this.ready && !this.sperre && !!this.allInStock;
+		if ($box.prop('hidden') !== !show) {
+			$box.prop('hidden', !show);
+			if (!show) { $box.prop('open', false); }
+		}
+	};
+
+	/**
+	 * 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen». Wie anfrage(): nur Mail an info@ (Server),
+	 * keine Kundenmail, Nonce jedes Mal frisch. Der Server prüft Lager und Wunschtag nochmals. GA4 paket_zurueckgelegt
+	 * ohne Personendaten. Julia: nie «Reservation» im Kundentext.
+	 */
+	Konfigurator.prototype.zuruecklegen = function ($btn) {
+		var self = this;
+		if (this.sendingZur) { return; }
+		var $box = this.$root.find('.ak-zur');
+		var $msg = $box.find('.ak-zur-msg').removeClass('ak-error').text('');
+		var val = function (c) { return $.trim($box.find(c).val() || ''); };
+		var name = val('.ak-zur-name'), email = val('.ak-zur-email'), tel = val('.ak-zur-tel'), tag = val('.ak-zur-tag');
+		var err = function (t, c) { $msg.addClass('ak-error').text(t); if (c) { $box.find(c).trigger('focus'); } };
+		// Meldungen wie auf dem Server (class-ak-zuruecklegen.php).
+		if (!name) { return err('Bitte gib deinen Namen an.', '.ak-zur-name'); }
+		if (!/^[^@\s<>,;"()]+@[^@\s<>,;"()]+\.[^@\s<>,;"()]+$/.test(email)) { return err('Bitte eine gültige E-Mail-Adresse eingeben.', '.ak-zur-email'); }
+		if (!/^[0-9 +()\-\/.]{3,30}$/.test(tel)) { return err('Bitte gib deine Telefonnummer an (nur Ziffern), damit wir dich erreichen können.', '.ak-zur-tel'); }
+		var tf = zurTagFehler(tag);
+		if (tf) { return err(tf, '.ak-zur-tag'); }
+		var ids = this.selectedIds();
+		var data = {
+			name: name, email: email, phone: tel, tag: tag, message: $box.find('.ak-zur-text').val() || '',
+			website: $box.find('.ak-zur-hp').val(), weapon: this.cfg.weapon.id, ids: ids.join(','), url: this.shareUrl(false)
+		};
+		this.sendingZur = true;
+		$btn.prop('disabled', true).addClass('loading');
+		var reset = function () { self.sendingZur = false; $btn.prop('disabled', false).removeClass('loading'); };
+		var fail = function (xhr) {
+			$msg.addClass('ak-error').text(xhr && xhr.responseJSON && xhr.responseJSON.data ? xhr.responseJSON.data.message : 'Senden fehlgeschlagen. Bitte versuch es nochmals.');
+			reset();
+		};
+		var send = function (retry) {
+			$.ajax({ url: self.cfg.zurNonce, type: 'GET', cache: false, dataType: 'json' }).done(function (n) {
+				data.nonce = n && n.data ? n.data.nonce : '';
+				$.post(self.cfg.zurUrl, data).done(function (res) {
+					$box.data('gesendet', true); // Bestätigung stehen lassen, auch wenn danach ein Teil geändert wird.
+					$box.find('.ak-zur-form').html('<p class="ak-anf-danke" role="status" tabindex="-1">' + esc(res.data.message) + '</p>');
+					$box.find('.ak-anf-danke').trigger('focus');
+					$(document.documentElement).removeClass('ak-typing');
+					track('paket_zurueckgelegt', {
+						waffe_id: self.cfg.weapon.id, waffe_name: self.cfg.weapon.name || '', artikelnummer: self.cfg.weapon.sku || '',
+						anzahl_teile: ids.length, value: self.total, currency: 'CHF'
+					});
+					reset();
+				}).fail(function (xhr) {
+					if (retry && xhr.status === 403 && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.nonce) { send(false); return; }
+					fail(xhr);
+				});
+			}).fail(fail);
+		};
+		send(true);
 	};
 
 	/**
@@ -1596,6 +1707,8 @@
 			$best.empty().prop('hidden', true);
 		}
 		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(storno).prop('hidden', !storno); }
+		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen» nur, wenn alle Positionen an Lager sind (nicht onbackorder).
+		this.allInStock = !soldOut && lines.every(function (l) { return l.lager === 'instock'; });
 		this.total = total;
 		this.lineCount = lines.length;
 		this.updateButton();
@@ -1634,6 +1747,7 @@
 		// 1.0.20: Grund unter dem Knopf. Erwerbssperre: Grund steht rot im Erwerbshinweis direkt darunter.
 		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
 		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
+		this.zurShow(); // 1.0.27
 		this.barHint();
 	};
 

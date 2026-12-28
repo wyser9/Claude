@@ -211,8 +211,11 @@ class AK_Anfrage {
 		wp_send_json_success( array( 'message' => self::DANKE ) );
 	}
 
-	/** Genau eine Mail, nur an info@. Reply-To = Kunde, Absender wie die Shop-Mails. */
-	private static function send( $reply_email, $reply_name, $subject, $html ) {
+	/**
+	 * Genau eine Mail, nur an info@. Reply-To = Kunde, Absender wie die Shop-Mails.
+	 * 1.0.27 (Pascal 28.12., Julia 28.12.): öffentlich, auch für «Zurücklegen, im Laden bezahlen» (AK_Zuruecklegen).
+	 */
+	public static function send( $reply_email, $reply_name, $subject, $html ) {
 		$from    = sanitize_email( (string) get_option( 'woocommerce_email_from_address' ) );
 		$fname   = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( (string) get_option( 'woocommerce_email_from_name' ), ENT_QUOTES ) );
 		$rn      = self::header_name( $reply_name );

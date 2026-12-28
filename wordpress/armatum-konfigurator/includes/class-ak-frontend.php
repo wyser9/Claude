@@ -1316,6 +1316,8 @@ class AK_Frontend {
 			'mailUrl'   => WC_AJAX::get_endpoint( 'ak_mail' ),
 			'anfrageUrl'   => WC_AJAX::get_endpoint( 'ak_anfrage' ), // 1.0.25
 			'anfrageNonce' => WC_AJAX::get_endpoint( 'ak_anfrage_nonce' ), // 1.0.25: Nonce frisch holen (Seite kann im Cache liegen)
+			'zurUrl'       => WC_AJAX::get_endpoint( 'ak_zuruecklegen' ), // 1.0.27 (Pascal 28.12., Julia 28.12.): Zurücklegen, im Laden bezahlen
+			'zurNonce'     => WC_AJAX::get_endpoint( 'ak_zuruecklegen_nonce' ),
 			'kaufInfoUrl'  => home_url( AK_Erwerb::KAUF_INFO_PFAD ), // 1.0.25: Link «Kaufablauf» in der Handy-Leiste
 			'cartCount' => self::cart_count(),
 			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),
@@ -1371,6 +1373,7 @@ class AK_Frontend {
 						<?php // 1.0.25 (Viktor 21.12.): Kauf-Hinweis «Für den Kauf brauchst du: …» direkt unter dem Knopf (T1/T2), dann «Je Teil». ?>
 						<div class="ak-erwerb" id="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::kauf_html( $erwerb ) . AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 						<?php echo AK_Anfrage::form_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- 1.0.25: «Paket als Anfrage senden» ?>
+						<?php echo AK_Zuruecklegen::form_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- 1.0.27 (Pascal 28.12., Julia 28.12.): nur sichtbar, wenn alles an Lager ist (JavaScript) ?>
 						<p class="ak-bestellung" hidden></p>
 						<p class="ak-share"><button type="button" class="button ak-share-copy">Link kopieren</button> <span class="ak-share-msg" role="status"></span></p>
 						<?php if ( AK_Merkliste::page_url() ) : ?>
