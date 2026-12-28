@@ -1318,6 +1318,7 @@ class AK_Frontend {
 			'anfrageNonce' => WC_AJAX::get_endpoint( 'ak_anfrage_nonce' ), // 1.0.25: Nonce frisch holen (Seite kann im Cache liegen)
 			'zurUrl'       => WC_AJAX::get_endpoint( 'ak_zuruecklegen' ), // 1.0.27 (Pascal 28.12., Julia 28.12.): Zurücklegen, im Laden bezahlen
 			'zurNonce'     => WC_AJAX::get_endpoint( 'ak_zuruecklegen_nonce' ),
+			'zurTage'      => AK_Zuruecklegen::cfg(), // 1.0.27 (Viktor 28.12.): Abholtage aus den Einstellungen, das JavaScript filtert mit dem heutigen Datum
 			'kaufInfoUrl'  => home_url( AK_Erwerb::KAUF_INFO_PFAD ), // 1.0.25: Link «Kaufablauf» in der Handy-Leiste
 			'cartCount' => self::cart_count(),
 			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),

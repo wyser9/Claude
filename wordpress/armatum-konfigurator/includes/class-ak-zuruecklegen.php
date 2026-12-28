@@ -12,8 +12,10 @@
  * - Julia 28.12.: keine Umtriebskosten, darum nur, wenn ALLE Positionen (Waffe und Teile, nicht die Gratis-Montage)
  *   an Lager sind (stock_status «instock»; «onbackorder» zählt nicht). Im Browser ein-/ausgeblendet
  *   (assets/konfigurator.js, Feld «lager» aus AK_Data::item_payload), hier nochmals geprüft.
- * - Wunschtag: nur Donnerstag oder Samstag (Julia 28.12.), frühestens der erste solche Tag 2 Kalendertage nach heute, höchstens 30 Tage ab heute,
- *   Zeitzone Europe/Zurich. Feiertage werden nicht berücksichtigt (Kevin klärt das bei der Bestätigung).
+ * - Wunschtag (Viktor 28.12.): Auswahlliste der Ladentage im Fenster [heute + 2, heute + 30] Kalendertage, Europe/Zurich.
+ *   Ladentage = Wochentage aus der Einstellung ak_zur_wochentage (Standard Donnerstag, 17–21 Uhr) plus einzelne Daten
+ *   aus ak_zur_daten (leer = Öffnungs-Samstage aus Snippet 109, armatum_samstage_liste()). Beides unter
+ *   WooCommerce → Konfigurator änderbar, ohne neue Version. Feiertage nicht berücksichtigt (Kevins Bestätigung).
  * - Die Mail geht NUR an info@armatum.ch (fest), Reply-To = Kunde, der Kunde bekommt KEINE Mail.
  * - Spamschutz wie die Anfrage: Honeypot (website), frische Nonce, 1 Mal pro Minute je IP (eigene Sperre,
  *   IP nur gesalzen gehasht, wp_hash(), 60 s). Gespeichert wird sonst nichts.
@@ -32,11 +34,15 @@ class AK_Zuruecklegen {
 	const SPERRE = 60; // Sekunden: 1 Mal pro Minute je IP.
 	const TZ     = 'Europe/Zurich';
 
-	/** Wunschtag: frühestens so viele Kalendertage nach heute, dann der nächste Ladentag. */
+	/** Wunschtag: frühestens so viele Kalendertage nach heute. */
 	const MIN_TAGE = 2;
 
-	/** Wählbare Wochentage (ISO, 4 = Donnerstag, 6 = Samstag), Julia 28.12. */
-	const LADENTAGE = array( 4, 6 );
+	/** Viktor 28.12.: Standard der Einstellung ak_zur_wochentage (ISO, 4 = Donnerstag 17–21 Uhr). Samstage nur einzeln. */
+	const WOCHENTAGE_STANDARD = array( 4 );
+	/** Julia 28.12.: Satz, wenn der Tag kein Ladentag ist. */
+	const KEIN_LADENTAG = 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.';
+	/** Viktor 28.12.: Text der Auswahlliste, wenn im Fenster kein Ladentag liegt (Senden gesperrt). */
+	const KEIN_TAG = 'Zurzeit kein Abholtag wählbar, bitte schick uns eine Anfrage.';
 	/** Wunschtag: höchstens so viele Kalendertage ab heute. */
 	const MAX_TAGE = 30;
 	/** Haltefrist ab Kevins Bestätigung (Pascal/Julia 28.12., R5). */
@@ -59,7 +65,7 @@ class AK_Zuruecklegen {
 
 	/**
 	 * Ausgeblendet (hidden), das JavaScript zeigt es nur, wenn alle Positionen an Lager sind und das Paket in den
-	 * Warenkorb dürfte. Ohne JavaScript bleibt es weg. min/max des Datumsfelds setzt das JavaScript (Seite im Cache).
+	 * Warenkorb dürfte. Ohne JavaScript bleibt es weg. Die Tage der Auswahlliste setzt das JavaScript (Seite im Cache).
 	 */
 	public static function form_html() {
 		$ds = function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '';
@@ -77,7 +83,8 @@ class AK_Zuruecklegen {
 				<label for="ak-zur-tel">Telefon</label>
 				<input type="tel" id="ak-zur-tel" class="ak-zur-tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
 				<label for="ak-zur-tag">Wunschtag für die Abholung</label>
-				<input type="date" id="ak-zur-tag" class="ak-zur-tag" required>
+				<?php // Viktor 28.12.: Auswahlliste statt Datumsfeld, das JavaScript füllt sie beim Öffnen (Seite im Cache). ?>
+				<select id="ak-zur-tag" class="ak-zur-tag" required><option value="">Bitte Tag wählen</option></select>
 				<label for="ak-zur-text">Nachricht (freiwillig)</label>
 				<textarea id="ak-zur-text" class="ak-zur-text" rows="3" maxlength="<?php echo (int) AK_Anfrage::MAX_MSG; ?>"></textarea>
 				<input type="text" class="ak-zur-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -99,25 +106,85 @@ class AK_Zuruecklegen {
 		return $d->setTimezone( new DateTimeZone( self::TZ ) )->format( 'Y-m-d' );
 	}
 
-	/** Ladentag (Donnerstag oder Samstag)? */
-	public static function ladentag( DateTimeImmutable $d ) {
-		// Julia 28.12. (UWG Art. 3 Abs. 1 Bst. b): Laden nur Donnerstag 17–21 Uhr und an einzelnen Samstagen offen.
-		// Darum nur Donnerstag (4) und Samstag (6) wählbar; ob der Samstag offen ist, klärt Kevins Bestätigung.
-		return in_array( (int) $d->format( 'N' ), self::LADENTAGE, true );
+	/**
+	 * Viktor 28.12.: Einstellung «Wochentage» lesen. Nur ISO-Wochentage 1–7, alles andere fällt weg, sortiert, eindeutig.
+	 * $raw: Liste (Häkchen) oder Text («4», «4, 6»).
+	 */
+	public static function parse_wochentage( $raw ) {
+		$out = array();
+		foreach ( is_array( $raw ) ? $raw : preg_split( '/[\s,;]+/', (string) $raw ) as $v ) {
+			$v = trim( (string) $v );
+			if ( preg_match( '/^[1-7]$/', $v ) ) {
+				$out[] = (int) $v;
+			}
+		}
+		$out = array_values( array_unique( $out ) );
+		sort( $out );
+		return $out;
 	}
 
-	/** Frühester Wunschtag: erster Ladentag (Do/Sa) mindestens MIN_TAGE Kalendertage nach $today (Y-m-d). */
-	public static function earliest( $today ) {
-		$d = ( new DateTimeImmutable( $today, new DateTimeZone( self::TZ ) ) )->modify( '+' . self::MIN_TAGE . ' days' );
-		while ( ! self::ladentag( $d ) ) {
+	/** Viktor 28.12.: Einstellung «einzelne Daten» lesen. Nur echte Daten Y-m-d (eine pro Zeile oder kommagetrennt), sortiert, eindeutig. */
+	public static function parse_daten( $raw ) {
+		$out = array();
+		foreach ( is_array( $raw ) ? $raw : preg_split( '/[\s,;]+/', (string) $raw ) as $v ) {
+			$v = trim( (string) $v );
+			$d = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? DateTimeImmutable::createFromFormat( '!Y-m-d', $v ) : false;
+			if ( $d && $d->format( 'Y-m-d' ) === $v ) {
+				$out[] = $v;
+			}
+		}
+		$out = array_values( array_unique( $out ) );
+		sort( $out );
+		return $out;
+	}
+
+	/** Wählbare Wochentage aus der Einstellung (nie gespeichert: Standard Donnerstag). */
+	public static function wochentage() {
+		$v = get_option( 'ak_zur_wochentage', false );
+		return false === $v ? self::WOCHENTAGE_STANDARD : self::parse_wochentage( $v );
+	}
+
+	/** Einzelne Daten aus der Einstellung; leer = Öffnungs-Samstage aus Snippet 109 (armatum_samstage_liste), sonst keine. */
+	public static function daten() {
+		$v = self::parse_daten( get_option( 'ak_zur_daten', array() ) );
+		if ( ! $v && function_exists( 'armatum_samstage_liste' ) ) {
+			$v = self::parse_daten( (array) armatum_samstage_liste() );
+		}
+		return $v;
+	}
+
+	/** Ladentag? Wochentag in $wt oder Datum in $daten. */
+	public static function ladentag( DateTimeImmutable $d, $wt, $daten ) {
+		return in_array( (int) $d->format( 'N' ), $wt, true ) || in_array( $d->format( 'Y-m-d' ), $daten, true );
+	}
+
+	/** Fenster: [heute + MIN_TAGE, heute + MAX_TAGE] als Y-m-d. */
+	public static function fenster( $today ) {
+		$d = new DateTimeImmutable( $today, new DateTimeZone( self::TZ ) );
+		return array( $d->modify( '+' . self::MIN_TAGE . ' days' )->format( 'Y-m-d' ), $d->modify( '+' . self::MAX_TAGE . ' days' )->format( 'Y-m-d' ) );
+	}
+
+	/** Alle wählbaren Tage im Fenster (Y-m-d, aufsteigend), gleich wie zurTage() im JavaScript. */
+	public static function tage( $today, $wt, $daten ) {
+		list( $min, $max ) = self::fenster( $today );
+		$d   = new DateTimeImmutable( $min, new DateTimeZone( self::TZ ) );
+		$out = array();
+		while ( $d->format( 'Y-m-d' ) <= $max ) {
+			if ( self::ladentag( $d, $wt, $daten ) ) {
+				$out[] = $d->format( 'Y-m-d' );
+			}
 			$d = $d->modify( '+1 day' );
 		}
-		return $d->format( 'Y-m-d' );
+		return $out;
 	}
 
-	/** Spätester Wunschtag: MAX_TAGE Kalendertage nach $today (Y-m-d). */
-	public static function latest( $today ) {
-		return ( new DateTimeImmutable( $today, new DateTimeZone( self::TZ ) ) )->modify( '+' . self::MAX_TAGE . ' days' )->format( 'Y-m-d' );
+	/** Daten für das JavaScript (cfg.zurTage): Wochentage und die einzelnen Daten ab heute (vergangene fallen weg). */
+	public static function cfg( $today = null ) {
+		$today = null === $today ? self::today() : $today;
+		return array(
+			'wt'    => self::wochentage(),
+			'daten' => array_values( array_filter( self::daten(), function ( $x ) use ( $today ) { return $x >= $today; } ) ),
+		);
 	}
 
 	/** «Dienstag, 30.12.2026» aus Y-m-d. */
@@ -126,25 +193,33 @@ class AK_Zuruecklegen {
 		return $d ? self::WOCHENTAGE[ (int) $d->format( 'N' ) ] . ', ' . $d->format( 'd.m.Y' ) : '';
 	}
 
-	/** Wunschtag prüfen: '' = gültig, sonst Meldung für den Kunden (gleich im Browser, konfigurator.js zuruecklegen()). */
-	public static function tag_fehler( $ymd, $today ) {
-		$ymd = (string) $ymd;
-		$d   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ymd ) ? DateTimeImmutable::createFromFormat( '!Y-m-d', $ymd, new DateTimeZone( self::TZ ) ) : false;
+	/**
+	 * Wunschtag prüfen: '' = gültig, sonst Meldung für den Kunden (gleich im Browser, konfigurator.js zuruecklegen()).
+	 * $wt/$daten: wählbare Wochentage und Daten (null = aus den Einstellungen).
+	 */
+	public static function tag_fehler( $ymd, $today, $wt = null, $daten = null ) {
+		$wt    = null === $wt ? self::wochentage() : $wt;
+		$daten = null === $daten ? self::daten() : $daten;
+		$ymd   = (string) $ymd;
+		$d     = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ymd ) ? DateTimeImmutable::createFromFormat( '!Y-m-d', $ymd, new DateTimeZone( self::TZ ) ) : false;
 		if ( ! $d || $d->format( 'Y-m-d' ) !== $ymd ) {
 			return 'Bitte wähle einen Wunschtag für die Abholung.';
 		}
-		if ( ! self::ladentag( $d ) ) {
-			return 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.';
+		if ( ! self::ladentag( $d, $wt, $daten ) ) {
+			return self::KEIN_LADENTAG;
 		}
-		$min = self::earliest( $today );
+		list( $min, $max ) = self::fenster( $today );
+		if ( $ymd >= $min && $ymd <= $max ) {
+			return '';
+		}
+		$tage = self::tage( $today, $wt, $daten );
+		if ( ! $tage ) {
+			return self::KEIN_TAG;
+		}
 		if ( $ymd < $min ) {
-			return 'Bitte wähle einen Tag ab ' . self::datum( $min ) . '. So haben wir Zeit, das Paket bereitzustellen.';
+			return 'Bitte wähle einen Tag ab ' . self::datum( $tage[0] ) . '. So haben wir Zeit, das Paket bereitzustellen.';
 		}
-		$max = self::latest( $today );
-		if ( $ymd > $max ) {
-			return 'Bitte wähle einen Tag bis spätestens ' . self::datum( $max ) . '.';
-		}
-		return '';
+		return 'Bitte wähle einen Tag bis spätestens ' . self::datum( end( $tage ) ) . '.';
 	}
 
 	/** Positionen, die nicht an Lager sind (nur «instock» zählt). $lines mit 'lager'. Rückgabe: Namen. */

@@ -587,15 +587,18 @@
 		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen».
 		this.$root.find('.ak-zur-send').on('click', function () { self.zuruecklegen($(this)); });
 		this.$root.find('.ak-zur').on('toggle', function () { if (this.open) { self.zurTage(); } })
-			.on('input change', 'input, textarea', function () { self.$root.find('.ak-zur-msg.ak-error').removeClass('ak-error').text(''); });
+			.on('input change', 'input, textarea, select', function () { self.$root.find('.ak-zur-msg.ak-error').removeClass('ak-error').text(''); });
 	};
 
 	/**
-	 * 1.0.27 (Pascal 28.12., Julia 28.12.): Wunschtag für «Zurücklegen» wie auf dem Server (class-ak-zuruecklegen.php):
-	 * Nur Donnerstag und Samstag (Julia 28.12.), frühestens erster Do/Sa ab heute + 2 Tage, höchstens 30 Tage ab heute, Europe/Zurich.
-	 * Die Seite kann im Cache liegen, darum rechnet der Browser min/max selbst. Feiertage nicht berücksichtigt.
+	 * 1.0.27 (Pascal 28.12., Julia 28.12., Viktor 28.12.): Wunschtag für «Zurücklegen» wie auf dem Server
+	 * (class-ak-zuruecklegen.php): Auswahlliste der Ladentage im Fenster [heute + 2, heute + 30] Tage, Europe/Zurich.
+	 * Ladentage = cfg.zurTage.wt (ISO-Wochentage, Standard Donnerstag) plus cfg.zurTage.daten (z.B. offene Samstage),
+	 * beides aus den Einstellungen. Die Seite kann im Cache liegen, darum filtert der Browser mit dem heutigen Datum.
+	 * Feiertage nicht berücksichtigt.
 	 */
 	var WOTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+	var ZUR_KEIN_TAG = 'Zurzeit kein Abholtag wählbar, bitte schick uns eine Anfrage.';
 	function zurHeute() {
 		try {
 			var p = {};
@@ -610,25 +613,26 @@
 	function zurYmd(d) { return d.toISOString().slice(0, 10); }
 	function zurPlus(d, n) { return new Date(d.getTime() + n * 86400000); }
 	function zurDatum(ymd) { var d = zurDate(ymd); return d ? WOTAG[d.getUTCDay()] + ', ' + ymd.slice(8, 10) + '.' + ymd.slice(5, 7) + '.' + ymd.slice(0, 4) : ''; }
-	/** Julia 28.12.: nur Donnerstag und Samstag (gleich wie AK_Zuruecklegen::LADENTAGE). */
-	function zurLadentag(d) { var w = d.getUTCDay(); return w === 4 || w === 6; }
-	function zurGrenzen() {
-		var heute = zurDate(zurHeute()), d = zurPlus(heute, 2);
-		while (!zurLadentag(d)) { d = zurPlus(d, 1); }
-		return { min: zurYmd(d), max: zurYmd(zurPlus(heute, 30)) };
-	}
-	function zurTagFehler(ymd) {
-		var d = zurDate(ymd), g = zurGrenzen();
-		if (!d || zurYmd(d) !== ymd) { return 'Bitte wähle einen Wunschtag für die Abholung.'; }
-		if (!zurLadentag(d)) { return 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.'; }
-		if (ymd < g.min) { return 'Bitte wähle einen Tag ab ' + zurDatum(g.min) + '. So haben wir Zeit, das Paket bereitzustellen.'; }
-		if (ymd > g.max) { return 'Bitte wähle einen Tag bis spätestens ' + zurDatum(g.max) + '.'; }
-		return '';
+	/** Wählbare Tage (Y-m-d) im Fenster; t = cfg.zurTage { wt: [ISO], daten: [Y-m-d] }. */
+	function zurListe(t, heute) {
+		t = t || {};
+		var wt = t.wt || [], daten = t.daten || [], h = zurDate(heute || zurHeute()), out = [];
+		for (var i = 2; i <= 30; i++) {
+			var d = zurPlus(h, i), iso = d.getUTCDay() || 7, ymd = zurYmd(d);
+			if (wt.indexOf(iso) !== -1 || daten.indexOf(ymd) !== -1) { out.push(ymd); }
+		}
+		return out;
 	}
 
+	/** Auswahlliste beim Öffnen füllen (Auswahl bleibt, wenn der Tag noch wählbar ist). Leer: Hinweis, Senden gesperrt. */
 	Konfigurator.prototype.zurTage = function () {
-		var g = zurGrenzen();
-		this.$root.find('.ak-zur-tag').attr({ min: g.min, max: g.max });
+		var $sel = this.$root.find('.ak-zur-tag'), alt = $sel.val(), tage = zurListe(this.cfg.zurTage);
+		var html = tage.length ? '<option value="">Bitte Tag wählen</option>' + tage.map(function (y) {
+			return '<option value="' + y + '"' + (y === alt ? ' selected' : '') + '>' + esc(zurDatum(y)) + '</option>';
+		}).join('') : '<option value="">' + esc(ZUR_KEIN_TAG) + '</option>';
+		$sel.html(html).prop('disabled', !tage.length);
+		this.$root.find('.ak-zur-send').prop('disabled', !tage.length);
+		return tage;
 	};
 
 	/**
@@ -663,8 +667,9 @@
 		if (!name) { return err('Bitte gib deinen Namen an.', '.ak-zur-name'); }
 		if (!/^[^@\s<>,;"()]+@[^@\s<>,;"()]+\.[^@\s<>,;"()]+$/.test(email)) { return err('Bitte eine gültige E-Mail-Adresse eingeben.', '.ak-zur-email'); }
 		if (!/^[0-9 +()\-\/.]{3,30}$/.test(tel)) { return err('Bitte gib deine Telefonnummer an (nur Ziffern), damit wir dich erreichen können.', '.ak-zur-tel'); }
-		var tf = zurTagFehler(tag);
-		if (tf) { return err(tf, '.ak-zur-tag'); }
+		var tage = this.zurTage(); // nochmals filtern (Seite kann seit Mitternacht offen sein)
+		if (!tage.length) { return err(ZUR_KEIN_TAG); }
+		if (tage.indexOf(tag) === -1) { return err('Bitte wähle einen Wunschtag für die Abholung.', '.ak-zur-tag'); }
 		var ids = this.selectedIds();
 		var data = {
 			name: name, email: email, phone: tel, tag: tag, message: $box.find('.ak-zur-text').val() || '',
