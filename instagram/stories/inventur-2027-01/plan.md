@@ -1,6 +1,8 @@
 # Storys «Inventur in Fulenbach» (2.–31.1.2027)
 
 Vorbereitet 18.12.2026 (Irene). Nur Zubehör, KEINE Waffen (auch nicht die 6 Lagerwaffen), keine Munition.
+
+**ACHTUNG 28.12. (Julia/Mark): Rabatte nur im Shop und Newsletter, nie auf Instagram/Facebook.** Story 01 («bis −20 %») und Story 02 («statt 98.–») vor dem Posten neu rendern: ohne Prozent, ohne Streichpreis, höchstens Januarpreis ohne Vergleich. Ausserdem gilt seit 25.12.: max. 1 Verkaufs-Story pro Tag (Konfigurator); diese Inventur-Storys nur mit Marks OK statt der Konfigurator-Story.
 Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Munition.
 
 | Termin | Datei | Inhalt | Newsletter-Hinweis |
