@@ -69,3 +69,6 @@ Schreib A, B oder C in die Kommentare 👇
 
 ## Umsetzung 27.12. (Posting Mo 28.12. 18:30)
 - Karussell: k1-f4.jpg (Cover, Logo schwarz unten rechts), k2-f1.jpg, k3-f3.jpg, k4-d2.jpg (Griff, nicht gestreckt, auf Anthrazit), k5-reel45.mp4 (reel.mp4 mittig auf 4:5 zugeschnitten, ohne Ton). Caption «neu» oben, Ort Fulenbach. FB: k1 + Caption mit UTM 44.
+
+## Gepostet 28.12. 18:24
+https://www.instagram.com/p/DhgCAaRDGHD/ (Karussell 4 Bilder + Video, Ort Fulenbach), FB-Spiegel auf der Facebook-Seite mit utm_campaign=44.
