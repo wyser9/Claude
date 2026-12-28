@@ -44,4 +44,4 @@ Keine Ladedaten, keine Masszahlen (kein OAL-, Jump- oder Setztiefenwert), kein P
 Kein Preis, kein Kaufaufruf, Messschieber unlesbar.
 
 ## Umsetzung 28.12.
-Folien 01–07.jpg (1080×1350) aus Hornady-Shopbildern C1000, C338L, B14 (Credit «Bild: Hornady» auf jedem Foto, Anzeige des Comparators unscharf). Keine Emojis in den Grafiken (Carla 28.12.), Emojis nur in der Caption. Freigabe: Carla (CI) + Viktor angefragt 28.12.; Posting Di 29.12. 11:00 nur mit beiden OKs.
+Folien 01–07.jpg (1080×1350) aus Hornady-Shopbildern C1000, C338L, B14 (Credit «Bild: Hornady» auf jedem Foto, Anzeige des Comparators unscharf). Keine Emojis in den Grafiken (Carla 28.12.), Emojis nur in der Caption. Carla 28.12. CI-OK nach 2 Korrekturen (Folie 1 auf #202020, Folie 4 Gerät in der Hand), umgesetzt. Viktor OK nach Carla. Posting Di 29.12. 11:00.
