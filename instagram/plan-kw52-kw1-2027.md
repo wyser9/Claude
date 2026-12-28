@@ -58,10 +58,10 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Mi 30.12. 18:30 | #46 SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
 | Do 31.12. 11:00 | #47 Hersteller-Reel Zubehör (MAK-Montage oder ERATAC, Credit), vorgezogen von 04.01. | Vorbereitung 29.12. |
 | Fr 01.01. | Neujahrs-Reel Werkstatt | Vorbereitung 29.12. |
-| Sa 02.01. | #48 Inventur: Zubehör-Karussell (nur Zubehör, keine Waffenrabatte) | mit Mark/Salome |
-| So 03.01. | Vorrat (Hersteller-Reel Optik, z. B. Holosun/Arken) | |
+| Sa 02.01. 18:30 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM mit Preis, Harris HAS-BRM-MLOK; Link inventur-fulenbach mit UTM, Firma + Sitz) | Auswahl an Mark/Salome 28.12., Bau 29.12., Carla |
+| So 03.01. 18:30 | #55 Ordonnanz «Die Pistole 49» (SIG P210, eigene Shopfotos, Seriennummer unkenntlich) | Entwurf 28.12., Julia + Carla + Viktor |
 | Mo 04.01. | Hersteller-Reel 2 | |
-| Di 05.01. | Vorrat | |
+| Di 05.01. 18:30 | #56 Ordonnanz Sturmgewehr 57 (Fotos von Pascal via Viktor bis 02.01., sonst Vorrat) | Fotoanfrage 28.12. |
 | Mi 06.01. | #42 Unterhebel .357 | Julia offen |
 | Do 07.01. | #49 SAVE-Karussell 2 «Wiederladen: 7-Punkte-Checkliste an der Werkbank» (Arbeitsablauf, NIE Ladedaten/Pulver/Mengen) | Stufe 3 bis 05.01. |
 | Fr 08.01. | Umfrage «Revolver oder Pistole am Stand?» A/B | |
@@ -76,3 +76,6 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 
 ## Neu 27.12. (Viktor/Tina Trend des Tages)
 - Sa 16.01.2027 18:30: Reel «PRS im Winter: 50 m mit Pressluft» mit AIR-VIRTUS-22 und STPCP51004A (Herstellervideo/-bilder mit Credit oder eigene Aufnahmen), A/B/C-Frage zur Nachfrage («Würdest du im Winter mit Pressluft trainieren? A) ja, Indoor B) ja, draussen C) nein»). Ohne Preis, ohne Verfügbarkeit, ohne Link. Stufe 3 (Julia/Carla, Pressluftwaffen können je nach Leistung Waffen sein), Viktor gibt frei. Belege: /mnt/project-files/gesamtleitung/trends/2026-12-27-tina-trend-des-tages.md. Vorbereitung ab 11.01.
+
+## Neu 28.12. (Pascal)
+- Ganze Waffen dürfen auf Instagram und Facebook gezeigt werden (auch aus unserem Angebot). Weiter: kein Preis, kein Kauf-/DM-Aufruf, kein Rabatt-/Gratis-Hinweis, kein Link auf ein Waffenangebot, bei konkretem Angebot Firma + Sitz, keine Bau-/Umbauanleitung, keine Ladedaten, Seriennummer abdecken, keine Mündung frontal, keine Minderjährigen mit Waffe, nie Ads/Boost/Branded Content (Julia via Viktor 28.12.).
