@@ -1,0 +1,8 @@
+{"slides":[
+ {"type":"fototitel","image":"p-titel.jpg","kicker":"Schweizer Ordonnanz","title":"Die Pistole 49","sub":"SIG P210 · 9×19 · Neuhausen am Rheinfall","size":104},
+ {"type":"split","theme":"hell","image":"p1-seite.jpg","photoH":760,"tag":"Geschichte","title":"Ab 1949 im Dienst","body":"1949 wurde die SIG P210 als «Pistole 49» Ordonnanzwaffe der Schweizer Armee. Sie löste die Parabellum-Pistole 06/29 ab."},
+ {"type":"split","theme":"oliv","image":"p3-hinten.jpg","photoH":760,"tag":"Technik","title":"Schlitten im Rahmen","body":"Der Schlitten läuft innen in langen Führungsschienen des Rahmens. Diese enge Passung macht die P210 bis heute zur Präzisionslegende."},
+ {"type":"split","theme":"dunkel","image":"p2-sicherung.jpg","photoH":760,"tag":"Detail","title":"Gebaut für Jahrzehnte","body":"Stahlrahmen, Hahn, Sicherungshebel am Griff: einfach, robust und gemacht für einen langen Dienst."},
+ {"type":"zahl","theme":"oliv","kicker":"Steckbrief","zahl":"9×19","size":160,"text":"Magazin: 8 Patronen\nOrdonnanz von 1949 bis zur Pistole 75 (SIG P220) ab 1975"},
+ {"type":"zahl","theme":"dunkel","kicker":"Und du?","zahl":"Welche Dienstpistole kennst du?","size":84,"text":"**A)** Pistole 49 (P210)\n**B)** Pistole 75 (P220)\n**C)** keine, ich schiesse im Verein\n\nSchreib A, B oder C in die Kommentare."}
+]}
