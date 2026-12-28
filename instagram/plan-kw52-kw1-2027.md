@@ -84,3 +84,4 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 - #48 Salome 28.12.: Seite inventur-fulenbach live Sa 02.01. 09:00. Januarpreise ab 02.01.: TLR-7X 199.–, HS510C 339.–, Razor 77.90, Harris HAS-BRM-MLOK 179.–.
 - #56 Viktor 28.12.: Stgw-57-Fotos auf Pascals Liste für den nächsten Ladentag; Ersatzthema vorbereiten.
 - Mark 28.12. 13:10: Ab 02.01. weitere Inventur-Artikel aus Felix' Ladenhüter-Liste (u. a. FR100). Auf Instagram Waffen und Munition OHNE Preis, Preise nur bei Zubehör. Ideen für Inventur-Beiträge nach 02.01. von der live Inventur-Seite holen.
+- #48 NEU Julia/Mark 28.12. 13:22: Rabatte nur im Shop und Newsletter, nie auf Instagram/Facebook. Kein Streichpreis, kein «−20 %»/«rund −20 %». Nur Januarpreis ohne Vergleich erlaubt. Vor dem Posten Julia + Carla zeigen. (Ersetzt Marks Angabe von 10:20.)
