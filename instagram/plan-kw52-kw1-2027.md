@@ -80,4 +80,6 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 ## Neu 28.12. (Pascal)
 - Ganze Waffen dürfen auf Instagram und Facebook gezeigt werden (auch aus unserem Angebot). Weiter: kein Preis, kein Kauf-/DM-Aufruf, kein Rabatt-/Gratis-Hinweis, kein Link auf ein Waffenangebot, bei konkretem Angebot Firma + Sitz, keine Bau-/Umbauanleitung, keine Ladedaten, Seriennummer abdecken, keine Mündung frontal, keine Minderjährigen mit Waffe, nie Ads/Boost/Branded Content (Julia via Viktor 28.12.).
 - #48 Mark 28.12.: Razor nur «77.90» ohne Streichpreis (Julia 19.12.). Optik/Lampe/Zweibein dürfen Januarpreis zeigen, Streichpreis nur wo Felix' Liste den zuletzt verlangten Preis hat. Gesamthaft «rund −20 %», nie «bis −20 %».
-- #55 Julia 28.12.: rechtlich OK ohne Änderungen. Kommentar-Kauffrage nur «Schreib uns direkt an info@armatum.ch». Offen: Carla, Viktor.
+- #55 Julia 28.12.: rechtlich OK ohne Änderungen (ganze Waffe aus dem Angebot nach Pascals Regel 28.12. bestätigt). Carla 28.12.: CI-OK ohne Änderungen. Viktor 28.12.: OK nach Julia + Carla. Kommentar-Kauffrage nur «Schreib uns direkt an info@armatum.ch».
+- #48 Salome 28.12.: Seite inventur-fulenbach live Sa 02.01. 09:00. Januarpreise ab 02.01.: TLR-7X 199.–, HS510C 339.–, Razor 77.90, Harris HAS-BRM-MLOK 179.–.
+- #56 Viktor 28.12.: Stgw-57-Fotos auf Pascals Liste für den nächsten Ladentag; Ersatzthema vorbereiten.
