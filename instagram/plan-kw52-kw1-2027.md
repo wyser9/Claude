@@ -85,3 +85,4 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 - #56 Viktor 28.12.: Stgw-57-Fotos auf Pascals Liste für den nächsten Ladentag; Ersatzthema vorbereiten.
 - Mark 28.12. 13:10: Ab 02.01. weitere Inventur-Artikel aus Felix' Ladenhüter-Liste (u. a. FR100). Auf Instagram Waffen und Munition OHNE Preis, Preise nur bei Zubehör. Ideen für Inventur-Beiträge nach 02.01. von der live Inventur-Seite holen.
 - #48 NEU Julia/Mark 28.12. 13:22: Rabatte nur im Shop und Newsletter, nie auf Instagram/Facebook. Kein Streichpreis, kein «−20 %»/«rund −20 %». Nur Januarpreis ohne Vergleich erlaubt. Vor dem Posten Julia + Carla zeigen. (Ersetzt Marks Angabe von 10:20.)
+- #48 Pascal via Mark 28.12. 13:40: auf Instagram/FB auch KEINE PREISE bei der Inventur (auch Zubehör). Nur Artikel, «Inventur in Fulenbach», Link in der Bio auf /inventur-zubehoer/.
