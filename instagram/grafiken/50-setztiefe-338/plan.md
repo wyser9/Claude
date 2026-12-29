@@ -45,3 +45,6 @@ Kein Preis, kein Kaufaufruf, Messschieber unlesbar.
 
 ## Umsetzung 28.12.
 Folien 01–07.jpg (1080×1350) aus Hornady-Shopbildern C1000, C338L, B14 (Credit «Bild: Hornady» auf jedem Foto, Anzeige des Comparators unscharf). Keine Emojis in den Grafiken (Carla 28.12.), Emojis nur in der Caption. Carla 28.12. CI-OK nach 2 Korrekturen (Folie 1 auf #202020, Folie 4 Gerät in der Hand), umgesetzt. Viktor OK nach Carla. Posting Di 29.12. 11:00.
+
+## Gepostet 29.12. 10:59
+https://www.instagram.com/p/Dhhz4XxFXBL/ (7 Folien, Ort Fulenbach), FB-Spiegel mit utm_source=facebook.
