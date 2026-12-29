@@ -22,3 +22,6 @@ Schreib A, B oder C in die Kommentare 👇
 Standort Fulenbach. FB-Spiegel: Bild 01 + Caption, UTM utm_campaign=46.
 Stufe 3: Julia (Recht) + Carla (CI) bis 29.12., Viktor gibt frei.
 Kommentare: kein Drehmomentwert ausser «steht in der Anleitung von Montage und Optik», Kauffrage -> «Schreib uns direkt an info@armatum.ch».
+
+## Als Reel statt Karussell (Mark/Tina 29.12.: Wissens-Karussells max. 1 pro Woche, KW 53 hatte schon #50)
+reel.mp4 + reel-cover.jpg: dieselben freigegebenen Folien, ohne Swipe-Knopf und Zähler (layouts.mjs REEL=1). Caption unverändert, «Swipe» im Text durch «Im Reel» ersetzen, falls vorhanden.

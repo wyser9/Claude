@@ -34,7 +34,8 @@ body{width:1080px;height:1350px;background:${t.bg};color:${t.fg};font-family:Ari
 .foot img{height:64px}
 strong{font-weight:800}
 `;
-const foot = (t, i, n) => `<div class="foot"><img src="${logo(`logo-${t.logo}.png`)}"><span>${i + 1}/${n}</span></div>`;
+const REEL = !!process.env.REEL; // REEL=1: ohne Swipe-Knopf und Zähler (für Slideshow-Reels)
+const foot = (t, i, n) => `<div class="foot"><img src="${logo(`logo-${t.logo}.png`)}"><span>${REEL ? '' : `${i + 1}/${n}`}</span></div>`;
 
 const L = {
   // Vollflächiges Foto, Verlauf unten, grosser Titel darüber
@@ -46,7 +47,7 @@ const L = {
       ${s.kicker ? `<div class="k" style="color:#e9e4d8">${esc(s.kicker)}</div>` : ''}
       <div class="cz" style="font-size:${s.size || 104}px;line-height:1.02;margin-top:18px">${md(s.title)}</div>
       ${s.sub ? `<div style="font-size:40px;margin-top:22px;opacity:.9">${md(s.sub)}</div>` : ''}
-      <div style="margin-top:34px;display:inline-block;background:#4e5743;padding:14px 28px;border-radius:40px;font-size:30px;font-weight:600">Swipe →</div>
+      ${REEL ? '' : '<div style="margin-top:34px;display:inline-block;background:#4e5743;padding:14px 28px;border-radius:40px;font-size:30px;font-weight:600">Swipe →</div>'}
     </div></div>`,
   // Foto oben, Textblock unten (farbig)
   split: (s, t, i, n) => `<div class="s">

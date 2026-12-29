@@ -15,3 +15,6 @@ Schreib A, B oder C in die Kommentare 👇
 #werkstatt #schiesssport #longrange #armatum #fulenbach #solothurn #olten
 
 Carla CI-OK 26.12. 13:38 (Caption-Brücke ergänzt). Julia Recht-OK 26.12. 13:39 ohne Änderungen (Kommentare: nie «flüsterleise»/«unhörbar», Preis/Bezug -> info@armatum.ch). Termin Mi 30.12. 11:30 + FB.
+
+## Als Reel statt Karussell (Mark/Tina 29.12.: Wissens-Karussells max. 1 pro Woche, KW 53 hatte schon #50)
+reel.mp4 + reel-cover.jpg: dieselben freigegebenen Folien, ohne Swipe-Knopf und Zähler (layouts.mjs REEL=1). Caption unverändert, «Swipe» im Text durch «Im Reel» ersetzen, falls vorhanden.
