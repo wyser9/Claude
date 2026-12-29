@@ -29273,7 +29273,7 @@
 "price": "9190",
 "regular": "9190",
 "short": "Magpul DT Carbine Stock in Schwarz für AR15 und AR10 mit Mil-Spec Buffer Tube: spielarme Dual-Tension-Verriegelung, ein beidseitiger Hebel, Verstellweg 3.3″, rutschfeste Schaftkappe und QD-Riemenaufnahme.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-dt-stock-mil-spec-kaufen-ar15-carbine-schaft-2/"
 },
 "22672": {
@@ -34523,7 +34523,7 @@
 "price": "2790",
 "regular": "2790",
 "short": "Magpul PMAG 10/30 AR/M4 GEN M3 in Schwarz: Polymermagazin im Kaliber 5.56x45mm / .223 Rem. in der Grösse eines 30er-Magazins, laut Hersteller dauerhaft auf 10 Patronen begrenzt. Für AR15/M4, HK416, SA-80 und SCAR MK16.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-pmag-10-30-gen-m3-kaufen-ar15-magazin-2/"
 },
 "23119": {
@@ -36966,7 +36966,7 @@
 },
 "23693": {
 "cats": [
-"6.5 Creedmoor",
+".300 Blackout",
 "Hornady"
 ],
 "images": 3,
@@ -41152,7 +41152,7 @@
 },
 "24972": {
 "cats": [
-"6.35 Browning / .25 ACP",
+".308 Winchester",
 "GECO"
 ],
 "images": 1,
@@ -41691,6 +41691,7 @@
 },
 "25249": {
 "cats": [
+".380 Auto / 9mm kurz",
 "Fiocchi",
 "Munition"
 ],
@@ -44271,7 +44272,7 @@
 },
 "26040": {
 "cats": [
-"12\"",
+"20\"",
 "Baschieri & Pellagri"
 ],
 "images": 1,
@@ -44396,7 +44397,7 @@
 },
 "26495": {
 "cats": [
-"6.35 Browning / .25 ACP",
+"7.65 Browning / 32 Auto",
 "GECO"
 ],
 "images": 1,
@@ -44761,7 +44762,7 @@
 },
 "26890": {
 "cats": [
-"6.5x55 Swedish",
+"6.5 Creedmoor",
 "Norma"
 ],
 "images": 1,
@@ -45042,8 +45043,8 @@
 "images": 2,
 "name": "Beretta 92G Elite LTT Full Size",
 "on_sale": false,
-"price": "179900",
-"regular": "179900",
+"price": "139900",
+"regular": "139900",
 "short": "Beretta 92G Elite LTT im Kaliber 9mm Para: Full-Size-Pistole mit Vertec/M9A3-Schlitten, G-Abzugsgruppe mit reiner Entspannfunktion, Fiberoptik-Korn und dünnen LTT-Griffschalen. 18 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-92g-elite-ltt-full-size-sportpistole/"
@@ -47703,7 +47704,7 @@
 },
 "27822": {
 "cats": [
-".22 WMR",
+".22lr",
 "RWS"
 ],
 "images": 1,
@@ -47745,7 +47746,7 @@
 },
 "27828": {
 "cats": [
-".22 WMR",
+".22lr",
 "RWS"
 ],
 "images": 1,
@@ -55361,7 +55362,7 @@
 },
 "29989": {
 "cats": [
-"7mm PRC",
+".300 Win Mag",
 "Hornady"
 ],
 "images": 1,
@@ -78101,11 +78102,11 @@
 "Pistolen"
 ],
 "images": 2,
-"name": "Kimber 2K11 Pro Black Comp Pistole 9mm Para 5″ Optic Ready",
+"name": "Kimber 2K11 Comp Black Pistole 9mm Para 5″ Optic Ready, verstellbare Kimme",
 "on_sale": false,
 "price": "307900",
 "regular": "307900",
-"short": "Die 2K11 Pro Black Comp ist eine doppelreihige 1911 mit integriertem Kompensator, der nahtlos in Schlitten und Lauf eingearbeitet ist.",
+"short": "Die Kimber 2K11 Comp Black ist eine doppelreihige 1911 in 9mm Para mit 5-Zoll-Lauf, integriertem Kompensator, verstellbarer Kimme und drei Magazinen (17 und 2x 20 Schuss).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/kimber-2k11-pro-black-comp-pistole-9mm-para-5-optic-ready/"
 },
@@ -118375,7 +118376,7 @@
 "price": "1990",
 "regular": "1990",
 "short": "Swiss P Blackround im Kaliber 9mm Para (9x19mm) mit 124 gr TFMJ-Geschoss und bleifreiem Zündhütchen, gefertigt wie die 9×19 NATO FMJ SX. Schweizer Trainingsmunition für deine Pistole, Schachtel zu 50 Schuss.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/swiss-p-blackround-9x19-nato-tfmj-sx-124-gr-50-schuss/"
 },
 "45060": {
@@ -124932,5 +124933,341 @@
 "short": "Kimber 2K11 Pro Royal in 9mm Para: doppelreihige 1911 in Bronze mit 4.25-Zoll-Lauf, GT-Match-Abzug und Optikplatte für den RMR-Footprint, inklusive zwei 19-Schuss-Magazinen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/kimber-2k11-pro-royal-pistole-9mm-para-4-25-optic-ready/"
+},
+"47292": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 2K11 Black Pistole .45 ACP 5″ Optic Ready",
+"on_sale": false,
+"price": "303900",
+"regular": "303900",
+"short": "Kimber 2K11 Black in .45 ACP: doppelreihige 1911 mit 5-Zoll-Lauf, GT-Match-Abzug und Optikplatte für den RMR-Footprint, inklusive drei 13-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-black-pistole-45-acp-5-optic-ready/"
+},
+"47293": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Black Pistole 9mm Para 5″ Optic Ready",
+"on_sale": false,
+"price": "291900",
+"regular": "291900",
+"short": "Kimber 2K11 Black in 9mm Para: doppelreihige 1911 in Schwarz mit 5-Zoll-Lauf, GT-Match-Abzug und Optic-Ready-Verschluss, inklusive drei Magazinen (17 und 2x 20 Schuss).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-black-pistole-9mm-para-5-optic-ready/"
+},
+"47294": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Target Coyote Pistole .45 ACP 5″ Optic Ready",
+"on_sale": false,
+"price": "373900",
+"regular": "373900",
+"short": "Kimber 2K11 Target Coyote in .45 ACP: doppelreihige 1911 mit 5-Zoll-Lauf, verstellbarer Kimme, Stan-Chen-Magazintrichter und RMR-Adapterplatte, inklusive drei 13-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-target-coyote-pistole-45-acp-5-optic-ready/"
+},
+"47295": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 2K11 Target Coyote Pistole 9mm Para 5″ mit Trijicon SRO",
+"on_sale": false,
+"price": "498900",
+"regular": "498900",
+"short": "Kimber 2K11 Target Coyote in 9mm Para mit ab Werk montiertem Trijicon SRO (2.5 MOA), 5-Zoll-Lauf, Stan-Chen-Magazintrichter und drei Magazinen (17 und 2x 20 Schuss).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-target-coyote-pistole-9mm-para-5-mit-trijicon-sro/"
+},
+"47296": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 2K11 Pro Minotaur Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "335900",
+"regular": "335900",
+"short": "Kimber 2K11 Pro Minotaur in 9mm Para: kompakte doppelreihige 1911 in Distressed Sandstone Cerakote mit 4.25-Zoll-Lauf, Optikplatte für den RMR-Footprint und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-minotaur-pistole-9mm-para-4-25-optic-ready/"
+},
+"47297": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Pro Coyote Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "354900",
+"regular": "354900",
+"short": "Kimber 2K11 Pro Coyote in 9mm Para: kompakte doppelreihige 1911 mit 4.25-Zoll-Lauf, Coyote-PVD-Verschluss, Stan-Chen-Magazintrichter und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-coyote-pistole-9mm-para-4-25-optic-ready/"
+},
+"47298": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Eclipse Pistole 9mm Para 5″ Optic Ready",
+"on_sale": false,
+"price": "311900",
+"regular": "311900",
+"short": "Kimber 2K11 Eclipse in 9mm Para: zweifarbige doppelreihige 1911 mit 5-Zoll-Lauf, polierten Verschlussflächen, Kevlar-/Carbon-Griffmodul und drei Magazinen (17 und 2x 20 Schuss).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-eclipse-pistole-9mm-para-5-optic-ready/"
+},
+"47299": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 1,
+"name": "Kimber 2K11 Target Stainless Pistole .45 ACP 5″ Optic Ready",
+"on_sale": false,
+"price": "303900",
+"regular": "303900",
+"short": "Kimber 2K11 Target Stainless in .45 ACP: doppelreihige 1911 in Edelstahl mit 5-Zoll-Lauf, verstellbarer Kimme und Optikplatte für den RMR-Footprint, 13 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-target-stainless-pistole-45-acp-5-optic-ready/"
+},
+"47300": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 2K11 Pro Comp Black Pistole 9mm Para 4.25″ Optic Ready, verstellbare Kimme",
+"on_sale": false,
+"price": "327900",
+"regular": "327900",
+"short": "Kimber 2K11 Pro Comp Black in 9mm Para: schwarze 4.25-Zoll-Pistole mit integriertem Kompensator, verstellbarer Kimme, Optikplatte für den RMR-Footprint und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-comp-black-pistole-9mm-para-4-25-optic-ready-verstellbare-kimme/"
+},
+"47301": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 2K11 Pro Comp Stainless Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "306900",
+"regular": "306900",
+"short": "Kimber 2K11 Pro Comp Stainless in 9mm Para: Edelstahl-Pistole mit integriertem Kompensator, 4.25-Zoll-Lauf, verstellbarer Kimme, RMR-Optikplatte und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-comp-stainless-pistole-9mm-para-4-25-optic-ready/"
+},
+"47302": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Pro Eclipse Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "304900",
+"regular": "304900",
+"short": "Kimber 2K11 Pro Eclipse in 9mm Para: kompakte doppelreihige 1911 mit 4.25-Zoll-Lauf, polierten Verschlussflächen, MJD-Griffmodul und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-eclipse-pistole-9mm-para-4-25-optic-ready/"
+},
+"47303": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Comp Coyote Pistole 9mm Para 5″ Optic Ready",
+"on_sale": false,
+"price": "363900",
+"regular": "363900",
+"short": "Kimber 2K11 Comp Coyote in 9mm Para: 5-Zoll-Pistole mit integriertem Kompensator, verstellbarer Kimme und Coyote-Verschluss, inklusive drei Magazinen (17 und 2x 20 Schuss).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-comp-coyote-pistole-9mm-para-5-optic-ready/"
+},
+"47304": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Pro Comp Coyote Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "363900",
+"regular": "363900",
+"short": "Kimber 2K11 Pro Comp Coyote in 9mm Para: kompakte 4.25-Zoll-Pistole mit integriertem Kompensator, verstellbarer Kimme, Coyote-Verschluss und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-comp-coyote-pistole-9mm-para-4-25-optic-ready/"
+},
+"47305": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 1,
+"name": "Kimber 2K11 Comp Royal Pistole 9mm Para 5″ Optic Ready",
+"on_sale": false,
+"price": "342900",
+"regular": "342900",
+"short": "Kimber 2K11 Comp Royal in 9mm Para: 5-Zoll-Pistole in Bronze PVD mit integriertem Kompensator, verstellbarer Kimme und drei Magazinen (17 und 2x 20 Schuss).",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-comp-royal-pistole-9mm-para-5-optic-ready/"
+},
+"47306": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Pro Comp Minotaur Pistole 9mm Para 4.25″ Optic Ready",
+"on_sale": false,
+"price": "341900",
+"regular": "341900",
+"short": "Kimber 2K11 Pro Comp Minotaur in 9mm Para: Sandstone Cerakote im Used-Look, 4.25-Zoll-Lauf mit integriertem Kompensator, verstellbare Kimme und zwei 19-Schuss-Magazine.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-comp-minotaur-pistole-9mm-para-4-25-optic-ready/"
+},
+"47307": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 2K11 Pro Comp Black Pistole 9mm Para 4.25″ Optic Ready, feste Kimme",
+"on_sale": false,
+"price": "315900",
+"regular": "315900",
+"short": "Kimber 2K11 Pro Comp mit fester Kimme in 9mm Para: schwarze 4.25-Zoll-Pistole mit integriertem Kompensator, Stan-Chen-Magazintrichter, RMR-Optikplatte und zwei 19-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-pro-comp-black-pistole-9mm-para-4-25-optic-ready-feste-kimme/"
+},
+"47308": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 3,
+"name": "Kimber 1911 Next Gen Pro Stainless Pistole .45 ACP 4″ Optic Ready",
+"on_sale": false,
+"price": "183900",
+"regular": "183900",
+"short": "Kimber 1911 Next Gen Pro in .45 ACP: einreihige Edelstahl-1911 mit 4-Zoll-Bull-Lauf, GT-Performance-Abzug, RMR-Optikplatte und zwei 7-Schuss-Magazinen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-1911-next-gen-pro-stainless-pistole-45-acp-4-optic-ready/"
+},
+"47309": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 2,
+"name": "Kimber 1911 Stainless Next Gen Pistole .45 ACP 5″ Optic Ready",
+"on_sale": false,
+"price": "183900",
+"regular": "183900",
+"short": "Kimber 1911 Stainless Next Gen in .45 ACP: Edelstahl-1911 in voller Grösse mit 5-Zoll-Matchlauf, GT-Performance-Abzug, RMR-Optikplatte und Walnuss-Griffschalen.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-1911-stainless-next-gen-pistole-45-acp-5-optic-ready/"
+},
+"47310": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 1,
+"name": "Kimber 1911 Stainless Raptor II Pistole .45 ACP 5″",
+"on_sale": false,
+"price": "248900",
+"regular": "248900",
+"short": "Kimber 1911 Stainless Raptor II in .45 ACP: Edelstahl-1911 mit 5-Zoll-Lauf, Schuppen-Riffelung, Zebraholz-Griffschalen und Tritium-Visierung. Modell eingestellt, Restbestand.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-1911-stainless-raptor-ii-pistole-45-acp-5/"
+},
+"47311": {
+"cats": [
+"Kimber",
+"Pistolen"
+],
+"images": 1,
+"name": "Kimber 1911 Aegis Elite Custom Pistole .45 ACP 5″",
+"on_sale": false,
+"price": "178900",
+"regular": "178900",
+"short": "Kimber Aegis Elite Custom in .45 ACP: zweifarbige Edelstahl-1911 mit 5-Zoll-Lauf, grün-roter Fiberoptik-Visierung, G10-Griffschalen und 8 Schuss.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-1911-aegis-elite-custom-pistole-45-acp-5/"
+},
+"47312": {
+"cats": [
+"Kimber",
+"Magazine"
+],
+"images": 1,
+"name": "Kimber 2K11 Magazin 20 Schuss 9mm Para schwarz",
+"on_sale": false,
+"price": "8890",
+"regular": "8890",
+"short": "Originales Kimber 2K11 Magazin mit 20 Schuss in 9mm Para: schwarzer Edelstahlkörper, kippfester Polymer-Zubringer und verlängerter Magazinboden.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/kimber-2k11-magazin-20-schuss-9mm-para-schwarz/"
+},
+"47313": {
+"cats": [
+"Magazine",
+"Mec-Gar"
+],
+"images": 1,
+"name": "Mec-Gar 2011 Magazin 22 Schuss 9mm Para 140 mm AFC",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Mec-Gar 2011 Magazin mit 22 Schuss in 9mm Para: 140 mm lang, Stahl mit Anti-Friction-Beschichtung, für Pistolen im 2011-Format wie Springfield Prodigy und Kimber 2K11.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/mec-gar-2011-magazin-22-schuss-9mm-para-140-mm-afc/"
+},
+"47328": {
+"cats": [
+"Custom Gear Solutions",
+"Holster"
+],
+"images": 2,
+"name": "Custom Gear Solutions Citadel Holster für Walther PDP Compact 4″ – rechts, Optic Cut, Schwarz",
+"on_sale": false,
+"price": "7490",
+"regular": "7490",
+"short": "OWB-Holster aus Kydex für die Walther PDP Compact 4″, für Rechtshänder, in Schwarz. Mit Optic Cut für Pistolen mit Rotpunktvisier, ohne zusätzliche Sicherung.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/custom-gear-solutions-citadel-holster-walther-pdp-compact-4-rechts-schwarz/"
+},
+"47332": {
+"cats": [
+"Montagen",
+"Strike Industries"
+],
+"images": 3,
+"name": "Strike Industries SI-ROM – drehbare Rotpunkt-Montage für Picatinny",
+"on_sale": false,
+"price": "15900",
+"regular": "15900",
+"short": "Drehbare Offset-Montage für Rotpunktvisiere auf Picatinny-Schienen. Winkel bis 120° einstellbar, links oder rechts montierbar, Platte für Aimpoint Micro und viele weitere Footprints.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/strike-industries-si-rom-drehbare-rotpunkt-montage-picatinny/"
 }
 }
