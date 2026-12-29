@@ -18,3 +18,6 @@ Bilder: Strike Industries
 📩 Newsletter: armatum.ch/newsletter
 
 #armatum #fulenbach #strikeindustries #mlok #waffenlampe #zubehör #werkstatt #sportschiessen #swissshooting #solothurn #olten
+
+## Freigaben 29.12.
+Julia OK ohne Änderungen, Carla CI-OK (Schriftzug auf Folie 5 weggeschnitten, Carlas Wunsch), Viktor freigegeben nach beiden OKs. Posting 31.12. 11:00 eingeplant.
