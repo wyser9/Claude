@@ -17,3 +17,5 @@ Schreib A, B oder C in die Kommentare 👇
 Standort Fulenbach (location_id 109934269036447). Keine Markierungen (in den Originalen nur Hersteller-Markierungen, hier keine Produktnennung nötig).
 Stufe 3: Julia (Recht) + Carla (CI), Frist 28.12.; Viktor gibt frei. FB-Spiegel: Bild 01 + Caption, UTM utm_campaign=54.
 Vorher geprüft 27.12.: die 3 Januar-Beiträge mit Preis/Vorbestellung (Erma EP552 03.01., Walther TPH 04.01., FN High Power 22.01.) sind nicht mehr im Profil (archiviert).
+
+Gepostet 29.12. 18:29: https://www.instagram.com/p/DhindvSFCMF/ (Julia OK 27.12., Carla OK 27.12. nach Anpassungen). FB-Spiegel gepostet.

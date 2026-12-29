@@ -54,7 +54,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | So 27.12. 18:30 | #39 Geschossguss (Reel) | bereit |
 | Mo 28.12. 18:30 | #44 BUL 2011 | freigegeben |
 | Di 29.12. 11:00 | #50 SAVE-Karussell «Setztiefe .338 Lapua messen» (Folgebeitrag, Hornady-Bilder + eigene Schritt-Grafik) | Julia vorab, Vorbereitung 28.12. |
-| Di 29.12. 18:30 | Top-9-Rückblick 2026 | Vorbereitung 27.12. |
+| Di 29.12. 18:30 | Top-9-Rückblick 2026 | gepostet 18:29 https://www.instagram.com/p/DhindvSFCMF/ |
 | Mi 30.12. 18:30 | #46 als REEL (Folien ohne Swipe, Mark 29.12.) «Optik richtig montieren»; ursprünglich SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
 | Do 31.12. 11:00 | #47 Reel «Kein Kabelsalat am Handschutz» (Strike Industries CMS, Herstellerbilder mit Credit; kein ERATAC-/MAK-Video vorhanden) | gebaut 29.12., bei Julia/Carla/Viktor |
 | Fr 01.01. 11:00 | Neujahrs-Reel Werkstatt (Fotos aus #51, A/B/C Vorsatz 2027) | gebaut 29.12., bei Julia/Carla/Viktor |
