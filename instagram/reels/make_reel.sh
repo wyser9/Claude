@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw
 G, T = sys.argv[1:3]
 for f in sorted(glob.glob(f'{G}/0*.jpg')):
     im = Image.open(f).convert('RGB'); d = ImageDraw.Draw(im); n = os.path.basename(f)
-    if n == '01.jpg': d.rectangle((300, 1140, 780, 1240), fill=(49, 49, 49))
-    d.rectangle((900, 1230, 1080, 1320), fill=(49, 49, 49))
+    if n == '01.jpg': d.rectangle((300, 1140, 780, 1240), fill=im.getpixel((290, 1190)))
+    d.rectangle((900, 1230, 1080, 1320), fill=im.getpixel((890, 1275)))
     bg = Image.new('RGB', (1080, 1920), (49, 49, 49)); bg.paste(im, (0, 285)); bg.save(f'{T}/{n[:-4]}.png')
 PY
 n=0; for f in "$T"/0*.png; do d=${durs[$n]}; fr=$(python3 -c "print(int($d*30))")

@@ -1,0 +1,56 @@
+{
+"slides": [
+{
+"type": "fototitel",
+"image": "p-titel.jpg",
+"kicker": "Zubehör · Werkstatt",
+"title": "Kein Kabelsalat am Handschutz",
+"sub": "So bleibt das Kabel von Lampe und Druckschalter sauber verlegt.",
+"size": 88
+},
+{
+"type": "split",
+"theme": "hell",
+"image": "p1-kabel.jpg",
+"photoH": 760,
+"tag": "Das Problem",
+"title": "Wohin mit dem Kabel?",
+"body": "Ein Druckschalter am Handschutz ist praktisch. Ein loses Kabel bleibt aber an Ästen, Taschen oder der Schiessauflage hängen. Darum gehört es in eine Führung."
+},
+{
+"type": "split",
+"theme": "oliv",
+"image": "p2-abdeckung.jpg",
+"photoH": 760,
+"tag": "Lösung 1",
+"title": "Schienenabdeckung mit Clip",
+"body": "Die Abdeckung schützt die Hand vor scharfen Kanten und hält das Kabel in einer Führung fest."
+},
+{
+"type": "split",
+"theme": "dunkel",
+"image": "p3-handstop.jpg",
+"photoH": 760,
+"tag": "Lösung 2",
+"title": "Griff mit Kabelführung",
+"body": "Handstop und Griff führen das Kabel direkt mit. Der Schalter sitzt dort, wo dein Daumen ohnehin liegt."
+},
+{
+"type": "split",
+"theme": "hell",
+"image": "p4-vergleich.jpg",
+"photoH": 760,
+"tag": "Gross oder klein",
+"title": "Angled oder Mini",
+"body": "Der grosse Handstop gibt mehr Halt, der kleine spart Platz am kurzen Handschutz."
+},
+{
+"type": "zahl",
+"theme": "oliv",
+"kicker": "Und du?",
+"zahl": "Wie verlegst du dein Kabel?",
+"size": 84,
+"text": "**A)** Mit Klemmen oder Abdeckung\n**B)** Mit Klebeband\n**C)** Ich habe keinen Druckschalter\n\nSchreib A, B oder C in die Kommentare."
+}
+]
+}
