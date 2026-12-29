@@ -55,12 +55,12 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Mo 28.12. 18:30 | #44 BUL 2011 | freigegeben |
 | Di 29.12. 11:00 | #50 SAVE-Karussell «Setztiefe .338 Lapua messen» (Folgebeitrag, Hornady-Bilder + eigene Schritt-Grafik) | Julia vorab, Vorbereitung 28.12. |
 | Di 29.12. 18:30 | Top-9-Rückblick 2026 | Vorbereitung 27.12. |
-| Mi 30.12. 18:30 | #46 SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
+| Mi 30.12. 18:30 | #46 als REEL (Folien ohne Swipe, Mark 29.12.) «Optik richtig montieren»; ursprünglich SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
 | Do 31.12. 11:00 | #47 Reel «Kein Kabelsalat am Handschutz» (Strike Industries CMS, Herstellerbilder mit Credit; kein ERATAC-/MAK-Video vorhanden) | gebaut 29.12., bei Julia/Carla/Viktor |
 | Fr 01.01. 11:00 | Neujahrs-Reel Werkstatt (Fotos aus #51, A/B/C Vorsatz 2027) | gebaut 29.12., bei Julia/Carla/Viktor |
 | Sa 02.01. 09:15 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM, Harris HAS-BRM-MLOK; OHNE Preise; Link inventur-zubehoer mit UTM, Firma + Sitz) | gebaut 29.12. (grafiken/48-inventur), Julia + Carla OK 29.12., Posting 09:15 gesetzt |
 | So 03.01. 18:30 | #55 Ordonnanz «Die Pistole 49» (SIG P210, eigene Shopfotos, Seriennummer unkenntlich) | Entwurf 28.12., Julia + Carla + Viktor |
-| Mo 04.01. | Hersteller-Reel 2 | |
+| Mo 04.01. 11:00 | P210 Kurz-Reel 10 s (ganze Waffe zusätzlich als Reel, Mark 29.12.) | gebaut 29.12., Posting-Aufgabe gesetzt |
 | Di 05.01. 18:30 | #56 Ordonnanz Sturmgewehr 57 (Fotos von Pascal via Viktor bis 02.01., sonst Vorrat) | Fotoanfrage 28.12. |
 | Mi 06.01. | #42 Unterhebel .357 | Julia offen |
 | Do 07.01. | #49 SAVE-Karussell 2 «Wiederladen: 7-Punkte-Checkliste an der Werkbank» (Arbeitsablauf, NIE Ladedaten/Pulver/Mengen) | Stufe 3 bis 05.01. |
@@ -86,3 +86,5 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 - Mark 28.12. 13:10: Ab 02.01. weitere Inventur-Artikel aus Felix' Ladenhüter-Liste (u. a. FR100). Auf Instagram Waffen und Munition OHNE Preis, Preise nur bei Zubehör. Ideen für Inventur-Beiträge nach 02.01. von der live Inventur-Seite holen.
 - #48 NEU Julia/Mark 28.12. 13:22: Rabatte nur im Shop und Newsletter, nie auf Instagram/Facebook. Kein Streichpreis, kein «−20 %»/«rund −20 %». Nur Januarpreis ohne Vergleich erlaubt. Vor dem Posten Julia + Carla zeigen. (Ersetzt Marks Angabe von 10:20.)
 - #48 Pascal via Mark 28.12. 13:40: auf Instagram/FB auch KEINE PREISE bei der Inventur (auch Zubehör). Nur Artikel, «Inventur in Fulenbach», Link in der Bio auf /inventur-zubehoer/.
+
+- NEU Mark/Tina 29.12. (ab 30.12.): jede ganze Waffe zusätzlich als Reel 8–12 s; Wissens-Karussells max. 1 pro Woche (sonst als Slideshow-Reel, layouts.mjs REEL=1 + reels/make_reel_clean.sh); Fragen in die Caption, Serien-Satz «Jede Woche eine Schweizer Ordonnanzwaffe. Folge @armatum_ch»; max. 3 Storys/Tag, keine Frage-Storys ausser Konfigurator, «Folge uns»-Story gestrichen. #53 (30.12. 11:30) ebenfalls als Reel.
