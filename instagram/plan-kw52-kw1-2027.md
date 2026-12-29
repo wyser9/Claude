@@ -58,7 +58,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Mi 30.12. 18:30 | #46 SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
 | Do 31.12. 11:00 | #47 Reel «Kein Kabelsalat am Handschutz» (Strike Industries CMS, Herstellerbilder mit Credit; kein ERATAC-/MAK-Video vorhanden) | gebaut 29.12., bei Julia/Carla/Viktor |
 | Fr 01.01. 11:00 | Neujahrs-Reel Werkstatt (Fotos aus #51, A/B/C Vorsatz 2027) | gebaut 29.12., bei Julia/Carla/Viktor |
-| Sa 02.01. 18:30 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM mit Preis, Harris HAS-BRM-MLOK; Link inventur-fulenbach mit UTM, Firma + Sitz) | Auswahl an Mark/Salome 28.12., Bau 29.12., Carla |
+| Sa 02.01. 18:30 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM, Harris HAS-BRM-MLOK; OHNE Preise; Link inventur-zubehoer mit UTM, Firma + Sitz) | gebaut 29.12. (grafiken/48-inventur), bei Julia + Carla, Posting-Trigger erst nach beiden OKs |
 | So 03.01. 18:30 | #55 Ordonnanz «Die Pistole 49» (SIG P210, eigene Shopfotos, Seriennummer unkenntlich) | Entwurf 28.12., Julia + Carla + Viktor |
 | Mo 04.01. | Hersteller-Reel 2 | |
 | Di 05.01. 18:30 | #56 Ordonnanz Sturmgewehr 57 (Fotos von Pascal via Viktor bis 02.01., sonst Vorrat) | Fotoanfrage 28.12. |
