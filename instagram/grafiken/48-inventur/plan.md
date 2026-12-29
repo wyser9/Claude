@@ -1,6 +1,6 @@
 # #48 «Inventur in Fulenbach» (Feed-Karussell, 6 Folien)
 
-Posting: Sa 02.01.2027 18:30 (Trigger erst nach OK von Julia UND Carla).
+Posting: Sa 02.01.2027 09:15 (Carla: 18:30 wäre nach Ladenschluss; Seite live ab 09:00). Posting-Aufgabe gesetzt 29.12.
 Regeln: keine Preise, keine Rabatte, kein «Aktion/reduziert», kein Gratis-Hinweis (auch keine Gratis-Montage), keine Waffen, keine Munition, keine Emojis in den Grafiken. Link nur /inventur-zubehoer/, nie /inventur-fulenbach/.
 Bilder: Herstellerbilder aus dem Shop (bis 31.01. erlaubt), Credit auf jeder Folie. Streamlight-Bild ohne Pistole (nur Lampe), Harris ohne Beschriftung.
 
@@ -42,4 +42,4 @@ Gleiche Caption, Link: armatum.ch/inventur-zubehoer/?utm_source=facebook&utm_med
 
 ## Freigaben
 - Julia (Recht): OK 29.12. 14:24, ohne Änderungen. Bedingung: am 02.01. vor dem Posten /inventur-zubehoer/ prüfen: keine Waffen, keine Munition, kein «Waffen −10 %». Steht dort etwas davon -> Link weglassen, nur «Alle Infos auf armatum.ch». Preisfragen zum Zubehör in Kommentaren beantworten ohne Prozente/«statt»; Waffenfragen -> info@armatum.ch.
-- Carla (CI): offen
+- Carla (CI): OK 29.12. 14:24, Bedingungen: Zeitpunkt vor Ladenschluss (-> 09:15) und gleicher Link in Folie, Caption, Bio (/inventur-zubehoer/ gemäss Pascal via Mark 28.12., nie /inventur-fulenbach/).
