@@ -41,5 +41,5 @@ Bilder: Streamlight, Holosun, Walker's, Harris
 Gleiche Caption, Link: armatum.ch/inventur-zubehoer/?utm_source=facebook&utm_medium=social&utm_campaign=48
 
 ## Freigaben
-- Julia (Recht): offen
+- Julia (Recht): OK 29.12. 14:24, ohne Änderungen. Bedingung: am 02.01. vor dem Posten /inventur-zubehoer/ prüfen: keine Waffen, keine Munition, kein «Waffen −10 %». Steht dort etwas davon -> Link weglassen, nur «Alle Infos auf armatum.ch». Preisfragen zum Zubehör in Kommentaren beantworten ohne Prozente/«statt»; Waffenfragen -> info@armatum.ch.
 - Carla (CI): offen
