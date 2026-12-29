@@ -1342,7 +1342,7 @@ class AK_Frontend {
 			<div class="ak-head">
 				<?php echo self::testmode_badge(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<h2><?php echo esc_html( get_the_title( $weapon_id ) ); ?> konfigurieren</h2>
-				<p>Wähle Optik und Zubehör und sieh direkt, wie die Waffe damit aussieht. Die Montage ist im Paket gratis. <a href="<?php echo esc_url( $change_url ); ?>">Andere Waffe wählen</a></p>
+				<p>Wähle Optik und Zubehör und sieh direkt, wie die Waffe damit aussieht. Die Montage ist gratis, im Paket und für alle Optiken aus unserem Shop oder Laden. <a href="<?php echo esc_url( $change_url ); ?>">Andere Waffe wählen</a></p>
 				<?php if ( 'outofstock' === ( $weapon['lager'] ?? '' ) ) : // 1.0.20 (Ivo F2): nur über einen Direktaufruf erreichbar. ?>
 					<p class="ak-nicht-lieferbar"><strong>Zurzeit nicht lieferbar.</strong> Du kannst die Zusammenstellung ansehen und teilen, aber im Moment nicht bestellen.</p>
 				<?php endif; ?>

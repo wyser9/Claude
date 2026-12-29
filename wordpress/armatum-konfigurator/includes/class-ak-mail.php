@@ -310,7 +310,7 @@ class AK_Mail {
 			: '<p>Hier ist deine Zusammenstellung aus dem Armatum Konfigurator. Mit dem Knopf kommst du jederzeit zurück und kannst weiter anpassen oder bestellen.</p>';
 		$html  = $intro . ( $note ? '<p><strong>' . esc_html( $note ) . '</strong></p>' : '' );
 		$html .= '<table style="width:100%;border-collapse:collapse;margin:12px 0">' . $rows . '</table>';
-		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach. Bewilligungspflichtige Artikel versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
+		$html .= '<p>Optik und Zubehör montieren wir im Paket gratis in unserer Werkstatt in Fulenbach, Optiken aus unserem Shop oder Laden auch ohne Waffe. Bewilligungspflichtige Artikel versenden wir, sobald deine Unterlagen bei uns sind und wir sie geprüft haben.</p>';
 		$html .= '<p style="margin:20px 0"><a href="' . esc_url( $url ) . '" style="background:#4e5743;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none;display:inline-block">Zusammenstellung öffnen</a></p>';
 		$html .= '<p>Fragen? Antworte einfach auf diese Mail.</p>';
 		if ( $reminder ) {
