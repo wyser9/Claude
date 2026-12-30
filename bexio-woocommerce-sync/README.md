@@ -287,6 +287,11 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
 
+## 1.16.14 (Ivo zu 1.16.13)
+
+- N1: Eine Waffe als Set-Teil (Seriennummer-Kategorie) gilt nie als «kein Lagerartikel». Sind alle Kopien verkauft, fällt das Set auf 0.
+- N2: Set-Hinweise sind pro Produkt-ID gespeichert. Gelöschte, ausgeschlossene oder aufgelöste Sets werden beim Lagerimport und bei der Tagesprüfung entfernt.
+
 ## 1.16.13 (Ivo zu 1.16.12)
 
 - R2: Menge nur nach Doppelpunkt, «×» oder Leerzeichen + «x»/«X» («SKU x2», «SKU:2»). SKUs wie «MX5» bleiben ganz.

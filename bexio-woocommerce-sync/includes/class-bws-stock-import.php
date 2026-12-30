@@ -56,10 +56,11 @@ class BWS_Stock_Import {
 	/**
 	 * Set-Problem merken bzw. löschen.
 	 *
-	 * @param string      $sku Set-SKU.
+	 * @param int         $sku Produkt-ID des Sets (Ivo N2: nicht die SKU).
 	 * @param string|null $msg Meldung oder null = in Ordnung.
 	 */
 	private static function set_problem( $sku, $msg ) {
+		$sku = (int) $sku;
 		$problems = get_option( self::OPTION_SET_PROBLEMS, array() );
 		$problems = is_array( $problems ) ? $problems : array();
 		if ( null === $msg ) {
@@ -518,7 +519,7 @@ class BWS_Stock_Import {
 		$nonstock = array();
 		foreach ( $articles as $article ) {
 			$code = trim( (string) ( $article['intern_code'] ?? '' ) );
-			if ( '' !== $code && empty( $article['is_stock'] ) && empty( $ctx['serials'][ $code ]['stock'] ) ) {
+			if ( '' !== $code && empty( $article['is_stock'] ) && ! isset( $ctx['serials'][ $code ] ) ) {
 				$nonstock[ strtoupper( $code ) ] = true;
 			}
 			if ( '' !== $code ) {
@@ -552,6 +553,16 @@ class BWS_Stock_Import {
 				$missing = array();
 				foreach ( $set as $sku => $per_set ) {
 					$key = strtoupper( $sku );
+					// Kein Lagerartikel zählt nur, wenn das Teil keine Waffe mit Seriennummer-Kopien ist (Ivo N1:
+					// alle Kopien verkauft = Bestand 0, nicht «unbekannt»).
+					if ( isset( $nonstock[ $key ] ) ) {
+						$part_id = wc_get_product_id_by_sku( $sku );
+						$part_id = $part_id ? $part_id : wc_get_product_id_by_sku( $key );
+						$part    = $part_id ? wc_get_product( $part_id ) : null;
+						if ( $part && BWS_Product_Sync::in_category_tree( $part, $ctx['serial_cat'] ) ) {
+							unset( $nonstock[ $key ] );
+						}
+					}
 					if ( ! isset( $stock_ci[ $key ] ) || isset( $nonstock[ $key ] ) ) {
 						$missing[] = $sku . ( isset( $stock_ci[ $key ] ) ? ' (kein Lagerartikel)' : ' (nicht in bexio)' );
 						continue;
@@ -562,11 +573,11 @@ class BWS_Stock_Import {
 					// Wie beim Bündel: Bestand unverändert lassen, Warnung + Fehlerzählung (Ivo M1).
 					$msg = sprintf( 'Set %s „%s“: Teil %s – Bestand unverändert. In bexio als Lagerartikel führen oder Feld _bws_set_parts korrigieren.', $product->get_sku(), wp_strip_all_tags( $product->get_name() ), implode( ', ', $missing ) );
 					bws_log( 'warning', 'Lagerimport: ' . $msg );
-					self::set_problem( $product->get_sku(), $msg );
+					self::set_problem( $product->get_id(), $msg );
 					$stats['errors']++;
 					continue;
 				}
-				self::set_problem( $product->get_sku(), null );
+				self::set_problem( $product->get_id(), null );
 				try {
 					$stats[ self::apply( $product, max( 0, (int) $can ) ) ]++;
 				} catch ( Exception $e ) {
@@ -593,7 +604,28 @@ class BWS_Stock_Import {
 		return true;
 	}
 
+	/**
+	 * Set-Hinweise aufräumen: gelöschte, ausgeschlossene oder aufgelöste Sets entfernen (Ivo N2).
+	 */
+	public static function prune_set_problems() {
+		$problems = get_option( self::OPTION_SET_PROBLEMS, array() );
+		if ( ! $problems || ! is_array( $problems ) ) {
+			return;
+		}
+		$keep = array();
+		foreach ( $problems as $id => $msg ) {
+			$product = wc_get_product( (int) $id );
+			if ( $product && 'trash' !== $product->get_status() && ! self::excluded( $product ) && BWS_Util::set_parts( $product ) ) {
+				$keep[ (int) $id ] = $msg;
+			}
+		}
+		if ( $keep !== $problems ) {
+			update_option( self::OPTION_SET_PROBLEMS, $keep, false );
+		}
+	}
+
 	private static function finish( array $stats ) {
+		self::prune_set_problems();
 		update_option( self::OPTION_LAST, $stats, false );
 		bws_log(
 			'info',

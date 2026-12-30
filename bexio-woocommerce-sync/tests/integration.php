@@ -1278,7 +1278,7 @@ delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
 $setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-N:1' ); $setp->set_stock_quantity( 7 ); $setp->save();
 BWS_Stock_Import::run();
 $sprob = get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
-t( 'Set R1: Teil kein Lagerartikel -> Bestand unverändert, Problem gemerkt', 7 === wc_get_product( $setp->get_id() )->get_stock_quantity() && false !== strpos( (string) ( $sprob['SET-ALPHA'] ?? '' ), 'SETT-N (kein Lagerartikel)' ), wp_json_encode( $sprob ) );
+t( 'Set R1: Teil kein Lagerartikel -> Bestand unverändert, Problem gemerkt', 7 === wc_get_product( $setp->get_id() )->get_stock_quantity() && false !== strpos( (string) ( $sprob[ $setp->get_id() ] ?? '' ), 'SETT-N (kein Lagerartikel)' ), wp_json_encode( $sprob ) );
 wp_set_current_user( 1 ); ob_start(); BWS_Stock_Import::set_notice(); $snote = ob_get_clean();
 t( 'Set R1: Admin-Hinweis zeigt das Set', false !== strpos( $snote, 'SET-ALPHA' ) && false !== strpos( $snote, 'notice-warning' ), $snote );
 $sfind = BWS_Health::findings( time() - 3600 );
@@ -1286,6 +1286,25 @@ t( 'Set R1: Tagesprüfung meldet das Set', (bool) array_filter( $sfind, function
 $setp->update_meta_data( '_bws_set_parts', 'SETT-A:1' ); $setp->save();
 BWS_Stock_Import::run();
 t( 'Set R1: behoben -> Hinweis verschwindet', ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ) );
+// 1.16.14 (Ivo N2): Hinweis verschwindet auch, wenn das Set aufgelöst, ausgeschlossen oder gelöscht wird.
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-N:1' ); $setp->save(); BWS_Stock_Import::run();
+$n2a = (bool) get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+$setp->delete_meta_data( '_bws_set_parts' ); $setp->save(); BWS_Stock_Import::run();
+$n2b = ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-N:1' ); $setp->save(); BWS_Stock_Import::run();
+$setp->update_meta_data( '_bws_skip_stock_import', 'yes' ); $setp->save(); BWS_Health::findings( time() - 60 );
+$n2c = ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+$setp->delete_meta_data( '_bws_skip_stock_import' ); $setp->save();
+t( 'Set N2: Hinweis weg nach Auflösen und Ausschliessen', $n2a && $n2b && $n2c, wp_json_encode( array( $n2a, $n2b, $n2c ) ) );
+// 1.16.14 (Ivo N1): Waffe (Seriennummer-Kategorie) als Teil, Hauptartikel kein Lagerartikel, alle Kopien verkauft -> Set 0.
+$wcat = get_term_by( 'slug', 'waffen', 'product_cat' );
+$pw = $mkb( 'SETT-W', 0 ); $pw->set_regular_price( '900' ); if ( $wcat ) { $pw->set_category_ids( array( $wcat->term_id ) ); } $pw->save();
+$GLOBALS['bws_bexio_articles'][] = array( 'id' => 814, 'intern_code' => 'SETT-W', 'is_stock' => false, 'stock_nr' => 0, 'stock_available_nr' => 0 );
+delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-W:1' ); $setp->set_stock_quantity( 5 ); $setp->save();
+BWS_Stock_Import::run();
+t( 'Set N1: Waffe ausverkauft -> Set 0, kein Hinweis', (bool) $wcat && 0 === wc_get_product( $setp->get_id() )->get_stock_quantity() && ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ), wp_json_encode( array( (bool) $wcat, wc_get_product( $setp->get_id() )->get_stock_quantity(), get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ) ) ) );
+wp_delete_post( $pw->get_id(), true );
 delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
 wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.

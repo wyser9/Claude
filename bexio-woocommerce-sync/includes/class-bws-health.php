@@ -214,6 +214,7 @@ class BWS_Health {
 		}
 
 		// 10. Sets, deren Bestand nicht berechnet werden kann (Teil fehlt / kein Lagerartikel).
+		BWS_Stock_Import::prune_set_problems();
 		$sets = get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS, array() );
 		if ( $sets && is_array( $sets ) ) {
 			$findings[] = sprintf( '%d Set(s) ohne Bestandsberechnung: %s', count( $sets ), implode( ' | ', array_slice( $sets, 0, 10 ) ) );
