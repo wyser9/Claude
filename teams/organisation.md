@@ -112,3 +112,11 @@ Massstab: die vier Jahreszahlen 2027 (Umsatz, Marge, wiederkehrende Kunden, Geld
 - **Ziele:** Alle bestehenden Ziele von Pascal (SMART-Ziele) bleiben, Viktor verantwortet ihre Erreichung (Pascal 30.12.). Änderungen nur als begründeter Vorschlag an Pascal.
 - **Unverändert:** Julia, Carla, Kevin, Sven, Ivo, Theo, Salome, Paul, Tessa, Irene, Nora.
 - Die temporären Texter der Qualitätsoffensive enden, sobald die Top 500 vollständig sind.
+
+## Abläufe ab 30.12.2026 (Prozessprüfung Gesamtleitung)
+1. **Eine Warteschlange für Pascal:** Handgriffe, Fragen und Installationen für Pascal meldet jedes Team nur an Viktor (Thread «Gesamtleitung aller Teams einsetzen»), nie direkt oder doppelt. Viktor prüft, ob das Thema schon in einem anderen Thread läuft, und führt die 06:30-Liste.
+2. **Bündeln pro Ort:** Mehrere Änderungen am selben Ort (z. B. Snippet-Liste) als ein Handgriff, immer mit Wortlaut alt/neu, Klickweg und Test-Link.
+3. **Frühwarnung:** Im Montags-KPI nennt jedes Team zu jedem Ziel die Prognose «erreichbar ja/nein». Bei «nein» oder wenn 7 Tage vor der Frist mehr als 20 % fehlen: am gleichen Tag Ursache, Gegenmassnahme und Fristvorschlag an Viktor. Ziele ändert nur Pascal.
+4. **Keine Quittungen:** An Viktor nur Ergebnisse, Blocker und Pascal-Handgriffe, kein «verstanden».
+5. **Thread-Verzeichnis:** /mnt/project-files/organisation/thread-verzeichnis.md zeigt, welcher Thread welche Rolle führt.
+6. **Bestand vor Vorschlag:** Jede Empfehlung zu Lagerware nennt den aktuellen Bestand je Artikel (bexio, bei Occasionen Shop-Bestand).
