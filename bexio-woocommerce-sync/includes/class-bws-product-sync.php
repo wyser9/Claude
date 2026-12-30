@@ -175,7 +175,8 @@ class BWS_Product_Sync {
 	 * @return bool
 	 */
 	public static function is_syncable( WC_Product $product ) {
-		return ! $product->is_type( array( 'variable', 'grouped', 'external' ) );
+		// Sets werden nicht als eigener bexio-Artikel geführt, sondern in der Bestellung in ihre Teile aufgelöst.
+		return ! $product->is_type( array( 'variable', 'grouped', 'external' ) ) && ! BWS_Util::set_parts( $product );
 	}
 
 	/**

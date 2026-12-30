@@ -1232,6 +1232,29 @@ t( 'Lager: Ausnahme bleibt unverändert', 7 === wc_get_product( $skip->get_id() 
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 49;
 BWS_Stock_Import::run();
 t( 'Lager: Bündel bei Basis 49 -> 0', 0 === wc_get_product( $bund->get_id() )->get_stock_quantity() );
+// 1.16.11: Konfigurator-Sets (Salome 30.12.): Bestand = knappstes Teil, Bestellung in Teile aufgelöst, kein eigener bexio-Artikel.
+$GLOBALS['bws_bexio_articles'][] = array( 'id' => 811, 'intern_code' => 'SETT-A', 'intern_name' => 'Setteil Alpha', 'is_stock' => true, 'stock_nr' => 3, 'stock_available_nr' => 3 );
+$GLOBALS['bws_bexio_articles'][] = array( 'id' => 812, 'intern_code' => 'SETT-B', 'intern_name' => 'Setteil Beta', 'is_stock' => true, 'stock_nr' => 5, 'stock_available_nr' => 5 );
+$pa = $mkb( 'SETT-A', 0 ); $pa->set_name( 'Setteil Alpha' ); $pa->set_regular_price( '100' ); $pa->save(); update_post_meta( $pa->get_id(), '_bws_article_id', 811 );
+$pb = $mkb( 'SETT-B', 0 ); $pb->set_name( 'Setteil Beta' ); $pb->set_regular_price( '50' ); $pb->save(); update_post_meta( $pb->get_id(), '_bws_article_id', 812 );
+$setp = $mkb( 'SET-ALPHA', 9 ); $setp->set_name( 'Set Alpha Beta' ); $setp->set_regular_price( '180' ); $setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-B x2' ); $setp->save();
+t( 'Set: Teile gelesen (Menge mit : und x)', array( 'SETT-A' => 1.0, 'SETT-B' => 2.0 ) === BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ), wp_json_encode( BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ) ) );
+t( 'Set: kein eigener bexio-Artikel', ! BWS_Product_Sync::is_syncable( wc_get_product( $setp->get_id() ) ) && BWS_Product_Sync::is_syncable( wc_get_product( $pa->get_id() ) ) );
+BWS_Stock_Import::run();
+t( 'Set: Bestand = knappstes Teil (A 3, B 5/2 -> 2)', 2 === wc_get_product( $setp->get_id() )->get_stock_quantity(), wc_get_product( $setp->get_id() )->get_stock_quantity() );
+$GLOBALS['bws_bexio_articles'][ count( $GLOBALS['bws_bexio_articles'] ) - 1 ]['stock_nr'] = 1;
+BWS_Stock_Import::run();
+t( 'Set: Teil fehlt -> Set 0 / Lieferrückstand', 0 === wc_get_product( $setp->get_id() )->get_stock_quantity() && 'instock' !== wc_get_product( $setp->get_id() )->get_stock_status() );
+$so = wc_create_order(); $so->add_product( wc_get_product( $setp->get_id() ), 1 ); $so->calculate_totals(); $so->save();
+$sps = BWS_Order_Sync::build_positions( $so );
+$sart = array_values( array_filter( $sps, function ( $p ) { return 'KbPositionArticle' === $p['type']; } ) );
+$ssum = array_sum( array_map( function ( $p ) { return (float) $p['amount'] * (float) $p['unit_price']; }, $sart ) );
+$sline = (float) current( $so->get_items() )->get_subtotal() + ( BWS_Order_Sync::is_gross() ? (float) current( $so->get_items() )->get_subtotal_tax() : 0 );
+t( 'Set: Bestellung in 2 Teilpositionen aufgelöst', 2 === count( $sart ) && 811 === (int) $sart[0]['article_id'] && 812 === (int) $sart[1]['article_id'] && '2' === $sart[1]['amount'], wp_json_encode( $sps ) );
+t( 'Set: Summe der Teile = Setpreis', abs( $ssum - $sline ) < 0.02, $ssum . ' / ' . $sline );
+t( 'Set: Text nennt Artikelnummer und Set', false !== strpos( $sart[0]['text'], 'SETT-A' ) && false !== strpos( $sart[0]['text'], 'aus Set: Set Alpha Beta' ) );
+t( 'Set: keine freie Position', ! array_filter( $sps, function ( $p ) { return 'KbPositionCustom' === $p['type'] && false !== strpos( $p['text'], 'Set Alpha' ) && false === strpos( $p['text'], 'aus Set' ); } ) );
+wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 500;
 $tight = true; $tight_cb = function () use ( &$tight ) { return $tight; };

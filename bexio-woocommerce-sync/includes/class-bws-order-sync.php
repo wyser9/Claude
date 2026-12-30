@@ -448,6 +448,71 @@ class BWS_Order_Sync {
 	 * @param WC_Order $order Bestellung.
 	 * @return array
 	 */
+	/**
+	 * Set-Position in ihre Teile auflösen (Salome 30.12.): jedes Teil als Artikelposition, Waffen mit Seriennummer.
+	 * Der Setpreis wird im Verhältnis der aktuellen Einzelpreise auf die Teile verteilt; die Summe bleibt exakt der Setpreis.
+	 *
+	 * @param array<string,float>   $set      SKU => Menge je Set.
+	 * @param float                 $qty      Anzahl Sets.
+	 * @param float                 $line     Betrag der Set-Zeile (netto oder brutto wie die übrigen Positionen).
+	 * @param array                 $template Vorlage (Steuer, Einheit, Konto).
+	 * @param WC_Order_Item_Product $item     Set-Zeile.
+	 * @param WC_Order              $order    Bestellung.
+	 * @return array Positionen.
+	 */
+	private static function set_positions( array $set, $qty, $line, array $template, $item, WC_Order $order ) {
+		$parts = array();
+		$sum   = 0.0;
+		foreach ( $set as $sku => $per_set ) {
+			$pid     = wc_get_product_id_by_sku( $sku );
+			$product = $pid ? wc_get_product( $pid ) : null;
+			$price   = $product ? (float) wc_get_price_including_tax( $product ) : 0.0;
+			$parts[] = array( 'sku' => $sku, 'product' => $product, 'qty' => $per_set * $qty, 'weight' => max( 0.01, $price * $per_set ) );
+			$sum    += max( 0.01, $price * $per_set );
+		}
+		$set_name  = $item->get_name();
+		$out       = array();
+		$left      = round( $line, 2 );
+		$last      = count( $parts ) - 1;
+		foreach ( $parts as $i => $part ) {
+			$share = $i === $last ? $left : round( $line * $part['weight'] / $sum, 2 );
+			$left  = round( $left - $share, 2 );
+			$name  = $part['product'] ? wp_strip_all_tags( $part['product']->get_name() ) : $part['sku'];
+			$text  = $name . "\nArtikelnummer: " . $part['sku'] . "\naus Set: " . $set_name;
+			$p     = array_merge( $template, array( 'amount' => BWS_Util::amount( $part['qty'] ), 'text' => $text, 'unit_price' => BWS_Util::amount( $share / $part['qty'] ) ) );
+			$product = $part['product'];
+			if ( ! $product || ! BWS_Product_Sync::is_syncable( $product ) ) {
+				self::$free_items[] = $name . ' (Set ' . $set_name . ')';
+				self::$warnings[]   = sprintf( 'Set „%s“: Teil %s nicht im Shop gefunden, als freie Position übertragen', $set_name, $part['sku'] );
+				$out[]              = $p;
+				continue;
+			}
+			try {
+				$article_id = BWS_Product_Sync::ensure_article( $product, BWS_Settings::enabled( 'sync_products' ) );
+				if ( $article_id ) {
+					$p['type']       = 'KbPositionArticle';
+					$p['article_id'] = $article_id;
+					$picks           = self::pick_serials( $product, (int) $part['qty'], $order );
+					foreach ( $picks as $copy_id => $serial ) {
+						$out[] = array_merge( $p, array( 'amount' => '1', 'article_id' => (int) $copy_id, 'text' => $text . "\nSeriennummer: " . $serial ) );
+					}
+					$rest = $part['qty'] - count( $picks );
+					if ( $picks && $rest < 0.001 ) {
+						continue;
+					}
+					if ( $picks ) {
+						$p['amount'] = BWS_Util::amount( $rest );
+					}
+				}
+			} catch ( BWS_Exception $e ) {
+				self::$free_items[] = $name . ' (Set ' . $set_name . ')';
+				self::$warnings[]   = sprintf( 'Set „%s“: „%s“ als freie Position übertragen (%s)', $set_name, $name, $e->getMessage() );
+			}
+			$out[] = $p;
+		}
+		return $out;
+	}
+
 	public static function build_positions( WC_Order $order ) {
 		self::$warnings     = array();
 		self::$serial_picks = array();
@@ -490,6 +555,13 @@ class BWS_Order_Sync {
 			);
 
 			$product = $item->get_product();
+			$set     = $product ? BWS_Util::set_parts( $product ) : array();
+			if ( $set ) {
+				foreach ( self::set_positions( $set, $qty, $line, $position, $item, $order ) as $p ) {
+					$positions[] = $p;
+				}
+				continue;
+			}
 			if ( $product && BWS_Product_Sync::is_syncable( $product ) ) {
 				try {
 					$article_id = BWS_Product_Sync::ensure_article( $product, BWS_Settings::enabled( 'sync_products' ) );

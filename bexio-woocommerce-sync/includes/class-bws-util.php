@@ -290,6 +290,35 @@ class BWS_Util {
 	/** Produkt-Meta mit früheren Artikelnummern (kommagetrennt), z. B. «GL-39952». */
 	const META_SKU_ALIASES = '_bws_sku_aliases';
 
+	/** Produkt-Meta Set (Salome 30.12.): «SKU:Menge, SKU:Menge» – das Set wird in bexio in seine Teile aufgelöst. */
+	const META_SET_PARTS = '_bws_set_parts';
+
+	/**
+	 * Teile eines Sets: SKU => Menge (leer = kein Set).
+	 *
+	 * @param WC_Product $product Produkt.
+	 * @return array<string,float>
+	 */
+	public static function set_parts( WC_Product $product ) {
+		$raw   = trim( (string) $product->get_meta( self::META_SET_PARTS ) );
+		$parts = array();
+		foreach ( preg_split( '/[,;\n]+/', $raw ) as $chunk ) {
+			$chunk = trim( $chunk );
+			if ( '' === $chunk ) {
+				continue;
+			}
+			$qty = 1.0;
+			if ( preg_match( '/^(.+?)\s*[:=x×]\s*(\d+(?:[.,]\d+)?)$/u', $chunk, $m ) ) {
+				$chunk = trim( $m[1] );
+				$qty   = (float) str_replace( ',', '.', $m[2] );
+			}
+			if ( '' !== $chunk && $qty > 0 ) {
+				$parts[ $chunk ] = ( $parts[ $chunk ] ?? 0 ) + $qty;
+			}
+		}
+		return $parts;
+	}
+
 	/**
 	 * Frühere Artikelnummer => aktuelle SKU (Seriennummer-Kopien in bexio tragen oft noch die alte Nummer
 	 * als Produktcode Lieferant).

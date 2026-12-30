@@ -462,9 +462,11 @@ class BWS_Stock_Import {
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
 				'fields'         => 'ids',
-				'meta_key'       => self::META_FROM, // phpcs:ignore WordPress.DB.SlowDBQuery
-				'meta_compare'   => '!=',
-				'meta_value'     => '', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					'relation' => 'OR',
+					array( 'key' => self::META_FROM, 'value' => '', 'compare' => '!=' ),
+					array( 'key' => BWS_Util::META_SET_PARTS, 'value' => '', 'compare' => '!=' ),
+				),
 			)
 		);
 		if ( ! $ids ) {
@@ -491,6 +493,22 @@ class BWS_Stock_Import {
 			}
 			$product = wc_get_product( $id );
 			if ( ! $product || self::excluded( $product ) ) {
+				continue;
+			}
+			$set = BWS_Util::set_parts( $product );
+			if ( $set ) {
+				// Set: so viele, wie das knappste Teil hergibt (Salome 30.12.).
+				$can = null;
+				foreach ( $set as $sku => $per_set ) {
+					$have = $stock[ $sku ] ?? 0.0;
+					$can  = min( null === $can ? PHP_INT_MAX : $can, floor( $have / $per_set ) );
+				}
+				try {
+					$stats[ self::apply( $product, max( 0, (int) $can ) ) ]++;
+				} catch ( Exception $e ) {
+					$stats['errors']++;
+					bws_log( 'error', sprintf( 'Lagerimport: Set %s: %s', $product->get_sku(), $e->getMessage() ) );
+				}
 				continue;
 			}
 			$base   = self::bundle_base( $product );
