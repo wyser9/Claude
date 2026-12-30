@@ -27,3 +27,4 @@ Kommentare: kein Drehmomentwert ausser «steht in der Anleitung von Montage und 
 
 ## Als Reel statt Karussell (Mark/Tina 29.12.: Wissens-Karussells max. 1 pro Woche, KW 53 hatte schon #50)
 reel.mp4 + reel-cover.jpg: dieselben freigegebenen Folien, ohne Swipe-Knopf und Zähler (layouts.mjs REEL=1). Caption unverändert, «Swipe» im Text durch «Im Reel» ersetzen, falls vorhanden.
+POSTED 30.12. 18:28: https://www.instagram.com/reel/DhlMOT2Twq9/ (FB-Spiegel 130239823495660_122332463390032290)
