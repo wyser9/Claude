@@ -136,7 +136,7 @@ Tipps, Tests & Einblicke 👇
 - Begründung der Änderung: übernimmt den aktuellen Claim der Website, nennt das echte Alleinstellungsmerkmal (Wiederladekurse und mietbare Arbeitsplätze) und greift das Website-Versprechen «Neuheiten, Tests und Einblicke» auf. Keine Preise, kein Verkauf, kein Ankauf.
 - **Link-Feld:** https://armatum.ch
 - Profilbild: `emblem-weiss.png` auf `#4e5743` (siehe Abschnitt 5)
-- Kategorie im Profil: «Sportartikelgeschäft» oder «Einzelhandel». Adresse optional anzeigen (Färchstrasse 6b, 4629 Fulenbach). Öffnungszeiten können im Profil hinterlegt werden (Do 17–21 Uhr; den Zweiwochen-Samstag lieber per Story ankündigen).
+- Kategorie im Profil: «Sportartikelgeschäft» oder «Einzelhandel». Adresse optional anzeigen (Färchstrasse 6b, 4629 Fulenbach). Öffnungszeiten können im Profil hinterlegt werden (Do 16–19 Uhr (ab 2027); den Zweiwochen-Samstag lieber per Story ankündigen).
 - In der Bio stehen keine Preise, kein «DM für Angebote» und keine Shop-Aktionen.
 
 ## 9. Was weiterhin offen ist

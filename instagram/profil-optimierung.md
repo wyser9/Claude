@@ -12,7 +12,7 @@ Grundlage: Profildaten und die letzten 30 Beiträge über die Instagram-API. Bio
    «Laden · Werkstatt · Wiederladen 🇨🇭
    Schiesssport & Jagd in Fulenbach SO
    Beratung, Service & Wiederladekurse
-   Do 17–21 · Sa 9–13 👇»
+   Do 16–19 · Sa 9–13 👇»
 2. **Namensfeld** (durchsuchbar): «Armatum | Schiesssport Fulenbach»
 3. **Link**: https statt http; ideal eine Link-Seite (Shop, Wiederladekurse, Öffnungszeiten/Anfahrt, Werkstatt).
 4. **Kontakt-Buttons**: Adresse (Wegbeschreibung), Telefon, E-Mail im Business-Profil prüfen.
