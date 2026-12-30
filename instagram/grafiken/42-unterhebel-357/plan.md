@@ -47,4 +47,4 @@ Mehr aus der Werkstatt im Newsletter: armatum.ch/newsletter
 #armatum #fulenbach #unterhebel #leveraction #44magnum #44special #marlin #westernschiessen #schiesssport
 
 Kommentare: kein Preis, keine Verfügbarkeit, keine Ladedaten, keine Leistungswerte; Kauf-/Verfügbarkeitsfrage -> «Schreib uns direkt an info@armatum.ch».
-Stufe 3: Julia + Carla angefragt 30.12.
+Stufe 3: Julia Recht-OK 30.12. 10:02 ohne Änderungen («umgekehrt nie» so lassen, in Kommentaren nicht aufweichen). Carla angefragt 30.12.
