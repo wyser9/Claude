@@ -383,6 +383,15 @@ class AK_Erwerb {
 	/** Ab 1.0.28: Bezeichnung der Waffe in der Zusammenfassung, wenn der Kunde sie schon hat. */
 	const FUER_KUNDENWAFFE = 'Kundenwaffe';
 
+	/**
+	 * Ab 1.0.28 (Julia 30.12.): Zeile «Kundenwaffe», wenn erst die Kombination die Kundenwaffe bewilligungspflichtig
+	 * macht (R2 Brace/Schulterstütze an Faustfeuerwaffe mit R3, R3 Magazin über 20/10, R4 Klappschaft unter 60 cm).
+	 */
+	const KUNDENWAFFE_AB = 'Mit diesem Umbau braucht deine Waffe eine Ausnahmebewilligung. Bring sie zur Montage mit.';
+
+	/** Ab 1.0.28 (Julia 30.12.): Zusatz der Werkstatt-Notiz im gleichen Fall. */
+	const KUNDENWAFFE_NOTIZ = 'Montage nur mit Kopie der Ausnahmebewilligung für genau diese Waffe (Art. 9e WV).';
+
 	/** Bedingung eines einzelnen Teils für die Karte im Konfigurator («Erwerb: …»), '' = frei. */
 	public static function product_text( $product_id ) {
 		$terms = self::terms( $product_id );
@@ -543,6 +552,19 @@ class AK_Erwerb {
 		if ( $brace_note && '' === $waffe['grund'] ) {
 			$waffe['grund'] = trim( $brace_note );
 		}
+		// 1.0.28 (Julia 30.12.): Kundenwaffe ohne eigene Bedingung, nur R3/R4 heben sie auf eine Ausnahmebewilligung
+		// (R2 wirkt über die tiefere Magazingrenze). Die Zeile zeigt dann Julias Satz statt des Dokuments.
+		$kunde_ab = $eigene && in_array( $waffe['stufe'], array( self::AB, self::KANTON ), true );
+		if ( $kunde_ab ) {
+			$waffe['hinweis'] = self::KUNDENWAFFE_AB;
+		}
+		// Magazin über der Grenze als gekauftes Teil (Magazin oder Verlängerung): selbst bewilligungspflichtig.
+		$teile_pflicht = self::AB === $waffe['stufe'] && $cap_total > $grenze && (bool) array_filter(
+			$parts,
+			function ( $p ) {
+				return $p['magazin'] > 0 || $p['magazin_plus'] > 0;
+			}
+		);
 		if ( $waffe['stufe'] >= self::VERTRAG || $waffe['grund'] ) {
 			$zeilen[] = $waffe;
 		}
@@ -559,6 +581,9 @@ class AK_Erwerb {
 					$stufe = self::KANTON;
 					$text  = self::TEXT_KANTON;
 				}
+			}
+			if ( $stufe >= self::WES ) {
+				$teile_pflicht = true; // 1.0.28: Teil selbst bewilligungspflichtig (WES, Ausnahmebewilligung, kantonal)
 			}
 			if ( $stufe >= self::VERTRAG ) {
 				$zeilen[] = array(
@@ -589,6 +614,10 @@ class AK_Erwerb {
 			'zeilen'     => $zeilen,
 			'abklaerung' => array_values( array_unique( $abkl ) ),
 			'sperre'     => $sperre,
+			// 1.0.28 (Julia 30.12.): Kombination macht die Kundenwaffe bewilligungspflichtig (Ausnahmebewilligung).
+			'kundenwaffe_ab' => $kunde_ab,
+			// 1.0.28 (Julia 30.12.): mindestens ein Teil ist selbst bewilligungspflichtig (Zurücklegen-Einleitung).
+			'teile_pflicht'  => $teile_pflicht,
 		);
 		$out['satz'] = self::sentence( $out );
 		$out['kurz'] = self::short_sentence( $out );
@@ -718,6 +747,10 @@ class AK_Erwerb {
 		// 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (aufklappbar).
 		$kurz = isset( $r['kurz'] ) ? $r['kurz'] : self::short_sentence( $r );
 		$h    = '<p class="ak-erwerb-kurz" data-leiste="' . esc_html( self::bar_sentence( $r ) ) . '">' . esc_html( $kurz ) . '</p>';
+		if ( ! empty( $r['kundenwaffe_ab'] ) && ! $r['sperre'] ) {
+			// 1.0.28 (Julia 30.12.): sichtbar, nicht nur unter «Details».
+			$h .= '<p class="ak-erwerb-kunde"><strong>' . esc_html( self::FUER_KUNDENWAFFE ) . ':</strong> ' . esc_html( self::KUNDENWAFFE_AB ) . '</p>';
+		}
 		if ( $r['sperre'] ) {
 			$h .= '<p class="ak-erwerb-sperre">' . esc_html( implode( ' ', $r['sperre'] ) ) . '</p>';
 		}
@@ -726,7 +759,9 @@ class AK_Erwerb {
 		}
 		$items = '';
 		foreach ( $r['zeilen'] as $z ) {
-			$items .= '<li><strong>' . esc_html( $z['fuer'] ) . '</strong> ' . esc_html( $z['name'] ) . ': ' . esc_html( '' !== $z['text'] ? $z['text'] : self::TEXT_AUSWEIS ) .
+			// 1.0.28 (Julia 30.12.): Kundenwaffe mit Ausnahmebewilligung durch den Umbau: Julias Satz statt des Dokuments.
+			$z_text = ! empty( $z['hinweis'] ) ? $z['hinweis'] : ( '' !== $z['text'] ? $z['text'] : self::TEXT_AUSWEIS );
+			$items .= '<li><strong>' . esc_html( $z['fuer'] ) . '</strong> ' . esc_html( $z['name'] ) . ': ' . esc_html( $z_text ) .
 				( $z['grund'] ? '<br><small>' . esc_html( $z['grund'] ) . '</small>' : '' ) . '</li>';
 		}
 		if ( $kurz !== $r['satz'] || $items ) {

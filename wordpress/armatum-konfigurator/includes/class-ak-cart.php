@@ -108,6 +108,10 @@ class AK_Cart {
 		// 1.0.28: mit Kundenwaffe ohne deren eigene Bedingung, Kombinationsregeln gelten weiter.
 		$erwerb     = AK_Erwerb::for_selection( $weapon_id, array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount, $base_id ), array_values( $parts ), array_values( $adapters ) ), $own );
 		$erwerb_txt = $erwerb['satz'] . ( $erwerb['abklaerung'] ? ' ' . AK_Erwerb::ABKLAERUNG . ': ' . implode( ' ', $erwerb['abklaerung'] ) : '' );
+		$own_ab     = $own && ! empty( $erwerb['kundenwaffe_ab'] ); // 1.0.28 (Julia 30.12.)
+		if ( $own_ab ) {
+			$erwerb_txt .= ' ' . AK_Erwerb::FUER_KUNDENWAFFE . ': ' . AK_Erwerb::KUNDENWAFFE_AB;
+		}
 		// 1.0.28: Positionen aus AK_Eigene_Waffe::lines() (gleiche Reihenfolge wie bisher, mit Schalter ohne Waffe).
 		$lines = AK_Eigene_Waffe::lines(
 			$weapon_id,
@@ -158,6 +162,9 @@ class AK_Cart {
 				$data['ak_own']      = 1;
 				$data['ak_own_name'] = $own_info['name'];
 				$data['ak_own_sku']  = $own_info['sku'];
+				if ( $own_ab ) {
+					$data['ak_own_ab'] = 1; // Werkstatt: nur mit Kopie der Ausnahmebewilligung (Art. 9e WV)
+				}
 			}
 			$key = WC()->cart->add_to_cart( $parent ? $parent : $pid, 1, $parent ? $pid : 0, $attrs, $data );
 			if ( ! $key ) {
@@ -383,6 +390,9 @@ class AK_Cart {
 				$order_item->add_meta_data( '_ak_own', '1', true );
 				$order_item->add_meta_data( '_ak_own_name', $own_name, true );
 				$order_item->add_meta_data( '_ak_own_sku', isset( $values['ak_own_sku'] ) ? (string) $values['ak_own_sku'] : '', true );
+				if ( ! empty( $values['ak_own_ab'] ) ) {
+					$order_item->add_meta_data( '_ak_own_ab', '1', true ); // 1.0.28 (Julia 30.12.)
+				}
 			}
 			if ( self::package_complete( (string) $values['ak_group'] ) ) {
 				$order_item->add_meta_data( self::MONTAGE_KEY, self::MONTAGE_VAL, true );
@@ -444,7 +454,7 @@ class AK_Cart {
 			}
 			if ( '1' === (string) $item->get_meta( '_ak_own' ) && null === $packages[ $group ]['own'] ) {
 				// 1.0.28: Kundenwaffe aus der Meta der Teile (ak_weapon beim Hinzufügen).
-				$packages[ $group ]['own'] = array( (string) $item->get_meta( '_ak_own_name' ), (string) $item->get_meta( '_ak_own_sku' ) );
+				$packages[ $group ]['own'] = array( (string) $item->get_meta( '_ak_own_name' ), (string) $item->get_meta( '_ak_own_sku' ), '1' === (string) $item->get_meta( '_ak_own_ab' ) );
 			}
 			if ( 'waffe' === $role && '' === $packages[ $group ]['waffe'] ) {
 				$packages[ $group ]['waffe'] = $label . ' (Art.-Nr. ' . ( '' !== $sku ? $sku : '–' ) . ')';
@@ -456,7 +466,7 @@ class AK_Cart {
 		foreach ( $packages as $group => $p ) {
 			if ( '' === $p['waffe'] && $p['own'] && $p['teile'] ) {
 				// 1.0.28: «Ich habe die Waffe schon»: Montage gratis an der Kundenwaffe.
-				$out[] = AK_Eigene_Waffe::werkstatt_notiz( $p['own'][0], $p['own'][1], $p['teile'], $group );
+				$out[] = AK_Eigene_Waffe::werkstatt_notiz( $p['own'][0], $p['own'][1], $p['teile'], $group, $p['own'][2] );
 				continue;
 			}
 			if ( '' === $p['waffe'] || ! $p['teile'] ) {

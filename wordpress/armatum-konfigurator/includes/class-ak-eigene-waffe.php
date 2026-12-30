@@ -113,10 +113,11 @@ class AK_Eigene_Waffe {
 	/**
 	 * Ganze Werkstatt-Notiz eines Pakets mit Kundenwaffe (AK_Cart::workshop_notes).
 	 * $sku = Art.-Nr. der Waffe (zur Identifikation in der Werkstatt), $teile = «Name (SKU)».
+	 * $ab = Kombination macht die Kundenwaffe bewilligungspflichtig (Julia 30.12.): Zusatz AK_Erwerb::KUNDENWAFFE_NOTIZ.
 	 */
-	public static function werkstatt_notiz( $name, $sku, $teile, $group ) {
+	public static function werkstatt_notiz( $name, $sku, $teile, $group, $ab = false ) {
 		return 'Konfigurator-Teile: Montage gratis. ' . self::notiz( $name ) . '.' . ( '' !== (string) $sku ? ' Art.-Nr. der Waffe: ' . $sku . '.' : '' ) .
-			' Montieren: ' . implode( ', ', (array) $teile ) . '. (Paket ' . $group . ')';
+			' Montieren: ' . implode( ', ', (array) $teile ) . '.' . ( $ab ? ' ' . AK_Erwerb::KUNDENWAFFE_NOTIZ : '' ) . ' (Paket ' . $group . ')';
 	}
 
 	/**

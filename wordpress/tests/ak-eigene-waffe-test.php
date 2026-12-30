@@ -80,6 +80,7 @@ require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-erwerb.php
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-eigene-waffe.php';
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-cart.php';
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-frontend.php';
+require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-zuruecklegen.php';
 
 $fails = 0;
 $count = 0;
@@ -257,6 +258,45 @@ check( 'Laser zur Kundenwaffe: kantonale Ausnahmebewilligung', AK_Erwerb::KANTON
 // Erwerbssperre sperrt auch mit Kundenwaffe (R5).
 $r = AK_Erwerb::evaluate( w( array( 'eigene' => true ) ), array( p( array( 'gruppe' => 'schaft', 'schaft_art' => 'ohne' ) ) ) );
 check( 'Langwaffe ohne Schulterstütze: Sperre auch mit Kundenwaffe', ! empty( $r['sperre'] ) );
+
+// --- Nachauftrag Julia 30.12.: Teile behalten ihre Bedingung, Kundenwaffe mit Ausnahmebewilligung ----------
+$kw = w( array( 'eigene' => true ) );
+$r  = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'laser', 'laser' => true, 'name' => 'PEQ-15' ) ) ) );
+check( 'Laser: eigene Bedingung im Satz (Warenkorb/Checkout)', false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung (Laser)' ) );
+check( 'Laser: Teil bewilligungspflichtig, Kundenwaffe nicht', true === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'schalldaempfer', 'schalldaempfer' => true, 'name' => 'Rotex' ) ) ) );
+check( 'Schalldämpfer: kantonale Ausnahmebewilligung, Teil bewilligungspflichtig', AK_Erwerb::KANTON === $r['stufe'] && $r['teile_pflicht'] && false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung' ) );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'magazin', 'terms' => array( 617 => 'WES (Waffenerwerbsschein)' ), 'name' => 'Teil mit WES' ) ) ) );
+check( 'Teil mit eigenem Attribut WES: bleibt WES', AK_Erwerb::WES === $r['stufe'] && false !== strpos( $r['satz'], 'WES' ) && $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( $kw, array( p() ) );
+check( 'Nur Optik: nichts bewilligungspflichtig', false === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $pist, array( $brace ) );
+check( 'R2 Brace an Kundenpistole (17 Schuss): kundenwaffe_ab', true === $r['kundenwaffe_ab'] && false === $r['teile_pflicht'] );
+check( 'R2: Zeile «Kundenwaffe» mit Julias Satz', 'Kundenwaffe' === $r['zeilen'][0]['fuer'] && 'Mit diesem Umbau braucht deine Waffe eine Ausnahmebewilligung. Bring sie zur Montage mit.' === $r['zeilen'][0]['hinweis'] );
+$h = AK_Erwerb::html( $r );
+check( 'R2: Satz sichtbar (nicht nur unter Details) und in der Zeile', false !== strpos( $h, '<p class="ak-erwerb-kunde"><strong>Kundenwaffe:</strong> Mit diesem Umbau braucht deine Waffe eine Ausnahmebewilligung. Bring sie zur Montage mit.</p>' ) && false !== strpos( $h, 'Glock 17: Mit diesem Umbau braucht deine Waffe' ) );
+$r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'art' => 'pistole' ) ), array( p( array( 'gruppe' => 'magazin', 'magazin' => 33, 'name' => 'Magazin 33' ) ) ) );
+check( 'R3 Magazin 33: Kundenwaffe mit Ausnahmebewilligung und Magazin bewilligungspflichtig', $r['kundenwaffe_ab'] && $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'laenge_ohne_schaft' => 400.0 ) ), array( p( array( 'gruppe' => 'schaft', 'schaft_art' => 'klapp', 'laenge_eingeklappt' => 50.0 ) ) ) );
+check( 'R4 Klappschaft 45 cm: kundenwaffe_ab, Schaft selbst nicht', $r['kundenwaffe_ab'] && ! $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( w( array( 'art' => 'pistole', 'magazin' => 17, 'terms' => array( 617 => 'WES' ) ) ), array( $brace ) );
+check( 'Paket mit Waffe (ohne Schalter): kein Kundenwaffe-Satz', false === $r['kundenwaffe_ab'] && empty( $r['zeilen'][0]['hinweis'] ) );
+check(
+	'Werkstatt-Notiz mit Ausnahmebewilligung (Art. 9e WV)',
+	'Konfigurator-Teile: Montage gratis. Kundenwaffe: Glock 17 (bringt Kunde zur Montage). Art.-Nr. der Waffe: GL-17. Montieren: SB Brace. Montage nur mit Kopie der Ausnahmebewilligung für genau diese Waffe (Art. 9e WV). (Paket k9)' === AK_Eigene_Waffe::werkstatt_notiz( 'Glock 17', 'GL-17', array( 'SB Brace' ), 'k9', true )
+);
+$oi3 = new T_OrderItem();
+AK_Cart::order_item_meta( $oi3, 'b', array( 'ak_group' => 'k9', 'ak_weapon' => 2, 'ak_role' => 'schaft', 'ak_own' => 1, 'ak_own_name' => 'Glock 17', 'ak_own_sku' => 'GL-17', 'ak_own_ab' => 1 ) );
+check( 'Bestellposition: _ak_own_ab', '1' === ( $oi3->meta['_ak_own_ab'] ?? '' ) );
+$ab_order = new T_Order();
+$ab_order->items = array( new T_OrderItem( 'SB Brace', 30, '', $oi3->meta ) );
+$ab_notes = AK_Cart::workshop_notes( $ab_order );
+check( 'workshop_notes: Zusatz Art. 9e WV', isset( $ab_notes[0] ) && false !== strpos( $ab_notes[0], 'Montage nur mit Kopie der Ausnahmebewilligung für genau diese Waffe (Art. 9e WV).' ) );
+check( 'workshop_notes ohne Umbau: kein Zusatz', isset( $notes[0] ) && false === strpos( $notes[0], 'Art. 9e' ) );
+check( 'Zurücklegen-Einleitung Kundenwaffe', 'Du möchtest die Teile ansehen und erst bei der Abholung bezahlen? Wir legen sie dir zurück. Deine Waffe kannst du zur Montage mitbringen.' === AK_Zuruecklegen::intro( true, false ) );
+check( 'Zurücklegen-Einleitung Kundenwaffe mit bewilligungspflichtigem Teil', 'Du möchtest die Teile ansehen und erst bei der Abholung bezahlen? Wir legen sie dir zurück. Deine Waffe kannst du zur Montage mitbringen. Für bewilligungspflichtige Teile bringst du die nötigen Erwerbsdokumente im Original mit.' === AK_Zuruecklegen::intro( true, true ) );
+check( 'Zurücklegen-Einleitung Paket unverändert (R2)', 'Du möchtest das Paket ansehen und erst bei der Abholung bezahlen? Wir legen es dir zurück. Für die Waffe bringst du die nötigen Erwerbsdokumente im Original und einen Ausweis mit.' === AK_Zuruecklegen::intro( false, true ) );
+check( 'JS: Einleitung schaltet um (zurIntro bei Schalter und Erwerb)', 2 <= substr_count( (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/assets/konfigurator.js' ), 'this.zurIntro()' ) + substr_count( (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/assets/konfigurator.js' ), 'self.zurIntro()' ) );
 
 // --- Loop-Link «Konfigurieren» -----------------------------------------------------------------
 $vis  = array( 5 => true, 7 => true );

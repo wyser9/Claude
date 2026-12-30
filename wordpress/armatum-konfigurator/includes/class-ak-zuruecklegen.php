@@ -51,6 +51,20 @@ class AK_Zuruecklegen {
 	/** R4 (Julia 28.12.): Bestätigung auf der Seite (keine Mail an den Kunden). */
 	const DANKE = 'Danke. Wir prüfen die Verfügbarkeit und bestätigen dir innert 1 Arbeitstag, dass wir das Paket zurückgelegt haben.';
 
+	/** R2 Einleitung (Julia 28.12.). */
+	const INTRO = 'Du möchtest das Paket ansehen und erst bei der Abholung bezahlen? Wir legen es dir zurück. Für die Waffe bringst du die nötigen Erwerbsdokumente im Original und einen Ausweis mit.';
+
+	/** 1.0.28 (Julia 30.12.): Einleitung bei «Ich habe die Waffe schon». */
+	const INTRO_KUNDE = 'Du möchtest die Teile ansehen und erst bei der Abholung bezahlen? Wir legen sie dir zurück. Deine Waffe kannst du zur Montage mitbringen.';
+
+	/** 1.0.28 (Julia 30.12.): Zusatz zu INTRO_KUNDE, nur wenn mindestens ein Teil bewilligungspflichtig ist (mit Leerzeichen davor). */
+	const INTRO_KUNDE_PFLICHT = ' Für bewilligungspflichtige Teile bringst du die nötigen Erwerbsdokumente im Original mit.';
+
+	/** 1.0.28: Einleitung je nach Schalter und Teilen (gleich wie zurIntro() im JavaScript). */
+	public static function intro( $kunde = false, $pflicht = false ) {
+		return $kunde ? self::INTRO_KUNDE . ( $pflicht ? self::INTRO_KUNDE_PFLICHT : '' ) : self::INTRO;
+	}
+
 	/** Satz für Kevins Bestätigung (Julia 28.12.). */
 	const KAUF_SATZ = 'Der Kauf kommt erst bei Bezahlung im Laden zustande.';
 
@@ -75,7 +89,8 @@ class AK_Zuruecklegen {
 			<?php // R1 Knopf, R2 Einleitung, R3 Felder, R5 Hinweis unter dem Knopf + Datenschutz-Satz wie die Anfrage (Julia 28.12.). ?>
 			<summary class="ak-zur-open">Zurücklegen, im Laden bezahlen</summary>
 			<div class="ak-zur-form">
-				<p class="ak-zur-intro">Du möchtest das Paket ansehen und erst bei der Abholung bezahlen? Wir legen es dir zurück. Für die Waffe bringst du die nötigen Erwerbsdokumente im Original und einen Ausweis mit.</p>
+				<?php // 1.0.28 (Julia 30.12.): Einleitung bei Kundenwaffe, das JavaScript schaltet um (zurIntro). ?>
+				<p class="ak-zur-intro" data-kunde="<?php echo esc_attr( self::INTRO_KUNDE ); ?>" data-pflicht="<?php echo esc_attr( self::INTRO_KUNDE_PFLICHT ); ?>" data-paket="<?php echo esc_attr( self::INTRO ); ?>"><?php echo esc_html( self::INTRO ); ?></p>
 				<label for="ak-zur-name">Name</label>
 				<input type="text" id="ak-zur-name" class="ak-zur-name" autocomplete="name" maxlength="100" required>
 				<label for="ak-zur-email">E-Mail</label>

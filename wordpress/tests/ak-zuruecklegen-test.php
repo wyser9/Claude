@@ -248,6 +248,7 @@ check( 'Formular: Honeypot', false !== strpos( $f, 'name="website" tabindex="-1"
 check( 'Formular: keine Nonce im HTML', false === strpos( $f, 'N-ak_zuruecklegen' ), true );
 check( 'Formular: kein Häkchen', false === strpos( $f, 'type="checkbox"' ), true );
 check( 'Formular: eigene Klassen (nicht .ak-anfrage)', false === strpos( $f, 'class="ak-anfrage' ), true );
+check( 'Formular 1.0.28: Einleitung mit data-kunde/data-pflicht (Julia 30.12.)', false !== strpos( $f, 'data-kunde="Du möchtest die Teile ansehen' ) && false !== strpos( $f, 'data-pflicht=" Für bewilligungspflichtige Teile' ) && false !== strpos( $f, '>Du möchtest das Paket ansehen' ), true );
 
 // --- Ablauf (ajax) ---
 $GLOBALS['now'] = 2000000000;

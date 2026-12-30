@@ -366,6 +366,8 @@
 				if (seq !== self.erwerbSeq || !res || !res.data) { return; }
 				$box.html(res.data.html);
 				self.sperre = !!res.data.sperre;
+				self.teilePflicht = !!res.data.teile_pflicht; // 1.0.28 (Julia 30.12.)
+				self.zurIntro();
 				self.updateButton();
 				self.barHint();
 			}).fail(function () {
@@ -643,6 +645,18 @@
 	 * Teile, nicht die Gratis-Montage), das Paket in den Warenkorb dürfte und keine Erwerbssperre gilt.
 	 * Aufruf aus updateButton(), also bei jeder Teileänderung und nach dem Erwerbshinweis.
 	 */
+	/**
+	 * 1.0.28 (Julia 30.12.): Einleitung des Zurücklegens. Mit «Ich habe die Waffe schon» der Satz für Teile, der Zusatz
+	 * zu den Erwerbsdokumenten nur, wenn mindestens ein Teil bewilligungspflichtig ist (teile_pflicht vom Server).
+	 * Gleich wie AK_Zuruecklegen::intro().
+	 */
+	Konfigurator.prototype.zurIntro = function () {
+		var $p = this.$root.find('.ak-zur-intro');
+		if (!$p.length) { return; }
+		var t = this.own ? ($p.attr('data-kunde') || '') + (this.teilePflicht ? ($p.attr('data-pflicht') || '') : '') : ($p.attr('data-paket') || '');
+		if (t && $p.text() !== t) { $p.text(t); }
+	};
+
 	Konfigurator.prototype.zurShow = function () {
 		var $box = this.$root.find('.ak-zur');
 		if (!$box.length || $box.data('gesendet')) { return; }
@@ -1765,6 +1779,7 @@
 		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
 		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
 		this.zurShow(); // 1.0.27
+		this.zurIntro(); // 1.0.28
 		this.barHint();
 	};
 

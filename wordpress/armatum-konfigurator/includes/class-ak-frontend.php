@@ -726,6 +726,7 @@ class AK_Frontend {
 				'satz'   => $r['satz'],
 				'kurz'   => $r['kurz'],
 				'sperre' => (bool) $r['sperre'],
+				'teile_pflicht' => ! empty( $r['teile_pflicht'] ), // 1.0.28 (Julia 30.12.): Zurücklegen-Einleitung
 			)
 		);
 	}

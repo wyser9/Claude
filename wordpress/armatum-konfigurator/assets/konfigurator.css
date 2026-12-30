@@ -238,6 +238,7 @@
 .ak-own-label input { margin: 0; width: 1.1em; height: 1.1em; }
 .ak-own-text { margin: .3em 0 0; font-size: .9em; color: #4e5743; }
 .ak-lines .ak-own-line span:last-child { color: #777; font-style: italic; }
+.ak-konfigurator .ak-erwerb-kunde { margin: .35em 0 0; font-weight: 600; } /* 1.0.28 (Julia 30.12.) */
 .ak-head .ak-nicht-lieferbar { color: #b32d2e; } /* 1.0.20 (Ivo F2): Waffe nicht lieferbar (Direktaufruf) */
 .ak-konfigurator .ak-erwerb { margin: .8em 0 .6em; padding: .55em .75em; border: 1px solid #d3d7cb; border-radius: 4px; background: #f7f8f4; font-size: .85em; color: #333; }
 .ak-erwerb-kurz { font-weight: 400; }
