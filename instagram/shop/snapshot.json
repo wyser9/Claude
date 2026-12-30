@@ -7,9 +7,9 @@
 ],
 "images": 1,
 "name": "Klettpatch Schweizerkreuz",
-"on_sale": true,
+"on_sale": false,
 "price": "490",
-"regular": "990",
+"regular": "490",
 "short": "Gewebter Klettpatch mit Schweizerkreuz in Schwarz und Weiss, 5 x 5 cm. Die Klett-Hakenseite ist fest vernäht, das Gegenstück liegt nicht bei.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/klettpatch-schweizerkreuz/"
@@ -49,9 +49,9 @@
 ],
 "images": 1,
 "name": "Sturmhaube",
-"on_sale": true,
+"on_sale": false,
 "price": "990",
-"regular": "1490",
+"regular": "990",
 "short": "Vielseitige Sturmhaube: Schutz und Komfort bei Outdoor-Aktivitäten Die Sturmhaube ist ein unverzichtbares Accessoire für Outdoor-Enthusiasten, Motorradfahrer und Sportler. Hergestellt aus hochwertigen Materialien bietet sie Schutz vor Wind, Kälte und Sonne und sorgt gleichzeitig für Komfort und Bewe",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sturmhaube/"
@@ -92,9 +92,9 @@
 ],
 "images": 1,
 "name": "Panzertape Oliv",
-"on_sale": true,
+"on_sale": false,
 "price": "990",
-"regular": "1590",
+"regular": "990",
 "short": "Gewebeklebeband von Max Fuchs (MFH) in Oliv, 5 cm breit und 50 Meter lang. LDPE mit Spezialgewebe und Naturkautschuk-Kleber, 0.31mm stark, Reissfestigkeit 86.3 N/cm, temperaturbeständig bis 90 °C.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/panzertape-klebeband-oliv/"
@@ -121,9 +121,9 @@
 ],
 "images": 1,
 "name": "Seil Ø5mmx60m",
-"on_sale": true,
+"on_sale": false,
 "price": "990",
-"regular": "1090",
+"regular": "990",
 "short": "Allzweckseil von Max Fuchs (MFH) in Oliv, 5mm Durchmesser und 60 Meter lang, aus 100 % Polypropylen. Für Camping, Biwak und Ausrüstung. Achtung: kein Kletterseil.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/seil-5mm/"
@@ -164,9 +164,9 @@
 ],
 "images": 1,
 "name": "U.S. Army Badge",
-"on_sale": true,
+"on_sale": false,
 "price": "490",
-"regular": "890",
+"regular": "490",
 "short": "Original U.S. Army Badge aus gebrauchten Beständen, vertrieben von MFH. Ein Abzeichen für Sammler und Liebhaber von Militaria.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/u-s-army-batch/"
@@ -671,9 +671,9 @@
 ],
 "images": 1,
 "name": "Kleiderhaken für Einsatzgurt",
-"on_sale": true,
+"on_sale": false,
 "price": "890",
-"regular": "990",
+"regular": "890",
 "short": "Kleiderhaken für Einsatzgurt (Battle Belt) aus schwarzem Kunststoff, 73mm breit und 175mm hoch. So hängst du deinen Gurt geordnet im Schrank oder an der Garderobe auf.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/kleiderhacken-fuer-einsatzgurte/"
@@ -725,7 +725,7 @@
 "13226": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 2,
 "name": "B&T SPC9 Selbstladekarabiner",
@@ -739,7 +739,7 @@
 "13231": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 2,
 "name": "B&T SPC9G 9mm Para",
@@ -753,7 +753,7 @@
 "13233": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "B&T SPC9 SD PDW",
@@ -785,9 +785,9 @@
 ],
 "images": 8,
 "name": "Glock 19 Gen5/MOS/FS",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "88900",
+"regular": "84900",
 "short": "Die Glock 19 Gen 5 MOS FS verbindet Zuverlässigkeit, Präzision und Modularität. Diese 9mm-Pistole bietet ein modulares Optiksystem (MOS), vordere Serrations (FS) und alle Verbesserungen der Generation 5. Ideal für professionelle Anwender und Schiesssportbegeisterte. Lieferumfang: 2 Magazine 15 Schus",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-19-gen5-mos-fs/"
@@ -970,9 +970,9 @@
 ],
 "images": 5,
 "name": "MTM Case-Gard Munitionsboxen 4-CAN",
-"on_sale": true,
+"on_sale": false,
 "price": "7990",
-"regular": "8990",
+"regular": "7990",
 "short": "Munitionskiste MTM Case-Gard 4-CAN (AC4C) mit vier einzeln entnehmbaren 30-Cal-Boxen mit O-Ring-Dichtung. Aus Polypropylen, stapelbar, mit vier Verzurrpunkten. Aussen 597 x 287 x 191 mm.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/mtm-case-gard-4-can/"
@@ -984,9 +984,9 @@
 ],
 "images": 4,
 "name": "MTM Case-Gard Tactical Mag Can 223",
-"on_sale": true,
+"on_sale": false,
 "price": "4990",
-"regular": "5990",
+"regular": "4990",
 "short": "MTM Tactical Mag Can in Coyote für 15 AR-15-Magazine .223 / 5.56 (20 oder 30 Schuss), mit vorgeschnittenem Schaumstoff, O-Ring-Dichtung, zwei Verschlüssen, Laschen für drei Vorhängeschlösser und Stapelrippen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-tactical-mag-can-223/"
@@ -998,9 +998,9 @@
 ],
 "images": 6,
 "name": "MTM Case-Gard Ammo Crate ACR5",
-"on_sale": true,
+"on_sale": false,
 "price": "3490",
-"regular": "3990",
+"regular": "3490",
 "short": "MTM Case-Gard Ammo Crate ACR5: stapelbare Utility Box, aussen 48.3 x 40 x 13.5 cm, innen 37.3 x 35.3 x 11.4 cm, mit O-Ring-Dichtung, zwei Schlosslaschen und zwei Griffen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-ammo-crate-acr5/"
@@ -1012,9 +1012,9 @@
 ],
 "images": 7,
 "name": "MTM Case-Gard Ammo Crate ACR8",
-"on_sale": true,
+"on_sale": false,
 "price": "3990",
-"regular": "4490",
+"regular": "3990",
 "short": "MTM Case-Gard Ammo Crate ACR8 in Dark Earth: stapelbare Box aus schlagfestem Polypropylen, aussen 48.3 x 40 x 20.3 cm, innen 35.6 x 34.3 x 18.4 cm, bis 38.5 kg, mit O-Ring-Dichtung, zwei Schlossösen und vier Zurrpunkten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-ammo-crate-acr8/"
@@ -1026,9 +1026,9 @@
 ],
 "images": 5,
 "name": "MTM Case-Gard Ammo Crate ACR12",
-"on_sale": true,
+"on_sale": false,
 "price": "3990",
-"regular": "4490",
+"regular": "3990",
 "short": "MTM Case-Gard Ammo Crate ACR12: stapelbare Utility Box aus Polypropylen, innen 34.3 x 33.3 x 30.7 cm, mit O-Ring-Dichtung, zwei Schlosslaschen und zwei Griffen für bis zu 45 kg.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-ammo-crate-acr12/"
@@ -1040,9 +1040,9 @@
 ],
 "images": 6,
 "name": "MTM CASE-GARD, Munitionsboxen 5-CAN AC5C",
-"on_sale": true,
+"on_sale": false,
 "price": "7990",
-"regular": "8990",
+"regular": "7990",
 "short": "Die MTM 5-Can AC5C ist eine Kiste mit fünf abgedichteten Munitionsdosen AC15 aus Polypropylen. Jede Dose fasst bis zu 650 Patronen 9mm oder 400 Patronen .45 ACP oder .223. Kiste und Dosen sind stapelbar.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/mtm-case-gard-munitionsboxen-5-can-ac5c/"
@@ -1089,34 +1089,6 @@
 "short": "B&T APC223 PRO Halbautomat im Kaliber .223 Remington mit 222 mm Lauflänge. Kompakte Selbstladebüchse mit Gaskolbensystem, hydraulischem Buffer und beidseitiger Bedienung für höchste Präzision und Zuverlässigkeit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-apc223-pro-222mm-halbautomat-223-remington/"
-},
-"13713": {
-"cats": [
-"Brügger & Thomet",
-"Maschinenpistolen"
-],
-"images": 4,
-"name": "B&T Maschinenpistole APC9 PRO",
-"on_sale": false,
-"price": "266350",
-"regular": "266350",
-"short": "APC in Kurzwaffenkalibern Die APC-Varianten für Kurzwaffenmunition werden als Halb- oder Vollautomaten in einer breiten Kaliberpalette angeboten (9x19mm, 10mm Auto .40 S&W und .45 ACP). Die APC in Kurzwaffenkalibern bietet eine überzeugende Speziallösung für die strategische Beschaffung : Die Griffs",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/bt-maschinenpistole-apc9-pro/"
-},
-"13718": {
-"cats": [
-"Brügger & Thomet",
-"Maschinenpistolen"
-],
-"images": 4,
-"name": "B&T Maschinenpistole APC9 PRO G",
-"on_sale": false,
-"price": "266350",
-"regular": "266350",
-"short": "APC in Kurzwaffenkalibern Die APC-Varianten für Kurzwaffenmunition werden als Halb- oder Vollautomaten in einer breiten Kaliberpalette angeboten (9x19mm, 10mm Auto .40 S&W und .45 ACP). Die APC in Kurzwaffenkalibern bietet eine überzeugende Speziallösung für die strategische Beschaffung : Die Griffs",
-"stock": "available-on-backorder",
-"url": "https://armatum.ch/produkt/bt-maschinenpistole-apc9-pro-g/"
 },
 "13723": {
 "cats": [
@@ -1704,7 +1676,7 @@
 "14084": {
 "cats": [
 "Beretta",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 4,
 "name": "Beretta PMXs",
@@ -1722,9 +1694,9 @@
 ],
 "images": 1,
 "name": "Ruger American Rimfire Standard «Swiss Edition» Set mit Alot Zielfernrohr 4×32 und Montage",
-"on_sale": true,
+"on_sale": false,
 "price": "62900",
-"regular": "73650",
+"regular": "62900",
 "short": "Set: Die Ruger American Rimfire Standard «Swiss Edition» in .22 LR inklusive Alot Zielfernrohr 4×32 und Montage 1″ Weaver . Kleinkalibergewehr mit Edelstahl-Lauf, einstellbarem Abzug und ergonomischem Schaft für Jagd, Sport und Training.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/ruger-american-rimfire-standard-swiss-edition/"
@@ -1977,9 +1949,9 @@
 ],
 "images": 1,
 "name": "HS SF19 Elite 3.8 RDR",
-"on_sale": true,
+"on_sale": false,
 "price": "57900",
-"regular": "65500",
+"regular": "57900",
 "short": "Die HS SF19 Elite 3.8 RDR ist eine kompakte Selbstladepistole im Kaliber 9mm mit einem 3,8-Zoll-Lauf und Red Dot Ready-Funktion. Ideal für präzises Schiessen und tägliches Tragen, bietet sie hervorragende Leistung und Ergonomie.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hs-sf19-elite-3-8-rdr/"
@@ -2103,9 +2075,9 @@
 ],
 "images": 2,
 "name": "SIG SAUER M17",
-"on_sale": true,
+"on_sale": false,
 "price": "119900",
-"regular": "129900",
+"regular": "119900",
 "short": "Sig Sauer M17 9x19mm in Coyote: Full-Size-Pistole auf Basis der P320 mit 4.7″ Lauf, SIGLITE-Nachtvisier, manueller Sicherung und Optikschnitt für Rotpunktvisiere mit PRO-Footprint.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-m17/"
@@ -2187,9 +2159,9 @@
 ],
 "images": 4,
 "name": "Sordin Supreme Mil AUX Slim Headband",
-"on_sale": true,
-"price": "40410",
-"regular": "44900",
+"on_sale": false,
+"price": "39900",
+"regular": "39900",
 "short": "Der Sordin Supreme Mil AUX Slim mit Headband ist ein militärischer Gehörschutz mit AUX-Eingang und schlankem Design. Bietet hervorragende Dämpfung und Komfort für Profis in anspruchsvollen Umgebungen. Auslaufmodell: Sordin stellt dieses Modell nicht mehr her. Nach deiner Bestellung prüfen wir, ob es",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sordin-supreme-mil-aux-slim/"
@@ -2392,7 +2364,7 @@
 },
 "14519": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "SIG Sauer",
 "Sturmgewehre"
 ],
@@ -2441,9 +2413,9 @@
 ],
 "images": 1,
 "name": "SIG Sauer Magazin STGW90 20 Schuss mit Nocken",
-"on_sale": true,
-"price": "8075",
-"regular": "9090",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
 "short": "SIG Sauer Magazin STGW90 mit 20 Schuss und Nocken zum Koppeln, Kaliber 5.56x45mm / .223 Rem. Transluzentes Polymergehäuse in Olive Drab. Passend zu: Stgw 90, SG 550, SG 551, SG 552, SG 553",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-magazin-stgw90/"
@@ -3792,9 +3764,9 @@
 ],
 "images": 1,
 "name": "3M Peltor ARC Rail Helmadapter P3ADG-F SV/2",
-"on_sale": true,
-"price": "5310",
-"regular": "5900",
+"on_sale": false,
+"price": "5290",
+"regular": "5290",
 "short": "Der 3M Peltor ARC Rail Helmadapter P3ADG-F SV/2 ermöglicht die sichere Befestigung von Gehörschutz an taktischen Helmen. Robust, langlebig und einfach zu montieren.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-arc-rail-helmadapter-p3adg-f-sv-2-perfekte-integration-fuer-taktische-helme/"
@@ -3862,9 +3834,9 @@
 ],
 "images": 4,
 "name": "3M Peltor Gehörschutz ProTac III – schwarz",
-"on_sale": true,
-"price": "12510",
-"regular": "13900",
+"on_sale": false,
+"price": "12900",
+"regular": "12900",
 "short": "Elektronischer Kapselgehörschutz 3M Peltor ProTac III mit Kopfbügel in Schwarz: pegelabhängige Dämmung, SNR 32 dB, Audioeingang 3.5 mm, Abschaltautomatik und Batteriewarnung. Mit 2x AA Batterien.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-protac-iii-schwarz-fuer-professionellen-schutz/"
@@ -3960,9 +3932,9 @@
 ],
 "images": 6,
 "name": "3M Peltor Gehörschutz X3A – Rot/Grau",
-"on_sale": true,
-"price": "3591",
-"regular": "3990",
+"on_sale": false,
+"price": "3590",
+"regular": "3590",
 "short": "Der 3M Peltor Gehörschutz X3A bietet erstklassigen Schutz bis zu 33 dB in einem leichten, komfortablen Design. Für den Einsatz in lauten Umgebungen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-x3a-hoher-laermschutz-in-rot-grau/"
@@ -3974,9 +3946,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Gehörschutz X4A – Orange",
-"on_sale": true,
-"price": "4410",
-"regular": "4900",
+"on_sale": false,
+"price": "4390",
+"regular": "4390",
 "short": "Der 3M Peltor X4A Gehörschutz in Orange vereint exzellente Lärmdämmung von bis zu 33 dB mit hohem Tragekomfort und einem auffälligen Design für optimale Sichtbarkeit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-gehoerschutz-x4a-effektiver-schutz-in-orange/"
@@ -4002,9 +3974,9 @@
 ],
 "images": 1,
 "name": "3M Peltor Hygieneset HY21 zu SportTac",
-"on_sale": true,
-"price": "1341",
-"regular": "1490",
+"on_sale": false,
+"price": "1390",
+"regular": "1390",
 "short": "Das 3M Peltor Hygieneset HY21 umfasst Ersatzdichtungsringe und Schaumstoffeinlagen für den SportTac Gehörschutz. Garantiert optimale Hygiene und Schutzleistung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/3m-peltor-hygieneset-hy21-zu-sporttac-ersatzdichtungen-und-einlagen/"
@@ -4964,7 +4936,7 @@
 "16138": {
 "cats": [
 "German Sport Guns",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 6,
 "name": "GSG-9 Telescopic 9mm Para 10 Schuss 7.5″ Selbstladegewehr",
@@ -4978,7 +4950,7 @@
 "16146": {
 "cats": [
 "German Sport Guns",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 6,
 "name": "GSG-9 Kal. 9mm 7.5″ Fix Shaft (WES)",
@@ -4992,7 +4964,7 @@
 "16147": {
 "cats": [
 "German Sport Guns",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 4,
 "name": "GSG MP40 Standard Kal. 9mm",
@@ -5020,7 +4992,7 @@
 "16155": {
 "cats": [
 "Daniel Defense",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 3,
 "name": "Daniel Defense PCC SBR 8.3″ 9mm Para",
@@ -5813,9 +5785,9 @@
 ],
 "images": 4,
 "name": "Sig Sauer SG560",
-"on_sale": true,
-"price": "432250",
-"regular": "455000",
+"on_sale": false,
+"price": "431900",
+"regular": "431900",
 "short": "Sig Sauer SG560 in Schwarz: halbautomatisches Gewehr in .223 Rem / 5.56x45mm mit 20″ Lauf, verstellbarem Magpul-Schubschaft und M-LOK-Handschutz. Für Stgw-90-Magazine, mit Adapter auch PMAG.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg560-modulares-223-sturmgewehr-mit-20-zoll-lauf/"
@@ -5828,9 +5800,9 @@
 ],
 "images": 1,
 "name": "Sig Sauer SG563 LB",
-"on_sale": true,
-"price": "432250",
-"regular": "455000",
+"on_sale": false,
+"price": "431900",
+"regular": "431900",
 "short": "Sig Sauer SG563 LB in Schwarz: kompaktes halbautomatisches Gewehr in .223 Rem / 5.56x45mm mit 12″ Lauf, verstellbarem Magpul-Schubschaft und M-LOK-Handschutz. Für PMAG- und Stgw-90-Magazine.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg563-lb-kompaktes-223-sturmgewehr-mit-12-zoll-lauf/"
@@ -5944,9 +5916,9 @@
 ],
 "images": 1,
 "name": "Heckler & Koch MR223 A3 11″",
-"on_sale": true,
+"on_sale": false,
 "price": "339900",
-"regular": "349900",
+"regular": "339900",
 "short": "Die Heckler & Koch MR223 A3 11″ ist ein Halbautomat im Kaliber .223 Rem mit Gaskolben, kaltgehämmertem und freischwingendem Lauf, Slim-Line-Handschutz mit HKey-Schnittstellen, ausziehbarer Schulterstütze und beidseitigen Bedienelementen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/heckler-koch-mr223-a3-11-halbautomatisches-gewehr-223-rem-praezise-robust/"
@@ -6392,9 +6364,9 @@
 ],
 "images": 7,
 "name": "Burris Signature HD 8×42",
-"on_sale": true,
+"on_sale": false,
 "price": "47900",
-"regular": "52900",
+"regular": "47900",
 "short": "Burris Signature HD 8×42: Fernglas mit HD-Dachkantprisma aus BaK-4-Glas, 8-facher Vergrösserung und 42mm Objektiv. Stickstoffgefüllt und wasserdicht, verstellbare Augenmuscheln aus Aluminium, 658g, lebenslange Garantie.",
 "stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-8x42-hochwertiges-fernglas-mit-hd-optik/"
@@ -6406,9 +6378,9 @@
 ],
 "images": 6,
 "name": "Burris Signature HD 10×42",
-"on_sale": true,
+"on_sale": false,
 "price": "54900",
-"regular": "59900",
+"regular": "54900",
 "short": "Mit erstklassiger Bildqualität, robuster Bauweise und ergonomischem Design ist dieses Fernglas ein unverzichtbarer Begleiter für anspruchsvolle Outdoor-Enthusiasten.",
 "stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/signature-hd-10x42-hochwertiges-fernglas-mit-hd-optik/"
@@ -6420,9 +6392,9 @@
 ],
 "images": 5,
 "name": "Burris Signature HD 12×50",
-"on_sale": true,
+"on_sale": false,
 "price": "63900",
-"regular": "69900",
+"regular": "63900",
 "short": "Dank seiner überragenden optischen Qualität, wetterfesten Konstruktion und komfortablen Handhabung ist dieses Fernglas ein passender Begleiter für anspruchsvolle Nutzer.",
 "stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-12x50-leistungsstarkes-fernglas-mit-hd-optik/"
@@ -6434,9 +6406,9 @@
 ],
 "images": 7,
 "name": "Burris Signature HD 15×56",
-"on_sale": true,
+"on_sale": false,
 "price": "98900",
-"regular": "107900",
+"regular": "98900",
 "short": "Mit seiner beeindruckenden Vergrösserung und erstklassigen Lichtdurchlässigkeit ist dieses Fernglas ein passender Begleiter für anspruchsvolle Nutzer.",
 "stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-hd-15x56-hochleistungsfernglas-fuer-weite-entfernungen/"
@@ -6449,9 +6421,9 @@
 ],
 "images": 8,
 "name": "Burris Signature LRF 10×42",
-"on_sale": true,
+"on_sale": false,
 "price": "106900",
-"regular": "116900",
+"regular": "106900",
 "short": "Dieses leistungsstarke Fernglas überzeugt mit präziser Entfernungsmessung, exzellenter Optik und robuster Bauweise – geeignet für anspruchsvolle Outdoor-Nutzer. Entfernungsmesser bis 2377 Meter",
 "stock": "out-of-stock",
 "url": "https://armatum.ch/produkt/burris-signature-lrf-10x42-fernglas-mit-laser-entfernungsmesser-fuer-hoechste-praezision/"
@@ -6547,9 +6519,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS20 500g",
-"on_sale": true,
-"price": "6400",
-"regular": "6800",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
 "short": "Reload Swiss RS20 in der 500g-Dose: poröses, extrudiertes Blättchenpulver auf Nitrocellulose-Basis für Pistolenkaliber wie 9mm Luger, .38 Special und .40 S&W. Schüttdichte ca. 670 g/l.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs20-500g-hochwertiges-treibladungspulver-fuer-kurzwaffen/"
@@ -6561,9 +6533,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS36 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "11700",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Einbasiges Büchsenpulver von Reload Swiss, abgestimmt auf 7.62×39, auch für .223 Rem., .30-30 Win., .444 Marlin und .45-70 Govt. Ausgeglichenes Temperaturverhalten, 1kg-Dose.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs36-1000g-hochwertiges-treibladungspulver-fuer-223-rem-7-62x39/"
@@ -6575,9 +6547,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS12 500g",
-"on_sale": true,
-"price": "6400",
-"regular": "6800",
+"on_sale": false,
+"price": "6390",
+"regular": "6390",
 "short": "Geeignet für Wiederlader und Sportschützen , die auf Leistung und Sauberkeit setzen!",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/reload-swiss-rs12-500g-praezises-treibladungspulver-fuer-9mm-luger-45-acp/"
@@ -7109,7 +7081,7 @@
 "17490": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 3,
 "name": "B&T GHM9 Grashüpfermaus",
@@ -8205,7 +8177,7 @@
 },
 "18255": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 13,
@@ -8219,7 +8191,7 @@
 },
 "18269": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 6,
@@ -8264,9 +8236,9 @@
 ],
 "images": 2,
 "name": "Shotkam Gen4 Mini Schienenhalterung",
-"on_sale": true,
+"on_sale": false,
 "price": "2490",
-"regular": "4900",
+"regular": "2490",
 "short": "Schienenhalterung aus Aluminium mit Gummiauflagen für die ShotKam Gen 4 Mini. Sie klemmt auf Picatinny- oder Weaver-Schienen und braucht laut Hersteller 50 mm freie Schiene. Nicht passend für Gen 3 und Gen 4.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/shotkam-gen4-mini-schienenhalterung-praezise-stabil-montieren/"
@@ -8278,9 +8250,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS40 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "12000",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Reload Swiss RS40 in der Dose zu 1000g: extrudiertes, mit Nitroglycerin imprägniertes Büchsenpulver von Nitrochemie Wimmis für .222 Rem., .223 Rem., .300 Savage und .308 Win. mit leichten Geschossen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs40-pulver-1000g-fuer-223-rem-mehr/"
@@ -8292,9 +8264,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS14 400g",
-"on_sale": true,
+"on_sale": false,
 "price": "9990",
-"regular": "10200",
+"regular": "9990",
 "short": "Reload Swiss RS14 in der Dose zu 400g: poröses, extrudiertes T-Pulver mit geringer Schüttdichte für reduzierte Ladungen, leichte Cowboy-Action-Ladungen und Unterschall-Ladungen in Revolver- und Büchsenkalibern.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs14-pulver-400g-fuer-reduzierte-und-subsonic-ladungen/"
@@ -8307,9 +8279,9 @@
 ],
 "images": 19,
 "name": "Sig Sauer P211 GTO",
-"on_sale": true,
-"price": "379905",
-"regular": "399900",
+"on_sale": false,
+"price": "379900",
+"regular": "379900",
 "short": "Sig Sauer P211 GTO 9mm: Full-Size-Pistole im 2011-Stil mit 4.4″-Bull-Barrel, MACH3D-Kompensator, SIGLOC-PRO-Optikschnitt und Fiberoptik-Korn. Geliefert mit drei Stahlmagazinen à 17 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-p211-gto-9mm-pistole-mit-mach3d-kompensator-und-optic-ready-slide/"
@@ -9361,9 +9333,9 @@
 ],
 "images": 6,
 "name": "Sig Sauer P211-GTO RXSL 9mm",
-"on_sale": true,
-"price": "446405",
-"regular": "469900",
+"on_sale": false,
+"price": "445900",
+"regular": "445900",
 "short": "Sig Sauer P211-GTO RXSL 9mm: Full-Size-Pistole mit ab Werk montiertem ROMEO-X PRO Rotpunktvisier, 4.4″-Bull-Barrel mit MACH3D-Kompensator und XRAY3-Visierung. Mit Stahlmagazinen für 23 und 21 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-p211-gto-rxsl-9mm-pistole-mit-romeo-x-pro-und-mach3d-kompensator/"
@@ -9823,8 +9795,8 @@
 },
 "19100": {
 "cats": [
-"Schalldämpfer-Zubehör",
-"Brügger & Thomet"
+"Brügger & Thomet",
+"Schalldämpfer-Zubehör"
 ],
 "images": 5,
 "name": "B&T HUB Adapter QDM – für Print-X (M.A.R.S. QD)",
@@ -10222,9 +10194,9 @@
 ],
 "images": 6,
 "name": "Sig Sauer P211 GTO Combat",
-"on_sale": true,
-"price": "379905",
-"regular": "399900",
+"on_sale": false,
+"price": "379900",
+"regular": "379900",
 "short": "Sig Sauer P211 GTO in Coyote Brown: 9mm-Sportpistole im 2011-Stil mit 4.4″-Bull-Barrel, MACH3D-Kompensator und SIGLOC-PRO-Optikschnitt. Geliefert mit Stahlmagazinen für 23 und 21 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-p211-gto-combat-mach3d-compensator/"
@@ -10343,7 +10315,7 @@
 },
 "19353": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 7,
@@ -10357,7 +10329,7 @@
 },
 "19362": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 7,
@@ -10558,9 +10530,9 @@
 ],
 "images": 3,
 "name": "Cyclops TF-350 LED Taschenlampe",
-"on_sale": true,
+"on_sale": false,
 "price": "2790",
-"regular": "3290",
+"regular": "2790",
 "short": "Die Cyclops TF-350 ist eine kompakte, robuste LED-Taschenlampe mit hoher Leuchtkraft und intuitiver Bedienung. Ideal für Jagd, Schiesssport und Outdoor-Aktivitäten.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/cyclops-tf-350-led-taschenlampe/"
@@ -10895,9 +10867,9 @@
 ],
 "images": 1,
 "name": "Glock 17 Gen6 OR/FS",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "92600",
+"regular": "84900",
 "short": "Die Glock G17 Gen 6 überzeugt mit modernisiertem Abzug, verbessertem Rückstossverhalten, optimierter Ergonomie und Optics-Ready-Schnittstelle für maximale Leistung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-17-gen6-neue-gen-6-pistole-mit-verbessertem-abzug-und-optics-ready/"
@@ -10909,9 +10881,9 @@
 ],
 "images": 1,
 "name": "Glock 19 Gen6 OR/FS",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "92600",
+"regular": "84900",
 "short": "Glock 19 Gen6 in 9mm Luger: kompakte Pistole mit Marksman Lauf, RTF6-Griffstruktur, beidseitigem Verschlussfanghebel, Optikvorbereitung und 15 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-19-gen6-kompakte-gen-6-pistole-mit-neuem-abzug-und-optics-ready/"
@@ -10923,9 +10895,9 @@
 ],
 "images": 1,
 "name": "Glock 45 Gen6 OR/FS",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "92600",
+"regular": "84900",
 "short": "Die Glock 45 Gen6 kombiniert den grossen Griff mit 17 Schuss und den kompakten Schlitten mit 102-mm-Lauf. Neu sind der flache Abzug, die RTF6-Grifftextur und das Gen6 Optic Ready System. Für Sportschützen, die eine vielseitige 9-mm-Pistole suchen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/glock-45-gen6-moderne-hybridpistole-der-gen-6-mit-verbessertem-abzug/"
@@ -10937,9 +10909,9 @@
 ],
 "images": 1,
 "name": "Glock 49 Gen6 OR/FS",
-"on_sale": true,
+"on_sale": false,
 "price": "84900",
-"regular": "92600",
+"regular": "84900",
 "short": "Glock 49 Gen6 in 9mm Luger: langer Schlitten mit kompaktem Griff, 114 mm Marksman Lauf, RTF6-Griffstruktur, Optikvorbereitung und 15-Schuss-Magazin.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-49-gen6-vielseitige-gen-6-cross-over-pistole-mit-modernisiertem-abzug/"
@@ -11037,9 +11009,9 @@
 ],
 "images": 1,
 "name": "Sig Sauer SG561 14.5 Zoll 5.56×45",
-"on_sale": true,
-"price": "432155",
-"regular": "454900",
+"on_sale": false,
+"price": "431900",
+"regular": "431900",
 "short": "Halbautomatisches Gewehr in .223 Rem / 5.56x45mm mit 14.5″ Lauf und Drall 1:7, schwarz. Inklusive STANAG-Adapter für AR15-Magazine, Magazin 10/30 Schuss und Transportkoffer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg561-14-5-zoll-5-56x45-mit-stanag-adapter/"
@@ -11080,9 +11052,9 @@
 ],
 "images": 1,
 "name": "Sig Sauer SG563 SB 9″ 5.56×45",
-"on_sale": true,
-"price": "432155",
-"regular": "454900",
+"on_sale": false,
+"price": "431900",
+"regular": "431900",
 "short": "Kürzeste Version der SG56x-Familie in .223 Rem / 5.56x45mm mit 9″ Lauf und Drall 1:7, schwarz. Inklusive STANAG-Adapter für AR15-Magazine, Magazin 10/30 Schuss und Transportkoffer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg563-sb-9-zoll-5-56x45-mit-stanag-adapter/"
@@ -11109,9 +11081,9 @@
 ],
 "images": 2,
 "name": "Sig Sauer SG563 SB 9″ 5.56×45 FDE",
-"on_sale": true,
-"price": "441655",
-"regular": "464900",
+"on_sale": false,
+"price": "440900",
+"regular": "440900",
 "short": "Kürzeste Version der SG56x-Familie in .223 Rem / 5.56x45mm mit 9″ Lauf und Drall 1:7. Inklusive STANAG-Adapter für AR15-Magazine, Magazin 10/30 Schuss und Transportkoffer, Farbe FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg563-sb-9-5-56x45-fde/"
@@ -11124,9 +11096,9 @@
 ],
 "images": 2,
 "name": "Sig Sauer SG561 14.5 Zoll 5.56×45 in FDE",
-"on_sale": true,
-"price": "441655",
-"regular": "464900",
+"on_sale": false,
+"price": "440900",
+"regular": "440900",
 "short": "Halbautomatisches Gewehr in .223 Rem / 5.56x45mm mit 14.5″ Lauf und Drall 1:7. Inklusive STANAG-Adapter für AR15-Magazine, Magazin 10/30 Schuss und Transportkoffer, Farbe FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg561-14-5-zoll-5-56x45-fde/"
@@ -11139,9 +11111,9 @@
 ],
 "images": 3,
 "name": "Sig Sauer SG563 LB in FDE",
-"on_sale": true,
-"price": "441750",
-"regular": "465000",
+"on_sale": false,
+"price": "440900",
+"regular": "440900",
 "short": "Kompakte Selbstladebüchse in .223 Rem / 5.56x45mm mit 12″ Lauf, Magpul-Schubschaft und M-LOK Handschutz. Beidhändige Bedienung, nimmt PMAG und Stgw 90 Magazine auf, Farbe FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg563-lb-fde/"
@@ -11154,9 +11126,9 @@
 ],
 "images": 3,
 "name": "Sig Sauer SG560 in FDE",
-"on_sale": true,
-"price": "441655",
-"regular": "464900",
+"on_sale": false,
+"price": "440900",
+"regular": "440900",
 "short": "Halbautomatisches Gewehr in .223 Rem / 5.56x45mm mit 20″ Lauf, verstellbarem Magpul-Schubschaft, Magpul-Griff und M-LOK Handschutz. Nimmt PMAG und Stgw 90 Magazine auf, Farbe FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-sg560-fde/"
@@ -11284,9 +11256,9 @@
 ],
 "images": 1,
 "name": "Sig Sauer Cross .308",
-"on_sale": true,
-"price": "233605",
-"regular": "245900",
+"on_sale": false,
+"price": "232900",
+"regular": "232900",
 "short": "Leichtes Repetiergewehr in .308 Win mit 16″ Lauf, Drall 1:10″ und Gewinde 5/8×24 UNEF. Klappbarer, verstellbarer Schaft, M-LOK Handschutz, Picatinny-Schiene und AICS-Magazin mit 5 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-cross-308-repetiergewehr-16-zoll/"
@@ -14298,9 +14270,9 @@
 ],
 "images": 13,
 "name": "Vortex Optics Razor Gen III 6-36×56 FFP EBR-7D MRAD",
-"on_sale": true,
+"on_sale": false,
 "price": "399900",
-"regular": "402900",
+"regular": "399900",
 "short": "Professionelles Long-Range-Zielfernrohr mit FFP-Absehen, 6–36x Vergrösserung, robuster Mechanik und kompromissloser optischer Leistung.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/vortex-razor-gen-iii-ffp-6-36x56-mrad-zielfernrohr/"
@@ -14567,7 +14539,7 @@
 },
 "20601": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Ruger"
 ],
 "images": 1,
@@ -25633,7 +25605,7 @@
 "21723": {
 "cats": [
 "CZ",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 3,
 "name": "CZ Scorpion EVO 3 S1 AR Stock 9mm Para schwarz – Taktische PCC mit AR-Schulterstütze ohne Magazin",
@@ -26065,9 +26037,9 @@
 ],
 "images": 4,
 "name": "Sig Sauer P211 GTO EQUINOX",
-"on_sale": true,
-"price": "389405",
-"regular": "409900",
+"on_sale": false,
+"price": "388900",
+"regular": "388900",
 "short": "Die SIG Sauer P211-GTO Equinox ist eine Full-Size-Sportpistole im Kaliber 9x19mm aus der Custom-Works-Reihe, mit 4.4″-Bull-Barrel, MACH3D-Kompensator, SIG-LOC-PRO-Verschluss und Magazinen à 23 und 21 Schuss.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-p211-gto-equinox-9mm-custom-works-pistole/"
@@ -26204,9 +26176,9 @@
 ],
 "images": 7,
 "name": "Sig 552-1 Commando 5.56x45mm",
-"on_sale": true,
+"on_sale": false,
 "price": "499900",
-"regular": "599900",
+"regular": "499900",
 "short": "Die SIG 552-1 Commando ist eine gebrauchte Halbautomat-Occasion im Kaliber 5.56x45mm mit Umbau auf 553, Aimpoint Micro, Streamlight-Waffenlampe, B&T Handschutz und SIG Schubschaft. Gepflegt, ca. 1500 Schuss, für Sportschützen und Sammler.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sig-552-1-commando-umbau-auf-553-mit-premium-zubehoer/"
@@ -26557,9 +26529,9 @@
 ],
 "images": 3,
 "name": "Glock 45 Gen6/DC8/Combo mit COA Kal. 9mm Para",
-"on_sale": true,
+"on_sale": false,
 "price": "147900",
-"regular": "152900",
+"regular": "147900",
 "short": "Glock 45 Gen6 COA: kompakter Schlitten, Full-Size-Griff mit 17 Schuss, Aimpoint COA über A-CUT und Marksman Lauf im Kaliber 9mm Luger.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-45-gen6-coa-pistole-kaufen-dc8-combo-mit-optik/"
@@ -36975,9 +36947,9 @@
 ],
 "images": 3,
 "name": "Hornady Custom .300 Blackout 135 gr FTX",
-"on_sale": true,
+"on_sale": false,
 "price": "3990",
-"regular": "4990",
+"regular": "3990",
 "short": "Hornady Custom .300 Blackout mit 135gr FTX-Geschoss: von Hand kontrollierte Fabrikladung mit V0 635 m/s. Packung mit 20 Patronen.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hornady-300-blackout-kaufen-135gr-ftx-jagdmunition/"
@@ -39503,9 +39475,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS50 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "11700",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Treibladungspulver für Büchsenpatronen. Präzise, konstant und ideal für Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/reload-swiss-rs50-pulver-1000g/"
@@ -39517,9 +39489,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS52 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "12000",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Reload Swiss RS52 in der Dose zu 1000g: extrudiertes, mit Nitroglycerin imprägniertes Büchsenpulver von Nitrochemie Wimmis mit flachem Temperaturverhalten. Gängige Kaliber laut Hersteller: .308 Win., .30-06 Springfield, 6mm BR Norma, 7mm-08 Remington und 8×57 IS.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs52-pulver-1000g/"
@@ -39531,9 +39503,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS60 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "11700",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Reload Swiss RS60 in der 1kg-Dose: extrudiertes 1-Loch Büchsenpulver von Nitrochemie Wimmis, Schüttdichte ca. 970 g/l, für leistungsstarke Laborierungen wie .30-06 Springfield.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/reload-swiss-rs60-pulver-1000g/"
@@ -39545,9 +39517,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS62 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "11700",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Reload Swiss RS62 in der Dose zu 1000g: extrudiertes, mit Campher behandeltes Büchsenpulver von Nitrochemie Wimmis mit ausgewogenem Temperaturverhalten. Gängige Kaliber laut Hersteller: .270 Win., .30-06 Springfield, 7mm-08 Remington und 7.62x54R.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/reload-swiss-rs62-pulver-1000g/"
@@ -39559,9 +39531,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS70 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "12000",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Extrem leistungsstarkes Treibladungspulver für Long Range. Präzise, konstant und energieeffizient.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/reload-swiss-rs70-pulver-1000g/"
@@ -39573,9 +39545,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS80 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "12000",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Extrem langsames Hochleistungspulver für Long Range. Maximale Energie und höchste Präzision.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/pulver-reload-swiss-rs80-1000g/"
@@ -39601,9 +39573,9 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS76 1000g",
-"on_sale": true,
-"price": "11200",
-"regular": "12000",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Reload Swiss RS76 in der 1000g-Dose: extrudiertes, einbasiges Büchsenpulver mit Nitroglycerin-Imprägnierung und bleifreiem Entkupferungszusatz, empfohlen für Magnum-Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/pulver-reload-swiss-rs76-1000g/"
@@ -39616,9 +39588,9 @@
 ],
 "images": 1,
 "name": "Hornady Subsonic 7.62×39 255 gr Sub-X",
-"on_sale": true,
+"on_sale": false,
 "price": "4490",
-"regular": "4800",
+"regular": "4490",
 "short": "Hornady Subsonic 7.62×39 mit 255gr Sub-X-Geschoss: Unterschall-Patrone mit Flex-Tip-Hohlspitze für das Schiessen mit Schalldämpfer, V0 320 m/s. Packung mit 20 Patronen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-subsonic-7-62x39-255gr-sub-x/"
@@ -39644,9 +39616,9 @@
 ],
 "images": 2,
 "name": "Swiss Tactical Rescue Knife Rettungsmesser",
-"on_sale": true,
+"on_sale": false,
 "price": "1490",
-"regular": "2490",
+"regular": "1490",
 "short": "Rettungsmesser mit Gurtschneider und Glasbrecher. Kompakt, robust und ideal für Notfälle.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tactical-rescue-knife-swiss-rettungsmesser/"
@@ -40227,9 +40199,9 @@
 ],
 "images": 2,
 "name": "SIG PE90 Standard Sturmgewehr 5.56×45 Grün",
-"on_sale": true,
-"price": "366605",
-"regular": "387900",
+"on_sale": false,
+"price": "365900",
+"regular": "365900",
 "short": "Das SIG PE90 Standard ist die halbautomatische Zivilausführung des Schweizer Stgw 90 im Kaliber 5.56x45mm, in Grün, mit 20″-Lauf, Kunststoff-Klappschaft, zweistufigem Gasregler und Magazin à 20 Schuss. Für Sportschützen und Sammler.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-pe90-standard/"
@@ -40242,9 +40214,9 @@
 ],
 "images": 1,
 "name": "SIG PE90 Standard Sturmgewehr 5.56×45 schwarz",
-"on_sale": true,
-"price": "366605",
-"regular": "387900",
+"on_sale": false,
+"price": "365900",
+"regular": "365900",
 "short": "Das SIG PE90 Standard ist die halbautomatische Zivilausführung des Schweizer Stgw 90 im Kaliber 5.56x45mm, in Schwarz, mit 20″-Lauf, Kunststoff-Klappschaft, zweistufigem Gasregler und Magazin à 20 Schuss. Für Sportschützen und Sammler.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-pe90-standard-sturmgewehr-5-56x45-schwarz/"
@@ -40257,9 +40229,9 @@
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG550 30 Schuss ohne Nocken",
-"on_sale": true,
-"price": "10355",
-"regular": "10900",
+"on_sale": false,
+"price": "9990",
+"regular": "9990",
 "short": "SIG SG550 Magazin für 30 Patronen .223 Rem / 5.56x45mm, Ausführung ohne Nocken, Gehäuse olivgrün und durchscheinend (ODT).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sg550-magazin-30-schuss/"
@@ -40272,9 +40244,9 @@
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG550 30 Schuss mit Nocken",
-"on_sale": true,
-"price": "10355",
-"regular": "10900",
+"on_sale": false,
+"price": "9990",
+"regular": "9990",
 "short": "SIG Sauer SG550 Magazin mit Nocken für 30 Patronen .223 Rem / 5.56x45mm. Originalmagazin für die SG550-Plattform, koppelbar über Nocken, transluzent in Olive Drab.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/sig-sg550-magazin-30-schuss-mit-nocken/"
@@ -41682,7 +41654,7 @@
 "25244": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 4,
 "name": "B&T APC9 SD PRO Halbautomat 9mm Para",
@@ -44130,9 +44102,9 @@
 ],
 "images": 1,
 "name": "SIG Sauer Wangenauflage Schwarz für Stgw 90 Kolben",
-"on_sale": true,
-"price": "10925",
-"regular": "11690",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Wangenauflage von SIG Sauer in Schwarz für den Kolben des Stgw 90 (SIG 550/551/552/553). Sie hebt die Auflage der Wange an, damit dein Auge hinter Diopter oder Optik richtig liegt.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-wangenauflage-schwarz-fuer-stgw-90/"
@@ -44146,9 +44118,9 @@
 ],
 "images": 1,
 "name": "SIG Sauer Wangenauflage Grün für Stgw 90 Kolben",
-"on_sale": true,
-"price": "10925",
-"regular": "11690",
+"on_sale": false,
+"price": "10900",
+"regular": "10900",
 "short": "Die SIG Sauer Wangenauflage in Grün verbessert die Anschlagposition und sorgt für eine konstante Kopfhaltung hinter Diopter oder Optik. Eine ideale Ergänzung für Sportschützen, die mehr Komfort und Präzision erreichen möchten.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-wangenauflage-gruen-fuer-stgw-90/"
@@ -44420,9 +44392,9 @@
 ],
 "images": 4,
 "name": "Akkar Karatay 612 Torso OD Green Kal. 12/76 Repetierflinte",
-"on_sale": true,
+"on_sale": false,
 "price": "32900",
-"regular": "36900",
+"regular": "32900",
 "short": "Die Akkar Karatay 612 Torso in OD Green ist eine Repetierflinte mit Pump-Action im Kaliber 12/76, mit 15″ Lauf und 5 Schuss Magazinkapazität. Für Sportschützen und das Flintentraining.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/akkar-karatay-612-od-green-kal-12-76/"
@@ -44463,9 +44435,9 @@
 ],
 "images": 2,
 "name": "Tikka T3x CTR Bifrost 6.5 Creedmoor 24″ GRS Schaft",
-"on_sale": true,
+"on_sale": false,
 "price": "199900",
-"regular": "205800",
+"regular": "199900",
 "short": "Die Tikka T3x CTR Bifrost kombiniert einen präzisen 24-Zoll-Lauf mit dem ergonomischen GRS Bifrost Schaft. Das Long-Range-Gewehr im Kaliber 6.5 Creedmoor bietet höchste Präzision, umfangreiche Verstellmöglichkeiten und bewährte Tikka Qualität.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-t3x-ctr-bifrost-6-5-creedmoor-24/"
@@ -44477,9 +44449,9 @@
 ],
 "images": 2,
 "name": "Tikka T3x CTR Bifrost .308 Win 24″ GRS Schaft",
-"on_sale": true,
+"on_sale": false,
 "price": "199900",
-"regular": "205800",
+"regular": "199900",
 "short": "Die Tikka T3x CTR Bifrost im Kaliber .308 Winchester verbindet einen präzisen 24-Zoll-Lauf mit dem ergonomischen GRS Bifrost Schaft. Das vielseitige Präzisionsgewehr eignet sich ideal für Long Range, sportliches Schiessen und anspruchsvolle Schützen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tikka-t3x-ctr-bifrost-308-win-24/"
@@ -47163,7 +47135,7 @@
 "27696": {
 "cats": [
 "Daniel Defense",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 4,
 "name": "Daniel Defense PCC 916 16 Zoll 9×19",
@@ -54966,9 +54938,9 @@
 ],
 "images": 3,
 "name": "Eotech EXPS3-0 Schwarz",
-"on_sale": true,
-"price": "94990",
-"regular": "101950",
+"on_sale": false,
+"price": "94900",
+"regular": "94900",
 "short": "Eotech EXPS3-0 holografisches Zielgerät mit 68 MOA Ring und 1 MOA Dot. 1x Vergrösserung, 20 Tageslicht- und 10 Nachtsichtstufen, seitliche Bedienelemente sowie QD-Montage für Picatinny. Nachtsichtkompatibel, CR123-Batterie, Farbe Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-exps3-0-red-dot-schwarz/"
@@ -54980,9 +54952,9 @@
 ],
 "images": 3,
 "name": "Eotech EXPS3-2 Schwarz",
-"on_sale": true,
+"on_sale": false,
 "price": "99900",
-"regular": "101950",
+"regular": "99900",
 "short": "Eotech EXPS3-2 holografisches Zielgerät mit 68 MOA Ring und zwei 1 MOA Dots. 1x Vergrösserung, 20 Tageslicht- und 10 Nachtsichtstufen, seitliche Bedienelemente sowie QD-Montage für Picatinny. Nachtsichtkompatibel, CR123-Batterie, Farbe Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-exps3-2-red-dot-schwarz/"
@@ -54994,9 +54966,9 @@
 ],
 "images": 3,
 "name": "Eotech EXPS3-4 Schwarz",
-"on_sale": true,
+"on_sale": false,
 "price": "99900",
-"regular": "101950",
+"regular": "99900",
 "short": "Eotech EXPS3-4 holografisches Zielgerät mit 68 MOA Ring und vier 1 MOA Dots. 1x Vergrösserung, 20 Tageslicht- und 10 Nachtsichtstufen, seitliche Bedienelemente sowie QD-Montage für Picatinny. Nachtsichtkompatibel, CR123-Batterie, Farbe Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-exps3-4-red-dot-schwarz/"
@@ -55008,9 +54980,9 @@
 ],
 "images": 3,
 "name": "Eotech EXPS3-0 Tan",
-"on_sale": true,
+"on_sale": false,
 "price": "99900",
-"regular": "104200",
+"regular": "99900",
 "short": "Eotech EXPS3-0 holografisches Zielgerät in Tan mit 68 MOA Ring und 1 MOA Dot. 1x Vergrösserung, 20 Tageslicht- und 10 Nachtsichtstufen, seitliche Bedienelemente sowie QD-Montage für Picatinny. Nachtsichtkompatibel und mit CR123-Batterie betrieben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-exps3-0-red-dot-tan/"
@@ -55022,9 +54994,9 @@
 ],
 "images": 3,
 "name": "Eotech EXPS3-2 Tan",
-"on_sale": true,
+"on_sale": false,
 "price": "99900",
-"regular": "104200",
+"regular": "99900",
 "short": "Eotech EXPS3-2 holografisches Zielgerät in Tan mit 68 MOA Ring und zwei 1 MOA Dots. 1x Vergrösserung, 20 Tageslicht- und 10 Nachtsichtstufen, seitliche Bedienelemente sowie QD-Montage für Picatinny. Nachtsichtkompatibel und mit CR123-Batterie betrieben.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/eotech-exps3-2-red-dot-tan/"
@@ -58333,7 +58305,7 @@
 "30676": {
 "cats": [
 "KRISS",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 3,
 "name": "KRISS Vector SBR Gen2 Enhanced 9mm Para",
@@ -58361,7 +58333,7 @@
 "30686": {
 "cats": [
 "KRISS",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector SBR Gen3 9mm Para",
@@ -65269,7 +65241,7 @@
 "32861": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 7,
 "name": "B&T KH9-C Halbautomat 9mm Para",
@@ -65283,7 +65255,7 @@
 "32864": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 4,
 "name": "B&T KH9-S Halbautomat 9mm Para",
@@ -84668,7 +84640,7 @@
 },
 "39451": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 2,
@@ -84682,7 +84654,7 @@
 },
 "39453": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 2,
@@ -84696,7 +84668,7 @@
 },
 "39455": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 2,
@@ -84710,7 +84682,7 @@
 },
 "39457": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 1,
@@ -84724,7 +84696,7 @@
 },
 "39459": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "Springfield Armory"
 ],
 "images": 2,
@@ -93543,7 +93515,7 @@
 },
 "40843": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector CRB Gen3 Halbautomat 9mm Para 16″ schwarz",
@@ -93570,7 +93542,7 @@
 },
 "40845": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector CRB Gen2 Halbautomat 9mm Para 16″ schwarz",
@@ -94017,7 +93989,7 @@
 },
 "40885": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector CRB Gen2 Halbautomat 9mm Para 16″ Alpine",
@@ -94030,7 +94002,7 @@
 },
 "40886": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector CRB Gen2 Halbautomat 9mm Para 16″ FDE",
@@ -94043,7 +94015,7 @@
 },
 "40887": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector CRB Gen2 Halbautomat .45 ACP 16″ schwarz",
@@ -94056,7 +94028,7 @@
 },
 "40888": {
 "cats": [
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 1,
 "name": "KRISS Vector 22 CRB Halbautomat .22 LR 16″ Alpine",
@@ -107180,7 +107152,7 @@
 },
 "42155": {
 "cats": [
-"Maschinenpistolen",
+"Pistolenkaliber-Karabiner (PCC)",
 "SIG Sauer"
 ],
 "images": 1,
@@ -118842,7 +118814,7 @@
 "45195": {
 "cats": [
 "Brügger & Thomet",
-"Maschinenpistolen"
+"Pistolenkaliber-Karabiner (PCC)"
 ],
 "images": 2,
 "name": "B&T Halbautomat GHM9 Compact SIG P320 – Kaliber 9x19mm",
@@ -125309,5 +125281,640 @@
 "short": "Beretta Competition Belt in Grösse 100 cm: steifer Wettkampfgürtel aus Cordura für IPSC, mit Klettverschluss und Innengürtel für die Gürtelschlaufen. Artikelnummer E02644.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/beretta-competition-belt-wettkampfguertel-100-cm-e02644/"
+},
+"47399": {
+"cats": [
+"Magazintaschen",
+"Pitchfork Systems"
+],
+"images": 3,
+"name": "Pitchfork Closed Double Pistol Magazine Pouch – Black",
+"on_sale": false,
+"price": "3495",
+"regular": "3495",
+"short": "Geschlossene Doppeltasche in Schwarz für zwei Pistolenmagazine. Klappen mit Hypalon-Ende, elastisches Zugband für festen Sitz, MOLLE-Montage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-closed-double-pistol-magazine-pouch-black/"
+},
+"47400": {
+"cats": [
+"Magazintaschen",
+"Pitchfork Systems"
+],
+"images": 3,
+"name": "Pitchfork Open Single Pistol Magazine Pouch – Black",
+"on_sale": false,
+"price": "2495",
+"regular": "2495",
+"short": "Offene Magazintasche in Schwarz für ein zweireihiges Pistolenmagazin. Verstellbare Zuglasche aus Hypalon, rutschhemmendes Innenfutter, MOLLE-Montage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-open-single-pistol-magazine-pouch-black/"
+},
+"47401": {
+"cats": [
+"Magazintaschen",
+"Pitchfork Systems"
+],
+"images": 3,
+"name": "Pitchfork Open Single Rifle Magazine Pouch – Black",
+"on_sale": false,
+"price": "2995",
+"regular": "2995",
+"short": "Offene Magazintasche in Schwarz für ein Gewehrmagazin in 5.56 / .223, auch für SIG- und AK-Magazine. Verstellbare Zuglasche, rutschhemmendes Innenfutter, MOLLE-Montage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-open-single-rifle-magazine-pouch-black/"
+},
+"47402": {
+"cats": [
+"Magazintaschen",
+"Pitchfork Systems"
+],
+"images": 2,
+"name": "Pitchfork Open Single SMG Magazine Pouch – Black",
+"on_sale": false,
+"price": "2995",
+"regular": "2995",
+"short": "Offene Magazintasche in Schwarz für ein Magazin von MP5, MP9 und ähnlichen Waffen oder ein langes Pistolenmagazin. Verstellbare Zuglasche, MOLLE-Montage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-open-single-smg-magazine-pouch-black/"
+},
+"47403": {
+"cats": [
+"Pitchfork Systems",
+"Rucksack / Taschen"
+],
+"images": 2,
+"name": "Pitchfork Vertical Utility Pouch Small – Black",
+"on_sale": false,
+"price": "3595",
+"regular": "3595",
+"short": "Kleine, hochformatige Mehrzwecktasche in Schwarz mit elastischen Schlaufen, Netzfach und YKK-Reissverschluss. MOLLE-Montage, Klettstreifen für Patches.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-vertical-utility-pouch-small-black/"
+},
+"47404": {
+"cats": [
+"Medics",
+"Pitchfork Systems"
+],
+"images": 3,
+"name": "Pitchfork Rip-Away First Aid Pouch MK2 – Black",
+"on_sale": false,
+"price": "7495",
+"regular": "7495",
+"short": "Mittelgrosse Erste-Hilfe-Tasche in Schwarz, die sich samt Inhalt von der MOLLE-Plattform abziehen lässt. Mit Tourniquet-Schlaufe und zwei herausnehmbaren Einsätzen. Lieferung ohne Inhalt.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-rip-away-first-aid-pouch-mk2-black/"
+},
+"47405": {
+"cats": [
+"Medics",
+"Pitchfork Systems"
+],
+"images": 2,
+"name": "Pitchfork TQ Pouch Closed – Black",
+"on_sale": false,
+"price": "3195",
+"regular": "3195",
+"short": "Geschlossene Tourniquet-Tasche in Schwarz mit längenverstellbarer Klappe für gängige Tourniquets und Klettfläche für Patches. Lieferung ohne Tourniquet.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-tq-pouch-closed-black/"
+},
+"47406": {
+"cats": [
+"Pitchfork Systems",
+"Rucksack / Taschen"
+],
+"images": 3,
+"name": "Pitchfork Compact EDC Waist Pack – Black",
+"on_sale": false,
+"price": "4995",
+"regular": "4995",
+"short": "Schlanke Hüfttasche in Schwarz für den Alltag mit Hauptfach, Frontfach und verdecktem Dokumentenfach. Klettband innen, Gurt abnehmbar und von 90 bis 145 cm verstellbar.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-compact-edc-waist-pack-black/"
+},
+"47407": {
+"cats": [
+"Pitchfork Systems",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Pitchfork Flat Tip Tweezers – Black",
+"on_sale": false,
+"price": "995",
+"regular": "995",
+"short": "Schwarze Pinzette mit flacher, breiter Spitze zum Greifen und Einsetzen von Federn, Splinten und Schrauben bei der Wartung.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-flat-tip-tweezers-black/"
+},
+"47408": {
+"cats": [
+"Pitchfork Systems",
+"Werkzeuge"
+],
+"images": 2,
+"name": "Pitchfork Point Tip Tweezers – Black",
+"on_sale": false,
+"price": "995",
+"regular": "995",
+"short": "Schwarze Pinzette mit feiner Punktspitze für sehr kleine Teile und enge Stellen bei der Wartung von Ausrüstung und Zubehör.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/pitchfork-point-tip-tweezers-black/"
+},
+"47423": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Putzstock einteilig, Kaliber 5.6",
+"on_sale": false,
+"price": "3310",
+"regular": "3310",
+"short": "Einteiliger Putzstock aus Messing für Kaliber 5.6, passend zum Sturmgewehr 90. 770 mm Länge ohne Griff, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-putzstock-einteilig-kaliber-5-6/"
+},
+"47424": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Putzstock einteilig mit Wischkolben, Kaliber 7.5",
+"on_sale": false,
+"price": "4450",
+"regular": "4450",
+"short": "Einteiliger Putzstock aus Messing mit Wischkolben für Kaliber 7.5, passend für Langgewehr und Standardgewehr. 980 mm Länge ohne Griff, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-putzstock-einteilig-mit-wischkolben-kaliber-7-5/"
+},
+"47425": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Laufreiniger Bronzedraht Ø 6.2 mm, Kaliber 5.6",
+"on_sale": false,
+"price": "400",
+"regular": "400",
+"short": "Laufbürste aus Bronzedraht für Kaliber 5.6, passend zum Sturmgewehr 90. Durchmesser 6.2 mm, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-laufreiniger-bronzedraht-o-6-2-mm-kaliber-5-6/"
+},
+"47426": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Bronzebürste für Patronenlager Ø 10 mm, Kaliber 5.6",
+"on_sale": false,
+"price": "400",
+"regular": "400",
+"short": "Bronzebürste für das Patronenlager in Kaliber 5.6, passend zum Sturmgewehr 90. Durchmesser 10 mm, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-bronzebuerste-fuer-patronenlager-o-10-mm-kaliber-5-6/"
+},
+"47427": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Fettbürste Ø 7.5 mm, Kaliber 5.6",
+"on_sale": false,
+"price": "430",
+"regular": "430",
+"short": "Fettbürste mit weichen schwarzen Borsten für Läufe in Kaliber 5.6, passend zum Sturmgewehr 90. Durchmesser 7.5 mm, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-fettbuerste-o-7-5-mm-kaliber-5-6/"
+},
+"47428": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Stahlbürste für Gasrohr Ø 17 mm",
+"on_sale": false,
+"price": "400",
+"regular": "400",
+"short": "Bürste aus Stahldraht für das Gasrohr, passend zum Sturmgewehr 90. Durchmesser 17 mm, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-stahlbuerste-fuer-gasrohr-o-17-mm/"
+},
+"47429": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Wischkolben, Kaliber 5.6",
+"on_sale": false,
+"price": "400",
+"regular": "400",
+"short": "Wischkolben aus Messing für Kaliber 5.6, passend zum Sturmgewehr 90. Hält den Putzlappen beim Durchziehen, Gewinde M4 x 0.5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-wischkolben-kaliber-5-6/"
+},
+"47430": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Bronzebürste Laufreiniger Ø 9 mm, Kaliber 7.5",
+"on_sale": false,
+"price": "470",
+"regular": "470",
+"short": "Laufbürste aus Bronzedraht für Kaliber 7.5, passend für Sturmgewehr 57, Karabiner und Standardgewehr. Durchmesser 9 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-bronzebuerste-laufreiniger-o-9-mm-kaliber-7-5/"
+},
+"47431": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Bronzebürste für Patronenlager Ø 13.5–17 mm, Kaliber 7.5",
+"on_sale": false,
+"price": "470",
+"regular": "470",
+"short": "Konische Bronzebürste für das Patronenlager in Kaliber 7.5, passend für Sturmgewehr 57, Karabiner und Standardgewehr. Durchmesser 13.5 bis 17 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-bronzebuerste-fuer-patronenlager-o-13-5-17-mm-kaliber-7-5/"
+},
+"47432": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Fettbürste Ø 11 mm, Kaliber 7.5/9.0",
+"on_sale": false,
+"price": "470",
+"regular": "470",
+"short": "Fettbürste mit weichen schwarzen Borsten für Läufe in Kaliber 7.5 und 9 mm. Durchmesser 11 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-fettbuerste-o-11-mm-kaliber-7-5-9-0/"
+},
+"47433": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Fettbürste für Patronenlager Ø 16 mm, Kaliber 7.5",
+"on_sale": false,
+"price": "590",
+"regular": "590",
+"short": "Fettbürste für das Patronenlager in Kaliber 7.5, passend für Sturmgewehr 57, Karabiner und Standardgewehr. Durchmesser 16 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-fettbuerste-fuer-patronenlager-o-16-mm-kaliber-7-5/"
+},
+"47434": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Bronzebürste Laufreiniger Ø 23 mm, Schrot Kaliber 12",
+"on_sale": false,
+"price": "660",
+"regular": "660",
+"short": "Laufbürste aus Bronzedraht für Flinten in Kaliber 12. Durchmesser 23 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-bronzebuerste-laufreiniger-o-23-mm-schrot-kaliber-12/"
+},
+"47435": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Fettbürste Ø 24 mm, Schrot Kaliber 12/16",
+"on_sale": false,
+"price": "660",
+"regular": "660",
+"short": "Fettbürste mit weichen schwarzen Borsten für Flinten in Kaliber 12 und 16. Durchmesser 24 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-fettbuerste-o-24-mm-schrot-kaliber-12-16/"
+},
+"47436": {
+"cats": [
+"Erla",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Erla Wollwischer rot Ø 20.5 mm, Schrot Kaliber 12/16/20",
+"on_sale": false,
+"price": "750",
+"regular": "750",
+"short": "Roter Laufwischer aus Acrylgarn für Flinten in Kaliber 12, 16 und 20. Durchmesser 20.5 mm, Gewinde M5. Hergestellt in der Schweiz.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/erla-wollwischer-rot-o-20-5-mm-schrot-kaliber-12-16-20/"
+},
+"47465": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives Anzu FX-560ALOR Klappmesser MagnaCut Aluminium Blau",
+"on_sale": false,
+"price": "23900",
+"regular": "23900",
+"short": "Klappmesser von Les George mit 80 mm langer Klinge aus MagnaCut-Stahl, Verso Lock für Links- und Rechtshänder und blauem Aluminiumgriff.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-anzu-fx-560alor-klappmesser-magnacut-aluminium-blau/"
+},
+"47466": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives Tribal K FX-802 Karambit Klappmesser – Design Doug Marcaida",
+"on_sale": false,
+"price": "17900",
+"regular": "17900",
+"short": "Klappbares Karambit von Doug Marcaida mit 57 mm langer N690Co-Klinge, Liner Lock, G10-Griff und Fingerring.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-tribal-k-fx-802-karambit-klappmesser-design-doug-marcaida/"
+},
+"47467": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives Metamorphosis FX-556-A2 Klappmesser M390 Micarta Schwarz",
+"on_sale": false,
+"price": "37900",
+"regular": "37900",
+"short": "Klappmesser mit Radius Lock, 90 mm langer Sheepsfoot-Klinge aus Böhler M390, Griff aus schwarzem Micarta und Backen aus Titan.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-metamorphosis-fx-556-a2-klappmesser-m390-micarta-schwarz/"
+},
+"47468": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives Radius FX-550G10B Klappmesser N690Co G10 Schwarz",
+"on_sale": false,
+"price": "22900",
+"regular": "22900",
+"short": "Klappmesser von Denis Simonutti mit Radius Lock, 75 mm langer N690Co-Klinge und Griff aus schwarzem G10. Mit Nylonetui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-radius-fx-550g10b-klappmesser-n690co-g10-schwarz/"
+},
+"47469": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives The Sicilian FX-525MI Klappmesser Micarta OD Green – Design Bob Terzuola",
+"on_sale": false,
+"price": "17900",
+"regular": "17900",
+"short": "Klappmesser nach Bob Terzuola mit 85 mm langer Becut-Klinge, Liner Lock und Griff aus olivgrünem Canvas-Micarta.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-the-sicilian-fx-525mi-klappmesser-micarta-od-green-design-bob-terzuola/"
+},
+"47470": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Fox Knives Chilin FX-530ALOD Klappmesser N690Co Aluminium OD Green – Design Vox",
+"on_sale": false,
+"price": "20900",
+"regular": "20900",
+"short": "Klappmesser von Jesper Voxnaes mit 80 mm langer, schwarzer N690Co-Klinge und olivgrünem Aluminiumgriff. Mit Nylonetui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fox-knives-chilin-fx-530alod-klappmesser-n690co-aluminium-od-green-design-vox/"
+},
+"47471": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Black Fox Argus BF-760 Klappmesser D2 G10 Schwarz",
+"on_sale": false,
+"price": "7990",
+"regular": "7990",
+"short": "Leichtes Klappmesser von Grigorii Matveev mit 90 mm langer D2-Klinge, Flipper, Liner Lock und Griff aus schwarzem G10.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/black-fox-argus-bf-760-klappmesser-d2-g10-schwarz/"
+},
+"47472": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Black Fox BF-115 Rettungsmesser mit Gurtschneider und Glasbrecher Schwarz",
+"on_sale": false,
+"price": "5490",
+"regular": "5490",
+"short": "Klappbares Rettungsmesser mit 90 mm langer Klinge mit Teilwellenschliff, Gurtschneider, Glasbrecher und G10-Griff. Mit Nylonetui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/black-fox-bf-115-rettungsmesser-mit-gurtschneider-und-glasbrecher-schwarz/"
+},
+"47473": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Black Fox BF-117 Rettungsmesser mit Gurtschneider und Glasbrecher Rot",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Klappbares Rettungsmesser mit 90 mm langer Klinge mit Teilwellenschliff, Gurtschneider, Glasbrecher und rotem Aluminiumgriff. Mit Nylonetui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/black-fox-bf-117-rettungsmesser-mit-gurtschneider-und-glasbrecher-rot/"
+},
+"47474": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Black Fox Nix BF-763OR Klappmesser D2 G10 Orange",
+"on_sale": false,
+"price": "8490",
+"regular": "8490",
+"short": "Sehr kompaktes Klappmesser von Grigorii Matveev mit 55 mm langer D2-Klinge, Front-Flipper, Liner Lock und orangem G10-Griff.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/black-fox-nix-bf-763or-klappmesser-d2-g10-orange/"
+},
+"47475": {
+"cats": [
+"Fox Knives",
+"Messer"
+],
+"images": 2,
+"name": "Black Fox Revolver BF-740OD Klappmesser D2 Micarta OD Green",
+"on_sale": false,
+"price": "6990",
+"regular": "6990",
+"short": "Schlankes Klappmesser mit 90 mm langer D2-Klinge, kugelgelagertem Flipper, Liner Lock und Griff aus olivgrünem Canvas-Micarta.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/black-fox-revolver-bf-740od-klappmesser-d2-micarta-od-green/"
+},
+"47486": {
+"cats": [
+"Messer"
+],
+"images": 2,
+"name": "Wildsteer Tarasco 13 RDP TAR5115 feststehendes Messer Coyote",
+"on_sale": false,
+"price": "21900",
+"regular": "21900",
+"short": "Feststehendes Outdoormesser mit 130 mm langer Stonewash-Klinge, doppelter Parierstange und Tactiprene-Griff in Coyote. Mit Etui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-tarasco-13-rdp-tar5115-feststehendes-messer-coyote/"
+},
+"47487": {
+"cats": [
+"Messer"
+],
+"images": 2,
+"name": "Wildsteer Adventurer ADV3113 feststehendes Messer N690Co Schwarz",
+"on_sale": false,
+"price": "19900",
+"regular": "19900",
+"short": "Feststehendes Outdoormesser mit 117 mm langer, schwarz beschichteter N690Co-Klinge und Griff aus schwarzem Paracord. Mit Etui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-adventurer-adv3113-feststehendes-messer-n690co-schwarz/"
+},
+"47488": {
+"cats": [
+"Messer"
+],
+"images": 2,
+"name": "Wildsteer Scorpion SCO3113 feststehendes Messer 14C28N Schwarz",
+"on_sale": false,
+"price": "9800",
+"regular": "9800",
+"short": "Kompaktes feststehendes Messer mit 84 mm langer 14C28N-Klinge, Ring am Griffende und Griff aus schwarzem Paracord. Mit Etui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-scorpion-sco3113-feststehendes-messer-14c28n-schwarz/"
+},
+"47489": {
+"cats": [
+"Messer"
+],
+"images": 2,
+"name": "Wildsteer Tork SR TORK3215N Überlebensmesser 14C28N Coyote",
+"on_sale": false,
+"price": "26900",
+"regular": "26900",
+"short": "Überlebensmesser mit 133 mm langer 14C28N-Klinge mit Teilwellenschliff, Glasbrecher und Tactiprene-Griff in Coyote. Mit Etui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-tork-sr-tork3215n-ueberlebensmesser-14c28n-coyote/"
+},
+"47490": {
+"cats": [
+"Messer"
+],
+"images": 1,
+"name": "Wildsteer TX Bowie TXB0116 feststehendes Messer Paracord Woodland Camo",
+"on_sale": false,
+"price": "21900",
+"regular": "21900",
+"short": "Grosses Bowiemesser mit 187 mm langer, gebürsteter Klinge und Griff aus Paracord in Woodland Camo. Mit Nylonetui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-tx-bowie-txb0116-feststehendes-messer-paracord-woodland-camo/"
+},
+"47491": {
+"cats": [
+"Messer"
+],
+"images": 1,
+"name": "Wildsteer Wild Tech 4 XL WT4XL3113 feststehendes Messer 14C28N Schwarz",
+"on_sale": false,
+"price": "13900",
+"regular": "13900",
+"short": "Leichtes feststehendes Messer mit 115 mm langer 14C28N-Klinge, Glasbrecher am Griffende und Griff aus schwarzem Paracord. Mit Etui.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/wildsteer-wild-tech-4-xl-wt4xl3113-feststehendes-messer-14c28n-schwarz/"
+},
+"47504": {
+"cats": [
+"Real Avid",
+"Werkzeuge"
+],
+"images": 1,
+"name": "Real Avid Gun Tool Max – Multitool mit Zange, Klinge und Choke-Schlüssel",
+"on_sale": false,
+"price": "11900",
+"regular": "11900",
+"short": "Multitool mit 37 Funktionen für die Waffenpflege: Spitzzange, Klinge, Choke-Schlüssel, Bithalter und Hülle mit MOLLE-Aufnahme.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/real-avid-gun-tool-max-multitool-mit-zange-klinge-und-choke-schluessel/"
+},
+"47505": {
+"cats": [
+"Lampen / Laser",
+"Streamlight"
+],
+"images": 3,
+"name": "Streamlight ProTac Rail Mount 1 – Waffenlampe 350 Lumen Schwarz",
+"on_sale": false,
+"price": "21900",
+"regular": "21900",
+"short": "Kompakte Waffenlampe für Langwaffen mit 350 Lumen und 219 m Leuchtweite. Läuft mit einer CR123A- oder AA-Batterie, mit Fernschalter, Endkappenschalter und M-LOK-Halterung.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/streamlight-protac-rail-mount-1-waffenlampe-350-lumen-schwarz/"
+},
+"47514": {
+"cats": [
+"Griffe"
+],
+"images": 2,
+"name": "BCM KAG Vordergriff für Picatinny, schwarz",
+"on_sale": false,
+"price": "3990",
+"regular": "3990",
+"short": "Schräger Vordergriff von BCM für Picatinny-Schienen. Schlagfester Polymer, vorn und hinten texturiert, mit Rückstossnocken gegen Verrutschen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bcm-kag-vordergriff-fuer-picatinny-schwarz/"
+},
+"47517": {
+"cats": [
+"Griffe"
+],
+"images": 2,
+"name": "BCM KAG Vordergriff für M-LOK, schwarz",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Schräger Vordergriff von BCM zur direkten Montage in M-LOK-Schlitzen. Schlagfester Polymer, vorn und hinten texturiert, schmal gebaut.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bcm-kag-vordergriff-fuer-m-lok-schwarz/"
+},
+"47518": {
+"cats": [
+"Aufbewahrung"
+],
+"images": 2,
+"name": "Plano Sportsman’s Trunk Transportbox 53 Liter, schwarz",
+"on_sale": false,
+"price": "6290",
+"regular": "6290",
+"short": "Robuste, abschliessbare Transportbox für Schiesszubehör und Ausrüstung. 53 Liter Inhalt, stapelbar, mit Zurrpunkten für den Transport im Auto.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/plano-sportsmans-trunk-transportbox-53-liter-schwarz/"
 }
 }
