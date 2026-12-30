@@ -1254,6 +1254,22 @@ t( 'Set: Bestellung in 2 Teilpositionen aufgelöst', 2 === count( $sart ) && 811
 t( 'Set: Summe der Teile = Setpreis', abs( $ssum - $sline ) < 0.02, $ssum . ' / ' . $sline );
 t( 'Set: Text nennt Artikelnummer und Set', false !== strpos( $sart[0]['text'], 'SETT-A' ) && false !== strpos( $sart[0]['text'], 'aus Set: Set Alpha Beta' ) );
 t( 'Set: keine freie Position', ! array_filter( $sps, function ( $p ) { return 'KbPositionCustom' === $p['type'] && false !== strpos( $p['text'], 'Set Alpha' ) && false === strpos( $p['text'], 'aus Set' ); } ) );
+// 1.16.12 (Ivo M1–M3): Kleinschreibung, «X2», fehlendes Teil, Teil ohne Preis.
+$setp->update_meta_data( '_bws_set_parts', 'sett-a:1; sett-b X2' ); $setp->save();
+t( 'Set M3: «X2» gross und SKU klein gelesen', array( 'sett-a' => 1.0, 'sett-b' => 2.0 ) === BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ), wp_json_encode( BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ) ) );
+$GLOBALS['bws_bexio_articles'][ count( $GLOBALS['bws_bexio_articles'] ) - 1 ]['stock_nr'] = 4;
+$st1 = BWS_Stock_Import::run();
+t( 'Set M1: Kleinschreibung egal (A 3, B 4/2 -> 2)', 2 === wc_get_product( $setp->get_id() )->get_stock_quantity(), wc_get_product( $setp->get_id() )->get_stock_quantity() );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, FEHLT-99:1' ); $setp->save();
+$st2 = BWS_Stock_Import::run();
+t( 'Set M1: fehlendes Teil -> Bestand unverändert + Fehler gezählt', 2 === wc_get_product( $setp->get_id() )->get_stock_quantity() && $st2['errors'] > (int) $st1['errors'], wp_json_encode( array( $st1['errors'] ?? null, $st2['errors'] ?? null ) ) );
+$pz = $mkb( 'SETT-Z', 0 ); $pz->set_regular_price( '' ); $pz->save(); update_post_meta( $pz->get_id(), '_bws_article_id', 811 );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-B:1, SETT-Z:1' ); $setp->set_regular_price( '99.99' ); $setp->save();
+$so2 = wc_create_order(); $so2->add_product( wc_get_product( $setp->get_id() ), 1 ); $so2->calculate_totals(); $so2->save();
+$sp2 = array_values( array_filter( BWS_Order_Sync::build_positions( $so2 ), function ( $p ) { return isset( $p['unit_price'] ) && false !== strpos( $p['text'], 'aus Set' ); } ) );
+$sl2 = (float) current( $so2->get_items() )->get_subtotal() + ( BWS_Order_Sync::is_gross() ? (float) current( $so2->get_items() )->get_subtotal_tax() : 0 );
+t( 'Set M2: Teil ohne Preis -> keine negative Position, Summe exakt', 3 === count( $sp2 ) && min( array_map( function ( $p ) { return (float) $p['unit_price']; }, $sp2 ) ) >= 0 && abs( array_sum( array_map( function ( $p ) { return (float) $p['amount'] * (float) $p['unit_price']; }, $sp2 ) ) - $sl2 ) < 0.005, wp_json_encode( $sp2 ) . ' / ' . $sl2 );
+wp_delete_post( $pz->get_id(), true );
 wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 500;

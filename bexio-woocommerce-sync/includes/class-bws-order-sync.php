@@ -465,18 +465,34 @@ class BWS_Order_Sync {
 		$sum   = 0.0;
 		foreach ( $set as $sku => $per_set ) {
 			$pid     = wc_get_product_id_by_sku( $sku );
+			$pid     = $pid ? $pid : wc_get_product_id_by_sku( strtoupper( $sku ) );
 			$product = $pid ? wc_get_product( $pid ) : null;
 			$price   = $product ? (float) wc_get_price_including_tax( $product ) : 0.0;
 			$parts[] = array( 'sku' => $sku, 'product' => $product, 'qty' => $per_set * $qty, 'weight' => max( 0.01, $price * $per_set ) );
 			$sum    += max( 0.01, $price * $per_set );
 		}
-		$set_name  = $item->get_name();
-		$out       = array();
-		$left      = round( $line, 2 );
-		$last      = count( $parts ) - 1;
+		$set_name = $item->get_name();
+		$out      = array();
+		// Verteilung in Rappen nach grösstem Rest: nie negativ, Summe exakt (Ivo M2).
+		$cents  = max( 0, (int) round( $line * 100 ) );
+		$shares = array();
+		$fracs  = array();
 		foreach ( $parts as $i => $part ) {
-			$share = $i === $last ? $left : round( $line * $part['weight'] / $sum, 2 );
-			$left  = round( $left - $share, 2 );
+			$raw          = $cents * $part['weight'] / $sum;
+			$shares[ $i ] = (int) floor( $raw );
+			$fracs[ $i ]  = $raw - $shares[ $i ];
+		}
+		$rest = $cents - array_sum( $shares );
+		arsort( $fracs );
+		foreach ( array_keys( $fracs ) as $i ) {
+			if ( $rest <= 0 ) {
+				break;
+			}
+			$shares[ $i ]++;
+			$rest--;
+		}
+		foreach ( $parts as $i => $part ) {
+			$share = $shares[ $i ] / 100;
 			$name  = $part['product'] ? wp_strip_all_tags( $part['product']->get_name() ) : $part['sku'];
 			$text  = $name . "\nArtikelnummer: " . $part['sku'] . "\naus Set: " . $set_name;
 			$p     = array_merge( $template, array( 'amount' => BWS_Util::amount( $part['qty'] ), 'text' => $text, 'unit_price' => BWS_Util::amount( $share / $part['qty'] ) ) );

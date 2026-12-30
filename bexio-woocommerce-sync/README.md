@@ -287,9 +287,15 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
 
+## 1.16.12 (Ivo zu 1.16.11)
+
+- M1: Set-Teile werden ohne Rücksicht auf Gross-/Kleinschreibung gefunden. Fehlt ein Teil als Lagerartikel in bexio, bleibt der Set-Bestand unverändert, mit Warnung im Log und Fehlerzählung (wie beim Bündel).
+- M2: Setpreis wird in Rappen nach dem grössten Rest verteilt: keine negativen Positionen, Summe exakt, auch bei Teilen ohne Preis.
+- M3: Menge auch mit grossem «X» («X2»).
+
 ## 1.16.11 (Konfigurator-Sets, Salome 30.12.)
 
-- Neues Produktfeld `_bws_set_parts`, z. B. `76230:1, 78006898:1, 69455:1` (Trennzeichen Komma/Strichpunkt, Menge mit `:` oder `x`, ohne Menge = 1).
+- Neues Produktfeld `_bws_set_parts`, z. B. `SKU-A:1, SKU-B:2` (Trennzeichen Komma/Strichpunkt, Menge mit `:` oder `x`/`X`, ohne Menge = 1, Gross-/Kleinschreibung egal).
 - Bestellung: die Set-Zeile wird in bexio in ihre Teile aufgelöst, jedes Teil als Artikelposition mit Text «aus Set: …». Der Setpreis wird im Verhältnis der Einzelpreise verteilt, die Summe ergibt genau den Setpreis. Waffen bekommen wie bei Einzelbestellungen die Kopie mit Seriennummer.
 - Lagerimport: Bestand des Sets = so viele Sets, wie das knappste Teil hergibt.
 - Ein Set wird nie als eigener bexio-Artikel angelegt. Fehlt ein Teil im Shop, geht es als freie Position mit Warnung (Tagesprüfung Befund 9).

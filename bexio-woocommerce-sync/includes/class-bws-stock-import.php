@@ -480,7 +480,8 @@ class BWS_Stock_Import {
 				$stock[ $code ] = ( empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 ) ) + (float) ( $ctx['serials'][ $code ]['stock'] ?? 0 );
 			}
 		}
-		$start = $pos;
+		$start    = $pos;
+		$stock_ci = null;
 		$total = count( $ids );
 		while ( $pos < $total ) {
 			if ( $until && $pos > $start && ( time() >= $until || BWS_Util::memory_tight() ) ) {
@@ -498,10 +499,25 @@ class BWS_Stock_Import {
 			$set = BWS_Util::set_parts( $product );
 			if ( $set ) {
 				// Set: so viele, wie das knappste Teil hergibt (Salome 30.12.).
-				$can = null;
+				// Gross-/Kleinschreibung egal (Ivo M1).
+				if ( null === $stock_ci ) {
+					$stock_ci = array_change_key_case( $stock, CASE_UPPER );
+				}
+				$can     = null;
+				$missing = array();
 				foreach ( $set as $sku => $per_set ) {
-					$have = $stock[ $sku ] ?? 0.0;
-					$can  = min( null === $can ? PHP_INT_MAX : $can, floor( $have / $per_set ) );
+					$key = strtoupper( $sku );
+					if ( ! isset( $stock_ci[ $key ] ) ) {
+						$missing[] = $sku;
+						continue;
+					}
+					$can = min( null === $can ? PHP_INT_MAX : $can, floor( $stock_ci[ $key ] / $per_set ) );
+				}
+				if ( $missing ) {
+					// Wie beim Bündel: Bestand unverändert lassen, Warnung + Fehlerzählung (Ivo M1).
+					bws_log( 'warning', sprintf( 'Lagerimport: Set %s – Teil %s nicht als Lagerartikel in bexio gefunden, Bestand unverändert.', $product->get_sku(), implode( ', ', $missing ) ) );
+					$stats['errors']++;
+					continue;
 				}
 				try {
 					$stats[ self::apply( $product, max( 0, (int) $can ) ) ]++;
