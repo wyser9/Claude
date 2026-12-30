@@ -239,6 +239,9 @@
 .ak-own-text { margin: .3em 0 0; font-size: .9em; color: #4e5743; }
 .ak-lines .ak-own-line span:last-child { color: #777; font-style: italic; }
 .ak-konfigurator .ak-erwerb-kunde { margin: .35em 0 0; font-weight: 600; } /* 1.0.28 (Julia 30.12.) */
+.ak-technik { margin: .4em 0 .6em; padding: .5em .7em; border-left: 3px solid #b8860b; background: #fdf8ec; font-size: .9em; } /* 1.0.28 (Nachauftrag 4) */
+.ak-technik[hidden] { display: none; }
+.ak-technik p { margin: 0; }
 .ak-head .ak-nicht-lieferbar { color: #b32d2e; } /* 1.0.20 (Ivo F2): Waffe nicht lieferbar (Direktaufruf) */
 .ak-konfigurator .ak-erwerb { margin: .8em 0 .6em; padding: .55em .75em; border: 1px solid #d3d7cb; border-radius: 4px; background: #f7f8f4; font-size: .85em; color: #333; }
 .ak-erwerb-kurz { font-weight: 400; }

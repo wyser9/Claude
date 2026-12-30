@@ -81,6 +81,7 @@ require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-eigene-waf
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-cart.php';
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-frontend.php';
 require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-zuruecklegen.php';
+require dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-technik.php';
 
 $fails = 0;
 $count = 0;
@@ -335,6 +336,27 @@ $r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'klapp', array( 'laenge_eingekl
 check( 'Brace klappbar, Waffenlänge fehlt (Schaftlänge da): kantonal', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] );
 $r = AK_Erwerb::evaluate( array_merge( $kp( 10 ), array( 'laenge_ohne_schaft' => 400.0 ) ), array( $br( 'klapp', array( 'laenge_eingeklappt' => 250.0 ) ) ) );
 check( 'Brace klappbar, beide Längen erfasst, 65 cm: kein Bst. d', AK_Erwerb::KEINE === $r['stufe'] && ! $r['kundenwaffe_ab'] );
+
+// --- Nachauftrag 4: Schalldämpfer ohne Rückstossverstärker an Pistole mit kippendem Lauf ---------------------------
+check( 'Hinweistext genau', 'Dieser Schalldämpfer hat keinen Rückstossverstärker. An einer Pistole mit kippendem Lauf lädt sie damit nicht zuverlässig nach. Frag uns nach einer passenden Lösung.' === AK_Technik::RUECKSTOSS );
+check( 'Kipplauf automatisch: Pistole + Halbautomat (Walther PDP, Glock, P320)', AK_Technik::kipplauf( '', 'pistole', 'halbautomat', array() ) );
+check( 'Kipplauf automatisch: nicht bei AR-/AK-Pistole', ! AK_Technik::kipplauf( '', 'pistole', 'halbautomat', array( 'ar15' ) ) && ! AK_Technik::kipplauf( '', 'pistole', 'halbautomat', array( 'ak' ) ) );
+check( 'Kipplauf automatisch: nicht bei Langwaffe, Revolver, Funktion unbekannt', ! AK_Technik::kipplauf( '', 'langwaffe', 'halbautomat' ) && ! AK_Technik::kipplauf( '', 'pistole', 'andere' ) && ! AK_Technik::kipplauf( '', 'pistole', '' ) );
+check( 'Kipplauf Feld «nein» (Beretta 92) schlägt die Annahme', ! AK_Technik::kipplauf( 'nein', 'pistole', 'halbautomat' ) );
+check( 'Kipplauf Feld «ja» von Hand', AK_Technik::kipplauf( 'ja', 'langwaffe', '' ) );
+check( 'Booster nur bei «ja»', AK_Technik::booster( 'ja' ) && ! AK_Technik::booster( 'nein' ) && ! AK_Technik::booster( '' ) );
+check( 'SD-988100 ohne Booster-Feld an PDP: Hinweis', array( AK_Technik::RUECKSTOSS ) === AK_Technik::hinweise( true, array( '' ) ) );
+check( 'Dämpfer «nein» an Kipplauf: Hinweis', array( AK_Technik::RUECKSTOSS ) === AK_Technik::hinweise( true, array( 'nein' ) ) );
+check( 'Dämpfer mit Booster: kein Hinweis', array() === AK_Technik::hinweise( true, array( 'ja' ) ) );
+check( 'Kein Dämpfer gewählt: kein Hinweis', array() === AK_Technik::hinweise( true, array() ) );
+check( 'Waffe ohne kippenden Lauf: kein Hinweis', array() === AK_Technik::hinweise( false, array( '' ) ) );
+check( 'Zwei Dämpfer, einer ohne Booster: ein Hinweis', 1 === count( AK_Technik::hinweise( true, array( 'ja', 'nein' ) ) ) );
+check( 'HTML escaped, eigene Klasse', '<p class="ak-technik-hinweis">a &lt;b&gt;</p>' === AK_Technik::html( array( 'a <b>' ) ) && '' === AK_Technik::html( array() ) );
+$adm = (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-admin.php' );
+check( 'Admin: Felder booster und kipplauf gespeichert und auf ja/nein begrenzt', false !== strpos( $adm, "'booster', 'kipplauf' );" ) && false !== strpos( $adm, 'name="ak[booster]"' ) && false !== strpos( $adm, 'name="ak[kipplauf]"' ) && false !== strpos( $adm, 'AK_Technik::JA_NEIN[ $val ]' ) );
+$fe = (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-frontend.php' );
+check( 'Frontend: ak_erwerb liefert technik, Box .ak-technik im Konfigurator', false !== strpos( $fe, "'technik'       => AK_Technik::html( AK_Technik::for_selection( \$weapon_id, \$ids ) )" ) && false !== strpos( $fe, '<div class="ak-technik"' ) );
+check( 'JS: Hinweis wird gesetzt, Dämpfer bleibt wählbar (nur Anzeige)', false !== strpos( (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/assets/konfigurator.js' ), "find('.ak-technik').html(res.data.technik" ) );
 
 // --- Loop-Link «Konfigurieren» -----------------------------------------------------------------
 $vis  = array( 5 => true, 7 => true );

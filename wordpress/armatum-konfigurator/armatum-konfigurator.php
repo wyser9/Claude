@@ -20,7 +20,8 @@ define( 'AK_URL', plugin_dir_url( __FILE__ ) );
 
 require_once AK_DIR . 'includes/class-ak-data.php';
 require_once AK_DIR . 'includes/class-ak-erwerb.php';
-require_once AK_DIR . 'includes/class-ak-eigene-waffe.php'; // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»
+require_once AK_DIR . 'includes/class-ak-eigene-waffe.php';
+require_once AK_DIR . 'includes/class-ak-technik.php'; // 1.0.28 (Nachauftrag 4): Hinweis Rückstossverstärker // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»
 require_once AK_DIR . 'includes/class-ak-admin.php';
 require_once AK_DIR . 'includes/class-ak-frontend.php';
 require_once AK_DIR . 'includes/class-ak-cart.php';

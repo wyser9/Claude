@@ -13,7 +13,8 @@ class AK_Admin {
 		'funktion', 'laenge_ohne_schaft', 'magazin', 'schaft_art', 'brace', 'laenge_eingeklappt', 'eingeklappt_funktion', 'laser', 'magazin_plus',
 		'tiefe', 'kaliber_frei', // 1.0.13
 		'werks_muendung', // 1.0.20
-		'werks_griff', 'griff_winkel', 'neigung' ); // 1.0.23
+		'werks_griff', 'griff_winkel', 'neigung', // 1.0.23
+		'booster', 'kipplauf' ); // 1.0.28 (Nachauftrag 4)
 
 	/** Alle gespeicherten Felder inkl. Steckplätze der Waffe. */
 	public static function fields() {
@@ -195,6 +196,14 @@ class AK_Admin {
 						<?php endforeach; ?>
 					</select>
 				</label>
+				<label class="ak-only-waffe">Kippender Lauf (Browning)
+					<?php $ak_kipp = AK_Technik::kipplauf( '', AK_Data::weapon_type( $post->ID ), AK_Erwerb::function_type( $post->ID ), AK_Data::platforms( $post->ID ) ); // 1.0.28 ?>
+					<select name="ak[kipplauf]">
+						<option value="">automatisch (<?php echo $ak_kipp ? 'ja' : 'nein'; ?>)</option>
+						<option value="ja" <?php selected( $v['kipplauf'], 'ja' ); ?>>ja</option>
+						<option value="nein" <?php selected( $v['kipplauf'], 'nein' ); ?>>nein (z. B. Beretta 92, Masse- oder Gasverschluss)</option>
+					</select>
+				</label>
 				<label class="ak-w-eingeklappt">Gesamtlänge mit eingeklapptem Originalschaft [mm]
 					<input type="text" name="ak[laenge_eingeklappt]" value="<?php echo esc_attr( $v['laenge_eingeklappt'] ); ?>" size="6" placeholder="nur bei Klapp-/Teleskopschaft">
 				</label>
@@ -220,6 +229,13 @@ class AK_Admin {
 					<input type="text" name="ak[laenge_eingeklappt]" value="<?php echo esc_attr( $v['laenge_eingeklappt'] ); ?>" size="5">
 				</label>
 				<?php endif; ?>
+				<label>Rückstossverstärker (nur Schalldämpfer)
+					<select name="ak[booster]">
+						<option value="" <?php selected( $v['booster'], '' ); ?>>nicht angegeben (wie ohne)</option>
+						<option value="ja" <?php selected( $v['booster'], 'ja' ); ?>>ja, mit Booster</option>
+						<option value="nein" <?php selected( $v['booster'], 'nein' ); ?>>nein</option>
+					</select>
+				</label>
 				<label>eingeklappt schussfähig
 					<select name="ak[eingeklappt_funktion]">
 						<option value="" <?php selected( $v['eingeklappt_funktion'], '' ); ?>>ja</option>
@@ -418,6 +434,9 @@ class AK_Admin {
 			}
 			if ( in_array( $f, array( 'brace', 'laser' ), true ) && ! in_array( $val, array( 'yes', 'no' ), true ) ) {
 				$val = '';
+			}
+			if ( in_array( $f, array( 'booster', 'kipplauf' ), true ) && ! isset( AK_Technik::JA_NEIN[ $val ] ) ) {
+				$val = ''; // 1.0.28
 			}
 			if ( 'eingeklappt_funktion' === $f && 'nein' !== $val ) {
 				$val = '';

@@ -367,6 +367,8 @@
 				$box.html(res.data.html);
 				self.sperre = !!res.data.sperre;
 				self.teilePflicht = !!res.data.teile_pflicht; // 1.0.28 (Julia 30.12.)
+				// 1.0.28 (Nachauftrag 4): Schalldämpfer ohne Rückstossverstärker an Pistole mit kippendem Lauf.
+				self.$root.find('.ak-technik').html(res.data.technik || '').prop('hidden', !res.data.technik);
 				self.zurIntro();
 				self.updateButton();
 				self.barHint();

@@ -727,6 +727,7 @@ class AK_Frontend {
 				'kurz'   => $r['kurz'],
 				'sperre' => (bool) $r['sperre'],
 				'teile_pflicht' => ! empty( $r['teile_pflicht'] ), // 1.0.28 (Julia 30.12.): Zurücklegen-Einleitung
+				'technik'       => AK_Technik::html( AK_Technik::for_selection( $weapon_id, $ids ) ), // 1.0.28: Rückstossverstärker
 			)
 		);
 	}
@@ -1465,6 +1466,8 @@ class AK_Frontend {
 					<div class="ak-summary">
 						<ul class="ak-lines"></ul>
 						<p class="ak-total"></p>
+						<?php // 1.0.28 (Nachauftrag 4): technischer Hinweis zur Auswahl (Rückstossverstärker), füllt das JavaScript. ?>
+						<div class="ak-technik" role="status" hidden></div>
 						<?php // 1.0.20 (Funnel 14.12.): Total → Knopf → Grund (falls gesperrt) → Erwerbshinweis (kurz, Details aufklappbar). ?>
 						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why ak-erwerb">Paket in den Warenkorb</button>
 						<p class="ak-add-why" id="ak-add-why" hidden></p>
