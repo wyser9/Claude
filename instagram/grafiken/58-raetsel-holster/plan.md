@@ -1,0 +1,14 @@
+# #58 Werkstatt-Rätsel «Was ist das?» (neues Format, Mark 30.12.)
+
+Teil 1 Rätsel: Do 31.12. 16:00 Zurich, Einzelbild 01-raetsel.jpg (Nahaufnahme Holster-Kralle, Foto Pascal holster-cgs/14.jpg).
+Caption:
+Werkstatt-Rätsel: Was ist das? 🔍 Kleiner Tipp: Es sitzt nicht an der Waffe, hilft ihr aber, unsichtbar zu bleiben. Schreib deinen Tipp in die Kommentare, die Auflösung kommt morgen.
+#werkstatt #schiesssport #armatum #fulenbach #rätsel
+
+Teil 2 Auflösung: Fr 01.01. 16:00 Zurich, Einzelbild 02-aufloesung.jpg.
+Caption:
+Auflösung: Es ist die Kralle an einem Innenholster. Sie drückt den Griff an den Körper, damit sich unter der Jacke nichts abzeichnet. Wer hatte es? Danke für alle Tipps! 👇
+#holster #werkstatt #schiesssport #armatum #fulenbach
+
+Keine Waffe, kein Preis, kein Link: Zubehör, keine Stufe 3 nötig. Carla zur Info. FB-Spiegel je Bild + Caption. Standort 109934269036447.
+Kommentare: richtige Tipps nach der Auflösung mit Dank beantworten; Kauffrage -> «Schreib uns direkt an info@armatum.ch».

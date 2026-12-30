@@ -5,7 +5,7 @@ Eigene Fotos (Detailausschnitte aus eigenen Beiträgen und Pascals Werkstattfoto
 Folien: 01 Titel, 02 Schiene reinigen, 03 nach vorne andrücken, handfest, 04 Augenabstand, 05 Absehen senkrecht, 06 über Kreuz nach Herstellerangabe festziehen, 07 A/B/C.
 
 Caption:
-Optik montiert und trotzdem wandert der Treffpunkt? 🎯 Meist liegt es an einem dieser 5 Schritte. Speichern 🔖 und vor der nächsten Montage durchgehen.
+Sitzt deine Optik wirklich gerade? 🎯 Wandert der Treffpunkt trotz Montage, liegt es meist an einem dieser 5 Schritte. Speichern 🔖 und vor der nächsten Montage durchgehen.
 
 1️⃣ Schiene und Montage entfetten
 2️⃣ Montage nach vorne andrücken, erst handfest
