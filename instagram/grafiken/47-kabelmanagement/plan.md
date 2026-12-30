@@ -14,7 +14,7 @@ Wie verlegst du dein Kabel?
 A) Mit Klemmen oder Abdeckung  B) Mit Klebeband  C) Ich habe keinen Druckschalter
 Schreib A, B oder C in die Kommentare 👇
 
-Bilder: Strike Industries
+Bilder: @strikeindustries
 📩 Newsletter: armatum.ch/newsletter
 
 #armatum #fulenbach #strikeindustries #mlok #waffenlampe #zubehör #werkstatt #sportschiessen #swissshooting #solothurn #olten

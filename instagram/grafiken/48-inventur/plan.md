@@ -35,7 +35,7 @@ armatum.ch/inventur-zubehoer/?utm_source=instagram&utm_medium=social&utm_campaig
 
 #armatum #fulenbach #inventur #schiesssport #schweiz #streamlight #holosun #walkers #harrisbipod #zubehoer
 
-Bilder: Streamlight, Holosun, Walker's, Harris
+Bilder: @streamlightinc, @holosun, Walker's, Harris
 
 ## Facebook (Spiegel, Folie 1 + Caption)
 Gleiche Caption, Link: armatum.ch/inventur-zubehoer/?utm_source=facebook&utm_medium=social&utm_campaign=48
@@ -43,3 +43,5 @@ Gleiche Caption, Link: armatum.ch/inventur-zubehoer/?utm_source=facebook&utm_med
 ## Freigaben
 - Julia (Recht): OK 29.12. 14:24, ohne Änderungen. Bedingung: am 02.01. vor dem Posten /inventur-zubehoer/ prüfen: keine Waffen, keine Munition, kein «Waffen −10 %». Steht dort etwas davon -> Link weglassen, nur «Alle Infos auf armatum.ch». Preisfragen zum Zubehör in Kommentaren beantworten ohne Prozente/«statt»; Waffenfragen -> info@armatum.ch.
 - Carla (CI): OK 29.12. 14:24, Bedingungen: Zeitpunkt vor Ladenschluss (-> 09:15) und gleicher Link in Folie, Caption, Bio (/inventur-zubehoer/ gemäss Pascal via Mark 28.12., nie /inventur-fulenbach/).
+
+Hersteller markiert 30.12. (Pascal): @streamlightinc, @holosun (offizieller EU-Vertrieb). Walker's und Harris ohne gesichertes offizielles Konto, darum nur als Name.

@@ -13,6 +13,8 @@ Sitzt deine Optik wirklich gerade? 🎯 Wandert der Treffpunkt trotz Montage, li
 4️⃣ Absehen senkrecht ausrichten
 5️⃣ über Kreuz festziehen, nach Herstellerangabe
 
+Absehen-Grafik: @arkenopticsusa
+
 Wie ziehst du die Schrauben an? A) mit Drehmomentschlüssel B) nach Gefühl C) das macht die Werkstatt
 Schreib A, B oder C in die Kommentare 👇
 

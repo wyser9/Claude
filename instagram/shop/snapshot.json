@@ -6186,7 +6186,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Hornady Matrizensatz 9mm Luger: Series II 3-Die Handgun Set für 9mm Luger und 9×21 mit .355″ Geschossdurchmesser. Mit Kalibrier-, Aufweit- und Setzmatrize, passend zu Hornady Shellholder #8.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-dieset-3-9mm-luger-matrizenset-fuer-praezises-wiederladen/"
 },
 "17021": {
@@ -9478,7 +9478,7 @@
 "price": "3700",
 "regular": "3700",
 "short": "Das Springfield Armory KUNA Magazin 9mm fasst 30 Schuss, ist robust gefertigt und bietet zuverlässige Zuführung für Sport- und Trainingseinsätze.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/springfield-armory-kuna-magazin-9mm-30-schuss/"
 },
 "18894": {
@@ -9492,7 +9492,7 @@
 "price": "63900",
 "regular": "63900",
 "short": "Der Hornady Lock-N-Load AP Pistol Bullet Feeder 220V führt Kurzwaffengeschosse automatisch zur Presse. Er ist für die Lock-N-Load AP gebaut und passt auf Pressen mit freier Station und Gewinde 7/8-14 Zoll.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-lock-n-load-ap-pistol-bullet-feeder-220v-geschosszufuehrsystem/"
 },
 "18897": {
@@ -9823,8 +9823,8 @@
 },
 "19100": {
 "cats": [
-"Brügger & Thomet",
-"Schalldämpfer-Zubehör"
+"Schalldämpfer-Zubehör",
+"Brügger & Thomet"
 ],
 "images": 5,
 "name": "B&T HUB Adapter QDM – für Print-X (M.A.R.S. QD)",
@@ -13304,7 +13304,7 @@
 "price": "9990",
 "regular": "9990",
 "short": "Norma Messinghülsen im Kaliber 9.3x74R zum Wiederladen, 50 Stück pro Packung. Laut Norma mit geglühtem Hals, dreifach kontrolliertem Zündloch und engen Fertigungstoleranzen gefertigt.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-mseeinghuelsen-93x74r/"
 },
 "20218": {
@@ -14960,7 +14960,8 @@
 "20755": {
 "cats": [
 "Cleaner & Tumbler / Hülsenreinigung",
-"Lyman"
+"Lyman",
+"Waffenreinigung & Pflege"
 ],
 "images": 1,
 "name": "Lyman Ultrasonic Barrel/Gun Parts Lubricant (5 Gallon Can) – Industrielles Ultraschall-Waffenöl",
@@ -15169,11 +15170,11 @@
 },
 "20774": {
 "cats": [
-"Lyman",
-"Presse"
+"Die / Matrizen",
+"Lyman"
 ],
 "images": 1,
-"name": "Lyman Pro Die Pack 9mm – Premium Matrizensatz (3-teilig)",
+"name": "Lyman Pro Die Pack 9mm – Premium Matrizensatz (4-teilig)",
 "on_sale": false,
 "price": "31900",
 "regular": "31900",
@@ -15478,8 +15479,8 @@
 },
 "20805": {
 "cats": [
-"Lyman",
-"Shellholder / Hülsenhalter"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Universal Trimmer w/9 Pilot Multi-Pack – Manueller Hülsentrimmer",
@@ -15675,7 +15676,8 @@
 "20820": {
 "cats": [
 "Cleaner & Tumbler / Hülsenreinigung",
-"Lyman"
+"Lyman",
+"Waffenreinigung & Pflege"
 ],
 "images": 1,
 "name": "Lyman Ultrasonic Barrel/Gun Parts Lubricant (1 Gallon)",
@@ -16290,8 +16292,8 @@
 },
 "20871": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Carbide Cutter Accessory – Hartmetall-Ersatzschneidkopf für Hülsentrimmer",
@@ -16346,8 +16348,8 @@
 },
 "20875": {
 "cats": [
-"Die / Matrizen",
-"Lyman"
+"Lyman",
+"Shellholder / Hülsenhalter"
 ],
 "images": 1,
 "name": "Lyman Shellholder Set (12X Shellholders)",
@@ -17004,8 +17006,8 @@
 },
 "20923": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Turbo Case/Media Separator – Hülsen und Granulat Trenner",
@@ -17229,8 +17231,8 @@
 },
 "20939": {
 "cats": [
-"Lyman",
-"Shellholder / Hülsenhalter"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Power Adapter für Hülsentrimmer – Akkuschrauber-Adapter für Universal Trimmer",
@@ -17789,7 +17791,8 @@
 },
 "20980": {
 "cats": [
-"Lyman"
+"Lyman",
+"Werkzeug"
 ],
 "images": 1,
 "name": "Lyman Case Length/Headspace Gauge .204 Ruger – Präzise Patronenprüflehre",
@@ -18124,8 +18127,8 @@
 },
 "21004": {
 "cats": [
-"Lyman",
-"Presse"
+"Die / Matrizen",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Universal Decapping Die",
@@ -18180,8 +18183,8 @@
 },
 "21008": {
 "cats": [
-"Die / Matrizen",
-"Lyman"
+"Lyman",
+"Werkzeug"
 ],
 "images": 1,
 "name": "Lyman Stuck Case Remover Kit",
@@ -18194,8 +18197,8 @@
 },
 "21009": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Cleaner & Tumbler / Hülsenreinigung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman 1200 Accessory Bowl mit Sifter Lid – Tumbler Erweiterung",
@@ -18292,8 +18295,8 @@
 },
 "21016": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Case Lube Kit",
@@ -18852,7 +18855,8 @@
 },
 "21060": {
 "cats": [
-"Lyman"
+"Lyman",
+"Werkzeug"
 ],
 "images": 1,
 "name": "Lyman Ammo Checker Single Caliber 6.5 PRC",
@@ -18935,8 +18939,8 @@
 },
 "21067": {
 "cats": [
-"Die / Matrizen",
-"Lyman"
+"Lyman",
+"Shellholder / Hülsenhalter"
 ],
 "images": 1,
 "name": "Lyman J to X Shellholder Adapter",
@@ -19061,8 +19065,8 @@
 },
 "21076": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Case Neck Dipper",
@@ -19174,7 +19178,7 @@
 "21084": {
 "cats": [
 "Lyman",
-"Presse"
+"Werkzeug"
 ],
 "images": 1,
 "name": "Lyman Brass Smith Die Wrench",
@@ -19831,8 +19835,8 @@
 },
 "21131": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Case Lube Pad",
@@ -19860,7 +19864,7 @@
 "21133": {
 "cats": [
 "Lyman",
-"Presse"
+"Werkzeug"
 ],
 "images": 1,
 "name": "Lyman Die Bench Wrench",
@@ -19887,8 +19891,8 @@
 },
 "21135": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Case Lube (2 oz)",
@@ -20532,8 +20536,8 @@
 },
 "21181": {
 "cats": [
-"Lyman",
-"Werkzeug"
+"Hülsenbearbeitung",
+"Lyman"
 ],
 "images": 1,
 "name": "Lyman Dry Case Neck Lube 3g – Trockenschmiermittel für Hülsenhälse",
@@ -24587,7 +24591,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Die Hornady Decapping Die (Universal Decapping Die) ist eine Entzündermatrize für Hülsen mit gecrimpten Zündglocken, wie sie bei Militärhülsen vorkommen. So entlastest du deine Kalibriermatrizen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-decapping-die-entzuendermatrize-fuer-wiederlader/"
 },
 "21542": {
@@ -24951,7 +24955,7 @@
 "price": "7790",
 "regular": "7790",
 "short": "Hornady Matrizensatz .308 Win: Series I 2-Die Rifle Set aus der Custom-Grade-Reihe für die .308 Winchester mit .308″ Geschossdurchmesser. Mit Vollkalibriermatrize mit elliptischem Expander und Setzmatrize, passend zu Hornady Shellholder #1.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-matrizensatz-series-i-2-die-rifle-set-308-win-308/"
 },
 "21568": {
@@ -25343,7 +25347,7 @@
 "price": "9290",
 "regular": "9290",
 "short": "Hornady Matrizensatz .50 AE: Series II 3-Die Handgun Set für die .50 AE mit .500″ Geschossdurchmesser. Mit Kalibrier-, Aufweit- und Setzmatrize, passend zu Hornady Shellholder #40 und Shell Plate #40.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-50-ae-matrizensatz-series-ii-3-die/"
 },
 "21596": {
@@ -25693,7 +25697,7 @@
 "price": "1950",
 "regular": "1950",
 "short": "Armatum .50AE 300 gr TC: in Fulenbach SO handgeladene Patrone im Kaliber .50 Action Express mit 300gr / 19.4g TC-Geschoss für Sport und Training, 10 Patronen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/armatum-50ae-300gr-tc-praezisionsmunition-fuer-50-action-express/"
 },
 "21854": {
@@ -29273,7 +29277,7 @@
 "price": "9190",
 "regular": "9190",
 "short": "Magpul DT Carbine Stock in Schwarz für AR15 und AR10 mit Mil-Spec Buffer Tube: spielarme Dual-Tension-Verriegelung, ein beidseitiger Hebel, Verstellweg 3.3″, rutschfeste Schaftkappe und QD-Riemenaufnahme.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-dt-stock-mil-spec-kaufen-ar15-carbine-schaft-2/"
 },
 "22672": {
@@ -34915,7 +34919,7 @@
 "price": "3490",
 "regular": "3490",
 "short": "Magpul PMAG 40 AR/M4 GEN M3 in Schwarz: Polymermagazin für 40 Patronen im Kaliber 5.56x45mm / .223 Rem. für AR15/M4 und die meisten STANAG-Waffen. Gewicht ca. 187g, Länge max. 246mm, Edelstahlfeder und abnehmbare Bodenplatte.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-pmag-40-ar-m4-gen-m3-5-56x45/"
 },
 "23150": {
@@ -44180,7 +44184,7 @@
 "price": "74900",
 "regular": "74900",
 "short": "Die SIG Sauer Visierlinienverlängerung mit schwarzer Wangenauflage verbessert Präzision, Anschlag und Schiesskomfort am Stgw 90. Das Set umfasst eine 11-mm-Schiene, Flimmerband, Hülsenabweiser und einen praktischen Transportkoffer. Passt auch für das SIG SG711 Sport.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-visierlinienverlaengerung-fuer-stgw-90-2/"
 },
 "25990": {
@@ -44406,7 +44410,7 @@
 "price": "2990",
 "regular": "2990",
 "short": "GECO 7.65 Browning FMJ mit 73gr Vollmantelgeschoss für Training und Sport mit Pistolen im Kaliber 7.65 Browning (.32 ACP). Herstellerwerte 300 m/s und 214 J aus 150mm Testlauf, 50 Patronen pro Packung.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/geco-7-65-browning-fmj-73gr-munition/"
 },
 "26500": {
@@ -46054,7 +46058,7 @@
 "price": "42990",
 "regular": "42990",
 "short": "Die SureFire Stiletto Pro II ist eine wiederaufladbare EDC-Taschenlampe mit Hybrid Beam: 1500 Lumen, 35000 Candela und bis 375m Leuchtweite. Drei Stufen, taktischer Endschalter, USB-C-Ladung, IPX7 und 140g.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/surefire-stiletto-pro-ii-1500-lumen-hybrid-beam/"
 },
 "27260": {
@@ -52488,7 +52492,7 @@
 "price": "61700",
 "regular": "61700",
 "short": "Hornady FMJ Vollmantelgeschoss 9mm (.355″) mit 147 gr und Rundkopf, Grosspackung mit 2500 Stück zum Wiederladen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-geschoss-9mm-355-147gr-fmj-rn-bt-bulk-2500/"
 },
 "29050": {
@@ -62811,7 +62815,7 @@
 "price": "4990",
 "regular": "4990",
 "short": "Original CZ Magazinboden für die CZ Shadow 2 in Schwarz, ohne Mag-Funnel (ohne Einführtrichter).",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cz-magazinboden-fuer-shadow-2-schwarz-ohne-mag-funnel/"
 },
 "32142": {
@@ -63108,7 +63112,7 @@
 "price": "3290",
 "regular": "3290",
 "short": "Gürteltasche HKS Cordura Case Double 100 für zwei Revolver-Speedloader: Cordura-Nylon, Klettverschluss, passend für alle HKS-Speedloader und für Gürtel bis 57mm Breite.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/hks-cordura-case-double-100-fuer-alle-revolver-speedloader/"
 },
 "32219": {
@@ -85936,7 +85940,8 @@
 },
 "39697": {
 "cats": [
-"6.5 Creedmoor"
+"6.5 Creedmoor",
+"Hornady"
 ],
 "images": 2,
 "name": "Hornady Match 6.5 Creedmoor 147 gr ELD Match – Matchmunition, 20 Stk",
@@ -85949,7 +85954,8 @@
 },
 "39702": {
 "cats": [
-".308 Winchester"
+".308 Winchester",
+"Hornady"
 ],
 "images": 2,
 "name": "Hornady Precision Hunter .308 Win 178 gr ELD-X – Jagdmunition, 20 Stk",
@@ -85962,7 +85968,8 @@
 },
 "39704": {
 "cats": [
-"6.5 Creedmoor"
+"6.5 Creedmoor",
+"Hornady"
 ],
 "images": 2,
 "name": "Hornady Precision Hunter 6.5 Creedmoor 143 gr ELD-X – Jagdmunition, 20 Stk",
@@ -85975,7 +85982,8 @@
 },
 "39714": {
 "cats": [
-".308 Winchester"
+".308 Winchester",
+"Hornady"
 ],
 "images": 2,
 "name": "Hornady Match .308 Win 168 gr ELD Match – Matchmunition, 20 Stk",
@@ -85988,7 +85996,8 @@
 },
 "39716": {
 "cats": [
-"9.3x62mm"
+"9.3x62mm",
+"Hornady"
 ],
 "images": 2,
 "name": "Hornady International 9.3×62 250 gr ECX – bleifreie Jagdmunition, 20 Stk",
@@ -86001,6 +86010,7 @@
 },
 "39723": {
 "cats": [
+"Hornady",
 "Powder Measure / Pulverfüllgerät",
 "Pulverwaagen"
 ],
@@ -86015,6 +86025,7 @@
 },
 "39727": {
 "cats": [
+"Hornady",
 "Ladebücher / Literatur",
 "Wiederladen"
 ],
@@ -86492,6 +86503,7 @@
 },
 "39969": {
 "cats": [
+"Lyman",
 "Werkzeuge"
 ],
 "images": 1,
@@ -115664,7 +115676,7 @@
 "price": "3190",
 "regular": "3190",
 "short": "Angewinkelter Vordergriff zur Direktmontage in M-LOK-Schlitze von Aluminium- und Polymer-Handschützen. Positioniert die Stützhand hoch an der Laufachse, 34g, Befestigungsteile inklusive. Farbe: Schwarz.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/magpul-m-lok-afg-angled-fore-grip/"
 },
 "43156": {
@@ -117358,7 +117370,7 @@
 "price": "990",
 "regular": "990",
 "short": "SK .22 LR Long Range Match: Kleinkaliber-Matchmunition für Distanzen auf 100 m und weiter, etwa für PRS Rimfire, Tactical Rimfire und Long Range Silhouette. Packung mit 50 Patronen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/sk-22-lr-long-range-match-2-59g-40gr/"
 },
 "43985": {
@@ -117625,7 +117637,7 @@
 "price": "890",
 "regular": "890",
 "short": "SK .22 LR Rifle Match: Kleinkaliber-Matchmunition für das Gewehr, für Training und Wettkampf auf 50 m. Bleigeschoss LRN 2.59 g / 40 gr, V0 327 m/s. Packung mit 50 Patronen.",
-"stock": "available-on-backorder",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/sk-22-lr-rifle-match-2-59g-40gr/"
 },
 "44025": {
@@ -119131,7 +119143,7 @@
 "price": "6490",
 "regular": "6490",
 "short": "Original CZ Zusatzgewicht aus Messing für den Rahmen der CZ Shadow 2 Target (5″ und 6″). Das Gewicht wiegt 100g, wird unter dem Rahmen verschraubt, verringert den Hochschlag und lässt sich stapeln.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/cz-shadow-2-target-zusatzgewicht-rahmengewicht/"
 },
 "45263": {
@@ -119810,7 +119822,7 @@
 "price": "6590",
 "regular": "6590",
 "short": "Hülsenaktivierte Matrize von Hornady, die Pistolengeschosse automatisch auf die Hülse setzt. Gewinde 7/8″-14, für Mehrstationenpressen. Kaliber wählbar.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-pistol-bullet-feeder-die-geschosszufuehrung-nach-kaliber/"
 },
 "45575": {
@@ -119839,7 +119851,7 @@
 "price": "6390",
 "regular": "6390",
 "short": "Zuführscheibe für den Hornady Lock-N-Load Case Feeder. Vier Ausführungen für kleine und grosse Pistolen- und Gewehrhülsen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-case-feeder-plate-fuer-lock-n-load-case-feeder/"
 },
 "45577": {
@@ -120305,7 +120317,7 @@
 "price": "80900",
 "regular": "80900",
 "short": "Elektrische Hülsenzuführung von Hornady für die Lock-N-Load AP Presse, Ausführung 220 V. Mit sechs Adaptern, Feeder Plate separat.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-lock-n-load-case-feeder-220-v/"
 },
 "45698": {
@@ -121990,7 +122002,7 @@
 "price": "18900",
 "regular": "18900",
 "short": "Verstellbares Original-Zweibein von SIG Sauer in Schwarz für Stgw 90, SG550 und PE90. Für eine ruhige Auflage beim liegenden Schiessen.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/sig-sauer-zweibein-verstellbar-schwarz-fuer-stgw-90-sg550-pe90/"
 },
 "46090": {
@@ -125253,7 +125265,7 @@
 "price": "7490",
 "regular": "7490",
 "short": "OWB-Holster aus Kydex für die Walther PDP Compact 4″, für Rechtshänder, in Schwarz. Mit Optic Cut für Pistolen mit Rotpunktvisier, ohne zusätzliche Sicherung.",
-"stock": "in-stock",
+"stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/custom-gear-solutions-citadel-holster-walther-pdp-compact-4-rechts-schwarz/"
 },
 "47332": {
@@ -125269,5 +125281,33 @@
 "short": "Drehbare Offset-Montage für Rotpunktvisiere auf Picatinny-Schienen. Winkel bis 120° einstellbar, links oder rechts montierbar, Platte für Aimpoint Micro und viele weitere Footprints.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-si-rom-drehbare-rotpunkt-montage-picatinny/"
+},
+"47338": {
+"cats": [
+"Beretta",
+"Magazintaschen"
+],
+"images": 1,
+"name": "Beretta Competition 360° Magazintasche mit 2 Magneten",
+"on_sale": false,
+"price": "5290",
+"regular": "5290",
+"short": "Beretta Competition 360° Magazintasche für IPSC: hält ein doppelreihiges Pistolenmagazin, zwei Magnete aussen nehmen weitere Magazine auf. Schwarz, Artikelnummer E02652.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/beretta-competition-360-magazintasche-magnet-e02652/"
+},
+"47339": {
+"cats": [
+"Beretta",
+"Einsatzgurt"
+],
+"images": 1,
+"name": "Beretta Competition Belt Wettkampfgürtel 100 cm",
+"on_sale": false,
+"price": "4890",
+"regular": "4890",
+"short": "Beretta Competition Belt in Grösse 100 cm: steifer Wettkampfgürtel aus Cordura für IPSC, mit Klettverschluss und Innengürtel für die Gürtelschlaufen. Artikelnummer E02644.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/beretta-competition-belt-wettkampfguertel-100-cm-e02644/"
 }
 }
