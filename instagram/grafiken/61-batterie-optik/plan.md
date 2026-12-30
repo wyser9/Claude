@@ -1,0 +1,24 @@
+# #61 Batterie in der Optik wechseln (Auftrag Pascal 30.12. 21:21)
+
+Foto: Pascal (via Koordinator), offenes Batteriefach mit Batterie daneben, nur Optik oder Waffe entladen. Hersteller der gezeigten Optik nach Pascals Regel markieren (offizielles Konto vorher prüfen).
+Zeitpunkt: Jahreswechsel. Kommt das Foto bis 31.12. abends: Fr 01.01. 13:30 (zwischen Neujahrs-Reel 11:00 und Rätsel-Auflösung 16:00), sonst sofort am Tag, an dem es da ist.
+Stufe: Zubehör ohne Waffe -> keine Stufe 3. Zeigt das Foto eine Waffe: Julia/Carla kurz (Seriennummer ab, Mündung nicht frontal). Bestand: nur nötig, wenn ein bestimmtes Stück als Angebot gezeigt wird (Werkstatt-Motiv -> nicht).
+
+Caption:
+Wann hast du die Batterie in deiner Optik zuletzt gewechselt? 🔋 Wenn du überlegen musst: Jetzt ist der richtige Moment.
+
+Der Jahreswechsel ist die einfachste Merkhilfe. Einmal im Jahr eine neue Batterie, dann geht der Punkt nicht mitten im Match aus.
+
+✅ Batterietyp im Deckel oder in der Anleitung nachsehen
+✅ Kälte zieht Strom: im Winter lieber früher wechseln
+✅ Eine Ersatzbatterie gehört in die Schiesstasche
+✅ Nach dem Wechsel Helligkeit und Punkt kurz prüfen
+
+Welche Batterie steckt in deiner Optik? A) CR2032 B) CR123A C) keine Ahnung 😅
+Schreib A, B oder C in die Kommentare 👇
+
+Optik: @<Hersteller, nach Foto>
+📩 Newsletter: armatum.ch/newsletter
+#rotpunkt #zielfernrohr #optik #batterie #werkstatt #schiesssport #armatum #fulenbach #solothurn
+
+Kein Preis, kein Kaufaufruf, kein Gratis-Hinweis. Standort Fulenbach. FB-Spiegel Bild + Caption (UTM utm_campaign=61).
