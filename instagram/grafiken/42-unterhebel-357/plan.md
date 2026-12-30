@@ -32,3 +32,19 @@ Mehr aus der Werkstatt im Newsletter: armatum.ch/newsletter/
 #armatum #fulenbach #unterhebel #leveraction #357magnum #38special #wiederladen #marlin #westernschiessen #swissshooting
 
 Status: Julia grundsätzlich OK mit Auflagen (20.12.). Rendern bis 30.12., dann Carla.
+
+## UMBAU AUF .44 (Mark 30.12., Bestandsregel Pascal)
+Grund: 70924, 70410 und 2318139 in bexio am 30.12. Bestand 0. Neu: Marlin 1894 Dark Series .44 Magnum, Artikelnummer 70903, Bestand 1 (Mark-Prüfung 30.12.). Ganze Waffe nach Pascals Regel 28.12. erlaubt, Seitenansicht, keine Mündung frontal, keine Seriennummer sichtbar. Herstellerbilder (Shopbilder 70904*) mit Credit «Bild: Marlin» (bis 31.01. erlaubt). Hülsenfolie gestrichen (kein Hülsenartikel mit Bestand und Foto). Zugleich der Marlin-Beitrag der ersten Januarwoche (Mark).
+Folien: grafiken/42-unterhebel-357/v44/01–04.jpg. Termin Mi 06.01. 18:30 + FB.
+
+Caption v44:
+Die Patrone, die nicht passt, und die, die immer passt. 🤠 In einen Unterhebelrepetierer für .44 Magnum geht auch die kürzere .44 Special. Umgekehrt nie. Ein Kaliber, zwei Patronen, und das in einem System, das seit 1894 gebaut wird.
+
+Was schiesst du in .44? A) Unterhebel B) Revolver C) Beides. Schreib es in die Kommentare 👇
+
+Mehr aus der Werkstatt im Newsletter: armatum.ch/newsletter
+
+#armatum #fulenbach #unterhebel #leveraction #44magnum #44special #marlin #westernschiessen #schiesssport
+
+Kommentare: kein Preis, keine Verfügbarkeit, keine Ladedaten, keine Leistungswerte; Kauf-/Verfügbarkeitsfrage -> «Schreib uns direkt an info@armatum.ch».
+Stufe 3: Julia + Carla angefragt 30.12.

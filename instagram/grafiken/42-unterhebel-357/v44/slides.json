@@ -1,0 +1,6 @@
+{"slides":[
+ {"type":"split","theme":"hell","image":"p-ganz.jpg","photoH":760,"tag":"Unterhebel in .44","title":"Ein Kaliber, zwei Patronen","body":"Ein Unterhebelrepetierer in .44 Magnum verschiesst auch die kürzere .44 Special. Umgekehrt geht es nicht.\nBild: Marlin"},
+ {"type":"split","theme":"dunkel","image":"p-hebel.jpg","photoH":760,"tag":"Seit 1894","title":"Hebel runter, Hebel rauf","body":"Das System der Marlin 1894 ist über 130 Jahre alt. In der Dark Series kommt es mit M-LOK-Handschutz und Picatinny-Schiene.\nBild: Marlin"},
+ {"type":"zahl","theme":"oliv","kicker":"Hülsenlänge max. (SAAMI)","zahl":"29,5 vs. 32,6 mm","size":88,"text":"**.44 Special** gegen **.44 Magnum**: Die Special ist kürzer und passt darum in Waffen für .44 Magnum. Die längere Magnum passt nie in eine Waffe für .44 Special."},
+ {"type":"zahl","theme":"dunkel","kicker":"Und du?","zahl":"Was schiesst du in .44?","size":84,"text":"**A)** Unterhebel\n**B)** Revolver\n**C)** Beides\n\nSchreib A, B oder C in die Kommentare."}
+]}
