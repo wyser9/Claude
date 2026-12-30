@@ -99,6 +99,7 @@ class AK_Erwerb {
 	public static function for_selection( $w, $ids ) { return array( 'sperre' => self::$sperre, 'satz' => 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).' ); }
 	public static function kauf_liste( $r ) { return 'WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)'; }
 }
+require __DIR__ . '/../armatum-konfigurator/includes/class-ak-eigene-waffe.php'; // 1.0.28
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-mail.php';
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-anfrage.php';
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-zuruecklegen.php';

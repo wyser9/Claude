@@ -239,15 +239,31 @@ class AK_Zuruecklegen {
 		return null !== ( $l['menge'] ?? null ) ? $t . ' (' . (int) $l['menge'] . ' Stk.)' : $t;
 	}
 
-	/** Betreff der Mail an info@: «Zurücklegen: <Waffe> – <Name> – Abholung <Datum>», einzeilig. */
-	public static function subject( $lines, $name, $ymd ) {
-		$d = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $ymd );
-		return AK_Anfrage::line( 'Zurücklegen: ' . $lines[0]['name'] . ' – ' . $name . ' – Abholung ' . ( $d ? self::WOCHENTAGE[ (int) $d->format( 'N' ) ] . ' ' . $d->format( 'd.m.Y' ) : '' ), 200 );
+	/**
+	 * Betreff der Mail an info@: «Zurücklegen: <Waffe> – <Name> – Abholung <Datum>», einzeilig.
+	 * Ab 1.0.28: $kundenwaffe (Name) = «Ich habe die Waffe schon»: «Zurücklegen: Teile für Kundenwaffe <Waffe> – …».
+	 */
+	public static function subject( $lines, $name, $ymd, $kundenwaffe = '' ) {
+		$d    = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $ymd );
+		$what = '' !== (string) $kundenwaffe ? 'Teile für ' . AK_Eigene_Waffe::META_KEY . ' ' . $kundenwaffe : $lines[0]['name'];
+		return AK_Anfrage::line( 'Zurücklegen: ' . $what . ' – ' . $name . ' – Abholung ' . ( $d ? self::WOCHENTAGE[ (int) $d->format( 'N' ) ] . ' ' . $d->format( 'd.m.Y' ) : '' ), 200 );
 	}
 
-	/** Vorformulierte Bestätigung für Kevin (Text, wird in der Mail escaped). $docs = Erwerbsdokumente der Waffe. */
-	public static function bestaetigung( $lines, $name, $ymd, $docs ) {
-		$t  = 'Hallo ' . $name . "\n\n";
+	/**
+	 * Vorformulierte Bestätigung für Kevin (Text, wird in der Mail escaped). $docs = Erwerbsdokumente der Waffe.
+	 * Ab 1.0.28: $kundenwaffe (Name) = nur Teile, die Waffe bringt der Kunde; $docs = Dokumente für die Teile.
+	 */
+	public static function bestaetigung( $lines, $name, $ymd, $docs, $kundenwaffe = '' ) {
+		$t = 'Hallo ' . $name . "\n\n";
+		if ( '' !== (string) $kundenwaffe ) {
+			$t .= 'Danke für deine Nachricht. Wir haben die Teile für deine ' . $kundenwaffe . ' für dich zurückgelegt. Du kannst sie wie gewünscht am ' . self::datum( $ymd ) . ' im Laden abholen. Wir halten sie ' . self::HALTEN . " Tage ab heute für dich bereit.\n\n";
+			$t .= self::KAUF_SATZ . ' Bezahlen kannst du bei der Abholung im Laden.' . "\n\n";
+			$t .= 'Bring deine Waffe mit, dann montieren wir die Teile gratis.';
+			if ( '' !== trim( (string) $docs ) ) {
+				$t .= ' Für die Teile bringst du bitte mit: ' . rtrim( trim( (string) $docs ), '.' ) . '. Die Erwerbsdokumente brauchen wir im Original, dazu deinen Ausweis.';
+			}
+			return $t . "\n\nFreundliche Grüsse\nArmatum";
+		}
 		$t .= 'Danke für deine Nachricht. Wir haben dein Paket mit ' . $lines[0]['name'] . ' für dich zurückgelegt. Du kannst es wie gewünscht am ' . self::datum( $ymd ) . ' im Laden abholen. Wir halten es ' . self::HALTEN . " Tage ab heute für dich bereit.\n\n";
 		$t .= self::KAUF_SATZ . ' Bezahlen kannst du bei der Abholung im Laden.' . "\n\n";
 		$t .= '' !== trim( (string) $docs )
@@ -260,14 +276,20 @@ class AK_Zuruecklegen {
 	/**
 	 * Inhalt der Mail an info@: Hinweis, Kontakt, Wunschtag, Nachricht, Paket mit Art.-Nr., Preis und Lagerstand,
 	 * Total, Erwerb, Link, Vorlage für Kevins Bestätigung. $price = Formatierer (wc_price oder Test).
+	 * Ab 1.0.28: $kundenwaffe (Name) = «Ich habe die Waffe schon»: alle Positionen sind Teile, dazu die Zeile «Kundenwaffe».
 	 */
-	public static function body( $lines, $url, $c, $erwerb, $docs, $price ) {
+	public static function body( $lines, $url, $c, $erwerb, $docs, $price, $kundenwaffe = '' ) {
+		$own   = '' !== (string) $kundenwaffe;
 		$total = 0.0;
 		$rows  = '';
 		$td    = 'padding:6px 0 6px 12px;border-bottom:1px solid #dcdcd6;white-space:nowrap';
+		if ( $own ) {
+			$rows .= '<tr><td style="padding:6px 8px 6px 0;border-bottom:1px solid #dcdcd6;color:#777">' . esc_html( AK_Eigene_Waffe::META_KEY ) . '</td>' .
+				'<td style="padding:6px 0;border-bottom:1px solid #dcdcd6" colspan="4">' . esc_html( AK_Eigene_Waffe::wert( $kundenwaffe ) ) . '</td></tr>';
+		}
 		foreach ( $lines as $i => $l ) {
 			$total += (float) $l['price'];
-			$rows  .= '<tr><td style="padding:6px 8px 6px 0;border-bottom:1px solid #dcdcd6;color:#777">' . ( 0 === $i ? 'Waffe' : 'Teil' ) . '</td>' .
+			$rows  .= '<tr><td style="padding:6px 8px 6px 0;border-bottom:1px solid #dcdcd6;color:#777">' . ( 0 === $i && ! $own ? 'Waffe' : 'Teil' ) . '</td>' .
 				'<td style="padding:6px 0;border-bottom:1px solid #dcdcd6">' . esc_html( $l['name'] ) . '</td>' .
 				'<td style="' . $td . '">' . esc_html( '' !== (string) $l['sku'] ? $l['sku'] : '–' ) . '</td>' .
 				'<td style="' . $td . '">' . esc_html( self::lager_text( $l ) ) . '</td>' .
@@ -275,7 +297,8 @@ class AK_Zuruecklegen {
 		}
 		$rows .= '<tr><td></td><td style="padding:8px 0"><strong>Total</strong> (Montage im Paket gratis, bei Abholung im Laden zu bezahlen)</td><td></td><td></td><td style="padding:8px 0 8px 12px;text-align:right;white-space:nowrap"><strong>' . $price( $total ) . '</strong></td></tr>';
 
-		$h  = '<p><strong>Paket zurücklegen, Bezahlung im Laden.</strong> Der Kunde hat keine Bestätigungsmail erhalten. Bitte innert 1 Arbeitstag Verfügbarkeit prüfen, das Paket zurücklegen und dem Kunden bestätigen (Antworten geht direkt an den Kunden). Es gibt keine Bestellung im Shop und keine Lagerbuchung.</p>';
+		$h  = $own ? '<p><strong>Teile zurücklegen (Kundenwaffe), Bezahlung im Laden.</strong> Die Waffe kauft der Kunde nicht, er bringt sie zur Montage (gratis).</p>' : '';
+		$h .= '<p><strong>Paket zurücklegen, Bezahlung im Laden.</strong> Der Kunde hat keine Bestätigungsmail erhalten. Bitte innert 1 Arbeitstag Verfügbarkeit prüfen, das Paket zurücklegen und dem Kunden bestätigen (Antworten geht direkt an den Kunden). Es gibt keine Bestellung im Shop und keine Lagerbuchung.</p>';
 		$h .= '<table style="border-collapse:collapse;margin:8px 0 16px">';
 		$h .= '<tr><td style="padding:2px 12px 2px 0;color:#777">Name</td><td>' . esc_html( $c['name'] ) . '</td></tr>';
 		$h .= '<tr><td style="padding:2px 12px 2px 0;color:#777">E-Mail</td><td><a href="mailto:' . esc_attr( $c['email'] ) . '">' . esc_html( $c['email'] ) . '</a></td></tr>';
@@ -291,7 +314,7 @@ class AK_Zuruecklegen {
 		}
 		$h .= '<p><a href="' . esc_url( $url ) . '">Zusammenstellung im Konfigurator öffnen</a><br><small style="color:#777">' . esc_html( $url ) . '</small></p>';
 		$h .= '<p style="margin:16px 0 4px;color:#777">Vorschlag für die Bestätigung an den Kunden (bitte prüfen und anpassen):</p>';
-		$h .= '<div style="padding:8px 12px;border-left:3px solid #b9bfae;white-space:pre-wrap">' . nl2br( esc_html( self::bestaetigung( $lines, $c['name'], $c['tag'], $docs ) ) ) . '</div>';
+		$h .= '<div style="padding:8px 12px;border-left:3px solid #b9bfae;white-space:pre-wrap">' . nl2br( esc_html( self::bestaetigung( $lines, $c['name'], $c['tag'], $docs, $kundenwaffe ) ) ) . '</div>';
 		return $h;
 	}
 
@@ -355,9 +378,16 @@ class AK_Zuruecklegen {
 			wp_send_json_error( array( 'message' => $fehler ), 400 );
 		}
 		$weapon = absint( $p['weapon'] ?? 0 );
-		$lines  = self::lines( AK_Mail::ids( $weapon . ',' . (string) ( $p['ids'] ?? '' ) ) );
+		$own    = AK_Eigene_Waffe::aktiv( $p ); // 1.0.28: «Ich habe die Waffe schon»: nur Teile prüfen und senden.
 		$url    = AK_Mail::clean_url( (string) ( $p['url'] ?? '' ), home_url( '/' ) );
-		if ( count( $lines ) < 2 || (int) $lines[0]['id'] !== $weapon || 'waffe' !== AK_Data::role( $weapon ) || ! AK_Data::sellable( $weapon ) || ! $url ) {
+		if ( $own ) {
+			$lines = self::lines( array_values( array_diff( AK_Mail::ids( (string) ( $p['ids'] ?? '' ) ), array( $weapon ) ) ) );
+			$ok    = count( $lines ) >= 1 && 'waffe' === AK_Data::role( $weapon ) && $url;
+		} else {
+			$lines = self::lines( AK_Mail::ids( $weapon . ',' . (string) ( $p['ids'] ?? '' ) ) );
+			$ok    = count( $lines ) >= 2 && (int) $lines[0]['id'] === $weapon && 'waffe' === AK_Data::role( $weapon ) && AK_Data::sellable( $weapon ) && $url;
+		}
+		if ( ! $ok ) {
 			wp_send_json_error( array( 'message' => 'Die Zusammenstellung konnte nicht gelesen werden.' ), 400 );
 		}
 		// Julia 28.12.: nur, wenn alles an Lager ist (keine Umtriebskosten für Bestellware).
@@ -366,7 +396,7 @@ class AK_Zuruecklegen {
 			wp_send_json_error( array( 'message' => 'Zurücklegen geht nur, wenn alles an Lager ist. Nicht an Lager: ' . implode( ', ', $fehlt ) . '. Du kannst das Paket in den Warenkorb legen oder als Anfrage senden.', 'lager' => true ), 409 );
 		}
 		$ids    = wp_list_pluck( $lines, 'id' );
-		$erwerb = AK_Erwerb::for_selection( $weapon, array_slice( $ids, 1 ) );
+		$erwerb = AK_Erwerb::for_selection( $weapon, $own ? $ids : array_slice( $ids, 1 ), $own );
 		if ( ! empty( $erwerb['sperre'] ) ) {
 			wp_send_json_error( array( 'message' => 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe Erwerbshinweis.' ), 400 );
 		}
@@ -382,8 +412,10 @@ class AK_Zuruecklegen {
 		set_transient( $key, 1, self::SPERRE );
 
 		// Erwerbsdokumente der Waffe allein (für Kevins Bestätigung), sonst der Satz der ganzen Zusammenstellung.
-		$docs = AK_Erwerb::kauf_liste( AK_Erwerb::for_selection( $weapon, array() ) );
-		$c    = array( 'name' => $name, 'email' => $email, 'phone' => $phone, 'message' => $msg, 'tag' => $tag );
+		// 1.0.28: mit Kundenwaffe die Dokumente für die Teile (Kombinationsregeln mit der Kundenwaffe eingerechnet).
+		$docs  = AK_Erwerb::kauf_liste( $own ? $erwerb : AK_Erwerb::for_selection( $weapon, array() ) );
+		$kunde = $own ? AK_Data::plain_name( $weapon ) : '';
+		$c     = array( 'name' => $name, 'email' => $email, 'phone' => $phone, 'message' => $msg, 'tag' => $tag );
 		$html = self::body(
 			$lines,
 			$url,
@@ -392,9 +424,10 @@ class AK_Zuruecklegen {
 			(string) $docs,
 			function ( $n ) {
 				return wp_kses_post( wc_price( $n ) );
-			}
+			},
+			$kunde
 		);
-		if ( ! AK_Anfrage::send( $email, $name, self::subject( $lines, $name, $tag ), $html ) ) {
+		if ( ! AK_Anfrage::send( $email, $name, self::subject( $lines, $name, $tag, $kunde ), $html ) ) {
 			delete_transient( $key );
 			wp_send_json_error( array( 'message' => 'Das hat gerade nicht geklappt. Bitte versuch es nochmals oder schreib uns an ' . self::TO . '.' ), 500 );
 		}

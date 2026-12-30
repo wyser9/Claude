@@ -361,16 +361,27 @@ class AK_Erwerb {
 		);
 	}
 
-	/** Zusammenfassung für eine Auswahl (Waffe + beliebige Produkt-IDs: Optik, Montage, Zubehör, Adapter). */
-	public static function for_selection( $weapon_id, $part_ids ) {
+	/**
+	 * Zusammenfassung für eine Auswahl (Waffe + beliebige Produkt-IDs: Optik, Montage, Zubehör, Adapter).
+	 * Ab 1.0.28 (Viktor 30.12.): $eigene = «Ich habe die Waffe schon». Die Waffe wird nicht gekauft, ihre eigene
+	 * Erwerbsbedingung fällt weg; die Kombinationsregeln (R2–R6) gelten weiter, weil sie die Kundenwaffe betreffen.
+	 */
+	public static function for_selection( $weapon_id, $part_ids, $eigene = false ) {
 		$parts = array();
 		foreach ( array_unique( array_filter( array_map( 'intval', (array) $part_ids ) ) ) as $pid ) {
 			if ( $pid !== (int) $weapon_id ) {
 				$parts[] = self::part_facts( $pid );
 			}
 		}
-		return self::evaluate( self::weapon_facts( $weapon_id ), $parts );
+		$w = self::weapon_facts( $weapon_id );
+		if ( $eigene ) {
+			$w['eigene'] = true;
+		}
+		return self::evaluate( $w, $parts );
 	}
+
+	/** Ab 1.0.28: Bezeichnung der Waffe in der Zusammenfassung, wenn der Kunde sie schon hat. */
+	const FUER_KUNDENWAFFE = 'Kundenwaffe';
 
 	/** Bedingung eines einzelnen Teils für die Karte im Konfigurator («Erwerb: …»), '' = frei. */
 	public static function product_text( $product_id ) {
@@ -407,15 +418,18 @@ class AK_Erwerb {
 		$zeilen = array();
 
 		// Waffe: eigene Bedingung aus dem Attribut.
-		$w_terms = isset( $w['terms'] ) ? (array) $w['terms'] : array();
+		// Ab 1.0.28 (Viktor 30.12.): Kundenwaffe ($w['eigene']): nicht gekauft, ohne eigene Bedingung, nur die
+		// Kombinationsregeln unten heben die Stufe an (z. B. Brace an Pistole, Klappschaft-Länge, Magazin über 20).
+		$eigene  = ! empty( $w['eigene'] );
+		$w_terms = ! $eigene && isset( $w['terms'] ) ? (array) $w['terms'] : array();
 		$waffe   = array(
-			'fuer'  => 'Waffe',
+			'fuer'  => $eigene ? self::FUER_KUNDENWAFFE : 'Waffe',
 			'name'  => $w['name'],
 			'text'  => self::terms_text( $w_terms ),
 			'stufe' => self::stufe( $w_terms ),
 			'grund' => '',
 		);
-		if ( ! $w_terms ) {
+		if ( ! $w_terms && ! $eigene ) {
 			$abkl[] = 'Für die Waffe ist keine Erwerbsbedingung hinterlegt.';
 		}
 		$raise = function ( $stufe, $text, $grund ) use ( &$waffe ) {

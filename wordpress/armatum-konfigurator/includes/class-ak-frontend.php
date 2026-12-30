@@ -43,6 +43,97 @@ class AK_Frontend {
 		add_shortcode( 'armatum_konfigurator', array( __CLASS__, 'shortcode' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'early_picker' ), 5 ); // 1.0.23 (Ivo H5, H6)
 		add_action( 'wp_head', array( __CLASS__, 'preload_weapon' ), 2 ); // 1.0.27 (Handy-Ladezeit)
+		// 1.0.28 (Viktor 30.12., Vorschlag 3): Link «Konfigurieren» in Produktlisten, nach dem Warenkorb-Knopf (10).
+		add_action( 'woocommerce_after_shop_loop_item', array( __CLASS__, 'loop_link' ), 15 );
+	}
+
+	/* ---------- 1.0.28: Link «Konfigurieren» in Produktlisten (Kategorie, Archiv, Shortcodes) ---------- */
+
+	/** Text des Links in der Produktliste. */
+	const LOOP_TEXT = 'Konfigurieren';
+
+	/** GA4-Einstieg des Links (konfigurator.js EINSTIEG, wie «produkt» und «teilen»). */
+	const LOOP_EINSTIEG = 'liste';
+
+	/** Speicher der sichtbaren Waffen (Option, nicht autoload), je Variante wie die Waffenauswahl. */
+	const LOOP_OPTION = 'ak_loop_waffen_';
+
+	/** Sichtbare Waffen dieser Anfrage (ID => true), einmal gelesen. */
+	private static $loop_visible = null;
+
+	/** Adresse der Konfigurator-Seite dieser Anfrage ('' = keine Seite), einmal gelesen. */
+	private static $loop_base = null;
+
+	/**
+	 * Ab 1.0.28: Waffen, für die der Knopf «Diese Waffe konfigurieren» auf der Produktseite erscheint (gleiche Regel
+	 * wie product_button() und die Waffenauswahl build_picker(): eingerichtet, veröffentlicht, lieferbar, kaufbar,
+	 * Auswahl nicht bekannt leer). Wenige Abfragen für alle Waffen (weapons(), Begriffe gesammelt, known_empty_map),
+	 * gespeichert wie die Waffenauswahl (Schlüssel picker_key, höchstens PICKER_TTL), Variante 'a' (Bearbeiter) oder 'g'.
+	 */
+	public static function loop_visible() {
+		if ( null !== self::$loop_visible ) {
+			return self::$loop_visible;
+		}
+		// Angemeldete Kunden sehen dieselben Waffen wie Gäste (nur veröffentlichte, Preis vorhanden): Variante 'g'.
+		$variant = self::picker_variant() ? self::picker_variant() : 'g';
+		$key     = self::picker_key( $variant );
+		$hit     = get_option( self::LOOP_OPTION . $variant );
+		if ( is_array( $hit ) && isset( $hit['k'], $hit['t'], $hit['ids'] ) && $key === $hit['k'] && time() - (int) $hit['t'] <= self::PICKER_TTL ) {
+			self::$loop_visible = array_fill_keys( array_map( 'intval', (array) $hit['ids'] ), true );
+			return self::$loop_visible;
+		}
+		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
+		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
+			update_object_term_cache( $weapons, 'product' );
+		}
+		$weapons = array_values( array_filter( $weapons, array( 'AK_Data', 'sellable' ) ) );
+		$empty   = AK_Data::known_empty_map( $weapons );
+		$ids     = array();
+		foreach ( $weapons as $w ) {
+			if ( empty( $empty[ (int) $w ] ) ) {
+				$ids[] = (int) $w;
+			}
+		}
+		update_option( self::LOOP_OPTION . $variant, array( 'k' => $key, 't' => time(), 'ids' => $ids ), false );
+		self::$loop_visible = array_fill_keys( $ids, true );
+		return self::$loop_visible;
+	}
+
+	/**
+	 * Ab 1.0.28: HTML des Links (rein, ohne WordPress testbar). '' wenn die Waffe nicht sichtbar ist oder es keine
+	 * Konfigurator-Seite gibt. $base = Adresse der Konfigurator-Seite.
+	 */
+	public static function loop_link_html( $product_id, $visible, $base ) {
+		$product_id = (int) $product_id;
+		if ( ! $product_id || '' === (string) $base || empty( $visible[ $product_id ] ) ) {
+			return '';
+		}
+		$url = $base . ( false === strpos( $base, '?' ) ? '?' : '&' ) . 'waffe=' . $product_id . '&einstieg=' . self::LOOP_EINSTIEG;
+		return '<a class="ak-loop-link" href="' . esc_url( $url ) . '">' . esc_html( self::LOOP_TEXT ) . '</a>';
+	}
+
+	/** Ab 1.0.28: Hook woocommerce_after_shop_loop_item. Keine Abfrage je Produkt: nur die Liste von loop_visible(). */
+	public static function loop_link() {
+		global $product;
+		if ( ! $product instanceof WC_Product || ! AK_Data::visible_for_current_user() ) {
+			return;
+		}
+		if ( null === self::$loop_base ) {
+			self::$loop_base = (string) self::page_url();
+		}
+		if ( '' === self::$loop_base ) {
+			return; // Noch keine Konfigurator-Seite: kein Link und keine Prüfung.
+		}
+		$html = self::loop_link_html( $product->get_id(), self::loop_visible(), self::$loop_base );
+		if ( '' === $html ) {
+			return;
+		}
+		static $css = false;
+		if ( ! $css ) {
+			$css = true; // Dezenter Textlink, konfigurator.css ist auf Listen nicht geladen.
+			echo '<style>.ak-loop-link{display:block;margin-top:.5em;font-size:.875em;text-decoration:underline;text-underline-offset:2px}</style>';
+		}
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- loop_link_html() escaped
 	}
 
 	/**
@@ -627,7 +718,8 @@ class AK_Frontend {
 		}
 		$ids = isset( $_POST['ids'] ) ? self::parse_ids( sanitize_text_field( wp_unslash( $_POST['ids'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
 		$ids = array_values( array_filter( $ids, array( 'AK_Data', 'role' ) ) );
-		$r   = AK_Erwerb::for_selection( $weapon_id, $ids );
+		// 1.0.28: «Ich habe die Waffe schon»: ohne Bedingung der Waffe, Kombinationsregeln mit der Kundenwaffe bleiben.
+		$r   = AK_Erwerb::for_selection( $weapon_id, $ids, AK_Eigene_Waffe::aktiv( wp_unslash( $_POST ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 		wp_send_json_success(
 			array(
 				'html'   => AK_Erwerb::kauf_html( $r ) . AK_Erwerb::html( $r ), // 1.0.25: Kauf-Hinweis zuoberst
@@ -1327,6 +1419,11 @@ class AK_Frontend {
 			'thouSep'   => wc_get_price_thousand_separator(), // 1.0.27: Kartenpreise im JavaScript (statt priceHtml)
 			'decSep'    => wc_get_price_decimal_separator(),
 			'stageSizes' => self::STAGE_SIZES, // 1.0.27: sizes des Waffenbilds wie im Preload
+			'own'        => array( // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»
+				'knopf' => AK_Eigene_Waffe::KNOPF,
+				'ohne'  => AK_Eigene_Waffe::OHNE_TEIL,
+				'text'  => AK_Eigene_Waffe::TEXT,
+			),
 		);
 
 		self::assets();
@@ -1370,6 +1467,11 @@ class AK_Frontend {
 						<?php // 1.0.20 (Funnel 14.12.): Total → Knopf → Grund (falls gesperrt) → Erwerbshinweis (kurz, Details aufklappbar). ?>
 						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why ak-erwerb">Paket in den Warenkorb</button>
 						<p class="ak-add-why" id="ak-add-why" hidden></p>
+						<?php // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»: nur Teile in den Warenkorb, Text Pascals Regel (Julia prüft). ?>
+						<div class="ak-own">
+							<label class="ak-own-label"><input type="checkbox" class="ak-own-cb" aria-describedby="ak-own-text"> <span><?php echo esc_html( AK_Eigene_Waffe::SCHALTER ); ?></span></label>
+							<p class="ak-own-text" id="ak-own-text"><?php echo esc_html( AK_Eigene_Waffe::TEXT ); ?></p>
+						</div>
 						<p class="ak-msg" role="status"></p>
 						<?php // 1.0.25 (Viktor 21.12.): Kauf-Hinweis «Für den Kauf brauchst du: …» direkt unter dem Knopf (T1/T2), dann «Je Teil». ?>
 						<div class="ak-erwerb" id="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::kauf_html( $erwerb ) . AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>

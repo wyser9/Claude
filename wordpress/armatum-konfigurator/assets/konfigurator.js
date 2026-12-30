@@ -354,14 +354,15 @@
 	/** Erwerbs-Zusammenfassung vom Server holen (Regeln stehen zentral in AK_Erwerb). */
 	Konfigurator.prototype.loadErwerb = function () {
 		var self = this;
-		var key = this.selectedIds().join(',');
+		var ids = this.selectedIds().join(',');
+		var key = (this.own ? 'own:' : '') + ids; // 1.0.28: Kundenwaffe ohne eigene Bedingung, Kombinationsregeln bleiben
 		if (key === this.erwerbKey) { return; }
 		this.erwerbKey = key;
 		var seq = ++this.erwerbSeq;
 		clearTimeout(this.erwerbTimer);
 		var $box = this.$root.find('.ak-erwerb').addClass('ak-loading');
 		this.erwerbTimer = setTimeout(function () {
-			$.post(self.cfg.erwerbUrl, { weapon: self.cfg.weapon.id, ids: key }).done(function (res) {
+			$.post(self.cfg.erwerbUrl, { weapon: self.cfg.weapon.id, ids: ids, own_weapon: self.own ? 1 : 0 }).done(function (res) {
 				if (seq !== self.erwerbSeq || !res || !res.data) { return; }
 				$box.html(res.data.html);
 				self.sperre = !!res.data.sperre;
@@ -586,6 +587,8 @@
 		this.$root.find('.ak-anfrage').on('input change', 'input, textarea', function () { self.$root.find('.ak-anf-msg.ak-error').removeClass('ak-error').text(''); });
 		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen».
 		this.$root.find('.ak-zur-send').on('click', function () { self.zuruecklegen($(this)); });
+		// 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»: nur Teile in den Warenkorb, Total ohne Waffe.
+		this.$root.find('.ak-own-cb').on('change', function () { self.own = !!this.checked; self.update(); });
 		this.$root.find('.ak-zur').on('toggle', function () { if (this.open) { self.zurTage(); } })
 			.on('input change', 'input, textarea, select', function () { self.$root.find('.ak-zur-msg.ak-error').removeClass('ak-error').text(''); });
 	};
@@ -673,8 +676,10 @@
 		var ids = this.selectedIds();
 		var data = {
 			name: name, email: email, phone: tel, tag: tag, message: $box.find('.ak-zur-text').val() || '',
-			website: $box.find('.ak-zur-hp').val(), weapon: this.cfg.weapon.id, ids: ids.join(','), url: this.shareUrl(false)
+			website: $box.find('.ak-zur-hp').val(), weapon: this.cfg.weapon.id, ids: ids.join(','), url: this.shareUrl(false),
+			own_weapon: this.own ? 1 : 0 // 1.0.28: nur Teile, Mail mit «Kundenwaffe»
 		};
+		var own = !!this.own;
 		this.sendingZur = true;
 		$btn.prop('disabled', true).addClass('loading');
 		var reset = function () { self.sendingZur = false; $btn.prop('disabled', false).removeClass('loading'); };
@@ -692,7 +697,7 @@
 					$(document.documentElement).removeClass('ak-typing');
 					track('paket_zurueckgelegt', {
 						waffe_id: self.cfg.weapon.id, waffe_name: self.cfg.weapon.name || '', artikelnummer: self.cfg.weapon.sku || '',
-						anzahl_teile: ids.length, value: self.total, currency: 'CHF'
+						anzahl_teile: ids.length, value: self.total, currency: 'CHF', kundenwaffe: own ? 1 : 0
 					});
 					reset();
 				}).fail(function (xhr) {
@@ -1650,7 +1655,8 @@
 		var cfg = this.cfg;
 		this.filterMuzzle();
 		this.updateChoices();
-		var lines = [cfg.weapon];
+		var own = !!this.own; // 1.0.28: Kundenwaffe, nicht in den Warenkorb und nicht im Total
+		var lines = own ? [] : [cfg.weapon];
 		if (this.basis && this.optic) { lines.push(this.basis); }
 		if (this.mount && this.optic) { lines.push(this.mount); }
 		if (this.optic) { lines.push(this.optic); }
@@ -1664,7 +1670,8 @@
 			if (x.item.adapters && x.item.adapters.length && !self.rails[x.g.key]) { railMissing = true; }
 		});
 		var total = 0;
-		var html = '';
+		var nParts = own ? lines.length : lines.length - 1;
+		var html = own ? '<li class="ak-own-line"><span>Deine Waffe: ' + esc(cfg.weapon.name || '') + '</span><span>bringst du mit</span></li>' : '';
 		var merk = !!cfg.merkPage;
 		$.each(lines, function (_, l) {
 			total += l.price;
@@ -1672,7 +1679,7 @@
 			var heart = merk ? ' <button type="button" class="ak-merk' + (self.merked[l.id] ? ' is-on' : '') + '" data-id="' + l.id + '" aria-label="' + esc(l.name) + ' auf die Merkliste" title="Auf die Merkliste">' + HEART + '</button>' : '';
 			html += '<li><span>' + esc(l.name) + '</span><span>' + fmt(l.price, cfg) + heart + '</span></li>';
 		});
-		if (lines.length > 1) {
+		if (nParts > 0) {
 			html += '<li class="ak-free"><span>Montage</span><span>gratis</span></li>';
 		}
 		this.$root.find('.ak-lines').html(html);
@@ -1684,13 +1691,13 @@
 		var baseMissing = this.needsBase() && !this.basis; // 1.0.23
 		var opticOk = !baseMissing && (!this.optic || !this.opticMounts().length || this.mount) && (!this.mag || !this.magMountList(this.mag).length || this.magMount);
 		var soldOut = cfg.weapon.lager === 'outofstock'; // 1.0.20 (Ivo F2): Waffe nicht lieferbar (nur per Direktaufruf).
-		this.ready = !soldOut && opticOk && !railMissing && lines.length > 1;
+		this.ready = !soldOut && opticOk && !railMissing && nParts > 0;
 		// 1.0.20 (Funnel 14.12.): Grund, wenn der Knopf gesperrt ist (unter dem Knopf und in der Leiste).
 		var why = '';
 		if (soldOut) {
 			why = 'Zurzeit nicht lieferbar: Diese Waffe können wir im Moment nicht bestellen.';
-		} else if (lines.length <= 1) {
-			why = 'Wähle mindestens ein Teil, zum Beispiel eine Optik oder Zubehör.';
+		} else if (nParts < 1) {
+			why = own && cfg.own ? cfg.own.ohne : 'Wähle mindestens ein Teil, zum Beispiel eine Optik oder Zubehör.';
 		} else if (baseMissing) {
 			why = 'Wähle eine Basis (Schiene) für: ' + this.optic.name + '.';
 		} else if (this.optic && this.opticMounts().length && !this.mount) {
@@ -1715,7 +1722,7 @@
 		}
 		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(storno).prop('hidden', !storno); }
 		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen» nur, wenn alle Positionen an Lager sind (nicht onbackorder).
-		this.allInStock = !soldOut && lines.every(function (l) { return l.lager === 'instock'; });
+		this.allInStock = !soldOut && lines.length > 0 && lines.every(function (l) { return l.lager === 'instock'; }); // 1.0.28: mit Kundenwaffe nur die Teile
 		this.total = total;
 		this.lineCount = lines.length;
 		this.updateButton();
@@ -1751,6 +1758,9 @@
 	Konfigurator.prototype.updateButton = function () {
 		var locked = !this.ready || this.sperre;
 		this.$add.prop('disabled', locked);
+		// 1.0.28: Beschriftung je nach Schalter «Ich habe die Waffe schon».
+		var label = this.own && this.cfg.own ? this.cfg.own.knopf : 'Paket in den Warenkorb';
+		this.$add.each(function () { if ($(this).text() !== label) { $(this).text(label); } });
 		// 1.0.20: Grund unter dem Knopf. Erwerbssperre: Grund steht rot im Erwerbshinweis direkt darunter.
 		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
 		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
@@ -1769,6 +1779,7 @@
 			mag: this.optic && this.mag ? this.mag.id : 0,
 			mag_mount: this.optic && this.mag && this.magMount ? this.magMount.id : 0
 		};
+		if (this.own) { data.own_weapon = 1; } // 1.0.28: nur Teile, Server prüft trotzdem mit der Waffe
 		$.each(this.selectedParts(), function (_, x) {
 			data['parts[' + x.g.key + ']'] = x.item.id;
 			if (self.rails[x.g.key]) { data['adapters[' + x.g.key + ']'] = self.rails[x.g.key].id; }
@@ -1805,7 +1816,8 @@
 		$.post(this.cfg.ajaxUrl, data).done(function (res) {
 			// 1.0.13: Meldung mit Warenkorb-Link und nächsten Schritten (ohne Lieferfristen, die kennt der Konfigurator nicht).
 			$msg.addClass('ak-msg-ok').html('<strong>' + esc(res.data.message) + '</strong> <a class="button ak-msg-cart" href="' + esc(self.cfg.cartUrl) + '">Zum Warenkorb</a>' +
-				'<span class="ak-msg-next">So geht es weiter: Im Warenkorb schliesst du die Bestellung ab. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung der Erwerbsdokumente aus. Optik und Zubehör montieren wir im Paket kostenlos.</span>');
+				'<span class="ak-msg-next">So geht es weiter: Im Warenkorb schliesst du die Bestellung ab. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung der Erwerbsdokumente aus. ' +
+				esc(res.data.own && self.cfg.own ? self.cfg.own.text : 'Optik und Zubehör montieren wir im Paket kostenlos.') + '</span>');
 			if (typeof res.data.count === 'number') { self.setCount(res.data.count); }
 			self.barMsgUntil = Date.now() + 8000;
 			self.barHint(res.data.message, 'ak-bar-ok', self.cfg.cartUrl);
@@ -1832,6 +1844,13 @@
 		var cfg = this.cfg;
 		var lines = (d && d.lines) || [];
 		var value = d && typeof d.value === 'number' ? d.value : this.total;
+		// 1.0.28: «Ich habe die Waffe schon»: teile_in_warenkorb und add_to_cart ohne Waffe, Parameter vom Server
+		// (AK_Eigene_Waffe::ga), damit sie gleich bleiben wie im Test.
+		if (d && d.own && d.ga) {
+			track(d.ga.event, $.extend({}, d.ga.params));
+			if (d.ga.items && d.ga.items.length) { track('add_to_cart', { currency: 'CHF', value: d.ga.params.value, items: d.ga.items }); }
+			return;
+		}
 		var parts = lines.filter(function (l) { return l.role !== 'service'; });
 		track('paket_in_warenkorb', {
 			value: value, currency: 'CHF', anzahl_teile: parts.length || this.lineCount,
