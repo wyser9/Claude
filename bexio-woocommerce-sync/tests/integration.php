@@ -1270,6 +1270,23 @@ $sp2 = array_values( array_filter( BWS_Order_Sync::build_positions( $so2 ), func
 $sl2 = (float) current( $so2->get_items() )->get_subtotal() + ( BWS_Order_Sync::is_gross() ? (float) current( $so2->get_items() )->get_subtotal_tax() : 0 );
 t( 'Set M2: Teil ohne Preis -> keine negative Position, Summe exakt', 3 === count( $sp2 ) && min( array_map( function ( $p ) { return (float) $p['unit_price']; }, $sp2 ) ) >= 0 && abs( array_sum( array_map( function ( $p ) { return (float) $p['amount'] * (float) $p['unit_price']; }, $sp2 ) ) - $sl2 ) < 0.005, wp_json_encode( $sp2 ) . ' / ' . $sl2 );
 wp_delete_post( $pz->get_id(), true );
+// 1.16.13 (Ivo R1/R2): «X» + Zahl in der SKU ist keine Menge; Teil kein Lagerartikel -> Admin-Hinweis + Tagesprüfung.
+$setp->update_meta_data( '_bws_set_parts', 'MX5, AB-X2:3, CD x 2, EF×4, GHX10' ); $setp->save();
+t( 'Set R2: MX5/GHX10 bleiben SKU, Menge nur nach : / Leerzeichen+x / ×', array( 'MX5' => 1.0, 'AB-X2' => 3.0, 'CD' => 2.0, 'EF' => 4.0, 'GHX10' => 1.0 ) === BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ), wp_json_encode( BWS_Util::set_parts( wc_get_product( $setp->get_id() ) ) ) );
+$GLOBALS['bws_bexio_articles'][] = array( 'id' => 813, 'intern_code' => 'SETT-N', 'is_stock' => false, 'stock_nr' => 0, 'stock_available_nr' => 0 );
+delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1, SETT-N:1' ); $setp->set_stock_quantity( 7 ); $setp->save();
+BWS_Stock_Import::run();
+$sprob = get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+t( 'Set R1: Teil kein Lagerartikel -> Bestand unverändert, Problem gemerkt', 7 === wc_get_product( $setp->get_id() )->get_stock_quantity() && false !== strpos( (string) ( $sprob['SET-ALPHA'] ?? '' ), 'SETT-N (kein Lagerartikel)' ), wp_json_encode( $sprob ) );
+wp_set_current_user( 1 ); ob_start(); BWS_Stock_Import::set_notice(); $snote = ob_get_clean();
+t( 'Set R1: Admin-Hinweis zeigt das Set', false !== strpos( $snote, 'SET-ALPHA' ) && false !== strpos( $snote, 'notice-warning' ), $snote );
+$sfind = BWS_Health::findings( time() - 3600 );
+t( 'Set R1: Tagesprüfung meldet das Set', (bool) array_filter( $sfind, function ( $f ) { return false !== strpos( $f, 'Set(s) ohne Bestandsberechnung' ); } ), wp_json_encode( $sfind ) );
+$setp->update_meta_data( '_bws_set_parts', 'SETT-A:1' ); $setp->save();
+BWS_Stock_Import::run();
+t( 'Set R1: behoben -> Hinweis verschwindet', ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ) );
+delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
 wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 500;

@@ -19,6 +19,8 @@ class BWS_Stock_Import {
 	const OPTION_LAST  = 'bws_stock_import_last';
 	const OPTION_SCHED = 'bws_stock_import_scheduled';
 	const OPTION_STATE = 'bws_stock_import_state';
+	/** Sets mit Teil, das in bexio fehlt oder kein Lagerartikel ist: Set-SKU => Meldung (Admin-Hinweis + Tagesprüfung). */
+	const OPTION_SET_PROBLEMS = 'bws_set_problems';
 	const HOOK_STEP    = 'bws_import_stock_step';
 	const PAGE         = 500;
 	const OPTION_TIGHT = 'bws_stock_import_tight';
@@ -30,6 +32,45 @@ class BWS_Stock_Import {
 		add_action( self::HOOK, array( __CLASS__, 'run_job' ) );
 		add_action( self::HOOK_STEP, array( __CLASS__, 'run_step' ) );
 		add_action( 'action_scheduler_init', array( __CLASS__, 'ensure_schedule' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'set_notice' ) );
+	}
+
+	/**
+	 * Admin-Hinweis für Sets, deren Bestand nicht berechnet werden kann (Ivo R1).
+	 */
+	public static function set_notice() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		$problems = get_option( self::OPTION_SET_PROBLEMS, array() );
+		if ( ! $problems || ! is_array( $problems ) ) {
+			return;
+		}
+		echo '<div class="notice notice-warning"><p><strong>bexio Sync – Sets ohne Bestandsberechnung:</strong></p><ul>';
+		foreach ( array_slice( $problems, 0, 20 ) as $msg ) {
+			echo '<li>' . esc_html( $msg ) . '</li>';
+		}
+		echo '</ul></div>';
+	}
+
+	/**
+	 * Set-Problem merken bzw. löschen.
+	 *
+	 * @param string      $sku Set-SKU.
+	 * @param string|null $msg Meldung oder null = in Ordnung.
+	 */
+	private static function set_problem( $sku, $msg ) {
+		$problems = get_option( self::OPTION_SET_PROBLEMS, array() );
+		$problems = is_array( $problems ) ? $problems : array();
+		if ( null === $msg ) {
+			if ( ! isset( $problems[ $sku ] ) ) {
+				return;
+			}
+			unset( $problems[ $sku ] );
+		} else {
+			$problems[ $sku ] = $msg;
+		}
+		update_option( self::OPTION_SET_PROBLEMS, $problems, false );
 	}
 
 	/**
@@ -473,9 +514,13 @@ class BWS_Stock_Import {
 			return true;
 		}
 		$field = $ctx['field'];
-		$stock = array();
+		$stock    = array();
+		$nonstock = array();
 		foreach ( $articles as $article ) {
 			$code = trim( (string) ( $article['intern_code'] ?? '' ) );
+			if ( '' !== $code && empty( $article['is_stock'] ) && empty( $ctx['serials'][ $code ]['stock'] ) ) {
+				$nonstock[ strtoupper( $code ) ] = true;
+			}
 			if ( '' !== $code ) {
 				$stock[ $code ] = ( empty( $article['is_stock'] ) ? 0.0 : (float) ( $article[ $field ] ?? 0 ) ) + (float) ( $ctx['serials'][ $code ]['stock'] ?? 0 );
 			}
@@ -507,18 +552,21 @@ class BWS_Stock_Import {
 				$missing = array();
 				foreach ( $set as $sku => $per_set ) {
 					$key = strtoupper( $sku );
-					if ( ! isset( $stock_ci[ $key ] ) ) {
-						$missing[] = $sku;
+					if ( ! isset( $stock_ci[ $key ] ) || isset( $nonstock[ $key ] ) ) {
+						$missing[] = $sku . ( isset( $stock_ci[ $key ] ) ? ' (kein Lagerartikel)' : ' (nicht in bexio)' );
 						continue;
 					}
 					$can = min( null === $can ? PHP_INT_MAX : $can, floor( $stock_ci[ $key ] / $per_set ) );
 				}
 				if ( $missing ) {
 					// Wie beim Bündel: Bestand unverändert lassen, Warnung + Fehlerzählung (Ivo M1).
-					bws_log( 'warning', sprintf( 'Lagerimport: Set %s – Teil %s nicht als Lagerartikel in bexio gefunden, Bestand unverändert.', $product->get_sku(), implode( ', ', $missing ) ) );
+					$msg = sprintf( 'Set %s „%s“: Teil %s – Bestand unverändert. In bexio als Lagerartikel führen oder Feld _bws_set_parts korrigieren.', $product->get_sku(), wp_strip_all_tags( $product->get_name() ), implode( ', ', $missing ) );
+					bws_log( 'warning', 'Lagerimport: ' . $msg );
+					self::set_problem( $product->get_sku(), $msg );
 					$stats['errors']++;
 					continue;
 				}
+				self::set_problem( $product->get_sku(), null );
 				try {
 					$stats[ self::apply( $product, max( 0, (int) $can ) ) ]++;
 				} catch ( Exception $e ) {

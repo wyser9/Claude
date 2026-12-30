@@ -287,6 +287,11 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
 
+## 1.16.13 (Ivo zu 1.16.12)
+
+- R2: Menge nur nach Doppelpunkt, «×» oder Leerzeichen + «x»/«X» («SKU x2», «SKU:2»). SKUs wie «MX5» bleiben ganz.
+- R1: Fehlt ein Set-Teil in bexio oder ist es kein Lagerartikel, erscheint ein Admin-Hinweis (WordPress-Dashboard) und ein Befund 10 in der Tagesprüfung (GET /bws/v1/health). Der Hinweis verschwindet beim nächsten Lagerimport, sobald das Set wieder berechnet werden kann.
+
 ## 1.16.12 (Ivo zu 1.16.11)
 
 - M1: Set-Teile werden ohne Rücksicht auf Gross-/Kleinschreibung gefunden. Fehlt ein Teil als Lagerartikel in bexio, bleibt der Set-Bestand unverändert, mit Warnung im Log und Fehlerzählung (wie beim Bündel).

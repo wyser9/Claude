@@ -213,6 +213,12 @@ class BWS_Health {
 			$findings[] = sprintf( '%d Bestellung(en) mit freier Position statt bexio-Artikel (kein Lagerabgang, bei Waffen keine Seriennummer) – in bexio von Hand nachtragen: %s', count( $free ), implode( ', ', array_slice( $free, 0, 15 ) ) );
 		}
 
+		// 10. Sets, deren Bestand nicht berechnet werden kann (Teil fehlt / kein Lagerartikel).
+		$sets = get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS, array() );
+		if ( $sets && is_array( $sets ) ) {
+			$findings[] = sprintf( '%d Set(s) ohne Bestandsberechnung: %s', count( $sets ), implode( ' | ', array_slice( $sets, 0, 10 ) ) );
+		}
+
 		return $findings;
 	}
 

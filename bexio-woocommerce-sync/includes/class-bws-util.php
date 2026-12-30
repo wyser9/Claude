@@ -308,7 +308,7 @@ class BWS_Util {
 				continue;
 			}
 			$qty = 1.0;
-			if ( preg_match( '/^(.+?)\s*[:=x×]\s*(\d+(?:[.,]\d+)?)$/iu', $chunk, $m ) ) {
+			if ( preg_match( '/^(.+?)(?:\s*[:=×]\s*|\s+x\s*)(\d+(?:[.,]\d+)?)$/iu', $chunk, $m ) ) {
 				$chunk = trim( $m[1] );
 				$qty   = (float) str_replace( ',', '.', $m[2] );
 			}
