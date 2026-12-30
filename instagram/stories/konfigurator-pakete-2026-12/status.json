@@ -1,0 +1,20 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "p01-mk18-3012",
+   "kicker": "Armatum Konfigurator",
+   "title": "Dein MK18-Setup",
+   "images": [
+    {
+     "src": "p01.jpg",
+     "caption": ""
+    }
+   ],
+   "body": "Was baust du dran: Rotpunkt,\nVergrösserer oder beides?\nSchreib es in die Kommentare unter\nunserem neuesten Beitrag.",
+   "pill": "Konfigurator: Link in der Bio",
+   "bodyTop": 0,
+   "bodyGap": 24
+  }
+ ]
+}
