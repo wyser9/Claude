@@ -164,27 +164,35 @@ product( 17, 'AR15 genau 600 mm ohne Schaft', array( 'role' => 'waffe', 'plattfo
 check( 'Genau 600 mm + Schaftlänge fehlt: keine Abklärung', run( 17, array( 109 ) )['abklaerung'], array() );
 product( 18, 'AR15 599 mm ohne Schaft', array( 'role' => 'waffe', 'plattform' => 'ar15', 'laenge_ohne_schaft' => '599' ), array( 'pa_kaliber' => '.223 Rem', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
 $r = run( 18, array( 109 ) );
-check( '599 mm + Schaftlänge fehlt: Abklärung bleibt', has( $r['abklaerung'], 'keine belegte Länge' ), true );
-check( '599 mm + Schaftlänge fehlt: Stufe unverändert', $r['stufe'], AK_Erwerb::WES );
-check( 'Mini Jack 520 mm + Schaftlänge fehlt: Abklärung bleibt', has( run( 3, array( 109 ) )['abklaerung'], 'keine belegte Länge' ), true );
+// 1.0.28 (Julia 30.12., Nachauftrag 3): Länge oder Bauart nicht belegt = Bst. d (kantonal) statt Abklärung.
+check( '599 mm + Schaftlänge fehlt: keine Abklärung mehr (1.0.28)', has( $r['abklaerung'], 'keine belegte Länge' ), false );
+check( '599 mm + Schaftlänge fehlt: kantonal (1.0.28)', $r['stufe'], AK_Erwerb::KANTON );
+check( 'Mini Jack 520 mm + Schaftlänge fehlt: kantonal, keine Abklärung (1.0.28)', array( run( 3, array( 109 ) )['stufe'], has( run( 3, array( 109 ) )['abklaerung'], 'keine belegte Länge' ) ), array( AK_Erwerb::KANTON, false ) );
 $r = run( 5, array( 108 ) );
-check( 'Waffenlänge fehlt: Abklärung', has( $r['abklaerung'], 'ohne Schulterstütze ist nicht erfasst' ), true );
+check( 'Waffenlänge fehlt: kantonal, keine Abklärung (1.0.28)', array( $r['stufe'], has( $r['abklaerung'], 'ohne Schulterstütze ist nicht erfasst' ) ), array( AK_Erwerb::KANTON, false ) );
 check( 'Fester Schaft: keine Längenregel', run( 3, array( 110 ) )['abklaerung'], array() );
-check( 'Bauart unbekannt, Waffenlänge fehlt: Abklärung', has( run( 5, array( 111 ) )['abklaerung'], 'Bauart' ), true );
-check( 'Bauart unbekannt, Mini Jack 520 mm: Abklärung', has( run( 3, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+check( 'Bauart unbekannt, Waffenlänge fehlt: kantonal, keine Abklärung (1.0.28)', array( run( 5, array( 111 ) )['stufe'], has( run( 5, array( 111 ) )['abklaerung'], 'Bauart' ) ), array( AK_Erwerb::KANTON, false ) );
+check( 'Bauart unbekannt, Mini Jack 520 mm: kantonal, keine Abklärung (1.0.28)', array( run( 3, array( 111 ) )['stufe'], has( run( 3, array( 111 ) )['abklaerung'], 'Bauart' ) ), array( AK_Erwerb::KANTON, false ) );
 // Ab 1.0.13 (Julia/Karl 28.11.): Waffe ohne Schaft belegt ≥ 60 cm → auch bei unbekannter Bauart keine Abklärung.
 check( 'Bauart unbekannt, SIG516 760 mm: keine Abklärung (1.0.13)', run( 1, array( 111 ) )['abklaerung'], array() );
 check( 'Bauart unbekannt, SIG516 760 mm: Stufe unverändert', run( 1, array( 111 ) )['stufe'], AK_Erwerb::AB );
 check( 'Bauart unbekannt, genau 600 mm: keine Abklärung', run( 17, array( 111 ) )['abklaerung'], array() );
-check( 'Bauart unbekannt, 599 mm: Abklärung bleibt', has( run( 18, array( 111 ) )['abklaerung'], 'Bauart' ), true );
-check( 'Bauart unbekannt, geschätzt 650 mm: Abklärung bleibt', has( run( 9, array( 111 ) )['abklaerung'], 'Bauart' ), true );
+check( 'Bauart unbekannt, 599 mm: kantonal (1.0.28)', array( run( 18, array( 111 ) )['stufe'], has( run( 18, array( 111 ) )['abklaerung'], 'Bauart' ) ), array( AK_Erwerb::KANTON, false ) );
+check( 'Bauart unbekannt, geschätzt 650 mm: kantonal (1.0.28)', array( run( 9, array( 111 ) )['stufe'], has( run( 9, array( 111 ) )['abklaerung'], 'Bauart' ) ), array( AK_Erwerb::KANTON, false ) );
 check( 'Eingeklappt nicht schussfähig: keine Erhöhung', run( 3, array( 115 ) )['stufe'], AK_Erwerb::AB );
+// 1.0.28 (Julia 30.12.): «nein» befreit auch ohne Längen; leeres Feld = schussfähig = Bst. d.
+$z( 119, 'Klappadapter ohne Länge, nicht schussfähig', 'schaft', array( 'schaft_art' => 'klapp', 'eingeklappt_funktion' => 'nein' ) );
+check( 'Nicht schussfähig ausdrücklich, Länge fehlt: keine Erhöhung (1.0.28)', array( run( 5, array( 119 ) )['stufe'], run( 5, array( 119 ) )['abklaerung'] ), array( AK_Erwerb::WES, array() ) );
+$z( 120, 'Klappadapter ohne Länge, Feld leer', 'schaft', array( 'schaft_art' => 'klapp' ) );
+check( 'Feld eingeklappt schussfähig leer: Bst. d (1.0.28)', run( 5, array( 120 ) )['stufe'], AK_Erwerb::KANTON );
+check( 'Brace klapp an Pistole ohne Längen, Waffe gekauft: kantonal (1.0.28)', run( 2, array( 107 ) )['stufe'], AK_Erwerb::KANTON );
 // Schätzung aus Bild (Karl 27.11.: nie stillschweigend erlauben): 650 + 180 = 83 cm → trotzdem Abklärung; nur klar unter 60 cm entscheidet.
 check( 'Länge geschätzt', AK_Erwerb::length_without_stock( 9 ), array( 650.0, true ) );
-check( 'Geschätzt 83 cm: Abklärung', has( run( 9, array( 108 ) )['abklaerung'], 'nur geschätzt' ), true );
-check( 'Geschätzt 83 cm: Stufe unverändert', run( 9, array( 108 ) )['stufe'], AK_Erwerb::WES );
+// 1.0.28 (Julia 30.12.): geschätzte Länge ist nicht «erfasst», also Bst. d, auch wenn die Schätzung 83 cm ergibt.
+check( 'Geschätzt 83 cm: keine Abklärung mehr (1.0.28)', has( run( 9, array( 108 ) )['abklaerung'], 'nur geschätzt' ), false );
+check( 'Geschätzt 83 cm: kantonal (1.0.28)', run( 9, array( 108 ) )['stufe'], AK_Erwerb::KANTON );
 // Geschätzte Länge zählt nicht als Beleg: 650 mm geschätzt + Schaft ohne Länge → Abklärung bleibt (1.0.13).
-check( 'Geschätzt 650 mm + Schaftlänge fehlt: Abklärung bleibt', has( run( 9, array( 109 ) )['abklaerung'], 'keine belegte Länge' ), true );
+check( 'Geschätzt 650 mm + Schaftlänge fehlt: kantonal (1.0.28)', array( run( 9, array( 109 ) )['stufe'], has( run( 9, array( 109 ) )['abklaerung'], 'keine belegte Länge' ) ), array( AK_Erwerb::KANTON, false ) );
 product( 12, 'Kurze AR geschätzt', array( 'role' => 'waffe', 'plattform' => 'ar15', 'p1' => '500,100', 'p2' => '100,100', 'ref_mm' => '400', 'slot_schaft_anchor' => '150,100' ), array( 'pa_kaliber' => '.223 Rem', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
 check( 'Geschätzt 39 cm (klar unter 50): kantonal', run( 12, array( 107 ) )['stufe'], AK_Erwerb::KANTON );
 // Randfeuer-Halbautomat mit Klappschaft: Längenregel gilt auch (Art. 5 Abs. 1 Bst. d WG kennt keine Kaliberausnahme).
@@ -198,7 +206,7 @@ check( 'Originalschaft 74 cm: unverändert', run( 14, array( 202 ) )['stufe'], A
 $z( 118, 'Strike FSA Dual Folder', 'schaft', array( 'schaft_art' => 'klapp', 'laenge_eingeklappt' => '26' ) );
 check( 'Fremdschaft +26 mm an 640 mm: 67 cm, keine Abklärung', run( 14, array( 118 ) )['abklaerung'], array() );
 check( 'Fremdschaft +26 mm an 520 mm: kantonal', run( 3, array( 118 ) )['stufe'], AK_Erwerb::KANTON );
-check( 'Fremdschaft ohne Wert an Waffe mit Originallänge: Abklärung', has( run( 13, array( 109 ) )['abklaerung'], 'keine belegte Länge' ), true );
+check( 'Fremdschaft ohne Wert an Waffe mit Originallänge: kantonal (1.0.28)', array( run( 13, array( 109 ) )['stufe'], has( run( 13, array( 109 ) )['abklaerung'], 'keine belegte Länge' ) ), array( AK_Erwerb::KANTON, false ) );
 
 // 5. Repetierer mit Klapp-/Teleskopschaft oder Brace = WES (Julia C5), auch Originalschaft (Waffenfeld schaft_art).
 $r = run( 4, array( 108 ) );
@@ -214,7 +222,7 @@ product( 15, 'Accuracy AXSR (Originalschaft klappbar)', array( 'role' => 'waffe'
 check( 'AXSR Originalklappschaft: WES', run( 15, array( 117 ) )['stufe'], AK_Erwerb::WES );
 check( 'AXSR Originalklappschaft + fester Fremdschaft: Strafregister', run( 15, array( 110 ) )['stufe'], AK_Erwerb::STRAF );
 product( 16, 'Halbautomat mit Originalklappschaft ohne Länge', array( 'role' => 'waffe', 'plattform' => 'ak', 'schaft_art' => 'klapp' ), array( 'pa_kaliber' => '7.62x39 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
-check( 'Halbautomat Originalklappschaft ohne Länge: Abklärung', has( run( 16, array( 202 ) )['abklaerung'], 'Originalschaft ist nicht erfasst' ), true );
+check( 'Halbautomat Originalklappschaft ohne Länge: kantonal (1.0.28)', array( run( 16, array( 202 ) )['stufe'], has( run( 16, array( 202 ) )['abklaerung'], 'Originalschaft ist nicht erfasst' ) ), array( AK_Erwerb::KANTON, false ) );
 product( 19, 'Halbautomat Originalklappschaft, ohne Schaft 640 mm', array( 'role' => 'waffe', 'plattform' => 'ak', 'schaft_art' => 'klapp', 'laenge_ohne_schaft' => '640' ), array( 'pa_kaliber' => '7.62x39 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 617, 272 ) );
 check( 'Originalklappschaft ohne eingeklappte Länge, Waffe 640 mm: keine Abklärung (1.0.13)', run( 19, array( 202 ) )['abklaerung'], array() );
 

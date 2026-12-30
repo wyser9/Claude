@@ -507,64 +507,56 @@ class AK_Erwerb {
 			}
 		}
 
-		// 1.0.28 (Julia 28.11./30.12.), nur mit Schalter «Ich habe die Waffe schon»: Brace bzw. Schulterstütze an der
-		// Kundenpistole macht sie zur Handfeuerwaffe (R2). Klappbar oder einschiebbar = unter 60 cm kürzbar (Art. 5 Abs. 1
-		// Bst. d WG), auch ohne grosses Magazin. Bauart unbekannt (Feld _ak_schaft_art, sonst Name, sonst leer): strengere
-		// Variante «klappbar». Eingeklappt ausdrücklich nicht schussfähig (Feld eingeklappt_funktion «nein») wie R4: nicht.
-		// Fest: nur R3 (Magazin über 10 Schuss, Bst. c). Ohne Schalter rechnet R4 unten wie bisher (Länge, Abklärung).
-		$kunde_kurz = $eigene && $pistol && $stock && 'ohne' !== $stock['schaft_art'] && 'repetierer' !== $w['funktion']
-			&& in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && $stock['eingeklappt_funktion'];
-		if ( $kunde_kurz ) {
-			$was = $stock['brace'] ? 'Brace' : 'Schulterstütze';
-			$raise(
-				self::KANTON,
-				self::TEXT_KANTON,
-				$brace_note . 'Mit klappbarer bzw. einschiebbarer ' . $was . ' ist die Waffe unter 60 cm kürzbar (Art. 5 Abs. 1 Bst. d WG)' .
-				( '' === $stock['schaft_art'] ? ', die Bauart ist nicht erfasst, wir rechnen mit klappbar' : '' ) . '. Die Ausnahme für Sportschützen gilt dafür nicht.'
-			);
-		}
-
-		// R4: Klapp- oder Teleskopschaft (Fremdschaft) an Halbautomat.
-		// Ab 1.0.13: Ist die Länge ohne Schulterstütze erfasst (nicht nur aus dem Bild geschätzt) und mindestens 60 cm,
-		// ist die Waffe mit jedem eingeklappten Schaft mindestens 60 cm lang: Art. 5 Abs. 1 Bst. d WG greift nicht, keine
-		// Abklärung wegen fehlender Schaftlänge oder unbekannter Bauart (Julia, Entscheide 27.11. Abschnitt C, Karl 28.11.).
+		// R4: Klapp- oder Teleskopschaft (Fremdschaft, auch Brace an Faustfeuerwaffe über R2) an Halbautomat.
+		// Ab 1.0.28 (Julia 30.12., Nachauftrag 3), mit und ohne Schalter «Ich habe die Waffe schon» gleich:
+		// Art. 5 Abs. 1 Bst. d WG gilt, ausser es ist belegt, dass die Waffe eingeklappt nicht unter 60 cm kommt
+		// oder eingeklappt nicht schussfähig ist. Belegt heisst:
+		//  - Länge ohne Schulterstütze erfasst (nicht geschätzt) und mindestens 60 cm (ab 1.0.13, Julia C / Karl 28.11.), oder
+		//  - beide Längen erfasst (Waffe ohne Schaft nicht geschätzt, Schaft eingeklappt) und zusammen mindestens 60 cm, oder
+		//  - Feld «eingeklappt schussfähig» ausdrücklich «nein» (leer = schussfähig).
+		// Klappbar, Bauart unbekannt (Feld _ak_schaft_art, sonst Name, sonst leer) oder Länge unbekannt/geschätzt: kantonale
+		// Ausnahmebewilligung statt wie bis 1.0.27 «Abklärung durch Armatum». Pistole mit unbekannter Funktionsweise
+		// rechnet wie ein Halbautomat (Nachauftrag 2), Langwaffe mit unbekannter Funktionsweise wie bisher: Abklärung.
 		$long_enough = $w['laenge_ohne_schaft'] >= self::MIN_LAENGE && empty( $w['laenge_geschaetzt'] );
-		if ( ! $kunde_kurz && $stock && $hand && in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && 'repetierer' !== $w['funktion'] ) {
-			if ( $semi ) {
-				if ( $long_enough ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
-					// Ab 1.0.13: Waffe ohne Schaft belegt ≥ 60 cm: Bst. d kann nicht greifen, unabhängig von der Bauart
-					// der Schulterstütze und ihrer Länge (Julia C, Bestätigung über Karl 28.11.).
-				} elseif ( '' === $stock['schaft_art'] ) {
-					$abkl[] = 'Bauart der Schulterstütze (fest, Teleskop, Klapp) ist nicht erfasst.';
-				} elseif ( ! $stock['eingeklappt_funktion'] ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
-					// Eingeklappt nicht schussfähig (z.B. AR15 Direktgas mit umgeklapptem Buffer Tube): Art. 5 Abs. 1 Bst. d WG greift nicht.
-				} elseif ( $stock['laenge_eingeklappt'] <= 0 ) {
-					$abkl[] = 'Für diese Schulterstütze ist keine belegte Länge im eingeklappten bzw. eingeschobenen Zustand erfasst (Grenze 60 cm).';
-				} elseif ( $w['laenge_ohne_schaft'] <= 0 ) {
-					$abkl[] = 'Die Länge der Waffe ohne Schulterstütze ist nicht erfasst (Grenze 60 cm).';
-				} else {
+		$est         = ! empty( $w['laenge_geschaetzt'] );
+		if ( $stock && $hand && in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && 'repetierer' !== $w['funktion'] ) {
+			if ( $semi || ( $pistol && '' === $w['funktion'] ) ) {
+				$was = $stock['brace'] ? 'Brace' : 'Schulterstütze';
+				if ( $long_enough || ! $stock['eingeklappt_funktion'] ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
+					// Belegt: Waffe ohne Schaft ≥ 60 cm, oder eingeklappt nicht schussfähig (z.B. AR15 Direktgas mit umgeklapptem Buffer Tube).
+				} elseif ( $stock['laenge_eingeklappt'] > 0 && $w['laenge_ohne_schaft'] > 0 && ! $est ) {
 					$total = $w['laenge_ohne_schaft'] + $stock['laenge_eingeklappt'];
-					$est   = ! empty( $w['laenge_geschaetzt'] );
-					if ( $total < self::MIN_LAENGE && ( ! $est || $total < self::MIN_LAENGE - self::SCHAETZ_MARGE ) ) {
+					if ( $total < self::MIN_LAENGE ) {
 						$raise(
 							self::KANTON,
 							self::TEXT_KANTON,
-							$brace_note . 'Mit eingeklappter bzw. eingeschobener Schulterstütze ist die Waffe ' . ( $est ? 'etwa ' : '' ) . round( $total / 10 ) . ' cm lang, kürzer als 60 cm (Art. 5 Abs. 1 Bst. d WG). Die Ausnahme für Sportschützen gilt dafür nicht.'
+							$brace_note . 'Mit eingeklappter bzw. eingeschobener ' . $was . ' ist die Waffe ' . round( $total / 10 ) . ' cm lang, kürzer als 60 cm (Art. 5 Abs. 1 Bst. d WG). Die Ausnahme für Sportschützen gilt dafür nicht.'
 						);
-					} elseif ( $est ) {
-						// Geschätzte Waffenlänge (Bildpunkte, ±60 mm) reicht nicht, um eine Kombination zu erlauben.
-						$abkl[] = 'Gesamtlänge eingeklappt etwa ' . round( $total / 10 ) . ' cm, die Länge der Waffe ohne Schulterstütze ist nur geschätzt (Grenze 60 cm).';
 					}
+				} else {
+					if ( '' === $stock['schaft_art'] ) {
+						$warum = 'Die Bauart der ' . $was . ' ist nicht erfasst, wir rechnen mit klappbar';
+					} elseif ( $est && $stock['laenge_eingeklappt'] > 0 ) {
+						$warum = 'Eingeklappt etwa ' . round( ( $w['laenge_ohne_schaft'] + $stock['laenge_eingeklappt'] ) / 10 ) . ' cm, die Länge der Waffe ist nur geschätzt';
+					} else {
+						$warum = 'Die Länge im eingeklappten bzw. eingeschobenen Zustand ist nicht belegt';
+					}
+					$raise(
+						self::KANTON,
+						self::TEXT_KANTON,
+						$brace_note . 'Mit klappbarer bzw. einschiebbarer ' . $was . ' ist die Waffe unter 60 cm kürzbar (Art. 5 Abs. 1 Bst. d WG). ' . $warum . '. Die Ausnahme für Sportschützen gilt dafür nicht.'
+					);
 				}
 			} elseif ( '' === $w['funktion'] && '' !== $stock['schaft_art'] ) {
 				$abkl[] = 'Klapp- oder Teleskopschaft: Funktionsweise der Waffe ist nicht erfasst.';
 			}
 		}
 		// R4 Originalschaft: Waffe mit eigenem Klapp-/Teleskopschaft, eingeklappt laut Hersteller unter 60 cm.
+		// Ab 1.0.28 (Julia 30.12.): Länge nicht erfasst = Bst. d (vorher Abklärung).
 		if ( ! $stock && $hand && $semi && $w['laenge_eingeklappt'] > 0 && $w['laenge_eingeklappt'] < self::MIN_LAENGE ) {
 			$raise( self::KANTON, self::TEXT_KANTON, 'Mit eingeklapptem bzw. eingeschobenem Originalschaft ist die Waffe ' . round( $w['laenge_eingeklappt'] / 10 ) . ' cm lang, kürzer als 60 cm (Art. 5 Abs. 1 Bst. d WG). Die Ausnahme für Sportschützen gilt dafür nicht.' );
 		} elseif ( ! $stock && $hand && $semi && $w['laenge_eingeklappt'] <= 0 && ! $long_enough && in_array( $w['schaft_art'], array( 'klapp', 'teleskop' ), true ) ) {
-			$abkl[] = 'Die Gesamtlänge mit eingeklapptem bzw. eingeschobenem Originalschaft ist nicht erfasst (Grenze 60 cm).';
+			$raise( self::KANTON, self::TEXT_KANTON, 'Mit klappbarem bzw. einschiebbarem Originalschaft ist die Waffe unter 60 cm kürzbar (Art. 5 Abs. 1 Bst. d WG). Die Länge im eingeklappten bzw. eingeschobenen Zustand ist nicht belegt. Die Ausnahme für Sportschützen gilt dafür nicht.' );
 		}
 		if ( $brace_note && '' === $waffe['grund'] ) {
 			$waffe['grund'] = trim( $brace_note );
@@ -575,12 +567,14 @@ class AK_Erwerb {
 		if ( $kunde_ab ) {
 			$waffe['hinweis'] = self::KUNDENWAFFE_AB;
 		}
-		// Julia 30.12. (Nachtrag): Zusatz beim Zurücklegen, sobald ein Teil irgendein Erwerbsattribut hat
-		// (pa_erwerbsbedingungen gesetzt, auch Vertrag, Strafregister, Ausweis). Ohne Attribut kein Zusatz.
+		// Julia 30.12. (Nachauftrag 3): Zusatz beim Zurücklegen, sobald für ein Teil irgendeine Bedingung angezeigt wird:
+		// Erwerbsattribut (auch Vertrag, Strafregister, Ausweis), R1 (Laser, Schalldämpfer, Nachtsicht) oder Magazin bzw.
+		// Verlängerung, wenn das Magazin über der Grenze liegt (R3).
+		$mag_ueber     = $cap_total > $grenze && empty( $w['randfeuer'] );
 		$teile_pflicht = (bool) array_filter(
 			$parts,
-			function ( $p ) {
-				return ! empty( $p['terms'] );
+			function ( $p ) use ( $mag_ueber ) {
+				return ! empty( $p['terms'] ) || $p['schalldaempfer'] || $p['laser'] || $p['nachtsicht'] || ( $mag_ueber && ( $p['magazin'] > 0 || $p['magazin_plus'] > 0 ) );
 			}
 		);
 		if ( $waffe['stufe'] >= self::VERTRAG || $waffe['grund'] ) {

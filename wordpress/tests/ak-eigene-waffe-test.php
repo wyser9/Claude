@@ -263,11 +263,11 @@ check( 'Langwaffe ohne Schulterstütze: Sperre auch mit Kundenwaffe', ! empty( $
 $kw = w( array( 'eigene' => true ) );
 $r  = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'laser', 'laser' => true, 'name' => 'PEQ-15' ) ) ) );
 check( 'Laser: eigene Bedingung im Satz (Warenkorb/Checkout)', false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung (Laser)' ) );
-check( 'Laser ohne Attribut: kein Zusatz (Julia: nur mit Erwerbsattribut), Kundenwaffe nicht', false === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
+check( 'Laser ohne Attribut (R1): Zusatz (Nachauftrag 3), Kundenwaffe nicht', true === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'laser', 'laser' => true, 'name' => 'PEQ-15', 'terms' => array( 658 => 'kantonale Ausnahmebewilligung' ) ) ) ) );
 check( 'Laser mit Attribut: Zusatz', true === $r['teile_pflicht'] && AK_Erwerb::KANTON === $r['stufe'] );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'schalldaempfer', 'schalldaempfer' => true, 'name' => 'Rotex' ) ) ) );
-check( 'Schalldämpfer ohne Attribut: kantonale Ausnahmebewilligung bleibt, kein Zusatz', AK_Erwerb::KANTON === $r['stufe'] && ! $r['teile_pflicht'] && false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung' ) );
+check( 'Schalldämpfer ohne Attribut (R1): kantonal, Zusatz', AK_Erwerb::KANTON === $r['stufe'] && $r['teile_pflicht'] && false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung' ) );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'magazin', 'terms' => array( 617 => 'WES (Waffenerwerbsschein)' ), 'name' => 'Teil mit WES' ) ) ) );
 check( 'Teil mit eigenem Attribut WES: bleibt WES', AK_Erwerb::WES === $r['stufe'] && false !== strpos( $r['satz'], 'WES' ) && $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( $kw, array( p() ) );
@@ -278,7 +278,7 @@ check( 'R2: Zeile «Kundenwaffe» mit Julias Satz', 'Kundenwaffe' === $r['zeilen
 $h = AK_Erwerb::html( $r );
 check( 'R2: Satz sichtbar (nicht nur unter Details) und in der Zeile', false !== strpos( $h, '<p class="ak-erwerb-kunde"><strong>Kundenwaffe:</strong> Mit diesem Umbau braucht deine Waffe eine Ausnahmebewilligung. Bring sie zur Montage mit.</p>' ) && false !== strpos( $h, 'Glock 17: Mit diesem Umbau braucht deine Waffe' ) );
 $r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'art' => 'pistole' ) ), array( p( array( 'gruppe' => 'magazin', 'magazin' => 33, 'name' => 'Magazin 33' ) ) ) );
-check( 'R3 Magazin 33 (ohne Attribut): Kundenwaffe mit Ausnahmebewilligung, kein Zusatz', $r['kundenwaffe_ab'] && ! $r['teile_pflicht'] );
+check( 'R3 Magazin 33 (ohne Attribut): Kundenwaffe mit Ausnahmebewilligung, Zusatz', $r['kundenwaffe_ab'] && $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'laenge_ohne_schaft' => 400.0 ) ), array( p( array( 'gruppe' => 'schaft', 'schaft_art' => 'klapp', 'laenge_eingeklappt' => 50.0 ) ) ) );
 check( 'R4 Klappschaft 45 cm: kundenwaffe_ab, Schaft selbst nicht', $r['kundenwaffe_ab'] && ! $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( w( array( 'art' => 'pistole', 'magazin' => 17, 'terms' => array( 617 => 'WES' ) ) ), array( $brace ) );
@@ -322,13 +322,19 @@ $r = AK_Erwerb::evaluate( $kp( 10 ), array( p( array( 'gruppe' => 'schaft', 'sch
 check( 'Klapp-Schulterstütze (kein Brace) an Kundenpistole: gleich wie Brace', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] );
 // Ohne Schalter (Waffe gekauft): R4 wie bisher, Abweichung zu Julias Regel (gemeldet, nicht geändert).
 $r = AK_Erwerb::evaluate( array_merge( $kp( 10 ), array( 'eigene' => false, 'terms' => array( 617 => 'WES' ) ) ), array( $br( 'klapp' ) ) );
-check( 'Ohne Schalter: Brace klappbar ohne Längen = Abklärung statt Ausnahmebewilligung (wie bisher)', AK_Erwerb::WES === $r['stufe'] && $r['abklaerung'] );
+check( 'Ohne Schalter gleich gerechnet: Brace klappbar ohne Längen = kantonal, keine Abklärung (Nachauftrag 3)', AK_Erwerb::KANTON === $r['stufe'] && ! $r['abklaerung'] && false === $r['kundenwaffe_ab'] );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'terms' => array( 272 => 'gültige Ausweiskopie (Pass/ID)' ) ) ) ) );
 check( 'Zusatz: Teil nur mit Ausweis-Attribut', true === $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'terms' => array( 11242 => 'schriftlicher Vertrag, ab 18 Jahren' ) ) ) ) );
 check( 'Zusatz: Teil mit Vertrag', true === $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( $kw, array( p(), p( array( 'id' => 21 ) ) ) );
 check( 'Zusatz: Teile ohne Attribut, keiner', false === $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'magazin', 'magazin' => 10 ) ) ) );
+check( 'Zusatz: Magazin bis zur Grenze ohne Attribut, keiner', false === $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'klapp', array( 'laenge_eingeklappt' => 300.0 ) ) ) );
+check( 'Brace klappbar, Waffenlänge fehlt (Schaftlänge da): kantonal', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( array_merge( $kp( 10 ), array( 'laenge_ohne_schaft' => 400.0 ) ), array( $br( 'klapp', array( 'laenge_eingeklappt' => 250.0 ) ) ) );
+check( 'Brace klappbar, beide Längen erfasst, 65 cm: kein Bst. d', AK_Erwerb::KEINE === $r['stufe'] && ! $r['kundenwaffe_ab'] );
 
 // --- Loop-Link «Konfigurieren» -----------------------------------------------------------------
 $vis  = array( 5 => true, 7 => true );
