@@ -1405,3 +1405,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | Di 29.12.2026 10:59 | Feed | #50 «Setztiefe für die .338 Lapua messen» Save-Karussell, 7 Folien, Hornady-Bilder mit Credit, FB-Spiegel | gepostet https://www.instagram.com/p/Dhhz4XxFXBL/ |
 | Di 29.12.2026 16:44 | Story | Folge uns «M-LOK oder Picatinny? Was hast du am Handschutz?», Antwort in den Kommentaren unter dem neuesten Beitrag, Story 18117772973356125 | gepostet |
 | Di 29.12.2026 18:29 | Feed | #54 «Unser Jahr 2026 in 9 Bildern» (10 Folien) https://www.instagram.com/p/DhindvSFCMF/ + FB-Spiegel | gepostet |
+| 2026-12-30 | #53 «Bremse oder Dämpfer?» als Reel veröffentlicht 11:32 – https://www.instagram.com/reel/DhkcZjjxKIg/ – FB-Spiegel 130239823495660_122332422464032290 (Cover + Caption, UTM 53). Caption mit neuem Aufhänger (Mark 30.12.). |
