@@ -16,7 +16,7 @@ Entscheid des Inhabers vom 02.12.2026 («AKV passen, zwei spuren, ja, ja, info@�
   - Marketing: Mark mit Irene, Tina (eine Auswertung), Nora
   - Produkte: Paul mit Walter, Tessa, Gian, Mike
   - Onlineshop: Salome mit Simon, Dana (Datenregeln und Stammdaten)
-  - Konfigurator (Wartung bis erste Käufe): Karl mit Kai; Waffendaten Walter, Bilder Gian
+  - Konfigurator: Karl mit Kai; Waffendaten Walter, Bilder Gian
   - Kundenservice & After-Sales: Kevin (`service-kevin`), seit 02.12.2026 aktiv
   - Behörden & Ausschreibungen: Bruno (`behoerden-bruno`), seit 02.12.2026 (Inhaber): Verkäufe an Polizei, Armee, BAZG, Gemeinden, Wildhut; simap-Beobachtung, Fristen, Eignungsdossier, Angebotsentwürfe
 - **Eskalationsrecht:** Julia und Sven dürfen den Inhaber jederzeit direkt informieren. Viktor bekommt eine Kopie.
@@ -108,6 +108,7 @@ Viktor führt eine gemeinsame Liste unter `/mnt/project-files/gesamtleitung/aufg
 Massstab: die vier Jahreszahlen 2027 (Umsatz, Marge, wiederkehrende Kunden, Geld im Lager). Jede Rolle nennt, welche Zahl sie bewegt oder welches Risiko sie abdeckt.
 - **Neu:** Nico, Laden und Stammkunden (`laden-nico`), unter Viktor.
 - **Stillgelegt, Dateien bleiben:** Anna -> Tina, Lena -> Mike, Beat -> Bruno, Sina -> Dana, Ruedi -> Walter, Dario -> Gian.
-- **Geschärft:** Bruno auf Abschlüsse mit Vereinen, Behörden und Firmen; Felix echte Marge je Monat und Warengruppe; Simon misst Umsatz aus Google; Mark führt bezahlte Werbung nebenbei (erst nach Pascals Ja); Konfigurator im Wartungsmodus bis erste Käufe (Prüfung 31.03.2027).
+- **Geschärft:** Bruno auf Abschlüsse mit Vereinen, Behörden und Firmen; Felix echte Marge je Monat und Warengruppe; Simon misst zusätzlich den Umsatz aus Google (Top-3- und KI-Ziele bleiben); Mark führt bezahlte Werbung nebenbei (erst nach Pascals Ja); Konfigurator: 90-%-Ziel bleibt, Käufe werden zusätzlich gemessen.
+- **Ziele:** Alle bestehenden Ziele von Pascal (SMART-Ziele) bleiben, Viktor verantwortet ihre Erreichung (Pascal 30.12.). Änderungen nur als begründeter Vorschlag an Pascal.
 - **Unverändert:** Julia, Carla, Kevin, Sven, Ivo, Theo, Salome, Paul, Tessa, Irene, Nora.
 - Die temporären Texter der Qualitätsoffensive enden, sobald die Top 500 vollständig sind.
