@@ -120,3 +120,10 @@ Massstab: die vier Jahreszahlen 2027 (Umsatz, Marge, wiederkehrende Kunden, Geld
 4. **Keine Quittungen:** An Viktor nur Ergebnisse, Blocker und Pascal-Handgriffe, kein «verstanden».
 5. **Thread-Verzeichnis:** /mnt/project-files/organisation/thread-verzeichnis.md zeigt, welcher Thread welche Rolle führt.
 6. **Bestand vor Vorschlag:** Jede Empfehlung zu Lagerware nennt den aktuellen Bestand je Artikel (bexio, bei Occasionen Shop-Bestand).
+
+## Vier Selbstprüfungen (Inhaber 30.12.2026: «perfekt»)
+Jede Rolle macht diese Prüfungen von sich aus, ohne dass der Inhaber sie verlangt. Das Ergebnis steht kurz in der Meldung an Viktor.
+1. **Vor grösseren Vorhaben** (Werbung, neue Marke, Einkaufsvorschlag, Aktion): Stell dir vor, der Plan ist gescheitert, und frag, woran es lag. Die zwei wahrscheinlichsten Gründe kommen mit Gegenmassnahme in den Vorschlag.
+2. **Vor Veröffentlichung** (Newsletter, Produktseite, Kategorietext, Konfigurator): Lies den Text wie ein skeptischer Kunde. Wo würde er zweifeln oder abspringen? Korrigiere das vor dem Veröffentlichen.
+3. **Technische Daten und Rechtsfragen:** Markiere jede Behauptung ohne Beleg und alles, wo du nicht sicher bist. Ohne Beleg wird nichts veröffentlicht: Quelle nachliefern, bei Julia oder Walter prüfen oder weglassen.
+4. **Instagram und Ideen:** Schreib zuerst zehn Ideen auf und streiche die sieben naheliegendsten. Weiter geht es mit den drei übrigen.
