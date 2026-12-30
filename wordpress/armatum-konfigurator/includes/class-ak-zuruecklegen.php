@@ -37,7 +37,7 @@ class AK_Zuruecklegen {
 	/** Wunschtag: frühestens so viele Kalendertage nach heute. */
 	const MIN_TAGE = 2;
 
-	/** Viktor 28.12.: Standard der Einstellung ak_zur_wochentage (ISO, 4 = Donnerstag 17–21 Uhr). Samstage nur einzeln. */
+	/** Viktor 28.12.: Standard der Einstellung ak_zur_wochentage (ISO, 4 = Donnerstag, ab 2027 16–19 Uhr). Samstage nur einzeln. */
 	const WOCHENTAGE_STANDARD = array( 4 );
 	/** Julia 28.12.: Satz, wenn der Tag kein Ladentag ist. */
 	const KEIN_LADENTAG = 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.';

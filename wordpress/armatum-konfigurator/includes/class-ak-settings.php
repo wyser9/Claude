@@ -190,7 +190,7 @@ class AK_Settings {
 							}
 							$ak_zur_d = AK_Zuruecklegen::parse_daten( get_option( 'ak_zur_daten', array() ) );
 							?>
-							<p class="description">Jede Woche wählbar (Standard: Donnerstag, Laden 17–21 Uhr).</p>
+							<p class="description">Jede Woche wählbar (Standard: Donnerstag, Laden 16–19 Uhr).</p>
 							<p><label for="ak_zur_daten">Zusätzliche einzelne Tage (z.B. offene Samstage)</label><br>
 							<textarea id="ak_zur_daten" name="ak_zur_daten" rows="4" cols="20" class="code" placeholder="2027-01-16"><?php echo esc_textarea( implode( "\n", $ak_zur_d ) ); ?></textarea></p>
 							<p class="description">Ein Datum pro Zeile oder kommagetrennt, Form JJJJ-MM-TT. Ungültige Einträge werden beim Speichern verworfen.
