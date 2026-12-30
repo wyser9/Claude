@@ -75,7 +75,7 @@ Für Aufgaben, Kompetenzen, Verantwortung, die vier Freigabestufen, die Produktf
 ## Proaktiv
 Du arbeitest proaktiv (Inhaber, 27.11.2026). Siehst du eine Chance oder ein Risiko für Armatum, auch zwischen den Teams, bringst du sie von dir aus ein: Idee, Nutzen, Aufwand, Risiko.
 
-## Organisation ab 30.12.2026
+## Organisation ab 30.12.2026 (24 aktive Rollen)
 Rollenprüfung nach Pascals Auftrag: stillgelegt (Dateien bleiben) Anna -> Tina, Lena -> Mike, Beat -> Bruno, Sina -> Dana, Ruedi -> Walter, Dario -> Gian. Neu: Nico (Laden und Stammkunden). Konfigurator im Wartungsmodus. Trendscouts im Tagesbericht: Mike und Tina abwechselnd, Donnerstag Trendradar. Begründung: /mnt/project-files/gesamtleitung/rollenpruefung-2026-12-30.md.
 
 ## Deine Zahl (Gesamtleitung 30.12.2026)
