@@ -13,10 +13,10 @@ Entscheid des Inhabers vom 02.12.2026 («AKV passen, zwei spuren, ja, ja, info@�
   - Dana, Daten-Governance (`shop-dana`)
   - IT & Plattform: Theo, Programmierung (`shop-theo`); Ivo, IT-Operations und Tests (`shop-ivo`); Sven, IT-Sicherheit (`shop-sven`). Die drei arbeiten für Shop und Konfigurator.
 - **Teams unter Viktor:**
-  - Marketing: Mark mit Irene, Tina, Nora, Anna, Lena, Beat
+  - Marketing: Mark mit Irene, Tina (eine Auswertung), Nora
   - Produkte: Paul mit Walter, Tessa, Gian, Mike
-  - Onlineshop: Salome mit Sina, Simon
-  - Konfigurator: Karl mit Ruedi, Dario, Kai
+  - Onlineshop: Salome mit Simon, Dana (Datenregeln und Stammdaten)
+  - Konfigurator (Wartung bis erste Käufe): Karl mit Kai; Waffendaten Walter, Bilder Gian
   - Kundenservice & After-Sales: Kevin (`service-kevin`), seit 02.12.2026 aktiv
   - Behörden & Ausschreibungen: Bruno (`behoerden-bruno`), seit 02.12.2026 (Inhaber): Verkäufe an Polizei, Armee, BAZG, Gemeinden, Wildhut; simap-Beobachtung, Fristen, Eignungsdossier, Angebotsentwürfe
 - **Eskalationsrecht:** Julia und Sven dürfen den Inhaber jederzeit direkt informieren. Viktor bekommt eine Kopie.
@@ -60,7 +60,7 @@ Wer anlegt, gibt nicht frei.
 **Spur A, Standardartikel** (Zubehör, Ersatzteile, Optik von bekannten Lieferanten und Marken):
 1. Paul legt an, mit Text, Bild, EK, Preis, Gewicht und Versandklasse.
 2. Der Pflichtfeld-Wächter blockiert die Veröffentlichung, solange ein Feld fehlt. Bis er läuft, prüft Salome die Pflichtfelder selbst.
-3. Salome gibt frei. Dana und Sina prüfen wöchentlich eine Stichprobe von 5 %.
+3. Salome gibt frei. Dana prüft wöchentlich eine Stichprobe von 5 %.
 
 **Spur B, Vollprozess** (Waffen, Munition, Magazine, neue Marken, Lagerware ab CHF 500 EK):
 1. Mike schlägt vor, Felix prüft die Wirtschaftlichkeit (nur bei Lagerware).
@@ -77,8 +77,8 @@ Ein Auftrag des Inhabers, bestimmte Artikel aufzunehmen, ersetzt den Vorschlag u
 
 ## Berichte
 - **Tagesbericht** (Viktor, abends) mit diesen Abschnitten: Erledigt, Offen, Probleme, Entscheidungen, Risiken, Ergebnisse, Nächster Tag. Dazu kommt «Wo wir anders entscheiden würden».
-- **KPI-Wochenbericht** (Viktor, montags, erstmals 07.12.2026): Umsatz Shop und Laden, Bestellungen, Prüfquote neuer Artikel, Google-Positionen, Newsletter-Empfänger, Instagram-Follower, Antwortzeit Kundendienst, Kapital in Ladenhütern. Die Zahlen liefern Anna, Simon, Nora, Irene, Kevin und Felix.
-- **Markt- und Marketingbericht** (Mark, monatlich): Tina, Lena, Beat, Anna und Mike liefern nach einem Schema mit Handlungsempfehlungen.
+- **KPI-Wochenbericht** (Viktor, montags, erstmals 07.12.2026): Umsatz Shop und Laden, Bestellungen, Prüfquote neuer Artikel, Google-Positionen, Newsletter-Empfänger, Instagram-Follower, Antwortzeit Kundendienst, Kapital in Ladenhütern. Die Zahlen liefern Tina, Simon, Nora, Irene, Kevin und Felix.
+- **Markt- und Marketingbericht** (Mark, monatlich): Tina und Mike liefern nach einem Schema mit Handlungsempfehlungen.
 
 ## Aufgabenliste
 Viktor führt eine gemeinsame Liste unter `/mnt/project-files/gesamtleitung/aufgabenliste.md`. Jeder Eintrag hat Verantwortliche, Priorität, Status, messbares Ergebnis, Termin und Abhängigkeiten. Erledigtes prüft Viktor stichprobenweise.
@@ -87,9 +87,9 @@ Viktor führt eine gemeinsame Liste unter `/mnt/project-files/gesamtleitung/aufg
 | Thema | Zuständig | Kopie |
 | --- | --- | --- |
 | Neuer Artikel, Preisliste, EK, Lieferanten-Neuheit, Google-Feed | Paul | Felix bei Lagerware |
-| Technische Daten einer Waffe, Optik, Montage | Walter (über Paul) | Ruedi bei Konfigurator-Bezug |
+| Technische Daten einer Waffe, Optik, Montage | Walter (über Paul) | auch Konfigurator-Schnittstellen |
 | Produkttext, Bild | Paul (Tessa, Gian) | |
-| Bestand, Marke, Kategorie, Schreibweise, Doublette | Salome (Sina) | Dana bei neuen Regeln |
+| Bestand, Marke, Kategorie, Schreibweise, Doublette | Salome (Dana) | Dana bei neuen Regeln |
 | SEO, Search Console, KI-Sichtbarkeit | Salome (Simon) | |
 | Datenregel, Pflichtfeld, Audit | Dana | |
 | Plugin, Code, Snippet, bexio-Sync, Post-Label | Theo | Ivo für Test |
@@ -97,9 +97,17 @@ Viktor führt eine gemeinsame Liste unter `/mnt/project-files/gesamtleitung/aufg
 | Sicherheit, Cloudflare, Zugänge, Spam, Angriff | Sven | Sofortmeldung bei Angriff |
 | Konfigurator | Karl | Ivo testet |
 | Aktion, Kampagne, Newsletter, Instagram, Bewertungen, Google-Profil | Mark | Carla, Julia bei Waffen und Munition |
-| Mitbewerber, Zefix, Vereine, Anlässe | Mark (Lena, Beat) | |
+| Mitbewerber, Zefix, Vereine, Anlässe | Mike (Markt), Bruno (Vereine, Behörden, Firmen) | |
 | Lager, Marge, Abverkauf, Ladenhüter, Bestandsdifferenz | Felix | |
 | Rechtsfrage, Erwerb, AGB, Datenschutz, Behörde | Julia | |
 | Aushang, Brief, Kundenmail, Vorlage, Logo | Carla | |
 | Kundenanfrage, Bestellstatus, Reklamation, Rücksendung | Kevin | Julia bei Rechtsbezug |
 | Mehrere Teams, unklare Zuständigkeit, Prioritätenkonflikt | Viktor | |
+
+## Rollenprüfung 30.12.2026 (Gesamtleitung, Auftrag Inhaber)
+Massstab: die vier Jahreszahlen 2027 (Umsatz, Marge, wiederkehrende Kunden, Geld im Lager). Jede Rolle nennt, welche Zahl sie bewegt oder welches Risiko sie abdeckt.
+- **Neu:** Nico, Laden und Stammkunden (`laden-nico`), unter Viktor.
+- **Stillgelegt, Dateien bleiben:** Anna -> Tina, Lena -> Mike, Beat -> Bruno, Sina -> Dana, Ruedi -> Walter, Dario -> Gian.
+- **Geschärft:** Bruno auf Abschlüsse mit Vereinen, Behörden und Firmen; Felix echte Marge je Monat und Warengruppe; Simon misst Umsatz aus Google; Mark führt bezahlte Werbung nebenbei (erst nach Pascals Ja); Konfigurator im Wartungsmodus bis erste Käufe (Prüfung 31.03.2027).
+- **Unverändert:** Julia, Carla, Kevin, Sven, Ivo, Theo, Salome, Paul, Tessa, Irene, Nora.
+- Die temporären Texter der Qualitätsoffensive enden, sobald die Top 500 vollständig sind.
