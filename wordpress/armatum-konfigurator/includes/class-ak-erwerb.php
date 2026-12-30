@@ -507,12 +507,29 @@ class AK_Erwerb {
 			}
 		}
 
+		// 1.0.28 (Julia 28.11./30.12.), nur mit Schalter «Ich habe die Waffe schon»: Brace bzw. Schulterstütze an der
+		// Kundenpistole macht sie zur Handfeuerwaffe (R2). Klappbar oder einschiebbar = unter 60 cm kürzbar (Art. 5 Abs. 1
+		// Bst. d WG), auch ohne grosses Magazin. Bauart unbekannt (Feld _ak_schaft_art, sonst Name, sonst leer): strengere
+		// Variante «klappbar». Eingeklappt ausdrücklich nicht schussfähig (Feld eingeklappt_funktion «nein») wie R4: nicht.
+		// Fest: nur R3 (Magazin über 10 Schuss, Bst. c). Ohne Schalter rechnet R4 unten wie bisher (Länge, Abklärung).
+		$kunde_kurz = $eigene && $pistol && $stock && 'ohne' !== $stock['schaft_art'] && 'repetierer' !== $w['funktion']
+			&& in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && $stock['eingeklappt_funktion'];
+		if ( $kunde_kurz ) {
+			$was = $stock['brace'] ? 'Brace' : 'Schulterstütze';
+			$raise(
+				self::KANTON,
+				self::TEXT_KANTON,
+				$brace_note . 'Mit klappbarer bzw. einschiebbarer ' . $was . ' ist die Waffe unter 60 cm kürzbar (Art. 5 Abs. 1 Bst. d WG)' .
+				( '' === $stock['schaft_art'] ? ', die Bauart ist nicht erfasst, wir rechnen mit klappbar' : '' ) . '. Die Ausnahme für Sportschützen gilt dafür nicht.'
+			);
+		}
+
 		// R4: Klapp- oder Teleskopschaft (Fremdschaft) an Halbautomat.
 		// Ab 1.0.13: Ist die Länge ohne Schulterstütze erfasst (nicht nur aus dem Bild geschätzt) und mindestens 60 cm,
 		// ist die Waffe mit jedem eingeklappten Schaft mindestens 60 cm lang: Art. 5 Abs. 1 Bst. d WG greift nicht, keine
 		// Abklärung wegen fehlender Schaftlänge oder unbekannter Bauart (Julia, Entscheide 27.11. Abschnitt C, Karl 28.11.).
 		$long_enough = $w['laenge_ohne_schaft'] >= self::MIN_LAENGE && empty( $w['laenge_geschaetzt'] );
-		if ( $stock && $hand && in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && 'repetierer' !== $w['funktion'] ) {
+		if ( ! $kunde_kurz && $stock && $hand && in_array( $stock['schaft_art'], array( 'klapp', 'teleskop', '' ), true ) && 'repetierer' !== $w['funktion'] ) {
 			if ( $semi ) {
 				if ( $long_enough ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
 					// Ab 1.0.13: Waffe ohne Schaft belegt ≥ 60 cm: Bst. d kann nicht greifen, unabhängig von der Bauart
@@ -558,11 +575,12 @@ class AK_Erwerb {
 		if ( $kunde_ab ) {
 			$waffe['hinweis'] = self::KUNDENWAFFE_AB;
 		}
-		// Magazin über der Grenze als gekauftes Teil (Magazin oder Verlängerung): selbst bewilligungspflichtig.
-		$teile_pflicht = self::AB === $waffe['stufe'] && $cap_total > $grenze && (bool) array_filter(
+		// Julia 30.12. (Nachtrag): Zusatz beim Zurücklegen, sobald ein Teil irgendein Erwerbsattribut hat
+		// (pa_erwerbsbedingungen gesetzt, auch Vertrag, Strafregister, Ausweis). Ohne Attribut kein Zusatz.
+		$teile_pflicht = (bool) array_filter(
 			$parts,
 			function ( $p ) {
-				return $p['magazin'] > 0 || $p['magazin_plus'] > 0;
+				return ! empty( $p['terms'] );
 			}
 		);
 		if ( $waffe['stufe'] >= self::VERTRAG || $waffe['grund'] ) {
@@ -581,9 +599,6 @@ class AK_Erwerb {
 					$stufe = self::KANTON;
 					$text  = self::TEXT_KANTON;
 				}
-			}
-			if ( $stufe >= self::WES ) {
-				$teile_pflicht = true; // 1.0.28: Teil selbst bewilligungspflichtig (WES, Ausnahmebewilligung, kantonal)
 			}
 			if ( $stufe >= self::VERTRAG ) {
 				$zeilen[] = array(

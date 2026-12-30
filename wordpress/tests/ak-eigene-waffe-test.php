@@ -263,9 +263,11 @@ check( 'Langwaffe ohne Schulterstütze: Sperre auch mit Kundenwaffe', ! empty( $
 $kw = w( array( 'eigene' => true ) );
 $r  = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'laser', 'laser' => true, 'name' => 'PEQ-15' ) ) ) );
 check( 'Laser: eigene Bedingung im Satz (Warenkorb/Checkout)', false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung (Laser)' ) );
-check( 'Laser: Teil bewilligungspflichtig, Kundenwaffe nicht', true === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
+check( 'Laser ohne Attribut: kein Zusatz (Julia: nur mit Erwerbsattribut), Kundenwaffe nicht', false === $r['teile_pflicht'] && false === $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'laser', 'laser' => true, 'name' => 'PEQ-15', 'terms' => array( 658 => 'kantonale Ausnahmebewilligung' ) ) ) ) );
+check( 'Laser mit Attribut: Zusatz', true === $r['teile_pflicht'] && AK_Erwerb::KANTON === $r['stufe'] );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'schalldaempfer', 'schalldaempfer' => true, 'name' => 'Rotex' ) ) ) );
-check( 'Schalldämpfer: kantonale Ausnahmebewilligung, Teil bewilligungspflichtig', AK_Erwerb::KANTON === $r['stufe'] && $r['teile_pflicht'] && false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung' ) );
+check( 'Schalldämpfer ohne Attribut: kantonale Ausnahmebewilligung bleibt, kein Zusatz', AK_Erwerb::KANTON === $r['stufe'] && ! $r['teile_pflicht'] && false !== strpos( $r['satz'], 'kantonale Ausnahmebewilligung' ) );
 $r = AK_Erwerb::evaluate( $kw, array( p( array( 'gruppe' => 'magazin', 'terms' => array( 617 => 'WES (Waffenerwerbsschein)' ), 'name' => 'Teil mit WES' ) ) ) );
 check( 'Teil mit eigenem Attribut WES: bleibt WES', AK_Erwerb::WES === $r['stufe'] && false !== strpos( $r['satz'], 'WES' ) && $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( $kw, array( p() ) );
@@ -276,7 +278,7 @@ check( 'R2: Zeile «Kundenwaffe» mit Julias Satz', 'Kundenwaffe' === $r['zeilen
 $h = AK_Erwerb::html( $r );
 check( 'R2: Satz sichtbar (nicht nur unter Details) und in der Zeile', false !== strpos( $h, '<p class="ak-erwerb-kunde"><strong>Kundenwaffe:</strong> Mit diesem Umbau braucht deine Waffe eine Ausnahmebewilligung. Bring sie zur Montage mit.</p>' ) && false !== strpos( $h, 'Glock 17: Mit diesem Umbau braucht deine Waffe' ) );
 $r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'art' => 'pistole' ) ), array( p( array( 'gruppe' => 'magazin', 'magazin' => 33, 'name' => 'Magazin 33' ) ) ) );
-check( 'R3 Magazin 33: Kundenwaffe mit Ausnahmebewilligung und Magazin bewilligungspflichtig', $r['kundenwaffe_ab'] && $r['teile_pflicht'] );
+check( 'R3 Magazin 33 (ohne Attribut): Kundenwaffe mit Ausnahmebewilligung, kein Zusatz', $r['kundenwaffe_ab'] && ! $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( w( array( 'eigene' => true, 'laenge_ohne_schaft' => 400.0 ) ), array( p( array( 'gruppe' => 'schaft', 'schaft_art' => 'klapp', 'laenge_eingeklappt' => 50.0 ) ) ) );
 check( 'R4 Klappschaft 45 cm: kundenwaffe_ab, Schaft selbst nicht', $r['kundenwaffe_ab'] && ! $r['teile_pflicht'] );
 $r = AK_Erwerb::evaluate( w( array( 'art' => 'pistole', 'magazin' => 17, 'terms' => array( 617 => 'WES' ) ) ), array( $brace ) );
@@ -297,6 +299,36 @@ check( 'Zurücklegen-Einleitung Kundenwaffe', 'Du möchtest die Teile ansehen un
 check( 'Zurücklegen-Einleitung Kundenwaffe mit bewilligungspflichtigem Teil', 'Du möchtest die Teile ansehen und erst bei der Abholung bezahlen? Wir legen sie dir zurück. Deine Waffe kannst du zur Montage mitbringen. Für bewilligungspflichtige Teile bringst du die nötigen Erwerbsdokumente im Original mit.' === AK_Zuruecklegen::intro( true, true ) );
 check( 'Zurücklegen-Einleitung Paket unverändert (R2)', 'Du möchtest das Paket ansehen und erst bei der Abholung bezahlen? Wir legen es dir zurück. Für die Waffe bringst du die nötigen Erwerbsdokumente im Original und einen Ausweis mit.' === AK_Zuruecklegen::intro( false, true ) );
 check( 'JS: Einleitung schaltet um (zurIntro bei Schalter und Erwerb)', 2 <= substr_count( (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/assets/konfigurator.js' ), 'this.zurIntro()' ) + substr_count( (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/assets/konfigurator.js' ), 'self.zurIntro()' ) );
+
+// --- Nachauftrag 2 (Julia 28.11./30.12.): Brace an der Kundenpistole, Zusatz ab jedem Erwerbsattribut ----------
+$kp = function ( $mag ) { return w( array( 'eigene' => true, 'name' => 'Glock 17', 'art' => 'pistole', 'magazin' => $mag, 'terms' => array() ) ); };
+$br = function ( $art, $over = array() ) { return p( array_merge( array( 'id' => 30, 'name' => 'Brace', 'gruppe' => 'schaft', 'schaft_art' => $art, 'brace' => true ), $over ) ); };
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'klapp' ) ) );
+check( 'Brace klappbar, Magazin 10: kantonale Ausnahmebewilligung (Bst. d), Satz Kundenwaffe', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] && false !== strpos( $r['zeilen'][0]['grund'], 'Art. 5 Abs. 1 Bst. d WG' ) && AK_Erwerb::KUNDENWAFFE_AB === $r['zeilen'][0]['hinweis'] );
+check( 'Brace klappbar: ohne Abklärung zur Länge', ! $r['abklaerung'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'teleskop' ) ) );
+check( 'Brace einschiebbar, Magazin 10: kantonale Ausnahmebewilligung', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( '' ) ) );
+check( 'Brace Bauart unbekannt: strenger (klappbar), Grund nennt es, keine Abklärung zur Bauart', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] && false !== strpos( $r['zeilen'][0]['grund'], 'wir rechnen mit klappbar' ) && ! $r['abklaerung'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'fest' ) ) );
+check( 'Brace fest, Magazin 10: nur Brace-Hinweis, kein Satz', AK_Erwerb::KEINE === $r['stufe'] && ! $r['kundenwaffe_ab'] && isset( $r['zeilen'][0] ) && false !== strpos( $r['zeilen'][0]['grund'], 'Art. 4a Abs. 1 WV' ) && empty( $r['zeilen'][0]['hinweis'] ) );
+$r = AK_Erwerb::evaluate( $kp( 15 ), array( $br( 'fest' ) ) );
+check( 'Brace fest, Magazin 15 (Zentralfeuer): Ausnahmebewilligung (Bst. c), Satz', AK_Erwerb::AB === $r['stufe'] && $r['kundenwaffe_ab'] && false !== strpos( $r['zeilen'][0]['grund'], 'Art. 5 Abs. 1 Bst. c WG' ) );
+$r = AK_Erwerb::evaluate( array_merge( $kp( 15 ), array( 'randfeuer' => true ) ), array( $br( 'fest' ) ) );
+check( 'Brace fest, Magazin 15 Randfeuer: kein Satz', ! $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( $br( 'klapp', array( 'eingeklappt_funktion' => false ) ) ) );
+check( 'Brace klappbar, eingeklappt nicht schussfähig (Feld «nein»): kein Satz', ! $r['kundenwaffe_ab'] );
+$r = AK_Erwerb::evaluate( $kp( 10 ), array( p( array( 'gruppe' => 'schaft', 'schaft_art' => 'klapp', 'name' => 'Klappschaft' ) ) ) );
+check( 'Klapp-Schulterstütze (kein Brace) an Kundenpistole: gleich wie Brace', AK_Erwerb::KANTON === $r['stufe'] && $r['kundenwaffe_ab'] );
+// Ohne Schalter (Waffe gekauft): R4 wie bisher, Abweichung zu Julias Regel (gemeldet, nicht geändert).
+$r = AK_Erwerb::evaluate( array_merge( $kp( 10 ), array( 'eigene' => false, 'terms' => array( 617 => 'WES' ) ) ), array( $br( 'klapp' ) ) );
+check( 'Ohne Schalter: Brace klappbar ohne Längen = Abklärung statt Ausnahmebewilligung (wie bisher)', AK_Erwerb::WES === $r['stufe'] && $r['abklaerung'] );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'terms' => array( 272 => 'gültige Ausweiskopie (Pass/ID)' ) ) ) ) );
+check( 'Zusatz: Teil nur mit Ausweis-Attribut', true === $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( $kw, array( p( array( 'terms' => array( 11242 => 'schriftlicher Vertrag, ab 18 Jahren' ) ) ) ) );
+check( 'Zusatz: Teil mit Vertrag', true === $r['teile_pflicht'] );
+$r = AK_Erwerb::evaluate( $kw, array( p(), p( array( 'id' => 21 ) ) ) );
+check( 'Zusatz: Teile ohne Attribut, keiner', false === $r['teile_pflicht'] );
 
 // --- Loop-Link «Konfigurieren» -----------------------------------------------------------------
 $vis  = array( 5 => true, 7 => true );
