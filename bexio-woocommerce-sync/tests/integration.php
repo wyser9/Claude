@@ -1730,4 +1730,13 @@ t( 'Einkaufsbestellung mit Position und Lieferant', 1 === count( $po['positions'
 t( 'Einkaufsbestellungen: nur lesend', ! array_filter( $GLOBALS['bws_requests'], function ( $r ) { return 'GET' !== $r[0]; } ) );
 t( 'Einkaufsbestellungen: letzte Seite', null === $po['next_offset'] );
 
+// 1.16.9: Warengruppe in sales/stock (Felix 30.12.).
+$tg1 = wp_insert_term( 'Munition GT', 'product_cat' ); $tg2 = wp_insert_term( '9mm GT', 'product_cat', array( 'parent' => $tg1['term_id'] ) );
+set_transient( BWS_Product_Sync::LEARNED_GROUPS, array( $tg2['term_id'] => 13, $tg1['term_id'] => 13 ), HOUR_IN_SECONDS );
+update_option( BWS_Product_Sync::OPTION_GROUP_CODES, array( 'GT-1' => 13 ), false );
+$wg = BWS_Sales::with_groups( array( array( 'x', 'GT-1' ), array( 'y', 'GT-2' ) ), 1 );
+t( 'Warengruppe: Name = oberste Kategorie', 13 === $wg[0][2] && 'Munition GT' === $wg[0][3] && null === $wg[1][2] && '' === $wg[1][3], wp_json_encode( $wg ) );
+
+t( 'Namensvergleich: nur Stoppwörter -> kein Alarm (Ivo 1.16.8)', BWS_Product_Sync::names_match( 'Hülsen .308 Win', 'HUELSEN 308 WIN', 'X' ) );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

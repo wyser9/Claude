@@ -278,3 +278,11 @@ wp eval-file wp-content/plugins/bexio-woocommerce-sync/tests/integration.php  # 
 
 ## Anforderungen
 WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
+
+
+## 1.16.9
+
+- `GET bws/v1/sales` und `GET bws/v1/stock` haben zwei Spalten mehr: `article_group_id` und `article_group`. Das ist die Warengruppe aus dem letzten Artikelabzug. bexio liefert keine Gruppennamen, deshalb steht als Name die oberste Shop-Kategorie, die der Sync dieser Gruppe zuordnet. Gruppen ohne gelernte Kategorie bleiben leer.
+- Der EK je Verkaufsposition (`purchase_price`) wird schon seit 1.15 beim ersten Import gespeichert und danach nicht mehr überschrieben, auch nicht bei einem späteren Neu-Import des Belegs. Nur Belege, die beim allerersten Rückimport geholt wurden, tragen den EK von jenem Tag.
+- Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
+- Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).

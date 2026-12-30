@@ -561,7 +561,18 @@ class BWS_Product_Sync {
 			);
 			return array_diff( $w, $stop );
 		};
-		return (bool) array_intersect( $words( $a ), $words( $b ) );
+		$wa = $words( $a );
+		$wb = $words( $b );
+		if ( ! $wa && ! $wb ) {
+			// Ivo 1.16.8: nur Allerwelts-/Zahlenwörter («Hülsen .308 Win» / «HUELSEN 308 WIN»): gleich, wenn alle Wörter gleich sind.
+			$all = function ( $s ) use ( $norm ) {
+				$w = array_unique( preg_split( '/[^\p{L}\p{N}]+/u', $norm( $s ), -1, PREG_SPLIT_NO_EMPTY ) );
+				sort( $w );
+				return $w;
+			};
+			return $all( $a ) === $all( $b );
+		}
+		return (bool) array_intersect( $wa, $wb );
 	}
 
 

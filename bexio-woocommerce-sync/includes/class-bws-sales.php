@@ -914,9 +914,10 @@ CREATE TABLE {$stock} (
 		$cols  = implode( ', ', self::SALES_COLUMNS );
 		$query = "SELECT {$cols} FROM {$table} WHERE {$sql} ORDER BY doc_date, doc_type, doc_id, id LIMIT %d OFFSET %d";
 		$rows  = $wpdb->get_results( $wpdb->prepare( $query, array_merge( $args, array( $per, ( $page - 1 ) * $per ) ) ), ARRAY_N ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = self::with_groups( $rows, array_search( 'product_code', self::SALES_COLUMNS, true ) );
 		return self::no_cache(
 			array(
-				'columns'     => self::SALES_COLUMNS,
+				'columns'     => array_merge( self::SALES_COLUMNS, self::GROUP_COLUMNS ),
 				'rows'        => $rows,
 				'total'       => $total,
 				'page'        => $page,
@@ -950,16 +951,69 @@ CREATE TABLE {$stock} (
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where}" ); // phpcs:ignore WordPress.DB.PreparedSQL
 		$cols  = implode( ', ', self::STOCK_COLUMNS );
 		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT {$cols} FROM {$table} WHERE {$where} ORDER BY main_code, code LIMIT %d OFFSET %d", $per, ( $page - 1 ) * $per ), ARRAY_N ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = self::with_groups( $rows, array_search( 'code', self::STOCK_COLUMNS, true ) );
 		return self::no_cache(
 			array(
 				'date'        => $date,
-				'columns'     => self::STOCK_COLUMNS,
+				'columns'     => array_merge( self::STOCK_COLUMNS, self::GROUP_COLUMNS ),
 				'rows'        => $rows,
 				'total'       => $total,
 				'page'        => $page,
 				'total_pages' => (int) ceil( $total / $per ),
 			)
 		);
+	}
+
+	/** Zusatzspalten (Felix 30.12.): Warengruppe aus dem letzten Artikelabzug, Name = Shop-Kategorie der Gruppe. */
+	const GROUP_COLUMNS = array( 'article_group_id', 'article_group' );
+
+	/**
+	 * Hängt Warengruppen-ID und -Name an jede Zeile (über die Artikelnummer in Spalte $code_idx).
+	 * bexio liefert keine Gruppennamen; der Name ist die oberste Shop-Kategorie, die der Sync dieser Gruppe zuordnet.
+	 *
+	 * @param array $rows     Zeilen (ARRAY_N).
+	 * @param int   $code_idx Index der Artikelnummer.
+	 * @return array
+	 */
+	public static function with_groups( array $rows, $code_idx ) {
+		$codes = (array) get_option( BWS_Product_Sync::OPTION_GROUP_CODES, array() );
+		$names = $rows ? self::group_names() : array();
+		foreach ( $rows as $i => $row ) {
+			$gid        = (int) ( $codes[ (string) ( $row[ $code_idx ] ?? '' ) ] ?? 0 );
+			$rows[ $i ][] = $gid ? $gid : null;
+			$rows[ $i ][] = $gid ? ( $names[ $gid ] ?? '' ) : '';
+		}
+		return $rows;
+	}
+
+	/**
+	 * Warengruppen-ID => Name (Kategoriepfad mit den wenigsten Stufen, bei Gleichstand der kürzeste).
+	 *
+	 * @return array<int,string>
+	 */
+	public static function group_names() {
+		$names = array();
+		$best  = array();
+		foreach ( BWS_Product_Sync::learned_groups() as $term_id => $gid ) {
+			$term = get_term( (int) $term_id, 'product_cat' );
+			if ( ! $term || is_wp_error( $term ) ) {
+				continue;
+			}
+			$chain = array_reverse( get_ancestors( (int) $term_id, 'product_cat', 'taxonomy' ) );
+			$path  = array();
+			foreach ( $chain as $a ) {
+				$t      = get_term( $a, 'product_cat' );
+				$path[] = $t && ! is_wp_error( $t ) ? $t->name : '';
+			}
+			$path[] = $term->name;
+			$name   = html_entity_decode( implode( ' > ', array_filter( $path ) ), ENT_QUOTES, 'UTF-8' );
+			$rank   = array( count( $path ), strlen( $name ) );
+			if ( ! isset( $best[ $gid ] ) || $rank < $best[ $gid ] ) {
+				$best[ $gid ]  = $rank;
+				$names[ $gid ] = $name;
+			}
+		}
+		return $names;
 	}
 
 	private static function stock_dates() {
