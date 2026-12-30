@@ -937,7 +937,7 @@ CREATE TABLE {$stock} (
 		$want  = self::date_arg( $request['date'] ) ?? wp_date( 'Y-m-d' );
 		$date  = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(snap_date) FROM {$table} WHERE snap_date <= %s", $want ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		if ( ! $date ) {
-			return self::no_cache( array( 'date' => null, 'columns' => self::STOCK_COLUMNS, 'rows' => array(), 'total' => 0, 'dates' => self::stock_dates() ) );
+			return self::no_cache( array( 'date' => null, 'columns' => array_merge( self::STOCK_COLUMNS, self::GROUP_COLUMNS ), 'rows' => array(), 'total' => 0, 'dates' => self::stock_dates() ) );
 		}
 		$where = $wpdb->prepare( 'snap_date = %s', $date );
 		if ( ! empty( $request['main_code'] ) ) {

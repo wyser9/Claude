@@ -286,3 +286,8 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Der EK je Verkaufsposition (`purchase_price`) wird schon seit 1.15 beim ersten Import gespeichert und danach nicht mehr überschrieben, auch nicht bei einem späteren Neu-Import des Belegs. Nur Belege, die beim allerersten Rückimport geholt wurden, tragen den EK von jenem Tag.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
+
+## 1.16.10 (Ivo zu 1.16.9)
+
+- purchase-orders: Lieferantenname nur innerhalb der Anfrage gemerkt (keine Transients, kein Leer-Cache nach Fehler). Zeitbudget 20 s je Anfrage, danach Teilergebnis mit `next_offset` und `complete=false`; Einzelabrufe mit höchstens 1 Wiederholung und 15 s Timeout; `limit` Standard 10, höchstens 25. `raw=1` ohne Bestellung = 404. Fehler mitten in der Seite: Teilergebnis mit `error`.
+- stock ohne Tagesstand: auch dort die Spalten `article_group_id`, `article_group`.

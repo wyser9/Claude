@@ -14,6 +14,9 @@ class BWS_Purchase_Orders {
 
 	const PATH = '3.0/purchase_orders';
 
+	/** Sekunden je Anfrage, danach Teilergebnis mit next_offset (Cloudflare bricht nach 100 s ab). */
+	const BUDGET = 20;
+
 	/** Kopf-Felder, die übernommen werden, falls vorhanden (bexio benennt sie je nach Version leicht anders). */
 	const HEAD_KEYS = array( 'id', 'document_nr', 'title', 'status', 'status_id', 'kb_item_status_id', 'is_valid_from', 'delivery_date', 'contact_id', 'supplier_id', 'contact_sub_id', 'currency_id', 'currency', 'total_net', 'total_gross', 'total', 'mwst_type', 'mwst_is_net', 'created_at', 'updated_at' );
 
@@ -33,7 +36,7 @@ class BWS_Purchase_Orders {
 				'callback'            => array( __CLASS__, 'rest_list' ),
 				'args'                => array(
 					'offset'    => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
-					'limit'     => array( 'type' => 'integer', 'default' => 20, 'minimum' => 1, 'maximum' => 50 ),
+					'limit'     => array( 'type' => 'integer', 'default' => 10, 'minimum' => 1, 'maximum' => 25 ),
 					'positions' => array( 'type' => 'boolean', 'default' => true ),
 					'raw'       => array( 'type' => 'boolean', 'default' => false ),
 				),
@@ -46,18 +49,35 @@ class BWS_Purchase_Orders {
 	 * raw=1 gibt die erste Bestellung unverändert zurück (Feldnamen prüfen).
 	 */
 	public static function rest_list( WP_REST_Request $request ) {
+		$orders = array();
+		$rows   = array();
 		try {
 			$client = BWS_Client::instance();
+			$client->max_retries = 1; // Ivo 1.16.9: keine langen Wartezeiten in einer Web-Anfrage.
+			$client->timeout     = 15;
+			$until  = time() + self::BUDGET;
 			$list   = $client->get( self::PATH, array( 'limit' => (int) $request['limit'], 'offset' => (int) $request['offset'], 'order_by' => 'id' ) );
 			$list   = is_array( $list ) ? array_values( $list ) : array();
 			if ( $request['raw'] ) {
-				$one = $list ? $client->get( self::PATH . '/' . (int) $list[0]['id'] ) : null;
+				if ( ! $list || empty( $list[0]['id'] ) ) {
+					return new WP_Error( 'bws_purchase_orders', 'Keine Einkaufsbestellung an dieser Stelle.', array( 'status' => 404 ) );
+				}
+				$one = $client->get( self::PATH . '/' . (int) $list[0]['id'] );
 				return rest_ensure_response( array( 'list_item' => $list[0] ?? null, 'show' => $one ) );
 			}
 			$articles = get_option( 'bws_sales_articles', array() );
 			$orders   = array();
 			$rows     = array();
+			$done     = 0;
 			foreach ( $list as $item ) {
+				if ( ! is_array( $item ) ) {
+					$done++;
+					continue;
+				}
+				if ( $done > 0 && time() >= $until ) {
+					break; // Zeitbudget: Rest kommt mit next_offset.
+				}
+				$done++;
 				$po = $item;
 				if ( $request['positions'] && empty( $item['positions'] ) && ! empty( $item['id'] ) ) {
 					$po = $client->get( self::PATH . '/' . (int) $item['id'] );
@@ -88,31 +108,35 @@ class BWS_Purchase_Orders {
 				array(
 					'offset'      => (int) $request['offset'],
 					'count'       => count( $list ),
-					'next_offset' => count( $list ) === (int) $request['limit'] ? (int) $request['offset'] + count( $list ) : null,
+					'next_offset' => $done < count( $list ) || count( $list ) === (int) $request['limit'] ? (int) $request['offset'] + $done : null,
+					'complete'    => $done === count( $list ),
 					'orders'      => $orders,
 					'positions'   => $rows,
 				)
 			);
 		} catch ( BWS_Exception $e ) {
+			if ( ! empty( $orders ) ) {
+				// Teilergebnis zurückgeben, nächste Seite ab der fehlgeschlagenen Bestellung.
+				return rest_ensure_response( array( 'offset' => (int) $request['offset'], 'count' => count( $orders ), 'next_offset' => (int) $request['offset'] + count( $orders ), 'complete' => false, 'error' => $e->getMessage(), 'orders' => $orders, 'positions' => $rows ) );
+			}
 			return new WP_Error( 'bws_purchase_orders', $e->getMessage(), array( 'status' => 403 === $e->getCode() || 401 === $e->getCode() ? 403 : 502 ) );
 		}
 	}
 
 	/**
-	 * Lieferantenname (bexio-Kontakt), 7 Tage gecacht.
+	 * Lieferantenname (bexio-Kontakt), nur innerhalb der Anfrage gemerkt (Ivo 1.16.9: keine DB-Schreibvorgänge,
+	 * kein Leer-Cache nach Fehler).
 	 */
 	private static function contact_name( $id ) {
-		$key  = 'bws_po_contact_' . $id;
-		$name = get_transient( $key );
-		if ( false === $name ) {
+		static $names = array();
+		if ( ! isset( $names[ $id ] ) ) {
 			try {
-				$c    = BWS_Client::instance()->get( '2.0/contact/' . $id );
-				$name = trim( ( $c['name_1'] ?? '' ) . ' ' . ( $c['name_2'] ?? '' ) );
+				$c            = BWS_Client::instance()->get( '2.0/contact/' . $id );
+				$names[ $id ] = trim( ( $c['name_1'] ?? '' ) . ' ' . ( $c['name_2'] ?? '' ) );
 			} catch ( BWS_Exception $e ) {
-				$name = '';
+				return ''; // Nicht merken: beim nächsten Aufruf neu versuchen.
 			}
-			set_transient( $key, $name, 7 * DAY_IN_SECONDS );
 		}
-		return $name;
+		return $names[ $id ];
 	}
 }

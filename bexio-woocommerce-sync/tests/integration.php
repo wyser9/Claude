@@ -25,6 +25,7 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( 'GET' === $m && '2.0/country' === $path ) return resp( array( array( 'id' => 1, 'name' => 'Schweiz', 'name_short' => 'CH', 'iso3166_alpha2' => 'CH' ), array( 'id' => 2, 'name' => 'Deutschland', 'name_short' => 'DE', 'iso3166_alpha2' => 'DE' ) ) );
 	if ( 'GET' === $m && '3.0/purchase_orders' === $path ) return resp( array( array( 'id' => 501, 'document_nr' => 'LB-00501', 'contact_id' => 900, 'title' => 'Bestellung Arxma' ) ) );
 	if ( 'GET' === $m && '3.0/purchase_orders/501' === $path ) return resp( array( 'id' => 501, 'document_nr' => 'LB-00501', 'contact_id' => 900, 'is_valid_from' => '2026-03-01', 'positions' => array( array( 'id' => 1, 'type' => 'KbPositionArticle', 'article_id' => 77, 'text' => 'Adapter', 'amount' => '3', 'unit_price' => '12.50', 'position_total' => '37.50' ) ) ) );
+	if ( 'GET' === $m && '2.0/contact/900' === $path && ! empty( $GLOBALS['po_contact_fail'] ) ) return resp( array( 'message' => 'Too many requests' ), 429 );
 	if ( 'GET' === $m && '2.0/contact/900' === $path ) return resp( array( 'id' => 900, 'name_1' => 'Arxma', 'name_2' => 'AG' ) );
 	if ( 'GET' === $m && '3.0/currencies' === $path ) return resp( array( array( 'id' => 1, 'name' => 'CHF' ), array( 'id' => 2, 'name' => 'EUR' ) ) );
 	if ( 'GET' === $m && '2.0/article' === $path ) {
@@ -1738,5 +1739,14 @@ $wg = BWS_Sales::with_groups( array( array( 'x', 'GT-1' ), array( 'y', 'GT-2' ) 
 t( 'Warengruppe: Name = oberste Kategorie', 13 === $wg[0][2] && 'Munition GT' === $wg[0][3] && null === $wg[1][2] && '' === $wg[1][3], wp_json_encode( $wg ) );
 
 t( 'Namensvergleich: nur Stoppwörter -> kein Alarm (Ivo 1.16.8)', BWS_Product_Sync::names_match( 'Hülsen .308 Win', 'HUELSEN 308 WIN', 'X' ) );
+
+// 1.16.10 (Ivo 1.16.9): Lieferant nach Fehler nicht leer gemerkt, keine Optionen geschrieben.
+$opt_before = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options}" );
+$GLOBALS['po_contact_fail'] = true;
+$po2 = BWS_Purchase_Orders::rest_list( $preq )->get_data();
+$GLOBALS['po_contact_fail'] = false;
+$po3 = BWS_Purchase_Orders::rest_list( $preq )->get_data();
+t( 'Einkauf: Lieferant nach 429 beim nächsten Mal da', 'Arxma AG' === $po3['orders'][0]['supplier'], wp_json_encode( array( $po2['orders'], $po3['orders'] ) ) );
+t( 'Einkauf: keine neuen Optionen', $opt_before === (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options}" ) );
 
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";
