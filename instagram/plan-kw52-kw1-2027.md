@@ -88,3 +88,7 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 - #48 Pascal via Mark 28.12. 13:40: auf Instagram/FB auch KEINE PREISE bei der Inventur (auch Zubehör). Nur Artikel, «Inventur in Fulenbach», Link in der Bio auf /inventur-zubehoer/.
 
 - NEU Mark/Tina 29.12. (ab 30.12.): jede ganze Waffe zusätzlich als Reel 8–12 s; Wissens-Karussells max. 1 pro Woche (sonst als Slideshow-Reel, layouts.mjs REEL=1 + reels/make_reel_clean.sh); Fragen in die Caption, Serien-Satz «Jede Woche eine Schweizer Ordonnanzwaffe. Folge @armatum_ch»; max. 3 Storys/Tag, keine Frage-Storys ausser Konfigurator, «Folge uns»-Story gestrichen. #53 (30.12. 11:30) ebenfalls als Reel.
+
+## Trend-Motive Viktor, Entscheid Mark 31.12. (Bestand bexio 31.12.)
+- «Prisma statt Rotpunkt» (Hawke Frontier 1x15, Bestand 0): nur Technik-Beitrag als Text-/Vergleichsgrafik «Prisma vs. Rotpunkt», kein Produktbild, kein Preis, kein Kaufaufruf, kein Produktlink.
+- «PCC kurz erklärt» = Scorpion-Beitrag Januar Woche 3 (ersetzt dort das Werkstatt-Rätsel): Hauptstück CZ Scorpion EVO 3 S1 9mm L012102 (Bestand 1), Ladehilfe BT-231229 (Bestand 2) als Detail. Schalldämpfer SD-988100 NICHT ins Bild. Wortwahl «Pistolenkaliber-Karabiner», nie «Maschinenpistole». Mündung nie frontal, Seriennummer abdecken, Stufe 3 (Julia/Carla).
