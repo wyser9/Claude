@@ -73,6 +73,13 @@ class AK_Erwerb {
 	const TEXT_KANTON  = 'kantonale Ausnahmebewilligung';
 	const TEXT_WES     = 'WES (Waffenerwerbsschein)';
 	const ABKLAERUNG   = 'Abklärung durch Armatum';
+	/**
+	 * 1.0.28 (Julia 31.12.): Kundentext, solange eine Abklärung offen ist (z.B. Funktionsweise der Waffe nicht erfasst).
+	 * Der interne Grund steht nur in der Werkstatt-Notiz (Bestellung), nie beim Kunden.
+	 */
+	const ABKLAERUNG_KUNDE = 'Wir klären die Erwerbsbedingung für diese Waffe ab und melden uns vor der Bestellung.';
+	/** 1.0.28: Vorsatz des internen Grunds in der Werkstatt-Notiz. */
+	const ABKLAERUNG_NOTIZ = 'Abklärung Erwerb (intern, vor der Bestellung beim Lieferanten klären)';
 
 	/** Art. 5 Abs. 1 Bst. d WG: 60 cm. */
 	const MIN_LAENGE = 600;
@@ -626,11 +633,23 @@ class AK_Erwerb {
 			// 1.0.28 (Julia 30.12.): Kombination macht die Kundenwaffe bewilligungspflichtig (Ausnahmebewilligung).
 			'kundenwaffe_ab' => $kunde_ab,
 			// 1.0.28 (Julia 30.12.): mindestens ein Teil ist selbst bewilligungspflichtig (Zurücklegen-Einleitung).
-			'teile_pflicht'  => $teile_pflicht,
+			// 1.0.28 (Julia 31.12.): offene Abklärung = Dokumente-Zusatz beim Zurücklegen bleibt aktiv.
+			'teile_pflicht'  => $teile_pflicht || (bool) $abkl,
 		);
 		$out['satz'] = self::sentence( $out );
 		$out['kurz'] = self::short_sentence( $out );
 		return $out;
+	}
+
+	/** 1.0.28 (Julia 31.12.): Text für Warenkorb und Bestellung (Kunde): Satz, bei Abklärung mit Kundentext, ohne internen Grund. */
+	public static function kunden_text( $r ) {
+		$satz = (string) $r['satz'];
+		return $r['abklaerung'] && self::ABKLAERUNG_KUNDE !== $satz ? $satz . ' ' . self::ABKLAERUNG_KUNDE : $satz;
+	}
+
+	/** 1.0.28: interner Grund der Abklärung für die Werkstatt-Notiz, '' = keine Abklärung. */
+	public static function abklaerung_intern( $r ) {
+		return empty( $r['abklaerung'] ) ? '' : implode( ' ', $r['abklaerung'] );
 	}
 
 	/** Bezeichnung eines Teils in der Zusammenfassung. */
@@ -683,7 +702,7 @@ class AK_Erwerb {
 			$parts[] = self::TEXT_AUSWEIS;
 		}
 		if ( ! $parts ) {
-			return $r['abklaerung'] ? 'Die Erwerbsbedingungen für diese Zusammenstellung klären wir ab.' : 'Für diese Zusammenstellung sind keine Erwerbsdokumente nötig.';
+			return $r['abklaerung'] ? self::ABKLAERUNG_KUNDE : 'Für diese Zusammenstellung sind keine Erwerbsdokumente nötig.'; // 1.0.28 (Julia 31.12.)
 		}
 		return 'Für diese Zusammenstellung brauchst du mindestens: ' . implode( ' + ', $parts ) . '.';
 	}
@@ -763,8 +782,9 @@ class AK_Erwerb {
 		if ( $r['sperre'] ) {
 			$h .= '<p class="ak-erwerb-sperre">' . esc_html( implode( ' ', $r['sperre'] ) ) . '</p>';
 		}
-		if ( $r['abklaerung'] ) {
-			$h .= '<p class="ak-erwerb-abkl"><strong>' . esc_html( self::ABKLAERUNG ) . ':</strong> ' . esc_html( implode( ' ', $r['abklaerung'] ) ) . ' Wir prüfen die Zusammenstellung vor der Montage und melden uns.</p>';
+		if ( $r['abklaerung'] && self::ABKLAERUNG_KUNDE !== $kurz ) {
+			// 1.0.28 (Julia 31.12.): nur der Kundentext, der interne Grund geht in die Werkstatt-Notiz.
+			$h .= '<p class="ak-erwerb-abkl">' . esc_html( self::ABKLAERUNG_KUNDE ) . '</p>';
 		}
 		$items = '';
 		foreach ( $r['zeilen'] as $z ) {

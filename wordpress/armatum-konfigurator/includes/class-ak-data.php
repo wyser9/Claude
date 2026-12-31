@@ -175,6 +175,12 @@ class AK_Data {
 		$meta = function ( $meta_id, $object_id, $meta_key ) {
 			$key = (string) $meta_key;
 			if ( 0 === strpos( $key, '_ak_' ) ) {
+				// 1.0.28 (Viktor 31.12.): jedes _ak-Feld einer Waffe (auch Bild-Felder wie _ak_werks_muendung, die die
+				// Auswahl nicht neu rechnen) ändert die Seite /konfigurator/?waffe=<id>: diese Kopien gezielt leeren.
+				if ( ! in_array( $key, array( '_ak_checked', '_ak_fp', '_ak_role' ), true ) && 'waffe' === self::role( (int) $object_id ) ) {
+					$parent = self::parent_of( (int) $object_id );
+					self::queue_weapon_pages( $parent ? $parent : (int) $object_id );
+				}
 				if ( ! in_array( $key, self::CACHE_IGNORE_META, true ) ) {
 					self::product_changed( (int) $object_id, $key );
 				}
@@ -195,6 +201,10 @@ class AK_Data {
 				}
 			} elseif ( in_array( $key, self::CACHE_SHOP_META, true ) || 0 === strpos( $key, 'attribute_' ) ) {
 				self::product_changed( (int) $object_id, $key );
+			} elseif ( in_array( $key, AK_Frontend::LIEFER_META, true ) && 'waffe' === self::role( (int) $object_id ) ) {
+				// 1.0.28 (Julia 31.12.): Lieferzeit der Waffe steht in den Seitendaten (Storno-Satz, Zusammenfassung).
+				$parent = self::parent_of( (int) $object_id );
+				self::queue_weapon_pages( $parent ? $parent : (int) $object_id );
 			}
 		};
 		add_action( 'added_post_meta', $meta, 10, 3 );
@@ -316,6 +326,105 @@ class AK_Data {
 			self::$page_purge_pending = true;
 			add_action( 'shutdown', array( __CLASS__, 'purge_page_cache' ) );
 		}
+	}
+
+	/** 1.0.28: Waffen, deren Seiten /konfigurator/?waffe=<id> am Ende der Anfrage aus dem Seiten-Cache fallen. */
+	private static $weapon_purge = array();
+
+	/**
+	 * 1.0.28 (Viktor 31.12.): _ak-Feld, Rolle oder Lieferzeit einer Waffe geändert: am Ende der Anfrage gezielt die
+	 * Kopien von /konfigurator/?waffe=<id>… aus WP Super Cache nehmen (einmal je Waffe und Anfrage).
+	 */
+	public static function queue_weapon_pages( $weapon_id ) {
+		$weapon_id = (int) $weapon_id;
+		if ( $weapon_id <= 0 ) {
+			return;
+		}
+		if ( ! self::$weapon_purge ) {
+			add_action( 'shutdown', array( __CLASS__, 'purge_weapon_pages_queued' ) );
+		}
+		self::$weapon_purge[ $weapon_id ] = true;
+	}
+
+	/** 1.0.28: Ausstehendes aus queue_weapon_pages() abarbeiten. */
+	public static function purge_weapon_pages_queued() {
+		$ids                = array_keys( self::$weapon_purge );
+		self::$weapon_purge = array();
+		foreach ( $ids as $id ) {
+			self::purge_weapon_pages( $id );
+		}
+	}
+
+	/**
+	 * 1.0.28 (Viktor 31.12.): Kopien der Konfigurator-Seite mit ?waffe=<id> aus dem Cache von WP Super Cache löschen,
+	 * ohne die übrigen Seiten (andere Waffen, Waffenauswahl) anzufassen.
+	 * WP Super Cache legt Seiten mit GET-Parametern nicht als Supercache-Datei ab, sondern als wp-cache-Datei mit
+	 * Meta-Datei («meta-wp-cache-<key>.php» im Supercache-Ordner der Seite, ältere Versionen «meta/wp-cache-<key>.php»
+	 * im Cache-Ordner). wpsc_delete_url_cache() lehnt Adressen mit «?» ab, wpsc_delete_post_cache() leert die ganze
+	 * Seite. Darum: Meta-Dateien lesen (Format von WP Super Cache: 15 Zeichen PHP-Sperre, dann JSON mit «uri»),
+	 * nur Einträge löschen, deren uri der Pfad der Konfigurator-Seite mit Parameter waffe=<id> ist.
+	 *
+	 * @return int|false Anzahl gelöschter Seiten, false = WP Super Cache nicht aktiv oder keine Konfigurator-Seite.
+	 */
+	public static function purge_weapon_pages( $weapon_id ) {
+		$weapon_id = (int) $weapon_id;
+		$page_id   = (int) get_option( 'ak_page_id' );
+		$cache     = isset( $GLOBALS['cache_path'] ) ? (string) $GLOBALS['cache_path'] : '';
+		if ( $weapon_id <= 0 || ! $page_id || '' === $cache || ! function_exists( 'get_supercache_dir' ) ) {
+			return false;
+		}
+		$path = (string) wp_parse_url( (string) get_permalink( $page_id ), PHP_URL_PATH );
+		if ( '' === $path ) {
+			return false;
+		}
+		$path   = trailingslashit( $path );
+		$folder = function_exists( 'wpsc_supercache_folder_path' ) ? wpsc_supercache_folder_path( $path ) : strtolower( str_replace( '..', '', $path ) );
+		$dirs   = array(
+			// Neuere Versionen: im Supercache-Ordner der Seite, Daten = Name ohne «meta-».
+			array( trailingslashit( get_supercache_dir() . ltrim( $folder, '/' ) ), 'meta-*.php', 'meta-' ),
+			// Ältere Versionen: Cache-Ordner, Meta in «meta/» mit gleichem Namen.
+			array( trailingslashit( isset( $GLOBALS['blog_cache_dir'] ) ? (string) $GLOBALS['blog_cache_dir'] : $cache ) . 'meta/', 'wp-cache-*.php', '' ),
+		);
+		$root = realpath( $cache );
+		$n    = 0;
+		foreach ( $dirs as $d ) {
+			list( $dir, $pattern, $prefix ) = $d;
+			$real = realpath( $dir );
+			if ( ! $real || ! $root || 0 !== strpos( $real, $root ) ) {
+				continue; // nur innerhalb des Cache-Ordners von WP Super Cache
+			}
+			foreach ( (array) glob( trailingslashit( $real ) . $pattern ) as $meta_file ) {
+				$meta = json_decode( (string) substr( (string) @file_get_contents( $meta_file ), 15 ), true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+				if ( ! is_array( $meta ) || empty( $meta['uri'] ) || ! self::uri_is_weapon_page( (string) $meta['uri'], $path, $weapon_id ) ) {
+					continue;
+				}
+				$name = basename( $meta_file );
+				$data = '' === $prefix ? dirname( dirname( $meta_file ) ) . '/' . $name : dirname( $meta_file ) . '/' . substr( $name, strlen( $prefix ) );
+				@unlink( $meta_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink
+				if ( is_file( $data ) ) {
+					@unlink( $data ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink
+				}
+				$n++;
+			}
+		}
+		do_action( 'ak_weapon_pages_purged', $weapon_id, $n );
+		return $n;
+	}
+
+	/** 1.0.28: Ist die gespeicherte uri (Host + Anfrage) die Konfigurator-Seite mit waffe=<id>? */
+	public static function uri_is_weapon_page( $uri, $page_path, $weapon_id ) {
+		$q = strpos( $uri, '?' );
+		if ( false === $q ) {
+			return false;
+		}
+		$u_path = substr( $uri, 0, $q );
+		$slash  = strpos( $u_path, '/' );
+		$u_path = false === $slash ? '' : trailingslashit( substr( $u_path, $slash ) ); // Host vorne abschneiden
+		if ( strtolower( $u_path ) !== strtolower( trailingslashit( $page_path ) ) ) {
+			return false;
+		}
+		parse_str( (string) substr( $uri, $q + 1 ), $args );
+		return isset( $args['waffe'] ) && is_scalar( $args['waffe'] ) && (string) (int) $weapon_id === (string) $args['waffe'];
 	}
 
 	/** Ab 1.0.24 (H11): Konfigurator-Seite aus dem Cache von WP Super Cache nehmen (falls das Plugin aktiv ist). */
@@ -541,6 +650,10 @@ class AK_Data {
 			unset( self::$old_roles[ $product_id ] );
 			$old = in_array( $old, self::ROLES, true ) ? $old : '';
 			$new = self::role( $product_id );
+			if ( 'waffe' === $old || 'waffe' === $new ) {
+				$parent = self::parent_of( $product_id );
+				self::queue_weapon_pages( $parent ? $parent : $product_id ); // 1.0.28: Rolle einer Waffe
+			}
 			if ( in_array( $old, array( '', 'waffe' ), true ) && in_array( $new, array( '', 'waffe' ), true ) ) {
 				if ( $old !== $new ) {
 					$parent = self::parent_of( $product_id );

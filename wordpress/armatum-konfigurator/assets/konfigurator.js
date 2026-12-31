@@ -422,7 +422,7 @@
 				self.barHint();
 			}).fail(function () {
 				if (seq !== self.erwerbSeq) { return; }
-				$box.html('<p class="ak-erwerb-abkl"><strong>Abklärung durch Armatum:</strong> Die Erwerbsbedingungen konnten gerade nicht berechnet werden. Wir prüfen die Zusammenstellung vor der Montage.</p>');
+				$box.html('<p class="ak-erwerb-abkl">Wir klären die Erwerbsbedingung für diese Waffe ab und melden uns vor der Bestellung.</p>'); // 1.0.28 (Julia 31.12.)
 				self.barHint();
 			}).always(function () {
 				if (seq === self.erwerbSeq) { $box.removeClass('ak-loading'); }
@@ -1741,7 +1741,9 @@
 			total += l.price;
 			// Ab 1.0.15: Herz je Zeile legt den Artikel auf die Merkliste (Blocksy), wenn es die Seite gibt.
 			var heart = merk ? ' <button type="button" class="ak-merk' + (self.merked[l.id] ? ' is-on' : '') + '" data-id="' + l.id + '" aria-label="' + esc(l.name) + ' auf die Merkliste" title="Auf die Merkliste">' + HEART + '</button>' : '';
-			html += '<li><span>' + esc(l.name) + '</span><span>' + fmt(l.price, cfg) + heart + '</span></li>';
+			// 1.0.28 (Julia 31.12., Punkt 3): Lieferzeit der Waffe aus den hinterlegten Daten (cfg.lieferWaffe vom Server).
+			var liefer = l === cfg.weapon && cfg.lieferWaffe ? '<small class="ak-line-liefer">' + esc(cfg.lieferWaffe) + '</small>' : '';
+			html += '<li><span>' + esc(l.name) + liefer + '</span><span>' + fmt(l.price, cfg) + heart + '</span></li>';
 		});
 		if (nParts > 0) {
 			html += '<li class="ak-free"><span>Montage</span><span>gratis</span></li>';
@@ -1773,18 +1775,15 @@
 			why = 'Wähle eine Adapterschiene' + (g ? ' für: ' + g.item.name : '') + '.';
 		}
 		this.why = why;
-		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, sobald die Waffe oder ein gewählter Teil auf Bestellung
-		// ist. Ein Satz je Ansicht: in der Zusammenfassung (mit den betroffenen Artikeln) und in der Handy-Leiste.
+		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, sobald die Waffe oder ein gewählter Teil auf Bestellung ist.
+		// 1.0.28 (Julia 31.12.): Waffe auf Bestellung = «Auf Bestellung[, voraussichtlich lieferbar …]. Weil wir die Waffe für
+		// dich bestellen, sind » + bisheriger Satz (cfg.bestellWaffe). Mit «Ich habe die Waffe schon» entfällt er (lines ohne
+		// Waffe); sind dann nur Teile auf Bestellung, gilt der bisherige Satz. Angezeigt erst bei aktivem Knopf (stornoShow).
 		var bestell = lines.filter(function (l) { return l.lager ? l.lager === 'onbackorder' : (l.stock && l.stock !== 'An Lager'); });
-		var $best = this.$root.find('.ak-bestellung');
-		var storno = !soldOut && bestell.length && cfg.bestellText ? cfg.bestellText : ''; // 1.0.20: nicht bei nicht lieferbarer Waffe
-		if (storno) {
-			// Handy: der Satz steht fest in der Leiste, hier dann nur die betroffenen Artikel (CSS blendet .ak-bestellung-satz aus).
-			$best.html('<span class="ak-bestellung-satz">' + esc(storno) + ' </span><span class="ak-bestellung-teile">Auf Bestellung: ' + esc(bestell.map(function (l) { return l.name; }).join(', ')) + '.</span>').prop('hidden', false);
-		} else {
-			$best.empty().prop('hidden', true);
-		}
-		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(storno).prop('hidden', !storno); }
+		var waffeBest = !own && !soldOut && cfg.bestellWaffe && bestell.indexOf(cfg.weapon) >= 0;
+		var teileBest = bestell.filter(function (l) { return l !== cfg.weapon; });
+		var storno = soldOut ? '' : (waffeBest ? cfg.bestellWaffe : (bestell.length && cfg.bestellText ? cfg.bestellText : '')); // 1.0.20: nicht bei nicht lieferbarer Waffe
+		this.stornoInfo = { text: storno, teile: (waffeBest ? teileBest : bestell).map(function (l) { return l.name; }) };
 		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen» nur, wenn alle Positionen an Lager sind (nicht onbackorder).
 		this.allInStock = !soldOut && lines.length > 0 && lines.every(function (l) { return l.lager === 'instock'; }); // 1.0.28: mit Kundenwaffe nur die Teile
 		this.total = total;
@@ -1828,9 +1827,28 @@
 		// 1.0.20: Grund unter dem Knopf. Erwerbssperre: Grund steht rot im Erwerbshinweis direkt darunter.
 		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
 		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
+		this.stornoShow(); // 1.0.28 (Julia 31.12.)
 		this.zurShow(); // 1.0.27
 		this.zurIntro(); // 1.0.28
 		this.barHint();
+	};
+
+	/**
+	 * 1.0.28 (Julia 31.12.): Storno-Satz erst, wenn der Paket-Knopf aktiv ist, dann direkt beim Knopf: Computer über dem
+	 * Knopf (.ak-bestellung), Handy in der Leiste neben dem Knopf (.ak-bar-storno; in der Zusammenfassung dann nur die Teile).
+	 */
+	Konfigurator.prototype.stornoShow = function () {
+		var info = this.stornoInfo || { text: '', teile: [] };
+		var aktiv = !!this.ready && !this.sperre;
+		var text = aktiv ? info.text : '';
+		var $best = this.$root.find('.ak-bestellung');
+		if (text) {
+			var teile = info.teile.length ? '<span class="ak-bestellung-teile">Auf Bestellung: ' + esc(info.teile.join(', ')) + '.</span>' : '';
+			$best.html('<span class="ak-bestellung-satz">' + esc(text) + ' </span>' + teile).prop('hidden', false);
+		} else {
+			$best.empty().prop('hidden', true);
+		}
+		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(text).prop('hidden', !text); }
 	};
 
 	/** Auswahl als Formulardaten (für Warenkorb und Meldung). */

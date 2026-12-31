@@ -7,6 +7,7 @@
  * Drittes Argument 1 = mit theme-sim.css (Nachbildung typischer Blocksy-/WooCommerce-Regeln, nicht das Original).
  * jQuery: /usr/share/javascript/jquery/jquery.min.js oder Umgebungsvariable AK_JQUERY.
  * Optionen als JSON in AK_OPTS, z.B. AK_OPTS='{"ak_flycart_mode":"lift"}'.
+ * Ab 1.0.28: AK_WAFFE_LAGER=onbackorder|instock (Lagerstatus Waffe), AK_LIEFERTERMIN / AK_LIEFFRIST (Produkt-Meta der Waffe).
  * Ab 1.0.27: AK_LZ=1 = Daten wie 1.0.27 (ohne priceHtml, srcset mit verkleinerten Bildkopien im Ausgabe-Ordner).
  * Ab 1.0.11: Nachbau des schwebenden Warenkorb-Knopfs von «WooCommerce Modal Fly Cart PRO» (Markup wie live, CSS in theme-sim.css).
  */
@@ -206,6 +207,18 @@ if ( getenv( 'AK_LZ' ) ) {
 	}
 }
 
+// Ab 1.0.28 (Storno-Satz, Julia 31.12.): AK_WAFFE_LAGER=onbackorder|instock setzt den Lagerstatus der Waffe,
+// AK_LIEFERTERMIN / AK_LIEFFRIST = Produkt-Meta _armatum_liefertermin / _armatum_lieffrist der Waffe (sonst leer).
+if ( getenv( 'AK_WAFFE_LAGER' ) ) {
+	$GLOBALS['items'][1]['lager'] = (string) getenv( 'AK_WAFFE_LAGER' );
+}
+if ( ! function_exists( 'get_post_meta' ) ) {
+	function get_post_meta( $id, $k = '', $single = false ) {
+		$m = array( '_armatum_liefertermin' => (string) getenv( 'AK_LIEFERTERMIN' ), '_armatum_lieffrist' => (string) getenv( 'AK_LIEFFRIST' ) );
+		return 1 === (int) $id && isset( $m[ $k ] ) ? $m[ $k ] : '';
+	}
+}
+if ( ! function_exists( 'wp_get_post_parent_id' ) ) { function wp_get_post_parent_id( $id ) { return 0; } }
 if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return $p; } } // Ab 1.0.25.
 require $plugin . '/includes/class-ak-zuruecklegen.php'; // Ab 1.0.27.
 require $plugin . '/includes/class-ak-eigene-waffe.php'; // Ab 1.0.28.

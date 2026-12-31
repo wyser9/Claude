@@ -129,6 +129,25 @@ $empty->items = array( new T_OrderItem( 'Putzzeug', 7, 'PZ-1' ) );
 AK_Cart::workshop_note( $empty );
 check( 'Bestellung ohne Paket: keine Notiz, kein Speichern', ! $empty->notes && 0 === $empty->saves );
 
+// --- 1.0.28 (Julia 31.12.): interner Grund einer Abklärung nur in der Werkstatt-Notiz ---
+if ( ! class_exists( 'AK_Erwerb' ) ) {
+	require_once dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-erwerb.php';
+}
+$ab = new T_Order();
+$ab->items = array(
+	new T_OrderItem( 'Sig Sauer SG560', 11, '71022237', array( '_ak_group' => 'p9', '_ak_role' => 'waffe', '_ak_abkl' => 'Magazin über 10 Schuss: Funktionsweise der Waffe nicht erfasst.', 'Erwerb (Paket)' => 'Für diese Zusammenstellung brauchst du mindestens: X. ' . AK_Erwerb::ABKLAERUNG_KUNDE ) ),
+	new T_OrderItem( 'Holosun ARO', 12, 'HS-ARO', array( '_ak_group' => 'p9', '_ak_role' => 'optik' ) ),
+);
+$notes = AK_Cart::workshop_notes( $ab );
+check( 'Abklärung: interner Grund in der Werkstatt-Notiz', 1 === count( $notes ) && false !== strpos( $notes[0], AK_Erwerb::ABKLAERUNG_NOTIZ . ': Magazin über 10 Schuss: Funktionsweise der Waffe nicht erfasst.' ) );
+check( 'Abklärung: Notiz beginnt wie bisher', 0 === strpos( $notes[0] ?? '', 'Konfigurator-Paket: Montage gratis. Waffe: Sig Sauer SG560 (Art.-Nr. 71022237).' ) );
+check( 'Ohne Abklärung: Notiz unverändert (kein Zusatz)', false === strpos( $expect, AK_Erwerb::ABKLAERUNG_NOTIZ ) && $expect === $order->notes[0][0] );
+$oi2 = new T_OrderItem();
+AK_Cart::order_item_meta( $oi2, 'x', array( 'ak_group' => 'p9', 'ak_role' => 'waffe', 'ak_weapon' => 11, 'ak_erwerb' => 'Satz. ' . AK_Erwerb::ABKLAERUNG_KUNDE, 'ak_abkl' => 'Grund intern.' ) );
+check( 'Bestellposition: Grund nur verborgen (_ak_abkl), sichtbar nur Kundentext', 'Grund intern.' === ( $oi2->meta['_ak_abkl'] ?? '' ) && false === strpos( (string) ( $oi2->meta['Erwerb (Paket)'] ?? '' ), 'Grund intern' ) );
+$vis = AK_Cart::item_data( array(), array( 'product_id' => 11, 'ak_group' => 'p9', 'ak_role' => 'waffe', 'ak_weapon' => 11, 'ak_erwerb' => 'Satz. ' . AK_Erwerb::ABKLAERUNG_KUNDE, 'ak_abkl' => 'Grund intern.' ) );
+check( 'Warenkorb: interner Grund nicht sichtbar', false === strpos( json_encode( $vis, JSON_UNESCAPED_UNICODE ), 'Grund intern' ) );
+
 // --- 1.0.20 (Ivo F2): Meldung von WooCommerce nicht doppelt maskiert ---
 $wc_notice = 'You cannot add &quot;Ausverkauft Test Foxtrot&quot; to the cart because the product is out of stock.';
 check( 'Meldung ohne &quot; (Text für .text())', 'You cannot add "Ausverkauft Test Foxtrot" to the cart because the product is out of stock.' === AK_Cart::notice_text( $wc_notice ) );

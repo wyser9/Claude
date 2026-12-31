@@ -350,5 +350,25 @@ check( 'Kauf: Schreibweise Waffenerwerbsschein', false === stripos( $h, 'erwerbs
 product( 24, 'Waffe ohne Erwerbsangabe', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array(), array( 'Repetierer' ), array() );
 check( 'Kauf nur Abklärung: kein Hinweis (Satz «klären wir ab» bleibt)', AK_Erwerb::kauf_html( run( 24, array() ) ), '' );
 
+
+// --- 1.0.28 (Julia 31.12.): Kundentext bei Abklärung, interner Grund nur für die Werkstatt ---
+product( 25, 'Sturmgewehr ohne Funktionsweise', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'laenge_ohne_schaft' => '700' ), array( 'pa_kaliber' => '5.56x45 mm NATO', 'pa_magazinkapazitaet' => '30 Schuss' ), array( 'Sturmgewehre' ), array( 649, 272 ) );
+$r = run( 25, array() );
+check( 'Abklärung: Funktionsweise fehlt (Fixture)', has( $r['abklaerung'], 'Funktionsweise der Waffe nicht erfasst' ), true );
+$h = AK_Erwerb::html( $r );
+check( 'Abklärung: Kundentext sichtbar', false !== strpos( $h, AK_Erwerb::ABKLAERUNG_KUNDE ), true );
+check( 'Abklärung: Kundentext wörtlich', AK_Erwerb::ABKLAERUNG_KUNDE, 'Wir klären die Erwerbsbedingung für diese Waffe ab und melden uns vor der Bestellung.' );
+check( 'Abklärung: interner Grund nicht beim Kunden', false === strpos( $h, 'nicht erfasst' ) && false === strpos( $h, 'Abklärung durch Armatum' ), true );
+$all = $h . ' ' . $r['satz'] . ' ' . $r['kurz'] . ' ' . AK_Erwerb::bar_sentence( $r ) . ' ' . AK_Erwerb::kauf_html( $r ) . ' ' . AK_Erwerb::kunden_text( $r );
+check( 'Abklärung: nirgends «frei», «ohne Bewilligung», «keine Erwerbsdokumente»', 0 === preg_match( '/\bfrei\b|ohne Bewilligung|keine Erwerbsdokumente/iu', $all ), true );
+check( 'Abklärung: Dokumente-Zusatz Zurücklegen aktiv (teile_pflicht)', $r['teile_pflicht'], true );
+check( 'Abklärung: Text für Warenkorb mit Kundentext, ohne Grund', array( false !== strpos( AK_Erwerb::kunden_text( $r ), AK_Erwerb::ABKLAERUNG_KUNDE ), false !== strpos( AK_Erwerb::kunden_text( $r ), 'nicht erfasst' ) ), array( true, false ) );
+check( 'Abklärung: interner Grund für die Werkstatt', AK_Erwerb::abklaerung_intern( $r ), 'Magazin über 10 Schuss: Funktionsweise der Waffe nicht erfasst.' );
+$r24 = run( 24, array() );
+check( 'Nur Abklärung: Satz = Kundentext, nicht doppelt', array( $r24['satz'], substr_count( strip_tags( AK_Erwerb::html( $r24 ) ), AK_Erwerb::ABKLAERUNG_KUNDE ), AK_Erwerb::kunden_text( $r24 ) ), array( AK_Erwerb::ABKLAERUNG_KUNDE, 1, AK_Erwerb::ABKLAERUNG_KUNDE ) );
+check( 'Nur Abklärung: auch hier kein «keine Erwerbsdokumente»', false === strpos( AK_Erwerb::html( $r24 ) . $r24['kurz'], 'keine Erwerbsdokumente' ), true );
+check( 'Ohne Abklärung: teile_pflicht wie bisher (Glock + nichts)', run( 2, array() )['teile_pflicht'], false );
+check( 'Ohne Abklärung: Text für Warenkorb = Satz', AK_Erwerb::kunden_text( run( 2, array() ) ), run( 2, array() )['satz'] );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

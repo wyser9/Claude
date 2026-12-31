@@ -1178,6 +1178,87 @@ class AK_Frontend {
 		return '';
 	}
 
+	/**
+	 * 1.0.28 (Julia 31.12.): Einleitung vor dem bisherigen Storno-Satz, wenn die Waffe auf Bestellung ist.
+	 * Der Teil ab «Storno und Rückgabe …» ist wörtlich STORNO (Pflichtsatz Julia 14.12.).
+	 */
+	const STORNO_WAFFE = 'Weil wir die Waffe für dich bestellen, sind ';
+
+	/** 1.0.28: Lieferzeit-Felder des Shops (wie Snippet 65 / Versand-Schema), in dieser Reihenfolge. */
+	const LIEFER_META = array( '_armatum_liefertermin', '_armatum_lieffrist' );
+
+	/**
+	 * 1.0.28 (Julia 31.12.): Zeitraum für «voraussichtlich lieferbar <Zeitraum>» nur aus den hinterlegten Daten:
+	 * _armatum_liefertermin (z.B. «im Februar 2027»), sonst _armatum_lieffrist (z.B. «ca. 4 Monate» → «in ca. 4 Monaten»),
+	 * bei Varianten auch am Elternprodukt. '' = nichts hinterlegt oder nicht als Zeitraum lesbar (dann keine Zeitangabe).
+	 */
+	public static function liefer_zeitraum( $product_id ) {
+		$ids    = array( (int) $product_id );
+		$parent = function_exists( 'wp_get_post_parent_id' ) ? (int) wp_get_post_parent_id( (int) $product_id ) : 0;
+		if ( $parent ) {
+			$ids[] = $parent;
+		}
+		foreach ( self::LIEFER_META as $key ) {
+			foreach ( $ids as $id ) {
+				$raw = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) get_post_meta( $id, $key, true ) ) ) );
+				if ( '' === $raw ) {
+					continue;
+				}
+				$z = self::zeitraum_text( $raw, '_armatum_liefertermin' === $key );
+				if ( '' !== $z ) {
+					return $z;
+				}
+			}
+		}
+		return '';
+	}
+
+	/** 1.0.28: hinterlegten Wert als Zeitraum nach «lieferbar» formulieren, '' = nicht lesbar. */
+	public static function zeitraum_text( $raw, $termin ) {
+		$raw = rtrim( $raw, '. ' );
+		if ( '' === $raw ) {
+			return '';
+		}
+		if ( preg_match( '/^(im|in|ab|bis|ende|anfang|mitte|innert)\s/iu', $raw ) ) {
+			return $raw;
+		}
+		$monate = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember';
+		if ( $termin && preg_match( '/^(' . $monate . ')\b/u', $raw ) ) {
+			return 'im ' . $raw;
+		}
+		// Frist «ca. 4 Monate», «2–3 Wochen», «10 Arbeitstage» → «in ca. 4 Monaten» usw.
+		if ( preg_match( '/^((?:ca\.|etwa)\s*)?(\d+(?:\s*[–-]\s*\d+)?)\s*(Monate|Monat|Wochen|Woche|Arbeitstage|Arbeitstag|Tage|Tag)$/u', $raw, $m ) ) {
+			$dativ = array( 'Monate' => 'Monaten', 'Monat' => 'Monat', 'Wochen' => 'Wochen', 'Woche' => 'Woche', 'Arbeitstage' => 'Arbeitstagen', 'Arbeitstag' => 'Arbeitstag', 'Tage' => 'Tagen', 'Tag' => 'Tag' );
+			return 'in ' . trim( $m[1] ) . ( '' !== trim( $m[1] ) ? ' ' : '' ) . $m[2] . ' ' . $dativ[ $m[3] ];
+		}
+		return $termin ? $raw : '';
+	}
+
+	/**
+	 * 1.0.28 (Julia 31.12.): Storno-Satz, wenn die Waffe auf Bestellung ist:
+	 * «Auf Bestellung, voraussichtlich lieferbar <Zeitraum>. Weil wir die Waffe für dich bestellen, sind Storno und Rückgabe …»,
+	 * ohne hinterlegte Lieferzeit «Auf Bestellung. Weil wir …». '' = Waffe nicht auf Bestellung.
+	 */
+	public static function waffe_storno_text( $weapon ) {
+		if ( 'onbackorder' !== ( $weapon['lager'] ?? '' ) || empty( $weapon['id'] ) ) {
+			return '';
+		}
+		return self::waffe_liefer_text( $weapon ) . '. ' . self::STORNO_WAFFE . self::STORNO;
+	}
+
+	/** 1.0.28 (Julia 31.12., Punkt 3): Lieferzeile der Waffe in der Zusammenfassung, gleiche Daten. '' = nicht lieferbar. */
+	public static function waffe_liefer_text( $weapon ) {
+		$lager = $weapon['lager'] ?? '';
+		if ( 'instock' === $lager ) {
+			return 'An Lager';
+		}
+		if ( 'onbackorder' !== $lager || empty( $weapon['id'] ) ) {
+			return '';
+		}
+		$z = self::liefer_zeitraum( (int) $weapon['id'] );
+		return 'Auf Bestellung' . ( '' !== $z ? ', voraussichtlich lieferbar ' . $z : '' );
+	}
+
 	/** Ab 1.0.20: Lagerstatus «An Lager» (instock) aus dem Feld _stock_status (in der Waffenauswahl vorab geladen). */
 	public static function in_stock( $product_id ) {
 		return 'instock' === get_post_meta( (int) $product_id, '_stock_status', true );
@@ -1415,6 +1496,8 @@ class AK_Frontend {
 			'zurTage'      => AK_Zuruecklegen::cfg(), // 1.0.27 (Viktor 28.12.): Abholtage aus den Einstellungen, das JavaScript filtert mit dem heutigen Datum
 			'kaufInfoUrl'  => home_url( AK_Erwerb::KAUF_INFO_PFAD ), // 1.0.25: Link «Kaufablauf» in der Handy-Leiste
 			'cartCount' => self::cart_count(),
+			'bestellWaffe' => self::waffe_storno_text( $weapon ), // 1.0.28 (Julia 31.12.)
+			'lieferWaffe'  => self::waffe_liefer_text( $weapon ), // 1.0.28 (Julia 31.12., Punkt 3)
 			'bestellText' => self::backorder_text( array_merge( array( $weapon ), $optics, $mounts, $mags, $mag_mounts, $bases, $rails, ...array_column( $groups, 'items' ) ) ),
 			'currency'  => get_woocommerce_currency_symbol(),
 			'decimals'  => wc_get_price_decimals(),
@@ -1469,6 +1552,8 @@ class AK_Frontend {
 						<?php // 1.0.28 (Nachauftrag 4): technischer Hinweis zur Auswahl (Rückstossverstärker), füllt das JavaScript. ?>
 						<div class="ak-technik" role="status" hidden></div>
 						<?php // 1.0.20 (Funnel 14.12.): Total → Knopf → Grund (falls gesperrt) → Erwerbshinweis (kurz, Details aufklappbar). ?>
+						<?php // 1.0.28 (Julia 31.12.): Storno-Satz direkt über dem Knopf, nur wenn der Knopf aktiv ist (JavaScript). ?>
+						<p class="ak-bestellung" hidden></p>
 						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why ak-erwerb">Paket in den Warenkorb</button>
 						<p class="ak-add-why" id="ak-add-why" hidden></p>
 						<?php // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»: nur Teile in den Warenkorb, Text Pascals Regel (Julia prüft). ?>
@@ -1481,7 +1566,6 @@ class AK_Frontend {
 						<div class="ak-erwerb" id="ak-erwerb" aria-live="polite"><?php echo AK_Erwerb::kauf_html( $erwerb ) . AK_Erwerb::html( $erwerb ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 						<?php echo AK_Anfrage::form_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- 1.0.25: «Paket als Anfrage senden» ?>
 						<?php echo AK_Zuruecklegen::form_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- 1.0.27 (Pascal 28.12., Julia 28.12.): nur sichtbar, wenn alles an Lager ist (JavaScript) ?>
-						<p class="ak-bestellung" hidden></p>
 						<p class="ak-share"><button type="button" class="button ak-share-copy">Link kopieren</button> <span class="ak-share-msg" role="status"></span></p>
 						<?php if ( AK_Merkliste::page_url() ) : ?>
 						<p class="ak-merk-all"><button type="button" class="button ak-merk-alle">Alles auf die Merkliste</button> <span class="ak-merk-msg" role="status"></span></p>

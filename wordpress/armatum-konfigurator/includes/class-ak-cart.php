@@ -107,7 +107,9 @@ class AK_Cart {
 		// Erwerbs-Zusammenfassung des Pakets (ab 1.0.9): steht im Warenkorb und in der Bestellung bei der Waffe.
 		// 1.0.28: mit Kundenwaffe ohne deren eigene Bedingung, Kombinationsregeln gelten weiter.
 		$erwerb     = AK_Erwerb::for_selection( $weapon_id, array_merge( array( $optic_id, $mount_id, $mag_id, $mag_mount, $base_id ), array_values( $parts ), array_values( $adapters ) ), $own );
-		$erwerb_txt = $erwerb['satz'] . ( $erwerb['abklaerung'] ? ' ' . AK_Erwerb::ABKLAERUNG . ': ' . implode( ' ', $erwerb['abklaerung'] ) : '' );
+		// 1.0.28 (Julia 31.12.): beim Kunden nur der Kundentext der Abklärung, der interne Grund geht in die Werkstatt-Notiz.
+		$erwerb_txt = AK_Erwerb::kunden_text( $erwerb );
+		$abkl_txt   = AK_Erwerb::abklaerung_intern( $erwerb );
 		$own_ab     = $own && ! empty( $erwerb['kundenwaffe_ab'] ); // 1.0.28 (Julia 30.12.)
 		if ( $own_ab ) {
 			$erwerb_txt .= ' ' . AK_Erwerb::FUER_KUNDENWAFFE . ': ' . AK_Erwerb::KUNDENWAFFE_AB;
@@ -157,6 +159,9 @@ class AK_Cart {
 			);
 			if ( $erwerb_role === (string) $role ) {
 				$data['ak_erwerb'] = $erwerb_txt;
+				if ( '' !== $abkl_txt ) {
+					$data['ak_abkl'] = $abkl_txt; // 1.0.28: intern, nur Werkstatt-Notiz
+				}
 			}
 			if ( $own ) {
 				$data['ak_own']      = 1;
@@ -397,6 +402,9 @@ class AK_Cart {
 			if ( self::package_complete( (string) $values['ak_group'] ) ) {
 				$order_item->add_meta_data( self::MONTAGE_KEY, self::MONTAGE_VAL, true );
 			}
+			if ( ! empty( $values['ak_abkl'] ) ) {
+				$order_item->add_meta_data( '_ak_abkl', (string) $values['ak_abkl'], true ); // 1.0.28: verborgen (Unterstrich)
+			}
 			if ( ! empty( $values['ak_erwerb'] ) ) {
 				$order_item->add_meta_data( 'Erwerb (Paket)', (string) $values['ak_erwerb'], true );
 			}
@@ -431,6 +439,11 @@ class AK_Cart {
 		$order->save();
 	}
 
+	/** 1.0.28 (Julia 31.12.): interner Grund einer offenen Erwerbs-Abklärung, angehängt an die Werkstatt-Notiz. */
+	public static function abkl_notiz( $abkl ) {
+		return '' === (string) $abkl ? '' : ' ' . AK_Erwerb::ABKLAERUNG_NOTIZ . ': ' . $abkl;
+	}
+
 	/** Notiztexte je Paket aus den Bestellpositionen (Meta _ak_group, _ak_role). */
 	public static function workshop_notes( $order ) {
 		$packages = array();
@@ -450,7 +463,10 @@ class AK_Cart {
 			$label   = wp_strip_all_tags( $item->get_name() );
 			$label   = ( $qty > 1 ? $qty . '× ' : '' ) . $label;
 			if ( ! isset( $packages[ $group ] ) ) {
-				$packages[ $group ] = array( 'waffe' => '', 'teile' => array(), 'own' => null );
+				$packages[ $group ] = array( 'waffe' => '', 'teile' => array(), 'own' => null, 'abkl' => '' );
+			}
+			if ( '' === $packages[ $group ]['abkl'] && '' !== (string) $item->get_meta( '_ak_abkl' ) ) {
+				$packages[ $group ]['abkl'] = (string) $item->get_meta( '_ak_abkl' ); // 1.0.28 (Julia 31.12.)
 			}
 			if ( '1' === (string) $item->get_meta( '_ak_own' ) && null === $packages[ $group ]['own'] ) {
 				// 1.0.28: Kundenwaffe aus der Meta der Teile (ak_weapon beim Hinzufügen).
@@ -466,13 +482,13 @@ class AK_Cart {
 		foreach ( $packages as $group => $p ) {
 			if ( '' === $p['waffe'] && $p['own'] && $p['teile'] ) {
 				// 1.0.28: «Ich habe die Waffe schon»: Montage gratis an der Kundenwaffe.
-				$out[] = AK_Eigene_Waffe::werkstatt_notiz( $p['own'][0], $p['own'][1], $p['teile'], $group, $p['own'][2] );
+				$out[] = AK_Eigene_Waffe::werkstatt_notiz( $p['own'][0], $p['own'][1], $p['teile'], $group, $p['own'][2] ) . self::abkl_notiz( $p['abkl'] );
 				continue;
 			}
 			if ( '' === $p['waffe'] || ! $p['teile'] ) {
 				continue; // Ohne Waffe (bzw. Kundenwaffe) oder ohne Teile keine Paket-Montage.
 			}
-			$out[] = 'Konfigurator-Paket: Montage gratis. Waffe: ' . $p['waffe'] . '. Montieren: ' . implode( ', ', $p['teile'] ) . '. (Paket ' . $group . ')';
+			$out[] = 'Konfigurator-Paket: Montage gratis. Waffe: ' . $p['waffe'] . '. Montieren: ' . implode( ', ', $p['teile'] ) . '. (Paket ' . $group . ')' . self::abkl_notiz( $p['abkl'] );
 		}
 		return $out;
 	}
