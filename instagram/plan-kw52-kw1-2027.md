@@ -56,7 +56,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Di 29.12. 11:00 | #50 SAVE-Karussell «Setztiefe .338 Lapua messen» (Folgebeitrag, Hornady-Bilder + eigene Schritt-Grafik) | Julia vorab, Vorbereitung 28.12. |
 | Di 29.12. 18:30 | Top-9-Rückblick 2026 | gepostet 18:29 https://www.instagram.com/p/DhindvSFCMF/ |
 | Mi 30.12. 18:30 | #46 als REEL (Folien ohne Swipe, Mark 29.12.) «Optik richtig montieren»; ursprünglich SAVE-Karussell 1 «Optik richtig montieren in 5 Schritten» (Zubehör, ohne Gratis-/Preis-Hinweis, kein Einschiessen) | Stufe 3 bis 29.12. |
-| Do 31.12. 11:00 | #47 Reel «Kein Kabelsalat am Handschutz» (Strike Industries CMS, Herstellerbilder mit Credit; kein ERATAC-/MAK-Video vorhanden) | gebaut 29.12., bei Julia/Carla/Viktor |
+| Do 31.12. 11:00 | #47 Reel «Kein Kabelsalat am Handschutz» (Strike Industries CMS, Herstellerbilder mit Credit; kein ERATAC-/MAK-Video vorhanden) | gepostet 31.12. 11:01 https://www.instagram.com/reel/Dhm9imihBzO/ |
 | Fr 01.01. 11:00 | Neujahrs-Reel Werkstatt (Fotos aus #51, A/B/C Vorsatz 2027) | gebaut 29.12., bei Julia/Carla/Viktor |
 | Sa 02.01. 09:15 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM, Harris HAS-BRM-MLOK; OHNE Preise; Link inventur-zubehoer mit UTM, Firma + Sitz) | gebaut 29.12. (grafiken/48-inventur), Julia + Carla OK 29.12., Posting 09:15 gesetzt |
 | So 03.01. 18:30 | #55 Ordonnanz «Die Pistole 49» (SIG P210, eigene Shopfotos, Seriennummer unkenntlich) | Entwurf 28.12., Julia + Carla + Viktor |

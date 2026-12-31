@@ -21,3 +21,4 @@ Bilder: @strikeindustries
 
 ## Freigaben 29.12.
 Julia OK ohne Änderungen, Carla CI-OK (Schriftzug auf Folie 5 weggeschnitten, Carlas Wunsch), Viktor freigegeben nach beiden OKs. Posting 31.12. 11:00 eingeplant.
+POSTED 31.12. 11:01: https://www.instagram.com/reel/Dhm9imihBzO/ (FB 130239823495660_122332543460032290)
