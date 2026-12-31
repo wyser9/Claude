@@ -27,4 +27,4 @@ Kein Preis, kein Kaufaufruf, kein Gratis-Hinweis. Standort Fulenbach. FB-Spiegel
 - Foto: Pascal 31.12. 10:33 (Holosun EPS auf Springfield-Pistole, Batterie und Werkzeug daneben). Seriennummer an allen drei Stellen (Schlittenfront, Lauf im Auswurffenster, Griffstück-Fenster) abgedeckt und vergrössert kontrolliert, schwarze Box am rechten Rand weggeschnitten. Mündung zeigt nicht zum Betrachter.
 - Folie: 01.jpg (1080×1350), Rohbild p-batterie.jpg / p-roh-maskiert.jpg.
 - Hersteller: @holosun (offizieller EU-Vertrieb, geprüft 30.12.). Springfield Armory: kein gesichertes offizielles Konto gefunden (@springfield_armory, @springfieldarmory = Privatkonten) -> nicht markieren.
-- Julia OK 31.12. 11:36 (Seriennummer unlesbar, Mündung nicht zum Betrachter, kein Angebot, Batteriewechsel = Wartung Zubehör). Carla angefragt 31.12. Posten Fr 01.01. 13:30.
+- Julia OK 31.12. 11:36 (Seriennummer unlesbar, Mündung nicht zum Betrachter, kein Angebot, Batteriewechsel = Wartung Zubehör). Carla OK 31.12. mit Korrektur (dunkler Verlauf oben, Logo lesbar, umgesetzt). Posten Fr 01.01. 13:30.

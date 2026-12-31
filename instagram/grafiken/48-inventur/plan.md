@@ -45,3 +45,5 @@ Gleiche Caption, Link: armatum.ch/inventur-zubehoer/?utm_source=facebook&utm_med
 - Carla (CI): OK 29.12. 14:24, Bedingungen: Zeitpunkt vor Ladenschluss (-> 09:15) und gleicher Link in Folie, Caption, Bio (/inventur-zubehoer/ gemäss Pascal via Mark 28.12., nie /inventur-fulenbach/).
 
 Hersteller markiert 30.12. (Pascal): @streamlightinc, @holosun (offizieller EU-Vertrieb). Walker's und Harris ohne gesichertes offizielles Konto, darum nur als Name.
+
+- 31.12. Carla: neues Titelfoto abgelehnt (Überdeckung sichtbar, nur drei Stücke). Alter Titel (2×2-Raster) wiederhergestellt. Pascals Foto später, wenn Etikett vor dem Fotografieren entfernt ist.
