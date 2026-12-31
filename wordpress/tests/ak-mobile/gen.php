@@ -207,6 +207,8 @@ if ( getenv( 'AK_LZ' ) ) {
 }
 
 if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return $p; } } // Ab 1.0.25.
+require $plugin . '/includes/class-ak-zuruecklegen.php'; // Ab 1.0.27.
+require $plugin . '/includes/class-ak-eigene-waffe.php'; // Ab 1.0.28.
 require $plugin . '/includes/class-ak-anfrage.php'; // Ab 1.0.25.
 require $plugin . '/includes/class-ak-frontend.php';
 // Ab 1.0.25: AK_RESTORE='' = ohne vorgewählte Teile (Zustand vor dem ersten Teil), sonst Optik 102.

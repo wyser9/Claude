@@ -256,14 +256,62 @@
 			waffenart: w.art === 'pistole' ? 'kurzwaffe' : 'langwaffe',
 			teil_id: parseInt(this.cfg.preselect, 10) || 0
 		});
+		this.initMessung();
 	}
+
+	/**
+	 * 1.0.28 (Abbruch-Analyse 31.12.): GA4 misst, ob Preis/Knopf und Erwerbshinweis überhaupt gesehen werden.
+	 *  - konfigurator_preis_gesehen: einmal je Seitenaufruf, sobald Total und Paket-Knopf der Zusammenfassung im Fenster
+	 *    stehen (ort = zusammenfassung) oder die Handy-Leiste mit Total und Knopf sichtbar ist (ort = leiste).
+	 *  - konfigurator_erwerb_details: Erwerb im Detail geöffnet (Zusammenfassung «Details» oder Leiste «Details ›»).
+	 *  - konfigurator_kaufablauf: Link «So läuft der Kauf ab» bzw. «Kaufablauf ›» angeklickt.
+	 * Nur Ereignisse, kein Personenbezug. Ohne IntersectionObserver (alte Browser) entfällt nur preis_gesehen/zusammenfassung.
+	 */
+	Konfigurator.prototype.initMessung = function () {
+		var self = this;
+		var w = this.cfg.weapon;
+		var base = function (extra) { return $.extend({ waffe_id: w.id, waffe_name: w.name || '' }, extra || {}); };
+		var gesehen = false;
+		var preis = function (ort) {
+			if (gesehen) { return; }
+			gesehen = true;
+			track('konfigurator_preis_gesehen', base({ ort: ort, bereit: self.ready && !self.sperre ? 1 : 0 }));
+		};
+		afterPaint(function () {
+			if (self.$bar && self.$bar.is(':visible')) { preis('leiste'); }
+		});
+		var total = this.$root.find('.ak-summary .ak-total')[0];
+		if (total && window.IntersectionObserver) {
+			var io = new window.IntersectionObserver(function (entries) {
+				entries.forEach(function (e) {
+					if (e.isIntersecting) { preis('zusammenfassung'); io.disconnect(); }
+				});
+			}, { threshold: 0.5 });
+			io.observe(total);
+		}
+		var offen = {};
+		var details = function (ort) {
+			if (offen[ort]) { return; }
+			offen[ort] = true;
+			track('konfigurator_erwerb_details', base({ ort: ort }));
+		};
+		// Klick auf «Details» (toggle blubbert nicht, darum delegiert über den Klick, auch für neu gezeichnete Erwerbsboxen).
+		this.$root.on('click', 'details.ak-erwerb-details > summary', function () {
+			if (!this.parentNode.open) { details('zusammenfassung'); }
+		});
+		if (this.$bar) {
+			this.$bar.on('click', 'button.ak-bar-hint-btn', function () { details('leiste'); });
+			this.$bar.on('click', 'a.ak-bar-kauf', function () { track('konfigurator_kaufablauf', base({ ort: 'leiste' })); });
+		}
+		this.$root.on('click', 'a.ak-kauf-link', function () { track('konfigurator_kaufablauf', base({ ort: 'zusammenfassung' })); });
+	};
 
 	/** GA4 komponente_gewaehlt: nur bei Klick des Kunden (nicht bei Vorwahl, Wiederherstellen oder automatischer Auswahl). */
 	Konfigurator.prototype.trackPick = function (typ, item) {
 		if (!item) { return; }
 		track('komponente_gewaehlt', {
 			typ: typ, artikelnummer: item.sku || '', item_id: item.id, item_name: item.name,
-			preis: item.price, waffe_id: this.cfg.weapon.id
+			preis: item.price, waffe_id: this.cfg.weapon.id, waffe_name: this.cfg.weapon.name || '' // 1.0.28: Dimension waffe_name war (not set)
 		});
 	};
 
