@@ -14,3 +14,5 @@ Keine Waffe, kein Preis, kein Link: Zubehör, keine Stufe 3 nötig. Carla zur In
 Kommentare: richtige Tipps nach der Auflösung mit Dank beantworten; Kauffrage -> «Schreib uns direkt an info@armatum.ch».
 
 Mark 30.12.: läuft trotz bexio-Bestand 0 von OWB_CITADEL (Werkstatt-Motiv, kein Angebot). Auflösung ohne Marke, Modell, Produktlink. «Innenholster» gestrichen (Shop führt das Teil als Aussenholster); Foto zeigt die Kralle, nicht Clip/Schlaufe, darum «Kralle».
+
+POSTED 31.12. 15:58: https://www.instagram.com/p/Dhnfx23oA5M/ (FB 130239823495660_122332574390032290).
