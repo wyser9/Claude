@@ -293,7 +293,7 @@
 "Walkers"
 ],
 "images": 2,
-"name": "Gehörschutz Walkers Razor schwarz",
+"name": "Gehörschutz Walker’s Razor schwarz",
 "on_sale": true,
 "price": "7790",
 "regular": "9800",
@@ -1070,8 +1070,8 @@
 "images": 2,
 "name": "Geco Rifle .22lr 2.6g/40gr",
 "on_sale": false,
-"price": "550",
-"regular": "550",
+"price": "590",
+"regular": "590",
 "short": "Geco Rifle .22lr mit 2.6g/40gr Bleirundkopfgeschoss: Trainingspatrone für Kleinkalibergewehre mit V0 330 m/s und E0 142 Joule, laut Geco zuverlässig in Selbstladebüchsen. 50 Patronen pro Packung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/geco-rifle-22lr-40gr-randfeuerpatrone-fuer-training-sport/"
@@ -1522,8 +1522,8 @@
 "images": 6,
 "name": "Streamlight TLR-7X mit wiederaufladbarer Batterie",
 "on_sale": true,
-"price": "23900",
-"regular": "27950",
+"price": "24900",
+"regular": "28900",
 "short": "Kompakte Waffenlampe von Streamlight für Picatinny-Schienen, betrieben mit Akku SL-B9 (USB-C) oder CR123A. Beidseitige Schalter, IPX7, Aluminiumgehäuse, in Schwarz und FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-tlr-7x-mit-wiederaufladbarer-batterie/"
@@ -5518,7 +5518,7 @@
 "on_sale": false,
 "price": "990",
 "regular": "990",
-"short": "Der HK Hook Gewehrriemen Haken ist die ideale Lösung für stabile und flexible Befestigung von Gewehrriemen – robust, sicher und leicht zu bedienen.",
+"short": "Riemenhaken aus Stahl in Schwarz (HK Hook). Damit hängst du deinen Gewehrriemen an der Riemenöse ein und wieder aus.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/hk-hook-gewehrriemen-haken-robust-und-vielseitig/"
 },
@@ -6871,7 +6871,7 @@
 "Walkers"
 ],
 "images": 1,
-"name": "Gehörschutz Walkers Razor FDE",
+"name": "Gehörschutz Walker’s Razor FDE",
 "on_sale": false,
 "price": "9800",
 "regular": "9800",
@@ -6927,7 +6927,7 @@
 "Walkers"
 ],
 "images": 3,
-"name": "Walkers Razor Tacti-Grip",
+"name": "Walker’s Razor Tacti-Grip",
 "on_sale": false,
 "price": "9600",
 "regular": "9600",
@@ -6941,7 +6941,7 @@
 "Walkers"
 ],
 "images": 6,
-"name": "Walkers Razor Tacti-Grip FDE",
+"name": "Walker’s Razor Tacti-Grip FDE",
 "on_sale": false,
 "price": "9600",
 "regular": "9600",
@@ -8205,6 +8205,7 @@
 },
 "18277": {
 "cats": [
+"Armatum",
 "Ordonanz"
 ],
 "images": 3,
@@ -8218,6 +8219,7 @@
 },
 "18284": {
 "cats": [
+"Armatum",
 "Ordonanz"
 ],
 "images": 1,
@@ -9375,7 +9377,7 @@
 "Walkers"
 ],
 "images": 7,
-"name": "Walkers Razor Slim Passive Gehörschützer",
+"name": "Walker’s Razor Slim Passive Gehörschützer",
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
@@ -14755,8 +14757,8 @@
 "images": 2,
 "name": "Geco Semi Auto .22 LR 40gr/2.6g",
 "on_sale": false,
-"price": "550",
-"regular": "550",
+"price": "590",
+"regular": "590",
 "short": "Geco Semi Auto .22 LR mit 40gr / 2.6g Bleigeschoss für halbautomatische Kleinkaliberwaffen. V0 350 m/s, 50 Patronen pro Packung.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/geco-semi-auto-22-lr-40gr-trainingsmunition-fuer-selbstladebuechsen/"
@@ -44800,8 +44802,8 @@
 "images": 4,
 "name": "Schmeisser AR15 DMR FDE mit Sightmark 5-30×56 Komplettset",
 "on_sale": false,
-"price": "349900",
-"regular": "349900",
+"price": "289900",
+"regular": "289900",
 "short": "Neuwertige Schmeisser AR15 DMR FDE mit lediglich rund 20 Schuss Belastung. Komplett ausgestattet mit Sightmark Zielfernrohr, Zweibein, Ladehilfe und Brass Catcher.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/schmeisser-ar15-dmr-gebrauchtwaffe-mit-optik/"
@@ -64512,7 +64514,7 @@
 "Gebrauchtwaffen / Occasionen"
 ],
 "images": 3,
-"name": "Bergara BA13 Repetierbüchse .222 Remington mit Hawke 4-16×56 gebraucht",
+"name": "Bergara BA13 Kipplaufbüchse .222 Remington mit Hawke 4-16×56 gebraucht",
 "on_sale": false,
 "price": "124900",
 "regular": "124900",
@@ -68275,20 +68277,6 @@
 "short": "Gebrauchte Bergara B14 Hunter Repetierbüchse im Kaliber 6.5×55 SE, Zustand gut, mit zwei Magazinen, DD Optics 2.5-15×56 NFX Zielfernrohr, Dentler Montage, Zweibein und Tasche.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bergara-b14-hunter-repetierbuechse-6-5x55-se-mit-dd-optics-2-5-15x56-nfx-gebraucht/"
-},
-"34982": {
-"cats": [
-"Gebrauchtwaffen / Occasionen",
-"Röhm"
-],
-"images": 1,
-"name": "Röhm RG4s Schreckschusspistole gebraucht",
-"on_sale": false,
-"price": "2000",
-"regular": "2000",
-"short": "Gebrauchte Röhm RG4s Schreckschusspistole als Occasion, Einzelstück. Erwerb ab 18 Jahren mit Ausweiskopie und schriftlichem Vertrag.",
-"stock": "out-of-stock",
-"url": "https://armatum.ch/produkt/roehm-rg4s-schreckschusspistole-gebraucht/"
 },
 "34983": {
 "cats": [
@@ -73510,13 +73498,13 @@
 "Occasionen Ausrüstung",
 "SIG Sauer"
 ],
-"images": 2,
+"images": 4,
 "name": "SIG Sauer P220 / Pistole 75 Magazin 9mm Para, gebraucht",
 "on_sale": false,
 "price": "6900",
 "regular": "6900",
 "short": "Originales Magazin für die SIG Sauer P220 (Pistole 75), gebraucht, brüniert, mit Sichtlöchern und Bodenplatte für den Fersenmagazinhalter.",
-"stock": "out-of-stock",
+"stock": "in-stock",
 "url": "https://armatum.ch/produkt/sig-sauer-p220-pistole-75-magazin-9-mm-para-gebraucht/"
 },
 "36908": {
@@ -76820,7 +76808,7 @@
 "on_sale": false,
 "price": "3690",
 "regular": "3690",
-"short": "Modularer, vergrösserter Magazinhalter von Strike Industries für Glock Gen 4 und Gen 5.",
+"short": "Modularer Magazinauslöser von Strike Industries für Glock Gen 4 und Gen 5, mit Polymerkörper und zwei wechselbaren Druckknöpfen aus Aluminium, in Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-magazinhalter-fuer-glock-gen-4-5-schwarz/"
 },
@@ -77816,7 +77804,7 @@
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "Zweistufiger Präzisionsabzug SSA-E von Geissele für AR-15 mit 3.5 lbs Abzugsgewicht.",
+"short": "Zweistufiger Präzisionsabzug SSA-E von Geissele für AR-15 mit 2.9 bis 3.8 lbs Abzugsgewicht.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/geissele-super-semi-automatic-enhanced-ssa-e-abzug-ar-15/"
 },
@@ -77868,11 +77856,11 @@
 "Timney Triggers"
 ],
 "images": 1,
-"name": "Timney Impact AR-15 Abzug 3.5 lbs gebogen",
+"name": "Timney Impact AR-15 Abzug 3-4 lbs gebogen",
 "on_sale": false,
 "price": "18900",
 "regular": "18900",
-"short": "Einstufiger Drop-in-Abzug Timney Impact für AR-15, 3.5 lbs, gebogenes Züngel.",
+"short": "Einstufiger Drop-in-Abzug Timney Impact für AR-15, 3 bis 4 lbs, gebogenes Züngel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/timney-impact-ar-15-abzug-3-5-lbs-gebogen/"
 },
@@ -77882,11 +77870,11 @@
 "Timney Triggers"
 ],
 "images": 1,
-"name": "Timney Impact AR-15 Abzug 3.5 lbs gerade",
+"name": "Timney Impact AR-15 Abzug 3-4 lbs gerade",
 "on_sale": false,
 "price": "18900",
 "regular": "18900",
-"short": "Einstufiger Drop-in-Abzug Timney Impact für AR-15, 3.5 lbs, gerades Züngel.",
+"short": "Einstufiger Drop-in-Abzug Timney Impact für AR-15, 3 bis 4 lbs, gerades Züngel.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/timney-impact-ar-15-abzug-3-5-lbs-gerade/"
 },
@@ -77896,11 +77884,11 @@
 "KNS Precision"
 ],
 "images": 2,
-"name": "KNS AK Gaskolben verstellbar AGP-A-9",
+"name": "KNS AK74 Gaskolben verstellbar AGP-A-9",
 "on_sale": false,
 "price": "17900",
 "regular": "17900",
-"short": "Verstellbarer Gaskolben von KNS Precision für AK-Gewehre (143 / 8 mm).",
+"short": "Verstellbarer Gaskolben von KNS Precision für AK74 in 5.45 mm, .223 oder 5.56 mm (Arbeitslänge 143 mm, Lochabstand 8 mm).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/kns-ak-gaskolben-verstellbar-agp-a-9/"
 },
@@ -85434,6 +85422,7 @@
 },
 "39539": {
 "cats": [
+"Element Optics",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -109025,16 +109014,15 @@
 },
 "42382": {
 "cats": [
-".22lr",
 "GECO",
 "Platz- und Alarmpatronen"
 ],
 "images": 1,
-"name": "Geco .22 LR Platzpatrone (50)",
+"name": "Geco .22 lang Platzpatrone (50)",
 "on_sale": false,
 "price": "1790",
 "regular": "1790",
-"short": "Geco .22 LR Platzpatrone, Packung mit 50 Stück.",
+"short": "Geco Platzpatrone ohne Geschoss im Kaliber .22 lang, Packung mit 50 Stück.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/geco-22-lr-platzpatrone-50/"
 },
@@ -109592,11 +109580,11 @@
 "Geschosse"
 ],
 "images": 1,
-"name": "Geco Geschoss 9.3 mm (.366) Zero 11.9g / 184gr (50)",
+"name": "Geco Geschoss 9.3 mm (.366) Zero 12.2g / 188gr (50)",
 "on_sale": false,
 "price": "8990",
 "regular": "8990",
-"short": "Geco Geschoss Zero, Durchmesser .366 Zoll, 11.9 g / 184 gr. Packung mit 50 Stück zum Wiederladen.",
+"short": "Geco Geschoss Zero, Durchmesser .366 Zoll, 12.2 g / 188 gr. Packung mit 50 Stück zum Wiederladen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/geco-geschoss-9-3-mm-366-zero-11-9g-184gr-50/"
 },
@@ -118226,7 +118214,8 @@
 },
 "44680": {
 "cats": [
-"Montagen"
+"Montagen",
+"Stoeger"
 ],
 "images": 1,
 "name": "Stoeger Picatinny-Schiene für M3000, M3500 und M3K",
@@ -125878,6 +125867,34 @@
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-protac-rail-mount-1-waffenlampe-350-lumen-schwarz/"
 },
+"47506": {
+"cats": [
+"CMMG",
+"Lower"
+],
+"images": 1,
+"name": "CMMG Gunbuilder’s Lower Parts Kit AR-15 – Kleinteilesatz ohne Abzug und Griff",
+"on_sale": false,
+"price": "6490",
+"regular": "6490",
+"short": "Kleinteilesatz von CMMG für AR-15 Lower: Verschlussfang, Sicherung, Magazinhalter, Haltebolzen, Stifte und Federn. Ohne Abzugsgruppe, Abzugsbügel und Pistolengriff.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/cmmg-gunbuilders-lower-parts-kit-ar-15-kleinteilesatz-ohne-abzug-und-griff/"
+},
+"47507": {
+"cats": [
+"CMMG",
+"Lower"
+],
+"images": 1,
+"name": "CMMG Gunbuilder’s Lower Parts Kit Mk3 .308 – Kleinteilesatz ohne Abzug und Griff",
+"on_sale": false,
+"price": "8490",
+"regular": "8490",
+"short": "Kleinteilesatz von CMMG für Mk3 Lower im Kaliber .308: Verschlussfang, Sicherung, Magazinhalter, Haltebolzen, Stifte und Federn. Ohne Abzugsgruppe und Pistolengriff.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/cmmg-gunbuilders-lower-parts-kit-mk3-308-kleinteilesatz-ohne-abzug-und-griff/"
+},
 "47514": {
 "cats": [
 "Griffe"
@@ -125916,5 +125933,257 @@
 "short": "Robuste, abschliessbare Transportbox für Schiesszubehör und Ausrüstung. 53 Liter Inhalt, stapelbar, mit Zurrpunkten für den Transport im Auto.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/plano-sportsmans-trunk-transportbox-53-liter-schwarz/"
+},
+"47519": {
+"cats": [
+".300 Blackout",
+"Fiocchi",
+"Munition"
+],
+"images": 1,
+"name": "Fiocchi .300 Blackout Subsonic 200 gr RNCP, 50 Stk",
+"on_sale": false,
+"price": "5490",
+"regular": "5490",
+"short": "Unterschallpatrone von Fiocchi im Kaliber .300 AAC Blackout mit verkupfertem 200-gr-Rundkopfgeschoss (13.0 g). Packung mit 50 Patronen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/fiocchi-300-blackout-subsonic-200-gr-rncp-50-stk/"
+},
+"47520": {
+"cats": [
+".45 ACP",
+"Munition",
+"Sellier & Bellot"
+],
+"images": 1,
+"name": "Sellier & Bellot .45 ACP 230 gr FMJ, 50 Stk",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Pistolenpatrone von Sellier & Bellot im Kaliber .45 ACP (.45 Auto) mit 230-gr-Vollmantelgeschoss (14.9 g). Packung mit 50 Patronen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/sellier-bellot-45-acp-230-gr-fmj-50-stk/"
+},
+"47525": {
+"cats": [
+"Hinterschäfte / Stock",
+"Strike Industries"
+],
+"images": 2,
+"name": "Strike Industries Gummischaftkappe für MOD1 Stock, schwarz",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Schlanke Gummischaftkappe zum Nachrüsten am MOD1 Stock von Strike Industries. Rund 9 mm dick, 17 g leicht, Schraube liegt bei.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/strike-industries-gummischaftkappe-fuer-mod1-stock-schwarz/"
+},
+"47526": {
+"cats": [
+"Lower"
+],
+"images": 1,
+"name": "UTG AR-15 Magazinauslöser beidseitig, verlängert, schwarz",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Verlängerter Magazinauslöser von UTG für das AR-15, links und rechts bedienbar. Aluminium und Stahl, mit Feder und Werkzeug.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/utg-ar-15-magazinausloeser-beidseitig-verlaengert-schwarz/"
+},
+"47528": {
+"cats": [
+"Hinterschäfte / Stock"
+],
+"images": 1,
+"name": "DLG Tactical TBS Compact Hinterschaft für Mil-Spec-Pufferrohre, schwarz",
+"on_sale": false,
+"price": "7490",
+"regular": "7490",
+"short": "Kompakter Teleskopschaft von DLG Tactical für Mil-Spec-Pufferrohre. Polymer, 230 g leicht, 178 mm lang.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/dlg-tactical-tbs-compact-hinterschaft-fuer-mil-spec-pufferrohre-schwarz/"
+},
+"47546": {
+"cats": [
+"Gebrauchtwaffen / Occasionen",
+"German Sport Guns",
+"Pistolen"
+],
+"images": 3,
+"name": "GSG 1911 Pistole .22 LR 5″ OD Green gebraucht, sehr guter Zustand",
+"on_sale": false,
+"price": "36900",
+"regular": "36900",
+"short": "Gebrauchte GSG 1911 von German Sport Guns im Kaliber .22 LR, OD Green mit dunklen Holzgriffschalen. Sehr guter Zustand, 5″-Lauf, mit Koffer und Reservemagazin. Einzelstück, die Fotos zeigen genau diese Pistole.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/gsg-1911-pistole-22-lr-od-green-gebraucht/"
+},
+"47553": {
+"cats": [
+"Brunox",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Brunox Turbo-Spray Waffenpflegespray 300 ml",
+"on_sale": false,
+"price": "1290",
+"regular": "1290",
+"short": "Brunox Turbo-Spray 300 ml: Waffenpflegespray, das reinigt, schmiert und vor Korrosion schützt. Frei von Ammoniak, Silikon, PTFE und Graphit, Schmierwirkung laut Hersteller bis -54 °C.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/brunox-turbo-spray-waffenpflegespray-300-ml/"
+},
+"47554": {
+"cats": [
+"Brunox",
+"Waffenreinigung & Pflege"
+],
+"images": 1,
+"name": "Brunox Turbo-Clean 500 ml – Entfetter und Bremsenreiniger",
+"on_sale": false,
+"price": "1290",
+"regular": "1290",
+"short": "Brunox Turbo-Clean 500 ml: Entfetter und Bremsenreiniger ohne Aceton und Silikon. Löst Fett und Schmutz von Metall und Werkzeug ohne Rückstände, 360°-Ventil für jede Lage.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/brunox-turbo-clean-500-ml-entfetter-und-bremsenreiniger/"
+},
+"47555": {
+"cats": [
+".308 Winchester",
+"Exerzier-/Pufferpatronen"
+],
+"images": 1,
+"name": "Stil Crin Pufferpatronen .308 Win, 2 Stück",
+"on_sale": false,
+"price": "1290",
+"regular": "1290",
+"short": "Zwei Stil Crin Pufferpatronen im Kaliber .308 Win aus eloxiertem Aluminium. Für Trockentraining, Ladeübungen und Funktionskontrolle, schonen Schlagbolzen und Feder.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/stil-crin-pufferpatronen-308-win-2-stueck/"
+},
+"47556": {
+"cats": [
+".223 REM / 5.56x45 mm",
+"Exerzier-/Pufferpatronen"
+],
+"images": 1,
+"name": "Stil Crin Pufferpatronen .223 Rem, 2 Stück",
+"on_sale": false,
+"price": "1190",
+"regular": "1190",
+"short": "Zwei Stil Crin Pufferpatronen im Kaliber .223 Rem. Für Trockentraining, Ladeübungen und Funktionskontrolle, schonen Schlagbolzen und Feder.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/stil-crin-pufferpatronen-223-rem-2-stueck/"
+},
+"47557": {
+"cats": [
+"6.5 Creedmoor",
+"Exerzier-/Pufferpatronen"
+],
+"images": 1,
+"name": "Stil Crin Pufferpatronen 6.5 Creedmoor, 2 Stück",
+"on_sale": false,
+"price": "1290",
+"regular": "1290",
+"short": "Zwei Stil Crin Pufferpatronen im Kaliber 6.5 Creedmoor. Für Trockentraining, Ladeübungen und Funktionskontrolle, schonen Schlagbolzen und Feder.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/stil-crin-pufferpatronen-6-5-creedmoor-2-stueck/"
+},
+"47558": {
+"cats": [
+"Kopfbedeckung"
+],
+"images": 3,
+"name": "Beechfield Snapback Trucker Cap mit abnehmbarem Patch",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Trucker Cap mit Klettfläche vorne und abnehmbarem Patch. Front und Schirm aus Baumwolle, Rückseite aus Netzgewebe, Snapback-Verschluss, eine Grösse.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/beechfield-snapback-trucker-cap-mit-abnehmbarem-patch/"
+},
+"47565": {
+"cats": [
+"Armatum",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Armatum Pistolenständer 4 Slots Holz",
+"on_sale": false,
+"price": "2890",
+"regular": "2890",
+"short": "Pistolenständer aus Holz mit 4 Slots für den Waffenschrank. Jede Pistole steht in ihrem eigenen Fach.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/armatum-pistolenstaender-4-slots-holz/"
+},
+"47566": {
+"cats": [
+"Armatum",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Armatum Pistolenständer 6 Slots Holz",
+"on_sale": false,
+"price": "3890",
+"regular": "3890",
+"short": "Pistolenständer aus Holz mit 6 Slots für den Waffenschrank, für Schützen und Sammler mit mehreren Kurzwaffen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/armatum-pistolenstaender-6-slots-holz/"
+},
+"47567": {
+"cats": [
+"Armatum",
+"Waffenschrank"
+],
+"images": 1,
+"name": "Armatum Acryl Pistolenhalter",
+"on_sale": false,
+"price": "1990",
+"regular": "1990",
+"short": "Pistolenhalter aus Acryl, um eine Pistole im Waffenschrank oder in der Vitrine aufzustellen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/armatum-acryl-pistolenhalter/"
+},
+"47568": {
+"cats": [
+"Brügger & Thomet",
+"Montagen"
+],
+"images": 1,
+"name": "B&T QD NAR Montage für Aimpoint ACRO 30 mm",
+"on_sale": false,
+"price": "6890",
+"regular": "6890",
+"short": "Schnellspannmontage von B&T für Rotpunktvisiere mit ACRO-Aufnahme, Bauhöhe 30 mm, für Picatinny-Schienen.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bt-qd-nar-montage-fuer-aimpoint-acro-30-mm/"
+},
+"47569": {
+"cats": [
+"Brügger & Thomet",
+"Ladehebel / Charging Handle"
+],
+"images": 1,
+"name": "B&T Ladehebel SPC9 beidseitig",
+"on_sale": false,
+"price": "6590",
+"regular": "6590",
+"short": "Beidseitig bedienbarer, klappbarer Ladehebel von B&T, passend nur für das SPC9.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/bt-ladehebel-spc9-beidseitig/"
+},
+"47571": {
+"cats": [
+"Lampen / Laser",
+"Streamlight"
+],
+"images": 1,
+"name": "Streamlight Taschenlampe ProTac 2AAA",
+"on_sale": false,
+"price": "5690",
+"regular": "5690",
+"short": "Schlanke Taschenlampe von Streamlight für zwei AAA-Batterien, mit drei Leuchtarten und IPX7.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/streamlight-taschenlampe-protac-2aaa/"
 }
 }
