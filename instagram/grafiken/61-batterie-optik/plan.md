@@ -17,8 +17,14 @@ Der Jahreswechsel ist die einfachste Merkhilfe. Einmal im Jahr eine neue Batteri
 Welche Batterie steckt in deiner Optik? A) CR2032 B) CR123A C) keine Ahnung 😅
 Schreib A, B oder C in die Kommentare 👇
 
-Optik: @<Hersteller, nach Foto>
+Optik: @holosun
 📩 Newsletter: armatum.ch/newsletter
 #rotpunkt #zielfernrohr #optik #batterie #werkstatt #schiesssport #armatum #fulenbach #solothurn
 
 Kein Preis, kein Kaufaufruf, kein Gratis-Hinweis. Standort Fulenbach. FB-Spiegel Bild + Caption (UTM utm_campaign=61).
+
+## Stand 31.12.
+- Foto: Pascal 31.12. 10:33 (Holosun EPS auf Springfield-Pistole, Batterie und Werkzeug daneben). Seriennummer an allen drei Stellen (Schlittenfront, Lauf im Auswurffenster, Griffstück-Fenster) abgedeckt und vergrössert kontrolliert, schwarze Box am rechten Rand weggeschnitten. Mündung zeigt nicht zum Betrachter.
+- Folie: 01.jpg (1080×1350), Rohbild p-batterie.jpg / p-roh-maskiert.jpg.
+- Hersteller: @holosun (offizieller EU-Vertrieb, geprüft 30.12.). Springfield Armory: kein gesichertes offizielles Konto gefunden (@springfield_armory, @springfieldarmory = Privatkonten) -> nicht markieren.
+- Waffe im Bild -> kurzer Blick Julia + Carla angefragt 31.12.; Posten Fr 01.01. 13:30, wenn keine Einwände.
