@@ -184,6 +184,7 @@ class AK_Mail {
 		if ( ! AK_Data::visible_for_current_user() ) {
 			wp_send_json_error( array( 'message' => 'Der Konfigurator ist noch nicht freigeschaltet.' ), 403 );
 		}
+		AK_Herkunft::pruefen( 'ak_mail' ); // 1.0.28 (Ivo 31.12.): nur von Seiten des Shops (Origin/Referer), kein Nonce aus dem Seiten-Cache
 		$p = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification
 		if ( ! empty( $p['website'] ) ) { // Honeypot.
 			wp_send_json_success( array( 'message' => 'Mail ist unterwegs.' ) );

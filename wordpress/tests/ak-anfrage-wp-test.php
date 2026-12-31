@@ -49,6 +49,7 @@ function check( $name, $got, $want ) {
 function call( $fn, $post = array(), $ip = '10.9.8.7' ) {
 	$_POST                  = $post;
 	$_SERVER['REMOTE_ADDR'] = $ip;
+	$_SERVER['HTTP_ORIGIN']  = home_url(); // 1.0.28: Herkunftsprüfung (AK_Herkunft)
 	ob_start();
 	try {
 		AK_Anfrage::$fn();

@@ -71,6 +71,7 @@ class AK_Merkliste {
 		if ( ! AK_Data::visible_for_current_user() ) {
 			wp_send_json_error( array( 'message' => 'Der Konfigurator ist noch nicht freigeschaltet.' ), 403 );
 		}
+		AK_Herkunft::pruefen( 'ak_merkliste' ); // 1.0.28 (Ivo 31.12.): nur von Seiten des Shops (Origin/Referer), kein Nonce aus dem Seiten-Cache
 		$url = self::page_url();
 		if ( '' === $url ) {
 			wp_send_json_error( array( 'message' => 'Die Merkliste ist nicht verfügbar.' ), 404 );

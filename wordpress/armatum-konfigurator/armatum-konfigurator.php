@@ -18,6 +18,7 @@ define( 'AK_FILE', __FILE__ );
 define( 'AK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AK_URL', plugin_dir_url( __FILE__ ) );
 
+require_once AK_DIR . 'includes/class-ak-herkunft.php'; // 1.0.28 (Ivo 31.12.): Herkunftsprüfung der schreibenden Endpunkte
 require_once AK_DIR . 'includes/class-ak-data.php';
 require_once AK_DIR . 'includes/class-ak-erwerb.php';
 require_once AK_DIR . 'includes/class-ak-eigene-waffe.php';

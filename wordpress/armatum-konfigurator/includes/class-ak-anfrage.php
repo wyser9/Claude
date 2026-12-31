@@ -152,6 +152,7 @@ class AK_Anfrage {
 		if ( ! AK_Data::visible_for_current_user() ) {
 			wp_send_json_error( array( 'message' => 'Der Konfigurator ist noch nicht freigeschaltet.' ), 403 );
 		}
+		AK_Herkunft::pruefen( 'ak_anfrage' ); // 1.0.28 (Ivo 31.12.): nur von Seiten des Shops (Origin/Referer), kein Nonce aus dem Seiten-Cache
 		$p = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification -- Prüfung gleich unten.
 		// T8: Fehlermeldungen (gleich im Browser, assets/konfigurator.js anfrage()).
 		if ( ! wp_verify_nonce( (string) ( $p['nonce'] ?? '' ), self::NONCE ) ) {

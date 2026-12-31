@@ -100,6 +100,7 @@ class AK_Erwerb {
 	public static function kauf_liste( $r ) { return 'WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)'; }
 }
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-eigene-waffe.php'; // 1.0.28
+require __DIR__ . '/../armatum-konfigurator/includes/class-ak-herkunft.php'; // 1.0.28
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-mail.php';
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-anfrage.php';
 require __DIR__ . '/../armatum-konfigurator/includes/class-ak-zuruecklegen.php';
@@ -270,7 +271,7 @@ function zur( $post, $ip = '85.1.2.3', $cf = '' ) {
 		),
 		$post
 	);
-	$_SERVER = array( 'REMOTE_ADDR' => $ip );
+	$_SERVER = array( 'REMOTE_ADDR' => $ip ) + ( $GLOBALS['herkunft'] ?? array( 'HTTP_ORIGIN' => 'https://armatum.ch' ) ); // 1.0.28: Herkunft
 	if ( '' !== $cf ) {
 		$_SERVER['HTTP_CF_CONNECTING_IP'] = $cf;
 	}
@@ -389,6 +390,31 @@ $m = $GLOBALS['mails'][0];
 check( 'Injection: Erfolg', $r[0], true );
 check( 'Injection: kein Zeilenumbruch in Headern', preg_grep( "/[\r\n]/", $m['headers'] ), array() );
 check( 'Injection: Betreff einzeilig', 0 === preg_match( "/[\r\n]/", $m['subject'] ), true );
+
+// --- 1.0.28 (Ivo 31.12.): Herkunft (Origin/Referer) statt Nonce aus der gecachten Seite ---------------------------
+$herk = array(
+	'fremder Origin'                 => array( array( 'HTTP_ORIGIN' => 'https://boese.example' ), false ),
+	'Origin null'                    => array( array( 'HTTP_ORIGIN' => 'null' ), false ),
+	'Subdomain-Trick'                => array( array( 'HTTP_ORIGIN' => 'https://armatum.ch.boese.example' ), false ),
+	'fremder Origin, Referer Shop'   => array( array( 'HTTP_ORIGIN' => 'https://boese.example', 'HTTP_REFERER' => 'https://armatum.ch/konfigurator/' ), false ),
+	'ohne Origin und Referer'        => array( array(), false ),
+	'ohne Origin, fremder Referer'   => array( array( 'HTTP_REFERER' => 'https://boese.example/armatum.ch/' ), false ),
+	'Origin Shop'                    => array( array( 'HTTP_ORIGIN' => 'https://armatum.ch' ), true ),
+	'Origin www.'                    => array( array( 'HTTP_ORIGIN' => 'https://www.armatum.ch' ), true ),
+	'ohne Origin, Referer alte Seite' => array( array( 'HTTP_REFERER' => 'https://armatum.ch/konfigurator/?waffe=10&teile=20,21&einstieg=teilen' ), true ),
+);
+$ip = 10;
+foreach ( $herk as $name => $c ) {
+	reset_all();
+	$GLOBALS['herkunft'] = $c[0];
+	list( $ok, $msg, $st ) = zur( array(), '85.9.9.' . ( $ip++ ) );
+	if ( $c[1] ) {
+		check( 'Herkunft Zurücklegen ' . $name . ': angenommen', array( $ok, count( $GLOBALS['mails'] ) > 0 ), array( true, true ) );
+	} else {
+		check( 'Herkunft Zurücklegen ' . $name . ': 403, keine Mail', array( $ok, $st, $msg, count( $GLOBALS['mails'] ) ), array( false, 403, AK_Herkunft::MELDUNG, 0 ) );
+	}
+}
+unset( $GLOBALS['herkunft'] );
 
 echo ( $fail ? "\n$fail von $n Prüfungen fehlgeschlagen\n" : "\nAlle $n Prüfungen ok\n" );
 exit( $fail ? 1 : 0 );
