@@ -2,6 +2,7 @@
 """Vergleicht den Onlineshop armatum.ch mit dem letzten Stand (snapshot.json).
 
 Aufruf: python3 -I instagram/shop/shop_check.py [--update]
+Quelle seit 01.01.2027: /mnt/project-files/shop/katalog-export/katalog-aktuell.json (naechtlicher Export, katalog_export.py).
 Ausgabe: Markdown-Bericht mit neuen, entfernten und geänderten Produkten.
 Mit --update wird snapshot.json auf den aktuellen Stand gesetzt.
 Quelle: öffentliche WooCommerce Store API (keine Zugangsdaten nötig).
@@ -45,7 +46,16 @@ def slim(p):
     }
 
 
+EXPORT = Path("/mnt/project-files/shop/katalog-export/katalog-aktuell.json")
+
+
 def current():
+    # Seit 01.01.2027 (DDoS-Stopp): nur noch aus dem naechtlichen Export rechnen.
+    # Live-Abruf nur mit --live (dann trotzdem ueber live_abruf.py in katalog_export.py).
+    if "--live" not in sys.argv:
+        d = json.loads(EXPORT.read_text())
+        print(f"(Quelle: Katalog-Export vom {d['erstellt']}, {d['anzahl']} Produkte)", file=sys.stderr)
+        return {str(p["id"]): slim(p) for p in d["produkte"]}
     items, page, pages = {}, 1, 1
     while page <= pages:
         data, pages = fetch(page)

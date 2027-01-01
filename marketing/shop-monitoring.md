@@ -186,3 +186,7 @@
 | 31.12.2026 17:52 | 0 neu, 1 geändert (Schmeisser AR15 M4A2 14.5" Classic Limited Edition Preis), 0 entfernt. Erster Lauf 503, nach 1 Min. ok. Occasionen onbackorder: 0. Kommentare: 2 Antworten mit Gegenfrage (#58 Rätsel richtiger Tipp «Kralle», Auflösung nicht verraten; #46 Optik «A»). |
 | 01.01.2027 11:52 | 0 neu, 45 geändert (meist «Aktion beendet» der Dezember-/Jahresend-Aktionen wie geplant, u. a. RMR, HS510C, DS2e, Walker's Razor, Harris, MiniJack, BREN 2, PDP PRO; Inventurpreise starten 02.01.; Namen: DD DDM4 MK12 jetzt «Halbautomat», SIG PE90 ohne «Sturmgewehr», B&T Tiger .243 «gebraucht (Occasion)»; Lager: Pitchfork IFAK/Tripods, SA-35-Magazin an Lager, B&T HUB 3-Lug und M.A.R.S.-Kompensator, Agilite MD2 auf Bestellung), 1 entfernt (Knicklicht grün; 8986). Occasionen onbackorder: 0. Kategoriebilder: nur bekannte Lücken (TacStar, Custom Gear Solutions). Keine Feed-Idee neu. |
 | 01.01.2027 17:52 | 0 neu, 0 geändert, 0 entfernt (8986). Occasionen onbackorder: 0. 3 Kommentarantworten: #47 (Holosun Promax/DMS GL6), #53 («223rem»), #50 («A+B»). |
+
+## 01.01.2027 22:14 STOPP (Viktor/Mark, Hostpoint-Sperre, DDoS-Verdacht)
+- Shop-Check-Aufgabe (11:52/17:52, je ca. 90 Seiten Store API) ausgeschaltet.
+- Umbau (Viktor 22:24): ein naechtlicher Katalog-Export 03:20 ueber /mnt/project-files/it/live-abruf/live_abruf.py (instagram/shop/katalog_export.py, 10 s Abstand, Abbruch bei 5xx/429), Ablage /mnt/project-files/shop/katalog-export/. shop_check.py rechnet nur noch aus katalog-aktuell.json. Einschalten erst nach Svens Entwarnung.
