@@ -39,6 +39,17 @@ $css = (string) file_get_contents( $plugin . '/assets/konfigurator.css' );
 check( 'P1 CSS: Leiste am Computer nur mit body.ak-desk-bar', false !== strpos( $css, 'body.ak-desk-bar .ak-bar {' ) && false !== strpos( $css, '.ak-bar { display: none; }' ) );
 check( 'P1 CSS: Lieferzeit-Zeile am Handy aus', false !== strpos( $css, '@media (max-width: 860px) { .ak-bar-liefer { display: none !important; } }' ) );
 
+// P2: Montage-Empfehlung (ohne vorgewählte Teile)
+seite( 'p2-ar.html', array( 'AK_RESTORE' => '' ) );
+seite( 'p2-repetierer.html', array( 'AK_RESTORE' => '', 'AK_PLATTFORM' => '' ) );
+seite( 'p2-freiraum.html', array( 'AK_RESTORE' => '', 'AK_PLATTFORM' => '', 'AK_FREIRAUM' => '10' ) );
+seite( 'p2-link.html', array( 'AK_RESTORE' => '106,301' ) );
+$js = (string) file_get_contents( $plugin . '/assets/konfigurator.js' );
+check( 'P2 JS: Zielfernrohr ohne Vorwahl, Adapterplatte wie bisher', false !== strpos( $js, "if (!\$pick.length && this.optic.direct) { \$pick = \$step.find('.ak-mounts input').first(); }" ) );
+$data = (string) file_get_contents( $plugin . '/includes/class-ak-data.php' );
+check( 'P2 PHP: Tiefe der Optik im Payload (nur Optiken)', false !== strpos( $data, "'optik' === self::role( \$product_id ) ? array( 'depth' => round( self::optic_depth( \$product_id ), 1 ) ) : array()" ) );
+check( 'P2 PHP: Freiraum der Waffe in den Daten', false !== strpos( (string) file_get_contents( $plugin . '/includes/class-ak-frontend.php' ), "\$weapon['clearance']    = AK_Data::clearance( \$weapon_id );" ) );
+
 exec( 'command -v node', $o2, $has_node );
 if ( 0 !== $has_node ) {
 	echo "Browserteil übersprungen: node fehlt.\n";

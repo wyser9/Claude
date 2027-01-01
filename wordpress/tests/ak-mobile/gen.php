@@ -122,7 +122,8 @@ class AK_Data {
 	public static function available_options( $o ) { return $o; } // 1.0.20 (Ivo F2): alles lieferbar
 	public static function weapon_x( $id, $k ) { return 'rail_front' === $k ? 1500 : 500; }
 	public static function weapon_type( $id ) { return 'langwaffe'; }
-	public static function platforms( $id ) { return array( 'ar15' ); }
+	public static function platforms( $id ) { return getenv( 'AK_PLATTFORM' ) !== false ? array_filter( array( (string) getenv( 'AK_PLATTFORM' ) ) ) : array( 'ar15' ); } // 1.0.28: AK_PLATTFORM='' = keine
+	public static function clearance( $id ) { return (float) getenv( 'AK_FREIRAUM' ); } // 1.0.28 (P2)
 	public static function group_slots( $g ) { return explode( ',', self::GROUPS[ $g ][0] ); }
 }
 class AK_Erwerb {
@@ -154,8 +155,10 @@ $optic_names = array(
 );
 // Ab 1.0.13: Zielfernrohre mit Mittelrohr (direct = false), Rest direkt (Rotpunkt, eigene Halterung).
 $zf = array( 104, 106, 108, 110, 111, 112 );
+// 1.0.28 (P2): Tiefe unter der Rohrachse (Objektiv/2 + 4 mm): 106/108 = 56 mm, 112 = 50 mm, übrige ZF 24 mm.
+$depths = array( 106 => 32.0, 108 => 32.0, 112 => 29.0 );
 foreach ( $optic_names as $i => $o ) {
-	item( 101 + $i, $o[0], $o[1], $o[2], $o[3], array( 'img' => AK_T . 'optic.png', 'imgW' => 900, 'imgH' => 260, 'mmPerPx' => 0.3, 'anchor' => array( 450, 250 ), 'erwerb' => $i % 4 ? '' : 'ohne Bewilligung', 'direct' => ! in_array( 101 + $i, $zf, true ) ) );
+	item( 101 + $i, $o[0], $o[1], $o[2], $o[3], array( 'img' => AK_T . 'optic.png', 'imgW' => 900, 'imgH' => 260, 'mmPerPx' => 0.3, 'anchor' => array( 450, 250 ), 'erwerb' => $i % 4 ? '' : 'ohne Bewilligung', 'direct' => ! in_array( 101 + $i, $zf, true ), 'depth' => in_array( 101 + $i, $zf, true ) ? ( $depths[ 101 + $i ] ?? 16.0 ) : 0.0 ) );
 }
 // Montagen (Achshöhe in mm, Reihenfolge absichtlich durcheinander; AR-Waffe: 38.1-39.9 mm zuerst, nahe 39.0 vorne).
 $mounts = array(

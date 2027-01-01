@@ -1444,6 +1444,7 @@ class AK_Frontend {
 		$weapon['magTol']       = AK_Data::MAG_TOL;
 		$weapon['art']          = AK_Data::weapon_type( $weapon_id );
 		$weapon['platforms']    = AK_Data::platforms( $weapon_id ); // 1.0.13: Sortierung der Montagen (AR-Höhe).
+		$weapon['clearance']    = AK_Data::clearance( $weapon_id ); // 1.0.28 (Runde 01.01., P2): Montage-Empfehlung (Höhe)
 
 		$groups   = array();
 		$rail_ids = array();

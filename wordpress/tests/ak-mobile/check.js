@@ -312,17 +312,21 @@ const views = [
 			out.order = cards.map(c => +c.dataset.id);
 			const want = [303, 305, 307, 308, 304, 301, 302, 306];
 			if (out.order.join() !== want.join()) { out.fails.push('Sortierung ' + out.order.join() + ' statt ' + want.join()); }
-			if (!cards[0].querySelector('input').checked) { out.fails.push('beste Montage nicht vorgewählt'); }
+			// 1.0.28 (Runde 01.01., P2): Empfehlung zuoberst markiert, aber nicht vorgewählt (nur Vorschlag).
+			if (!cards[0].classList.contains('ak-card-empfehlung') || !/Empfehlung/.test(cards[0].textContent)) { out.fails.push('Empfehlung nicht zuoberst markiert'); }
+			if (ms.querySelector('.ak-mounts input:checked')) { out.fails.push('Montage vorgewählt (soll nur Vorschlag sein)'); }
 			if (!/Achshöhe 39\.0 mm/.test(cards[0].textContent)) { out.fails.push('Achshöhe fehlt auf der Karte'); }
 			if (/Achshöhe/.test(cards[cards.length - 1].textContent)) { out.fails.push('Achshöhe bei Montage ohne Wert'); }
 			const q = ms.querySelector('.ak-mount-filter .ak-search');
 			if (!q) { out.fails.push('Suche in der Montage-Liste fehlt'); return out; }
 			q.value = 'warne'; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
 			out.search = cards.filter(c => c.offsetParent).map(c => +c.dataset.id);
-			if (out.search.join() !== '303,308') { out.fails.push('Montage-Suche: ' + out.search.join()); }
+			if (out.search.join() !== '308') { out.fails.push('Montage-Suche: ' + out.search.join()); }
 			const optVis = [...step.querySelectorAll(':scope > .ak-step-body > .ak-list > .ak-card')].filter(c => c.offsetParent).length;
 			if (optVis < 10) { out.fails.push('Montage-Suche filtert Optik-Liste mit'); }
 			q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
+			cards[0].click(); await tick(); // Empfehlung übernehmen (Kunde wählt selbst)
+			if (!cards[0].querySelector('input').checked) { out.fails.push('Empfehlung nicht wählbar'); }
 			ms.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(document.querySelector('.ak-stage').offsetHeight + 20));
 			return out;
 		});

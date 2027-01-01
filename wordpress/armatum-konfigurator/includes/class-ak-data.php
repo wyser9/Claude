@@ -3963,7 +3963,9 @@ class AK_Data {
 				'axisHeight' => 'montage' === self::role( $product_id ) ? self::axis_height( $product_id ) : 0,
 				'mountType'  => 'montage' === self::role( $product_id ) ? self::mount_type( $product_id ) : '',
 				'neigung'    => 'griff' === self::group( $product_id ) ? self::angle( $product_id, 'neigung' ) : 0, // 1.0.23
-			)
+			),
+			// 1.0.28 (Runde 01.01., P2): Tiefe unter der Rohrachse (Objektiv/Okular) für die Montage-Empfehlung, nur Optiken.
+			'optik' === self::role( $product_id ) ? array( 'depth' => round( self::optic_depth( $product_id ), 1 ) ) : array()
 		);
 	}
 

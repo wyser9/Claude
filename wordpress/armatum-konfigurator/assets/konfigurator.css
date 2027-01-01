@@ -356,3 +356,8 @@
 	body.ak-desk-bar .ct-back-to-top { bottom: calc(var(--ak-bar-h, 120px) + 16px) !important; }
 	html.ak-typing .ak-bar { display: none !important; }
 }
+
+/* 1.0.28 (Runde 01.01., P2): empfohlene Montage zuoberst, nur markiert (nicht vorgewählt). */
+.ak-card.ak-card-empfehlung { border-color: #4e5743; box-shadow: inset 3px 0 0 #4e5743; }
+.ak-card-badge { display: inline-block; align-self: flex-start; margin: 0 0 .2em; padding: .05em .5em; border-radius: 3px; background: #4e5743; color: #fff; font-size: .72em; font-weight: 600; letter-spacing: .02em; line-height: 1.5; }
+.ak-card-reason { display: block; margin-top: .15em; color: #4e5743; font-size: .8em; line-height: 1.35; }

@@ -1,6 +1,7 @@
 // Aufruf: node check.js <ordner mit testseiten> <screenshot-ordner>   (Seiten baut ak-runde-test.php mit ak-mobile/gen.php)
 // 1.0.28, Runde 01.01. (Pascal, Viktor): Verbesserungen aus der Abbruch-Analyse, je Punkt ein Abschnitt.
 //  P1: mitlaufende Zusammenfassung am Computer (Total, Lieferzeit, Storno erst bei aktivem Knopf, Erwerb, Knopf).
+//  P2: Montage-Empfehlung nach Wahl eines Zielfernrohrs (markiert zuoberst, nicht vorgewählt).
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -107,6 +108,76 @@ const sections = {
 		ok(!m.bodyDesk && m.liefer === 'none' && /voraussichtlich/.test(m.storno) && m.r, 'P1 Handy: Leiste wie bisher', m);
 		await shot(page, 'p1-handy-leiste');
 		ok(!errors.length, 'P1 Handy: keine JS-Fehler', errors);
+		await ctx.close();
+	},
+	async p2(browser) {
+		const st = (page) => page.evaluate(() => {
+			const cards = [...document.querySelectorAll('.ak-step-mount .ak-mounts > .ak-card')];
+			const rec = document.querySelector('.ak-card-empfehlung');
+			return {
+				first: cards.length ? +cards[0].dataset.id : 0, rec: rec ? +rec.dataset.id : 0, recs: document.querySelectorAll('.ak-card-empfehlung').length,
+				badge: rec ? (rec.querySelector('.ak-card-badge') || {}).textContent : '', reason: rec ? (rec.querySelector('.ak-card-reason') || {}).textContent : '',
+				checked: (document.querySelector('.ak-mounts input:checked') || {}).value || '',
+				why: document.querySelector('.ak-add-why').textContent, dis: document.querySelector('.ak-summary .ak-add').disabled,
+				optikImBild: /optic\.png/.test(document.querySelector('.ak-stage').innerHTML),
+				lines: document.querySelector('.ak-summary .ak-lines').textContent,
+			};
+		});
+		const pick = async (page, id) => { await page.evaluate(id => { const s = document.querySelector('.ak-step[data-group="optik"]'); if (s) { s.open = true; } }, id); await page.click('.ak-card[data-id="' + id + '"]'); await sleep(250); };
+		// AR-15, Zielfernrohr 56 mm: übliche AR-Höhe 39.0 mm
+		let { ctx, page, errors } = await open(browser, DESK, 'p2-ar.html');
+		await pick(page, 106);
+		let s = await st(page);
+		ok(s.first === 303 && s.rec === 303 && s.recs === 1, 'P2 AR: Empfehlung 39.0 mm zuoberst, genau eine', s);
+		ok(s.badge === 'Empfehlung' && /Mittelrohr 30 mm und Picatinny-Schiene/.test(s.reason) && /übliche AR-Höhe, Objektiv frei/.test(s.reason), 'P2 AR: Begründung (Mittelrohr, Schnittstelle, Höhe)', s.reason);
+		ok(s.checked === '', 'P2 AR: nichts vorgewählt (nur Vorschlag)', s.checked);
+		ok(s.dis && /Unsere Empfehlung steht zuoberst/.test(s.why), 'P2 AR: Knopf wartet auf die eigene Wahl', s);
+		ok(!/Badger/.test(s.lines), 'P2 AR: Empfehlung nicht im Paket/Total', s.lines);
+		ok(s.optikImBild, 'P2 AR: Vorschau zeigt das Zielfernrohr (mit der Empfehlung)');
+		await page.evaluate(() => document.querySelector('.ak-step-mount').scrollIntoView({ block: 'start' })); await sleep(150);
+		await shot(page, 'p2-computer-montage-empfehlung');
+		await page.click('.ak-card-empfehlung'); await sleep(250);
+		s = await st(page);
+		ok(s.checked === '303' && !s.dis && /Badger/.test(s.lines), 'P2 AR: Empfehlung per Klick gewählt, dann im Paket', s);
+		ok(!errors.length, 'P2 AR: keine JS-Fehler', errors);
+		await ctx.close();
+		// Repetierer (keine AR-Plattform): niedrigste Montage, die das Objektiv freistellt
+		({ ctx, page, errors } = await open(browser, DESK, 'p2-repetierer.html'));
+		await pick(page, 106);
+		s = await st(page);
+		ok(s.rec === 307 && /so tief wie möglich/.test(s.reason), 'P2 Repetierer 56 mm: 38.1 mm (niedrigste freie)', s);
+		await pick(page, 104);
+		s = await st(page);
+		ok(s.rec === 308, 'P2 Repetierer 24 mm: 22.0 mm', s);
+		ok(!errors.length, 'P2 Repetierer: keine JS-Fehler', errors);
+		await ctx.close();
+		// Mit Freiraum der Waffe 10 mm: tiefer möglich
+		({ ctx, page } = await open(browser, DESK, 'p2-freiraum.html'));
+		await pick(page, 106);
+		s = await st(page);
+		ok(s.rec === 304, 'P2 Freiraum 10 mm, 56 mm: 25.0 mm', s);
+		await ctx.close();
+		// Gewählte Montage aus dem Link bleibt, Empfehlung trotzdem markiert
+		({ ctx, page } = await open(browser, DESK, 'p2-link.html'));
+		s = await st(page);
+		ok(s.checked === '301' && s.rec === 303 && !s.dis, 'P2 Link mit Montage: bleibt gewählt, Empfehlung markiert', s);
+		await ctx.close();
+		// Rotpunkt (direkt): keine Empfehlung, Verhalten wie bisher
+		({ ctx, page } = await open(browser, DESK, 'p2-ar.html'));
+		await pick(page, 105);
+		s = await st(page);
+		ok(s.recs === 0 && !s.dis, 'P2 Rotpunkt: keine Empfehlung, Knopf aktiv', s);
+		await ctx.close();
+		// Handy
+		({ ctx, page, errors } = await open(browser, PHONE, 'p2-ar.html'));
+		await pick(page, 106);
+		s = await st(page);
+		ok(s.rec === 303 && s.checked === '', 'P2 Handy: Empfehlung, nichts vorgewählt', s);
+		await page.evaluate(() => { const c = document.querySelector('.ak-card-empfehlung'); c.scrollIntoView({ block: 'center' }); }); await sleep(200);
+		const vis = await page.evaluate(() => { const r = document.querySelector('.ak-card-empfehlung').getBoundingClientRect(); const b = document.querySelector('.ak-bar').getBoundingClientRect(); return r.bottom <= b.top + 1 && r.top >= 0; });
+		ok(vis, 'P2 Handy: Empfehlung sichtbar, nicht unter der Leiste');
+		await shot(page, 'p2-handy-montage-empfehlung');
+		ok(!errors.length, 'P2 Handy: keine JS-Fehler', errors);
 		await ctx.close();
 	},
 };

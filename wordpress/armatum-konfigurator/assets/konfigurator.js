@@ -1446,16 +1446,66 @@
 		// Rotpunkt mit Footprint auf einer Schiene: Adapterplatte statt Ringmontage.
 		$step.find('h4').text(this.optic.direct ? 'Adapterplatte' : 'Montage');
 		var list = this.sortMounts(this.opticMounts().map(function (id) { return self.mountsById[id]; }).filter(Boolean));
+		// 1.0.28 (Runde 01.01., P2): Zielfernrohr: markierte Empfehlung zuoberst, nur Vorschlag (nichts vorgewählt).
+		var rec = this.optic.direct ? null : this.recommendMount(list);
+		this.mountRec = rec ? rec.m : null;
+		if (rec) { list = [rec.m].concat(list.filter(function (m) { return m !== rec.m; })); }
 		var html = '';
 		$.each(list, function (_, m) {
-			html += self.card(m, 'ak_mount', m.axisHeight > 0 ? 'Achshöhe ' + axisText(m.axisHeight) : '');
+			var c = self.card(m, 'ak_mount', m.axisHeight > 0 ? 'Achshöhe ' + axisText(m.axisHeight) : '');
+			if (rec && m === rec.m) {
+				c = c.replace('<label class="ak-card"', '<label class="ak-card ak-card-empfehlung"')
+					.replace('<span class="ak-card-text">', '<span class="ak-card-text"><span class="ak-card-badge">' + esc(MOUNT_REC_BADGE) + '</span>')
+					.replace(/<\/span><\/label>$/, '<span class="ak-card-reason">' + esc(rec.why) + '</span></span></label>');
+			}
+			html += c;
 		});
 		$step.find('.ak-mount-filter').html(this.filterBar(list));
 		$step.prop('hidden', false).find('.ak-mounts').html(html);
 		var $pick = mountId ? $step.find('.ak-mounts input[value="' + mountId + '"]') : $();
-		if (!$pick.length) { $pick = $step.find('.ak-mounts input').first(); }
+		// Bis 1.0.27 war die erste Montage vorgewählt. Zielfernrohr jetzt ohne Vorwahl (Pascal 01.01.: nur Vorschlag,
+		// automatisch kommt nichts in den Warenkorb); Adapterplatte für Rotpunkt wie bisher.
+		if (!$pick.length && this.optic.direct) { $pick = $step.find('.ak-mounts input').first(); }
 		$pick.prop('checked', true);
-		this.mount = this.mountsById[parseInt($pick.val(), 10)] || null;
+		this.mount = $pick.length ? (this.mountsById[parseInt($pick.val(), 10)] || null) : null;
+	};
+
+	/**
+	 * 1.0.28 (Runde 01.01., P2): Empfohlene Montage für ein Zielfernrohr. Die Liste kommt schon gefiltert vom Server
+	 * (gleiches Mittelrohr, Schnittstelle der Waffe, Objektiv steht nicht auf). Gewählt wird nach der Höhe:
+	 *  - nötig = Tiefe der Optik unter der Rohrachse + 1 mm Luft − Freiraum der Waffe (AK_Data::height_ok),
+	 *  - AR-15/AR-10: nahe der üblichen AR-Höhe 39.0 mm (1.535"), mindestens die nötige Höhe,
+	 *  - andere Waffen: die niedrigste Montage, die das Objektiv freistellt (tiefe Visierlinie).
+	 * Ohne Achshöhe, oder ohne Tiefe der Optik bei Nicht-AR: keine Empfehlung (lieber keine als eine geratene).
+	 * Gleichstand: günstiger zuerst. Rückgabe { m, why } oder null.
+	 */
+	var MOUNT_REC_BADGE = 'Empfehlung';
+	var IF_NAMES = { picatinny: 'Picatinny-Schiene', weaver: 'Weaver-Schiene', prisma11: '11-mm-Prisma', dovetail11: '11-mm-Prisma', blaser: 'Blaser-Sattelmontage' };
+	Konfigurator.prototype.recommendMount = function (list) {
+		var o = this.optic, w = this.cfg.weapon;
+		if (!o || !list.length) { return null; }
+		var plats = w.platforms || [];
+		var ar = plats.indexOf('ar15') >= 0 || plats.indexOf('ar10') >= 0;
+		var depth = o.depth > 0 ? o.depth : 0;
+		if (!depth && !ar) { return null; }
+		var need = depth ? depth + 1 - (w.clearance > 0 ? w.clearance : 0) : 0;
+		var c = list.filter(function (m) { return m.axisHeight > 0 && m.axisHeight >= need - 0.01; });
+		if (!c.length) { return null; }
+		var target = ar ? Math.max(AR_AXIS, need) : need;
+		c.sort(function (a, b) {
+			var da = ar ? Math.abs(a.axisHeight - target) : a.axisHeight, db = ar ? Math.abs(b.axisHeight - target) : b.axisHeight;
+			return da !== db ? da - db : (a.price || 0) - (b.price || 0);
+		});
+		var m = c[0];
+		var ifs = (w.ifs || []).filter(function (i) { return (m.ifs || []).indexOf(i) >= 0; });
+		var ifName = ifs.length ? (IF_NAMES[ifs[0]] || ifs[0]) : '';
+		var parts = [];
+		if (o.tube > 0) { parts.push('Mittelrohr ' + String(o.tube).replace('.', ',') + ' mm'); }
+		if (ifName) { parts.push(ifName); }
+		var why = 'Passt zu ' + parts.join(' und ') + '. ' + (ar
+			? 'Höhe ' + axisText(m.axisHeight) + ': übliche AR-Höhe' + (depth ? ', Objektiv frei.' : '.')
+			: 'Höhe ' + axisText(m.axisHeight) + ': so tief wie möglich, Objektiv frei.');
+		return { m: m, why: parts.length ? why : why.replace(/^Passt zu \. /, '') };
 	};
 
 	/**
@@ -1628,8 +1678,10 @@
 			list.push($.extend(place(item, item.anchor, x + (t[0] - a[0]) * mount.mmPerPx, bo[1] + (t[1] - a[1]) * mount.mmPerPx), { z: z, autocut: !item.cutout && !item.ph }));
 			list.push($.extend(place(mount, mount.anchor, x, bo[1]), { z: z - 1 })); // 1.0.17: Montage unter der Optik (Pascal 07.12.: schwarze Blöcke)
 		};
-		if (this.optic && (this.optic.direct || this.mount)) {
-			mounted(this.optic, this.mount, dx, 4);
+		// 1.0.28 (P2): Zielfernrohr ohne gewählte Montage: Vorschau mit der Empfehlung (nur Bild, nicht im Paket/Total).
+		var pm = this.mount || (this.optic && !this.optic.direct ? this.mountRec : null);
+		if (this.optic && (this.optic.direct || pm)) {
+			mounted(this.optic, pm, dx, 4);
 		}
 		if (off) {
 			mounted(this.mag, this.magMount, off[1], 4);
@@ -1807,7 +1859,7 @@
 		} else if (baseMissing) {
 			why = 'Wähle eine Basis (Schiene) für: ' + this.optic.name + '.';
 		} else if (this.optic && this.opticMounts().length && !this.mount) {
-			why = 'Wähle eine Montage für die Optik.';
+			why = this.mountRec ? 'Wähle eine Montage für das Zielfernrohr. Unsere Empfehlung steht zuoberst.' : 'Wähle eine Montage für die Optik.'; // 1.0.28 (P2)
 		} else if (this.mag && this.magMountList(this.mag).length && !this.magMount) {
 			why = 'Wähle eine Montage für den Magnifier.';
 		} else if (railMissing) {
