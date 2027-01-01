@@ -16,3 +16,5 @@ Kommentare: richtige Tipps nach der Auflösung mit Dank beantworten; Kauffrage -
 Mark 30.12.: läuft trotz bexio-Bestand 0 von OWB_CITADEL (Werkstatt-Motiv, kein Angebot). Auflösung ohne Marke, Modell, Produktlink. «Innenholster» gestrichen (Shop führt das Teil als Aussenholster); Foto zeigt die Kralle, nicht Clip/Schlaufe, darum «Kralle».
 
 POSTED 31.12. 15:58: https://www.instagram.com/p/Dhnfx23oA5M/ (FB 130239823495660_122332574390032290).
+
+Teil 2 POSTED 01.01. 15:59: https://www.instagram.com/p/DhqElNSoby3/ (FB 130239823495660_122332707038032290). Richtiger Tipp unter Teil 1 («Wing/Kralle») mit Dank beantwortet.
