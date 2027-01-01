@@ -17,6 +17,8 @@ Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Mu
 | story-05-versand.jpg | Gratisversand ab CHF 199 (ausser Waffen, Munition, Sperrgut, >30 kg) | | |
 | story-06-endspurt.jpg | Nur noch bis Sonntag 31.01., ohne Prozent | | |
 
+Termine (Mark 01.01.): Lampe Di 05.01. 18:30, Rotpunkt Sa 09.01. 10:00, Optik+Tresor Do 14.01. 18:30, Versand Do 21.01. 18:30, Endspurt Fr 29.01. 18:30. An diesen Tagen keine Konfigurator-Story. Carla CI-OK 01.01. (Firmenzeile jetzt auf allen Storys). TLR-7 X am 05.01. in bexio über den Artikelnamen prüfen, kein Stück -> HS510C statt Lampe.
+
 Alle 4 Artikel haben Januarpreis im Shop (02.–31.01.), auf Instagram aber nie Preis oder Rabatt nennen. SureFire HUB nicht verwenden (Mündungsaufsatz mit Dämpferaufnahme, Mark 01.01.).
 
 Vor jedem Posten prüfen: Bestand in bexio und Januarpreis aktiv, sonst Story anpassen. Carla prüft neu (01.01.).

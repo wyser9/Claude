@@ -11,7 +11,10 @@
      "caption": "Streamlight TLR-7 X USB\nBild: Streamlight"
     }
    ],
-   "pill": "Newsletter: armatum.ch/newsletter"
+   "pill": "Newsletter: armatum.ch/newsletter",
+   "body": "Armatum GmbH, Fulenbach SO",
+   "bodyTop": 30,
+   "bodyGap": 20
   },
   {
    "name": "story-03-rotpunkt",
@@ -38,7 +41,10 @@
      "caption": "Holosun HS510C · Vaultek DS2e\nBilder: Holosun, Vaultek"
     }
    ],
-   "pill": "Newsletter: armatum.ch/newsletter"
+   "pill": "Newsletter: armatum.ch/newsletter",
+   "body": "Armatum GmbH, Fulenbach SO",
+   "bodyTop": 30,
+   "bodyGap": 20
   },
   {
    "name": "story-05-versand",
