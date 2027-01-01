@@ -7,6 +7,7 @@
  * Drittes Argument 1 = mit theme-sim.css (Nachbildung typischer Blocksy-/WooCommerce-Regeln, nicht das Original).
  * jQuery: /usr/share/javascript/jquery/jquery.min.js oder Umgebungsvariable AK_JQUERY.
  * Optionen als JSON in AK_OPTS, z.B. AK_OPTS='{"ak_flycart_mode":"lift"}'.
+ * Ab 1.0.28: AK_AUSNAHME=1 (Waffe mit Ausnahmebewilligung), AK_PLATTFORM ('' = keine), AK_FREIRAUM (mm).
  * Ab 1.0.28: AK_WAFFE_LAGER=onbackorder|instock (Lagerstatus Waffe), AK_LIEFERTERMIN / AK_LIEFFRIST (Produkt-Meta der Waffe).
  * Ab 1.0.27: AK_LZ=1 = Daten wie 1.0.27 (ohne priceHtml, srcset mit verkleinerten Bildkopien im Ausgabe-Ordner).
  * Ab 1.0.11: Nachbau des schwebenden Warenkorb-Knopfs von «WooCommerce Modal Fly Cart PRO» (Markup wie live, CSS in theme-sim.css).
@@ -129,7 +130,7 @@ class AK_Data {
 class AK_Erwerb {
 	const KAUF_INFO_PFAD = '/waffenerwerb/'; // Ab 1.0.25: Kauf-Hinweis beim Knopf (Text wie AK_Erwerb::kauf_html).
 	public static function kauf_html( $r ) { return '<p class="ak-kauf">Für den Kauf brauchst du: <strong>WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)</strong>. Bewilligungspflichtige Artikel liefern wir erst nach Prüfung deiner Dokumente. <a class="ak-kauf-link" href="/waffenerwerb/">So läuft der Kauf ab</a></p>'; }
-	public static function for_selection() { return array(); }
+	public static function for_selection() { return array( 'waffe_ausnahme' => (bool) getenv( 'AK_AUSNAHME' ) ); } // 1.0.28 (P4): AK_AUSNAHME=1
 	public static function html( $r ) {
 		// Ab 1.0.20: Kurzfassung sichtbar, voller Satz und Angaben je Teil unter «Details» (wie AK_Erwerb::html).
 		return '<p class="ak-erwerb-kurz" data-leiste="Erwerb: WES + Ausweiskopie">Für diese Zusammenstellung brauchst du einen Waffenerwerbsschein (WES) und eine Ausweiskopie.</p><details class="ak-erwerb-details"><summary>Details</summary><p class="ak-erwerb-satz">Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).</p><ul><li><strong>Waffe</strong> Daniel Defense DDM4 V7 Pro: WES (Waffenerwerbsschein)</li></ul></details>';
@@ -238,7 +239,7 @@ $page      = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta n
 	'<div id="wcspc-area" class="wcspc-area wcspc-effect-01"></div><div id="wcspc-count" class="wcspc-count wcspc-count-bottom-left"><i class="wcspc-icon-cart1"></i><span id="wcspc-count-number">10</span></div>' .
 	'<script src="file://' . ( getenv( 'AK_JQUERY' ) ?: '/usr/share/javascript/jquery/jquery.min.js' ) . '"></script>' .
 	// Server-Antworten nachgebildet (asynchron wie echt): Erwerb und Paket in den Warenkorb.
-	'<script>(function($){var o=$.post;window.__akPosts=0;$.post=function(u){var d=$.Deferred();if(/ak_erwerb/.test(u)){setTimeout(function(){d.resolve({success:true,data:{html:' . json_encode( AK_Erwerb::kauf_html( array() ) . AK_Erwerb::html( array() ) ) . ',satz:"",sperre:false}});},30);return d.promise();}' .
+	'<script>(function($){var o=$.post;window.__akPosts=0;$.post=function(u){var d=$.Deferred();if(/ak_erwerb/.test(u)){setTimeout(function(){d.resolve({success:true,data:{html:' . json_encode( AK_Erwerb::kauf_html( array() ) . AK_Erwerb::html( array() ) ) . ',satz:"",sperre:false,ausnahme:' . ( getenv( 'AK_AUSNAHME' ) ? 'true' : 'false' ) . '}});},30);return d.promise();}' .
 	// Ab 1.0.25: Anfrage (Nonce per GET, dann POST; Antworten wie der Server). window.__akAnf zählt Aufrufe und hält die Daten.
 	'if(/ak_anfrage/.test(u)){var a=arguments[1]||{};window.__akAnf=(window.__akAnf||[]);window.__akAnf.push(a);setTimeout(function(){if(a.nonce!=="n1"){d.reject({status:403,responseJSON:{success:false,data:{message:"Die Seite war zu lange offen.",nonce:true}}});return;}if(window.__akAnf.length>1&&window.__akAnfLimit){d.reject({status:429,responseJSON:{success:false,data:{message:"Du hast gerade eine Anfrage gesendet. Bitte warte eine Minute, bevor du die nächste schickst."}}});return;}d.resolve({success:true,data:{message:"Danke, wir melden uns innert 1 Arbeitstag."}});},40);return d.promise();}' .
 	'if(/ak_add_package/.test(u)){window.__akPosts++;setTimeout(function(){d.resolve({success:true,data:{message:"Paket liegt im Warenkorb.",count:13,package:"p1",value:3389,lines:[{id:1,name:"Waffe",price:2490,role:"waffe"},{id:102,name:"Optik",price:899,role:"optik"}]}});},80);return d.promise();}return o.apply(this,arguments);};var oa=$.ajax;window.__akNonce=0;$.ajax=function(x){if(x&&/ak_anfrage_nonce/.test(x.url)){window.__akNonce++;var d=$.Deferred();setTimeout(function(){d.resolve({success:true,data:{nonce:window.__akNonce>1||!window.__akNonceAlt?"n1":"alt"}});},20);return d.promise();}return oa.apply(this,arguments);};})(jQuery);</script>' .

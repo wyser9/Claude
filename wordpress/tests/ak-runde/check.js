@@ -3,6 +3,7 @@
 //  P1: mitlaufende Zusammenfassung am Computer (Total, Lieferzeit, Storno erst bei aktivem Knopf, Erwerb, Knopf).
 //  P2: Montage-Empfehlung nach Wahl eines Zielfernrohrs (markiert zuoberst, nicht vorgewählt).
 //  P3: Liste nach der Wahl eines Teils eingeklappt, Zeile mit «ändern».
+//  P4: Waffe mit Ausnahmebewilligung: «Paket als Anfrage senden» gleichwertig neben dem Warenkorb.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -243,6 +244,64 @@ const sections = {
 			const m3 = await page.evaluate(() => { const m = document.querySelector('.ak-step-mount'); return { zu: m.classList.contains('ak-zu'), checked: !!m.querySelector('.ak-mounts input:checked') }; });
 			ok(!m3.zu && !m3.checked, 'P3 ' + vname + ': andere Optik: Montage-Liste wieder offen, nichts gewählt', m3);
 			ok(!errors.length, 'P3 ' + vname + ': keine JS-Fehler', errors);
+			await ctx.close();
+		}
+	},
+	async p4(browser) {
+		const SATZ = 'Wir prüfen deine Unterlagen und melden uns.';
+		const st = (page) => page.evaluate(() => {
+			const vis = el => !!el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
+			const add = document.querySelector('.ak-summary .ak-add'), anf = document.querySelector('.ak-summary .ak-anf-direkt');
+			const ba = document.querySelector('.ak-bar .ak-bar-add'), bn = document.querySelector('.ak-bar .ak-bar-anf');
+			const r = el => { const x = el.getBoundingClientRect(); return { t: Math.round(x.top), w: Math.round(x.width), h: Math.round(x.height), l: Math.round(x.left) }; };
+			return {
+				anfVis: vis(anf), satz: vis(document.querySelector('.ak-anf-direkt-satz')) ? document.querySelector('.ak-anf-direkt-satz').textContent : '',
+				add: r(add), anf: vis(anf) ? r(anf) : null, barAnf: vis(bn), ba: vis(ba) ? r(ba) : null, bn: vis(bn) ? r(bn) : null,
+				oldSummary: vis(document.querySelector('.ak-anfrage > summary')), formOpen: document.querySelector('.ak-anfrage').open,
+				label: anf ? anf.textContent : '',
+			};
+		});
+		for (const [vname, opts] of [['computer', DESK], ['handy', PHONE]]) {
+			let { ctx, page, errors } = await open(browser, opts, 'p4-ausnahme.html');
+			let s = await st(page);
+			if (vname === 'handy') {
+				ok(s.barAnf && s.ba && Math.abs(s.ba.t - s.bn.t) <= 2 && Math.abs(s.ba.w - s.bn.w) <= 2 && s.bn.h >= 44, 'P4 Handy: Anfrage-Knopf in der Leiste neben dem Warenkorb, gleich gross', s);
+				await shot(page, 'p4-handy-leiste');
+			} else {
+				ok(s.barAnf && Math.abs(s.ba.t - s.bn.t) <= 2 && Math.abs(s.ba.w - s.bn.w) <= 2, 'P4 Computer: Anfrage-Knopf in der mitlaufenden Zusammenfassung, gleich gross', s);
+				await shot(page, 'p4-computer-mitlaufend');
+			}
+			await page.evaluate(() => document.querySelector('.ak-summary .ak-add').scrollIntoView({ block: 'center' })); await sleep(200);
+			s = await st(page);
+			ok(s.anfVis && s.label === 'Paket als Anfrage senden', 'P4 ' + vname + ': Knopf «Paket als Anfrage senden» in der Zusammenfassung', s);
+			ok(s.anf && Math.abs(s.add.t - s.anf.t) <= 2 && Math.abs(s.add.w - s.anf.w) <= 2 && s.anf.h >= 44, 'P4 ' + vname + ': gleichwertig neben dem Warenkorb (gleiche Zeile, gleiche Grösse)', s);
+			ok(s.satz === SATZ, 'P4 ' + vname + ': Satz darunter', s.satz);
+			ok(!s.oldSummary && !s.formOpen, 'P4 ' + vname + ': eigener Aufklapp-Knopf der Anfrage entfällt, Formular zu', s);
+			await shot(page, 'p4-' + vname + '-zusammenfassung');
+			await page.click('.ak-summary .ak-anf-direkt'); await sleep(300);
+			const f = await page.evaluate(() => { const b = document.querySelector('.ak-anfrage'); const r = b.querySelector('.ak-anf-name').getBoundingClientRect(); return { open: b.open, focus: document.activeElement && document.activeElement.classList.contains('ak-anf-name'), inView: r.top >= 0 && r.bottom <= innerHeight }; });
+			ok(f.open && f.focus && f.inView, 'P4 ' + vname + ': Knopf öffnet das Formular, Name im Bild und fokussiert', f);
+			await page.fill('.ak-anf-name', 'Test Person'); await page.fill('.ak-anf-email', 'test@example.ch');
+			await page.click('.ak-anf-send'); await sleep(400);
+			const danke = await page.evaluate(() => (document.querySelector('.ak-anf-danke') || {}).textContent || '');
+			ok(/Danke/.test(danke), 'P4 ' + vname + ': Anfrage gesendet (nachgebildeter Server)', danke);
+			await shot(page, 'p4-' + vname + '-anfrage');
+			ok(!errors.length, 'P4 ' + vname + ': keine JS-Fehler', errors);
+			await ctx.close();
+			// Leisten-Knopf öffnet ebenfalls das Formular
+			({ ctx, page, errors } = await open(browser, opts, 'p4-ausnahme.html'));
+			await page.click('.ak-bar .ak-bar-anf'); await sleep(300);
+			ok(await page.evaluate(() => document.querySelector('.ak-anfrage').open), 'P4 ' + vname + ': Leisten-Knopf öffnet das Formular');
+			// Schalter «Ich habe die Waffe schon»: keine Waffe gekauft = normaler Ablauf
+			await page.evaluate(() => document.querySelector('.ak-own-cb').scrollIntoView({ block: 'center' }));
+			await page.check('.ak-own-cb'); await sleep(200);
+			s = await st(page);
+			ok(!s.anfVis && !s.barAnf && !s.satz, 'P4 ' + vname + ': mit eigener Waffe kein Anfrage-Knopf', s);
+			await ctx.close();
+			// Waffe ohne Ausnahmebewilligung: wie bisher
+			({ ctx, page } = await open(browser, opts, 'p1-aktiv.html'));
+			s = await st(page);
+			ok(!s.anfVis && !s.barAnf && s.oldSummary, 'P4 ' + vname + ': ohne Ausnahmebewilligung wie bisher', s);
 			await ctx.close();
 		}
 	},

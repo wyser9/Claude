@@ -635,6 +635,9 @@ class AK_Erwerb {
 			// 1.0.28 (Julia 30.12.): mindestens ein Teil ist selbst bewilligungspflichtig (Zurücklegen-Einleitung).
 			// 1.0.28 (Julia 31.12.): offene Abklärung = Dokumente-Zusatz beim Zurücklegen bleibt aktiv.
 			'teile_pflicht'  => $teile_pflicht || (bool) $abkl,
+			// 1.0.28 (Runde 01.01., P4): gekaufte Waffe braucht eine Ausnahmebewilligung (Sportschütze/Sammler oder kantonal),
+			// auch wenn erst die Kombination sie dazu macht. Kundenwaffe zählt nicht (wird nicht gekauft).
+			'waffe_ausnahme' => ! $eigene && in_array( (int) $waffe['stufe'], array( self::AB, self::KANTON ), true ),
 		);
 		$out['satz'] = self::sentence( $out );
 		$out['kurz'] = self::short_sentence( $out );

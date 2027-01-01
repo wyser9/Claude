@@ -727,6 +727,7 @@ class AK_Frontend {
 				'kurz'   => $r['kurz'],
 				'sperre' => (bool) $r['sperre'],
 				'teile_pflicht' => ! empty( $r['teile_pflicht'] ), // 1.0.28 (Julia 30.12.): Zurücklegen-Einleitung
+				'ausnahme'      => ! empty( $r['waffe_ausnahme'] ), // 1.0.28 (Runde 01.01., P4): Anfrage-Knopf neben dem Warenkorb
 				'technik'       => AK_Technik::html( AK_Technik::for_selection( $weapon_id, $ids ) ), // 1.0.28: Rückstossverstärker
 			)
 		);
@@ -1516,6 +1517,9 @@ class AK_Frontend {
 		wp_add_inline_style( 'ak-front', self::bar_css() );
 		$change_url = remove_query_arg( array( 'waffe', 'teil', 'teile' ) );
 		$erwerb     = AK_Erwerb::for_selection( $weapon_id, array() );
+		// 1.0.28 (Runde 01.01., P4): Waffe mit Ausnahmebewilligung: Anfrage gleichwertig neben dem Warenkorb.
+		$config['ausnahme'] = ! empty( $erwerb['waffe_ausnahme'] );
+		$config['anfLeiste'] = AK_Anfrage::AUSNAHME_LEISTE;
 
 		ob_start();
 		?>
@@ -1556,6 +1560,9 @@ class AK_Frontend {
 						<?php // 1.0.28 (Julia 31.12.): Storno-Satz direkt über dem Knopf, nur wenn der Knopf aktiv ist (JavaScript). ?>
 						<p class="ak-bestellung" hidden></p>
 						<button type="button" class="button alt ak-add" disabled aria-describedby="ak-add-why ak-erwerb">Paket in den Warenkorb</button>
+						<?php // 1.0.28 (Runde 01.01., P4): bei Ausnahmebewilligung gleichwertig daneben (JavaScript blendet ein), Text prüft Julia. ?>
+						<button type="button" class="button ak-anf-direkt" aria-describedby="ak-anf-direkt-satz"<?php echo $config['ausnahme'] ? '' : ' hidden'; ?>><?php echo esc_html( AK_Anfrage::AUSNAHME_KNOPF ); ?></button>
+						<p class="ak-anf-direkt-satz" id="ak-anf-direkt-satz"<?php echo $config['ausnahme'] ? '' : ' hidden'; ?>><?php echo esc_html( AK_Anfrage::AUSNAHME_SATZ ); ?></p>
 						<p class="ak-add-why" id="ak-add-why" hidden></p>
 						<?php // 1.0.28 (Viktor 30.12.): «Ich habe die Waffe schon»: nur Teile in den Warenkorb, Text Pascals Regel (Julia prüft). ?>
 						<div class="ak-own">

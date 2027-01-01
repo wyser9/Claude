@@ -370,5 +370,14 @@ check( 'Nur Abklärung: auch hier kein «keine Erwerbsdokumente»', false === st
 check( 'Ohne Abklärung: teile_pflicht wie bisher (Glock + nichts)', run( 2, array() )['teile_pflicht'], false );
 check( 'Ohne Abklärung: Text für Warenkorb = Satz', AK_Erwerb::kunden_text( run( 2, array() ) ), run( 2, array() )['satz'] );
 
+// --- 1.0.28 (Runde 01.01., P4): Waffe mit Ausnahmebewilligung -> Anfrage-Knopf neben dem Warenkorb ------------------
+check( 'P4: SIG516 (Sportschütze/Sammler) = waffe_ausnahme', run( 1, array() )['waffe_ausnahme'], true );
+check( 'P4: WBP Mini Jack = waffe_ausnahme', run( 3, array() )['waffe_ausnahme'], true );
+check( 'P4: Glock 17 (WES) = keine', run( 2, array() )['waffe_ausnahme'], false );
+check( 'P4: AXSR (Vertrag/Strafregister) = keine', run( 4, array() )['waffe_ausnahme'], false );
+check( 'P4: Kundenwaffe zählt nicht (nicht gekauft)', AK_Erwerb::for_selection( 1, array(), true )['waffe_ausnahme'], false );
+product( 90, 'Testwaffe kantonal', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array(), array( 'Repetierer' ), array( 658, 272 ) );
+check( 'P4: kantonale Ausnahmebewilligung = waffe_ausnahme', run( 90, array() )['waffe_ausnahme'], true );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

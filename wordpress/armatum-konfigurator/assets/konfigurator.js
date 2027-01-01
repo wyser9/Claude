@@ -237,6 +237,7 @@
 		this.erwerbSeq = 0;
 		this.erwerbKey = ''; // Zusammenfassung ohne Teile kommt schon fertig vom Server.
 		this.sperre = false;
+		this.ausnahme = !!this.cfg.ausnahme; // 1.0.28 (Runde 01.01., P4): Waffe braucht eine Ausnahmebewilligung
 		this.renderSteps();
 		this.initBar();
 		this.bind();
@@ -414,6 +415,7 @@
 				if (seq !== self.erwerbSeq || !res || !res.data) { return; }
 				$box.html(res.data.html);
 				self.sperre = !!res.data.sperre;
+				if (typeof res.data.ausnahme !== 'undefined') { self.ausnahme = !!res.data.ausnahme; } // 1.0.28 (P4)
 				self.teilePflicht = !!res.data.teile_pflicht; // 1.0.28 (Julia 30.12.)
 				// 1.0.28 (Nachauftrag 4): Schalldämpfer ohne Rückstossverstärker an Pistole mit kippendem Lauf.
 				self.$root.find('.ak-technik').html(res.data.technik || '').prop('hidden', !res.data.technik);
@@ -653,6 +655,7 @@
 		this.$root.find('.ak-lines').on('click', '.ak-merk', function () { self.remember([parseInt($(this).data('id'), 10)], $(this)); });
 		this.$root.find('.ak-merk-alle').on('click', function () { self.remember([self.cfg.weapon.id].concat(self.selectedIds()), $(this)); });		this.$root.find('.ak-mail-send').on('click', function () { self.mailMe($(this)); });
 		this.$root.find('.ak-anf-send').on('click', function () { self.anfrage($(this)); }); // 1.0.25
+		this.$root.find('.ak-anf-direkt').on('click', function () { self.openAnfrage('zusammenfassung'); }); // 1.0.28 (P4)
 		this.$root.find('.ak-anfrage').on('input change', 'input, textarea', function () { self.$root.find('.ak-anf-msg.ak-error').removeClass('ak-error').text(''); });
 		// 1.0.27 (Pascal 28.12., Julia 28.12.): «Zurücklegen, im Laden bezahlen».
 		this.$root.find('.ak-zur-send').on('click', function () { self.zuruecklegen($(this)); });
@@ -899,10 +902,12 @@
 			'<div class="ak-bar-row">' +
 			'<span class="ak-bar-total"></span>' +
 			'<button type="button" class="button alt ak-add ak-bar-add" disabled>Paket in den Warenkorb</button>' +
+			'<button type="button" class="button ak-bar-anf" hidden>' + esc(cfg.anfLeiste || 'Als Anfrage senden') + '</button>' + // 1.0.28 (P4)
 			'<a class="ak-bar-cart" href="' + esc(cfg.cartUrl) + '">' + svg + '<span class="ak-bar-count">0</span></a>' +
 			'</div></div>').appendTo(barParent());
 		this.$add = this.$root.find('.ak-add').add(this.$bar.find('.ak-add'));
 		this.$bar.on('click', 'button.ak-bar-hint-btn', function () { self.showErwerb(); });
+		this.$bar.on('click', 'button.ak-bar-anf', function () { self.openAnfrage('leiste'); }); // 1.0.28 (P4)
 		$(document.body).addClass('ak-konfigurator-seite ak-has-bar');
 		// 1.0.25: Beim Tippen (Suche, Anfrage-Formular) Leiste ausblenden, damit sie über der Handy-Tastatur kein Feld verdeckt.
 		var TYPE = 'input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input:not([type]), textarea';
@@ -1984,6 +1989,7 @@
 		var why = !this.ready ? (this.why || '') : (this.sperre ? 'Diese Zusammenstellung können wir so nicht anbieten. Grund siehe unten.' : '');
 		this.$root.find('.ak-add-why').text(why).prop('hidden', !why);
 		this.stornoShow(); // 1.0.28 (Julia 31.12.)
+		this.anfDirekt(); // 1.0.28 (Runde 01.01., P4)
 		this.zurShow(); // 1.0.27
 		this.zurIntro(); // 1.0.28
 		this.barHint();
@@ -2012,6 +2018,38 @@
 			this.$bar.find('.ak-bar-liefer').text(lief).prop('hidden', !lief);
 		}
 		if (this.deskBar) { this.deskBar(); }
+	};
+
+	/**
+	 * 1.0.28 (Runde 01.01., P4, Pascal): Braucht die gekaufte Waffe eine Ausnahmebewilligung, steht «Paket als Anfrage
+	 * senden» gleichwertig neben dem Warenkorb-Knopf (Zusammenfassung und Leiste), darunter «Wir prüfen deine Unterlagen
+	 * und melden uns.». Der Knopf öffnet das Anfrage-Formular (dessen eigener Aufklapp-Knopf entfällt dann). Mit «Ich habe
+	 * die Waffe schon» oder ohne Ausnahmebewilligung wie bisher.
+	 */
+	Konfigurator.prototype.anfDirekt = function () {
+		var on = !!this.ausnahme && !this.own && !!this.$root.find('.ak-anfrage').length;
+		this.$root.toggleClass('ak-ausnahme', on);
+		this.$root.find('.ak-anf-direkt, .ak-anf-direkt-satz').prop('hidden', !on);
+		if (this.$bar) {
+			this.$bar.toggleClass('ak-bar-ausnahme', on).find('.ak-bar-anf').prop('hidden', !on);
+		}
+	};
+
+	Konfigurator.prototype.openAnfrage = function (ort) {
+		var $box = this.$root.find('.ak-anfrage');
+		if (!$box.length) { return; }
+		$box.prop('open', true);
+		track('konfigurator_anfrage_offen', { waffe_id: this.cfg.weapon.id, ort: ort });
+		var $n = $box.find('.ak-anf-name');
+		var el = $n.length ? $n[0] : $box[0];
+		var H = window.innerHeight || document.documentElement.clientHeight;
+		var bar = this.$bar && this.$bar.is(':visible') ? this.$bar[0].getBoundingClientRect().height : 0;
+		var stage = this.$root.find('.ak-stage')[0];
+		var top = stage && window.getComputedStyle(stage).position === 'sticky' ? stage.getBoundingClientRect().bottom : 0;
+		var r = el.getBoundingClientRect();
+		// Namensfeld ins Bild holen: unter Vorschau (Handy) und über der Leiste, mit etwas Platz für die Einleitung.
+		if (r.top < top + 8 || r.bottom > H - bar - 16) { window.scrollBy(0, r.top - top - Math.min(120, (H - bar - top) / 3)); }
+		if ($n.length) { $n[0].focus({ preventScroll: true }); }
 	};
 
 	/** Auswahl als Formulardaten (für Warenkorb und Meldung). */

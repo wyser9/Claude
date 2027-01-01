@@ -32,6 +32,14 @@ class AK_Anfrage {
 	/** T5: Bestätigung auf der Seite (keine Mail an den Kunden). */
 	const DANKE = 'Danke, wir melden uns innert 1 Arbeitstag.';
 
+	/**
+	 * 1.0.28 (Runde 01.01., P4, Pascal): Waffe mit Ausnahmebewilligung (Sportschütze/Sammler oder kantonal): «Paket als
+	 * Anfrage senden» als gleichwertiger Knopf neben dem Warenkorb, darunter dieser Satz. **Text prüft Julia noch.**
+	 */
+	const AUSNAHME_KNOPF = 'Paket als Anfrage senden';
+	const AUSNAHME_LEISTE = 'Als Anfrage senden'; // kürzer für die Leiste
+	const AUSNAHME_SATZ  = 'Wir prüfen deine Unterlagen und melden uns.';
+
 	public static function init() {
 		add_action( 'wc_ajax_ak_anfrage', array( __CLASS__, 'ajax' ) );
 		add_action( 'wc_ajax_ak_anfrage_nonce', array( __CLASS__, 'ajax_nonce' ) );

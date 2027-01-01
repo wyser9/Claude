@@ -1,4 +1,5 @@
 <?php
+defined( 'ABSPATH' ) || define( 'ABSPATH', __DIR__ . '/' );
 /**
  * 1.0.28, Runde 01.01. (Pascal, Viktor): Verbesserungen aus der Abbruch-Analyse.
  * Aufruf: php wordpress/tests/ak-runde-test.php
@@ -49,6 +50,12 @@ check( 'P2 JS: Zielfernrohr ohne Vorwahl, Adapterplatte wie bisher', false !== s
 $data = (string) file_get_contents( $plugin . '/includes/class-ak-data.php' );
 check( 'P2 PHP: Tiefe der Optik im Payload (nur Optiken)', false !== strpos( $data, "'optik' === self::role( \$product_id ) ? array( 'depth' => round( self::optic_depth( \$product_id ), 1 ) ) : array()" ) );
 check( 'P2 PHP: Freiraum der Waffe in den Daten', false !== strpos( (string) file_get_contents( $plugin . '/includes/class-ak-frontend.php' ), "\$weapon['clearance']    = AK_Data::clearance( \$weapon_id );" ) );
+
+// P4: Waffe mit Ausnahmebewilligung
+seite( 'p4-ausnahme.html', array( 'AK_AUSNAHME' => '1' ) );
+require_once $plugin . '/includes/class-ak-anfrage.php';
+check( 'P4 Texte als Konstanten (Julia prüft)', 'Paket als Anfrage senden' === AK_Anfrage::AUSNAHME_KNOPF && 'Wir prüfen deine Unterlagen und melden uns.' === AK_Anfrage::AUSNAHME_SATZ );
+check( 'P4 Server liefert ausnahme im Erwerb-Aufruf', false !== strpos( (string) file_get_contents( $plugin . '/includes/class-ak-frontend.php' ), "'ausnahme'      => ! empty( \$r['waffe_ausnahme'] )," ) );
 
 exec( 'command -v node', $o2, $has_node );
 if ( 0 !== $has_node ) {
