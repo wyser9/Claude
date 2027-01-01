@@ -1,0 +1,15 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "nl-0101",
+   "kicker": "Armatum News",
+   "title": "Einmal im Monat:\nWerkstatt, Neuheiten,\nTermine",
+   "images": [],
+   "body": "Tipps aus der Werkstatt, neue Artikel\nund alle Ladentermine direkt per Mail.\nLink in der Bio.",
+   "pill": "armatum.ch/newsletter",
+   "bodyTop": 40,
+   "bodyGap": 24
+  }
+ ]
+}
