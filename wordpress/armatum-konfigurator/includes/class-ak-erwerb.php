@@ -222,15 +222,11 @@ class AK_Erwerb {
 		return $m[0] ? (int) max( array_map( 'intval', $m[0] ) ) : 0;
 	}
 
-	/** Kategorien, die eine Waffe eindeutig als Faustfeuerwaffe einordnen (Setup-Check, Runde 3). */
-	const KATEGORIEN_FAUST = array( 'Pistolen', 'Revolver' );
-
 	/**
 	 * Setup-Check einer Waffe (Runde 3, 01.01.2027): Angaben, ohne die die Erwerbsprüfung womöglich falsch rechnet.
-	 * Schlüssel => Text fürs Admin (Produkt-Box, Prüfliste, REST). Ändert nichts an der Rechnung.
+	 * Schlüssel => Text fürs Admin (Produkt-Box, Prüfliste, REST).
 	 *  magazin:   weder Feld «Magazin» noch Attribut «Magazinkapazität» (Magazingrenze nicht prüfbar).
-	 *  waffenart: Feld leer und die Art nur geraten: aus einer mehrdeutigen Kategorie (z.B. «Pistolenkaliber-Karabiner
-	 *             (PCC)» → Pistole) oder Langwaffe angenommen bei Pistolenkaliber.
+	 *  waffenart: Feld «Waffenart» leer (Julia 01.01.): «Waffenart nicht erfasst (Vermutung: …)» bzw. «(Abklärung: …)».
 	 *  funktion:  Funktionsweise weder im Feld noch aus Kategorie, Name oder Plattform erkennbar.
 	 *
 	 * @return array<string,string>
@@ -243,11 +239,11 @@ class AK_Erwerb {
 		if ( self::magazine( $weapon_id ) <= 0 ) {
 			$out['magazin'] = 'Magazinkapazität fehlt (Feld «Magazin [Schuss]» leer, kein Attribut «Magazinkapazität»): Die Erwerbsprüfung kann die Magazingrenze nicht prüfen.';
 		}
-		$src = AK_Data::weapon_type_source( $weapon_id );
-		if ( 'kategorie' === $src[1] && ! in_array( $src[2], self::KATEGORIEN_FAUST, true ) ) {
-			$out['waffenart'] = 'Waffenart nicht gesetzt: aus der Kategorie «' . $src[2] . '» als Pistole angenommen. Bitte im Feld «Waffenart» prüfen und setzen.';
-		} elseif ( 'standard' === $src[1] && in_array( 'pistole', AK_Data::caliber_classes( $weapon_id ), true ) ) {
-			$out['waffenart'] = 'Waffenart nicht gesetzt: Pistolenkaliber, als Langwaffe angenommen. Bitte im Feld «Waffenart» prüfen und setzen.';
+		$i = AK_Data::weapon_type_info( $weapon_id );
+		if ( 'kategorie' === $i['quelle'] ) {
+			$out['waffenart'] = 'Waffenart nicht erfasst (Vermutung: ' . AK_Data::WEAPON_TYPES[ $i['art'] ] . ', aus ' . $i['grund'] . '). Bitte im Feld «Waffenart» setzen.';
+		} elseif ( 'abklaerung' === $i['quelle'] ) {
+			$out['waffenart'] = 'Waffenart nicht erfasst (Abklärung: ' . $i['grund'] . '). Kunden sehen «' . self::ABKLAERUNG_KUNDE . '» Bitte im Feld «Waffenart» setzen.';
 		}
 		if ( '' === self::function_type( $weapon_id ) ) {
 			$out['funktion'] = 'Funktionsweise unbekannt: bitte im Feld «Funktionsweise» setzen (sonst «Abklärung durch Armatum»).';
@@ -367,7 +363,9 @@ class AK_Erwerb {
 			'id'                 => (int) $weapon_id,
 			'name'               => get_the_title( $weapon_id ),
 			'terms'              => self::terms( $weapon_id ),
-			'art'                => AK_Data::weapon_type( $weapon_id ),
+			// Julia 01.01.2027: '' = Waffenart nicht erfasst und nicht eindeutig (Abklärung, evaluate() rechnet beide Arten).
+			'art'                => AK_Data::weapon_type_info( $weapon_id )['art'],
+			'art_grund'          => AK_Data::weapon_type_info( $weapon_id )['grund'],
 			'funktion'           => self::function_type( $weapon_id ),
 			'randfeuer'          => $classes && ! array_diff( $classes, array( 'kk' ) ),
 			'magazin'            => self::magazine( $weapon_id ),
@@ -462,6 +460,28 @@ class AK_Erwerb {
 	 * }
 	 */
 	public static function evaluate( $w, $parts ) {
+		// Julia 01.01.2027: Waffenart nicht erfasst und nicht eindeutig: nicht raten. Beide Arten rechnen, die strengere
+		// Bedingung gilt, dazu «Abklärung durch Armatum» (Kundentext ABKLAERUNG_KUNDE, Dokumente-Zusatz bleibt).
+		// Eine Sperre gilt nur, wenn beide Arten sperren; sonst geht ihr Grund in die Abklärung.
+		if ( array_key_exists( 'art', $w ) && '' === (string) $w['art'] ) {
+			$p = self::evaluate( array_merge( $w, array( 'art' => 'pistole' ) ), $parts );
+			$l = self::evaluate( array_merge( $w, array( 'art' => 'langwaffe' ) ), $parts );
+			$r = self::strenger( $p, $l ) ? $p : $l;
+			$o = $r === $p ? $l : $p;
+			$abkl = array( 'Waffenart nicht erfasst (' . ( isset( $w['art_grund'] ) ? $w['art_grund'] : 'keine Kategorie mit Waffenart' ) . '): gerechnet mit der strengeren Bedingung.' );
+			$abkl = array_merge( $abkl, $r['abklaerung'], $o['abklaerung'] );
+			if ( ! ( $p['sperre'] && $l['sperre'] ) ) {
+				$abkl      = array_merge( $abkl, $p['sperre'], $l['sperre'] );
+				$r['sperre'] = array();
+			}
+			$r['abklaerung']     = array_values( array_unique( $abkl ) );
+			$r['teile_pflicht']  = true;
+			$r['kundenwaffe_ab'] = $p['kundenwaffe_ab'] || $l['kundenwaffe_ab'];
+			$r['waffe_ausnahme'] = $p['waffe_ausnahme'] || $l['waffe_ausnahme'];
+			$r['satz']           = self::sentence( $r );
+			$r['kurz']           = self::short_sentence( $r );
+			return $r;
+		}
 		$abkl   = array();
 		$sperre = array();
 		$zeilen = array();
@@ -675,6 +695,17 @@ class AK_Erwerb {
 		$out['satz'] = self::sentence( $out );
 		$out['kurz'] = self::short_sentence( $out );
 		return $out;
+	}
+
+	/** Julia 01.01.2027: Ist Ergebnis $a strenger als $b? Höhere Stufe, dann Sperre, dann mehr Zeilen mit Bedingung. */
+	private static function strenger( $a, $b ) {
+		if ( (int) $a['stufe'] !== (int) $b['stufe'] ) {
+			return (int) $a['stufe'] > (int) $b['stufe'];
+		}
+		if ( (bool) $a['sperre'] !== (bool) $b['sperre'] ) {
+			return (bool) $a['sperre'];
+		}
+		return count( $a['zeilen'] ) >= count( $b['zeilen'] );
 	}
 
 	/** 1.0.28 (Julia 31.12.): Text für Warenkorb und Bestellung (Kunde): Satz, bei Abklärung mit Kundentext, ohne internen Grund. */

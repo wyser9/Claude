@@ -1506,29 +1506,70 @@ class AK_Data {
 		return array_values( array_intersect( self::split( $product->get_attribute( 'pa_montage' ) ), $known ) );
 	}
 
-	/** Waffenart: Feld, sonst aus der Kategorie (Pistole, Revolver), sonst Langwaffe. */
+	/**
+	 * Julia 01.01.2027: Kategorien, aus denen die Waffenart folgt, wenn das Feld «Waffenart» leer ist (genaue Namen wie im
+	 * Shop, Stand Waffenliste 24.12.2026). Faustfeuerwaffe nur bei «Pistolen» und «Revolver». Alle übrigen Kategorien
+	 * (Marken, «Gebrauchtwaffen / Occasionen», Kommission, «Luftpistolen / Luftgewehr», «Sale %» …) sagen nichts zur Art.
+	 */
+	const KAT_FAUST = array( 'Pistolen', 'Revolver' );
+	const KAT_LANG  = array( 'Gewehre', 'Sturmgewehre', 'Präzisionsgewehre', 'Repetierer', 'Unterhebelrepetierer', 'Flinten', 'Maschinenpistolen', 'Pistolenkaliber-Karabiner (PCC)' );
+
+	/** Waffenart für die Auswahl im Konfigurator: Feld, sonst aus der Kategorie, bei Abklärung die Vermutung. */
 	public static function weapon_type( $product_id ) {
-		return self::weapon_type_source( $product_id )[0];
+		$i = self::weapon_type_info( $product_id );
+		return '' !== $i['art'] ? $i['art'] : $i['vermutung'];
 	}
 
 	/**
-	 * Waffenart mit Herkunft (Runde 3, 01.01.2027, für den Setup-Check): array( Art, Quelle, Kategorie ).
-	 * Quelle 'feld' = Feld «Waffenart», 'kategorie' = Kategorie mit «pistol»/«revolver» im Namen (Name in [2]),
-	 * 'standard' = keine Angabe, Langwaffe angenommen. Rechnet wie bis 1.0.28 weapon_type().
+	 * Waffenart mit Herkunft (Julia 01.01.2027). Rückgabe array(
+	 *   art       => 'pistole' | 'langwaffe' | '' ('' = Abklärung durch Armatum, nicht raten),
+	 *   quelle    => 'feld' | 'kategorie' | 'abklaerung',
+	 *   vermutung => 'pistole' | 'langwaffe' (nur für die Auswahl der Teile, nie für den Erwerb; ohne Kategorie wie bis 1.0.28),
+	 *   grund     => kurzer Text (Kategorie bzw. Grund der Abklärung) ).
+	 * Ein erfasstes Feld hat immer Vorrang. Ohne Feld: genau eine Art aus KAT_FAUST/KAT_LANG = diese Art; keine Art
+	 * (z.B. nur «Gebrauchtwaffen / Occasionen») oder ein Konflikt (Faust- und Langwaffen-Kategorie, Langwaffen-Kategorie
+	 * mit Brace) = Abklärung.
 	 */
-	public static function weapon_type_source( $product_id ) {
+	public static function weapon_type_info( $product_id ) {
 		$t = (string) self::meta( $product_id, 'waffenart' );
 		if ( isset( self::WEAPON_TYPES[ $t ] ) ) {
-			return array( $t, 'feld', '' );
+			return array( 'art' => $t, 'quelle' => 'feld', 'vermutung' => $t, 'grund' => 'Feld «Waffenart»' );
 		}
 		$pid   = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : $product_id;
 		$names = wp_get_post_terms( $pid, 'product_cat', array( 'fields' => 'names' ) );
-		foreach ( is_wp_error( $names ) ? array() : $names as $n ) {
-			if ( preg_match( '/pistol|revolver/i', $n ) ) {
-				return array( 'pistole', 'kategorie', wp_specialchars_decode( (string) $n ) );
+		$faust = array();
+		$lang  = array();
+		foreach ( is_wp_error( $names ) ? array() : (array) $names as $n ) {
+			$n = trim( html_entity_decode( (string) $n, ENT_QUOTES, 'UTF-8' ) );
+			if ( in_array( $n, self::KAT_FAUST, true ) ) {
+				$faust[] = $n;
+			} elseif ( in_array( $n, self::KAT_LANG, true ) ) {
+				$lang[] = $n;
 			}
 		}
-		return array( 'langwaffe', 'standard', '' );
+		$brace = 'yes' === (string) self::meta( $product_id, 'brace' ) || ( 'no' !== (string) self::meta( $product_id, 'brace' ) && preg_match( '/\bbrace\b|stabili[sz]er/i', (string) get_the_title( $pid ) ) );
+		if ( $faust && ! $lang ) {
+			return array( 'art' => 'pistole', 'quelle' => 'kategorie', 'vermutung' => 'pistole', 'grund' => 'Kategorie «' . $faust[0] . '»' );
+		}
+		if ( $lang && ! $faust && ! $brace ) {
+			return array( 'art' => 'langwaffe', 'quelle' => 'kategorie', 'vermutung' => 'langwaffe', 'grund' => 'Kategorie «' . $lang[0] . '»' );
+		}
+		if ( $faust && $lang ) {
+			$grund = 'Kategorien «' . $faust[0] . '» und «' . $lang[0] . '» widersprechen sich';
+			$verm  = 'pistole';
+		} elseif ( $lang ) {
+			$grund = 'Kategorie «' . $lang[0] . '», aber mit Brace';
+			$verm  = 'pistole';
+		} else {
+			$grund = 'keine Kategorie mit Waffenart';
+			$verm  = 'langwaffe'; // wie bis 1.0.28: «pistol»/«revolver» im Namen einer Kategorie, sonst Langwaffe
+			foreach ( is_wp_error( $names ) ? array() : (array) $names as $n ) {
+				if ( preg_match( '/pistol|revolver/i', (string) $n ) ) {
+					$verm = 'pistole';
+				}
+			}
+		}
+		return array( 'art' => '', 'quelle' => 'abklaerung', 'vermutung' => $verm, 'grund' => $grund );
 	}
 
 	/** Lampe/Laser aus dem Namen erkennen: Scout, M600, Rail Mount = Langwaffe; TLR-7, X300, XC1 = Kurzwaffe; sonst beide. */
