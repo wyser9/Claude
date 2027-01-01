@@ -345,9 +345,19 @@ const views = [
 			return out;
 		});
 		// 1.0.20 (Julia 14.12.): Storno-Satz vor dem Warenkorb, genau einmal sichtbar (Handy: Leiste, Desktop: Zusammenfassung).
-		const st20 = await page.evaluate(() => {
+		const st20 = await page.evaluate(async () => {
+			// 1.0.28: oben (Computer: Satz in der mitlaufenden Zusammenfassung) und bei der Zusammenfassung (Leiste weg) prüfen.
+			const tick = () => new Promise(r => setTimeout(r, 120));
+			window.scrollTo(0, 0); await tick();
+			const count = () => [document.querySelector('.ak-bar-storno'), document.querySelector('.ak-bestellung-satz')].filter(el => { if (!el || el.hidden || getComputedStyle(el).display === 'none' || !el.getClientRects().length) { return false; } const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.textContent.trim() === 'Storno und Rückgabe ausgeschlossen, sobald wir beim Lieferanten bestellt haben.'; }).length;
+			const oben = count();
+			document.querySelector('.ak-summary .ak-add').scrollIntoView({ block: 'center' }); await tick();
+			const unten = count();
+			window.scrollTo(0, 0); await tick();
+			if (oben !== 1 || unten !== 1) { return { fails: ['Storno-Satz oben ' + oben + '×, bei der Zusammenfassung ' + unten + '× sichtbar statt je 1×'], oben, unten }; }
 			const S = 'Storno und Rückgabe ausgeschlossen, sobald wir beim Lieferanten bestellt haben.';
-			const vis = el => !!el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+			// 1.0.28 (Runde 01.01.): am Computer trägt auch die mitlaufende Zusammenfassung den Satz; gezählt wird im Fenster.
+			const vis = el => { if (!el || el.hidden || getComputedStyle(el).display === 'none' || !el.getClientRects().length) { return false; } const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 			const bar = document.querySelector('.ak-bar-storno');
 			const sum = document.querySelector('.ak-bestellung-satz');
 			const n = [bar, sum].filter(el => vis(el) && el.textContent.trim() === S).length;

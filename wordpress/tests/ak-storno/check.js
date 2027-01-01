@@ -49,7 +49,14 @@ async function run(browser, url, view, satz) {
 		ok(!s.satzVis, view.name + ': Satz nicht doppelt in der Zusammenfassung');
 	} else {
 		ok(s.bVis && s.bText.indexOf(satz) === 0, view.name + ': Satz über dem Knopf: «' + s.bText + '»');
-		ok(!s.barVis, view.name + ': Leiste ohne Satz');
+		// 1.0.28 (Runde 01.01.): mitlaufende Zusammenfassung trägt den Satz, solange der Knopf der Zusammenfassung unten
+		// ausserhalb liegt; steht die Zusammenfassung im Fenster, ist die Leiste weg.
+		await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
+		const oben = await st();
+		ok(oben.barVis && oben.barText === satz, view.name + ': mitlaufende Zusammenfassung mit Satz: «' + oben.barText + '»');
+		await page.evaluate(() => document.querySelector('.ak-summary .ak-add').scrollIntoView({ block: 'center' })); await page.waitForTimeout(150);
+		const unten = await st();
+		ok(!unten.barVis, view.name + ': Leiste weg, wenn die Zusammenfassung im Fenster steht');
 	}
 	ok(/voraussichtlich/.test(satz) === /voraussichtlich/.test(s.bText + s.barText), view.name + ': «voraussichtlich» genau mit Zeitraum');
 	const liefer = satz === SATZ_MIT ? 'Auf Bestellung, voraussichtlich lieferbar im Februar 2027' : 'Auf Bestellung';

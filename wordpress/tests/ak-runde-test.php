@@ -1,0 +1,56 @@
+<?php
+/**
+ * 1.0.28, Runde 01.01. (Pascal, Viktor): Verbesserungen aus der Abbruch-Analyse.
+ * Aufruf: php wordpress/tests/ak-runde-test.php
+ * Baut Testseiten mit ak-mobile/gen.php und prüft sie mit Playwright (ak-runde/check.js) am Computer und am Handy.
+ * Screenshots: AK_SHOTS (Ordner), sonst temporär.
+ */
+$root   = dirname( __DIR__, 2 );
+$plugin = $root . '/wordpress/armatum-konfigurator';
+$count  = 0;
+$fails  = 0;
+function check( $label, $ok ) {
+	global $count, $fails;
+	$count++;
+	if ( ! $ok ) {
+		$fails++;
+	}
+	echo ( $ok ? 'ok      ' : 'FEHLER  ' ) . $label . "\n";
+}
+$tmp = sys_get_temp_dir() . '/ak-runde-' . getmypid();
+@mkdir( $tmp );
+/** Testseite bauen: $env = Umgebungsvariablen für gen.php. */
+function seite( $name, $env ) {
+	global $tmp, $root, $plugin;
+	$e = '';
+	foreach ( $env as $k => $v ) {
+		$e .= $k . '=' . escapeshellarg( $v ) . ' ';
+	}
+	exec( 'cd ' . escapeshellarg( $tmp ) . ' && ' . $e . 'php ' . escapeshellarg( $root . '/wordpress/tests/ak-mobile/gen.php' ) . ' ' . escapeshellarg( $plugin ) . ' ' . escapeshellarg( $tmp . '/' . $name ) . ' 1 2>&1', $o, $rc );
+	check( 'Testseite ' . $name . ( $rc ? ': ' . implode( ' ', $o ) : '' ), 0 === $rc );
+}
+$bestell = array( 'AK_WAFFE_LAGER' => 'onbackorder', 'AK_LIEFERTERMIN' => 'im Februar 2027' );
+
+// P1: mitlaufende Zusammenfassung am Computer
+seite( 'p1-aktiv.html', $bestell );
+seite( 'p1-leer.html', $bestell + array( 'AK_RESTORE' => '' ) );
+seite( 'p1-lager.html', array( 'AK_WAFFE_LAGER' => 'instock' ) );
+$css = (string) file_get_contents( $plugin . '/assets/konfigurator.css' );
+check( 'P1 CSS: Leiste am Computer nur mit body.ak-desk-bar', false !== strpos( $css, 'body.ak-desk-bar .ak-bar {' ) && false !== strpos( $css, '.ak-bar { display: none; }' ) );
+check( 'P1 CSS: Lieferzeit-Zeile am Handy aus', false !== strpos( $css, '@media (max-width: 860px) { .ak-bar-liefer { display: none !important; } }' ) );
+
+exec( 'command -v node', $o2, $has_node );
+if ( 0 !== $has_node ) {
+	echo "Browserteil übersprungen: node fehlt.\n";
+} else {
+	$np    = trim( (string) shell_exec( 'npm root -g 2>/dev/null' ) );
+	$shots = getenv( 'AK_SHOTS' ) ? getenv( 'AK_SHOTS' ) : $tmp;
+	$cmd   = ( $np ? 'NODE_PATH=' . escapeshellarg( $np ) . ' ' : '' ) . 'node ' . escapeshellarg( __DIR__ . '/ak-runde/check.js' ) . ' ' . escapeshellarg( $tmp ) . ' ' . escapeshellarg( $shots ) . ' 2>&1';
+	exec( $cmd, $o3, $r3 );
+	echo implode( "\n", $o3 ) . "\n";
+	check( 'Browser: ak-runde/check.js', 0 === $r3 );
+}
+array_map( 'unlink', glob( $tmp . '/*' ) ?: array() );
+@rmdir( $tmp );
+echo "\n{$count} Prüfungen, {$fails} Fehler\n";
+exit( $fails ? 1 : 0 );

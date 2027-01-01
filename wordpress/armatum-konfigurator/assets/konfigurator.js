@@ -877,6 +877,7 @@
 		var svg = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.6 2H21l-2.6 8.4a2 2 0 0 1-1.9 1.4H8.2a2 2 0 0 1-1.9-1.5L3.7 4H2V2h3a1 1 0 0 1 .9.7L6.3 4z"/></svg>';
 		this.$bar = $('<div class="ak-bar" role="region" aria-label="Paket">' +
 			'<p class="ak-bar-hint" role="status"></p>' +
+			'<p class="ak-bar-liefer" hidden></p>' + // 1.0.28 (Runde 01.01.): Lieferzeit der Waffe, nur Computer
 			'<p class="ak-bar-storno" hidden></p>' +
 			'<div class="ak-bar-row">' +
 			'<span class="ak-bar-total"></span>' +
@@ -891,6 +892,7 @@
 		this.$root.on('focusin', TYPE, function () { $(document.documentElement).addClass('ak-typing'); })
 			.on('focusout', TYPE, function () { setTimeout(function () { if (!$(document.activeElement).is(TYPE)) { $(document.documentElement).removeClass('ak-typing'); } }, 50); });
 		this.checkBar();
+		this.initDeskBar(); // 1.0.28 (Runde 01.01., Viktor Ja): mitlaufende Zusammenfassung am Computer
 		var root = document.documentElement;
 		var bar = this.$bar[0];
 		var measure = function () {
@@ -908,6 +910,44 @@
 			sync();
 			if (window.MutationObserver) { new MutationObserver(sync).observe(fc, { childList: true, characterData: true, subtree: true }); }
 		}
+	};
+
+	/**
+	 * 1.0.28 (Runde 01.01., Viktor Ja): Am Computer (ab 861 px) dieselbe Leiste als mitlaufende Zusammenfassung unten über
+	 * der Spalte mit der Auswahl: Lieferzeit, Storno-Satz (erst bei aktivem Knopf), Erwerbs-Kurzhinweis, Total, Paket-Knopf,
+	 * Warenkorb. Sichtbar, solange der Paket-Knopf der Zusammenfassung noch nicht im Fenster war (darunter oder nicht
+	 * erreicht); steht die Zusammenfassung im Fenster oder ist man darüber hinaus, verschwindet sie (nichts doppelt, nichts
+	 * über Formularen oder Fusszeile). Position per CSS-Variablen (--ak-desk-left, --ak-desk-w), Handy unverändert.
+	 */
+	Konfigurator.prototype.initDeskBar = function () {
+		var self = this;
+		if (!this.$bar || !window.matchMedia) { return; }
+		var mq = window.matchMedia('(min-width: 861px)');
+		var sum = this.$root.find('.ak-summary .ak-add')[0];
+		var panel = this.$root.find('.ak-panel')[0];
+		var bar = this.$bar[0];
+		var body = $(document.body);
+		var apply = function () {
+			var on = false;
+			if (mq.matches && sum && panel) {
+				var s = sum.getBoundingClientRect();
+				var p = panel.getBoundingClientRect();
+				var H = window.innerHeight || document.documentElement.clientHeight;
+				// Knopf der Zusammenfassung noch unterhalb des Fensters und Auswahl-Spalte im Fenster.
+				on = s.top > H - 8 && p.top < H && p.bottom > 0;
+				if (on) {
+					bar.style.setProperty('--ak-desk-left', Math.round(p.left) + 'px');
+					bar.style.setProperty('--ak-desk-w', Math.round(p.width) + 'px');
+				}
+			}
+			if (on !== body.hasClass('ak-desk-bar')) { body.toggleClass('ak-desk-bar', on); }
+		};
+		this.deskBar = apply;
+		var queued = false;
+		var q = function () { if (queued) { return; } queued = true; (window.requestAnimationFrame || setTimeout)(function () { queued = false; apply(); }); };
+		$(window).on('scroll resize', q);
+		if (window.ResizeObserver) { new ResizeObserver(q).observe(this.$root[0]); }
+		apply();
 	};
 
 	/**
@@ -1848,7 +1888,14 @@
 		} else {
 			$best.empty().prop('hidden', true);
 		}
-		if (this.$bar) { this.$bar.find('.ak-bar-storno').text(text).prop('hidden', !text); }
+		if (this.$bar) {
+			this.$bar.find('.ak-bar-storno').text(text).prop('hidden', !text);
+			// 1.0.28 (Runde 01.01.): Lieferzeit der Waffe in der Leiste (nur Computer, CSS). Steht der Storno-Satz zur Waffe,
+			// nennt er die Lieferzeit schon; ohne Waffe (Schalter) keine Zeile.
+			var lief = !this.own && this.cfg.lieferWaffe && !(text && text === this.cfg.bestellWaffe) ? 'Lieferzeit Waffe: ' + this.cfg.lieferWaffe : '';
+			this.$bar.find('.ak-bar-liefer').text(lief).prop('hidden', !lief);
+		}
+		if (this.deskBar) { this.deskBar(); }
 	};
 
 	/** Auswahl als Formulardaten (für Warenkorb und Meldung). */
