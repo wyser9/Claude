@@ -150,3 +150,12 @@ Anlass: Am 01.01.2027 um 22:00 sperrte Hostpoint armatum.ch mit einem Passwort. 
 - Vollprüfungen laufen nur nachts, in Etappen zu 50.
 - Cloudflare begrenzt zusätzlich: 6 Abrufe pro 10 s pro IP auf /konfigurator und /wp-json/wc/store/v1/products. Warenkorb und Kasse sind ausgenommen.
 - Ein stündlicher Verfügbarkeits-Check (Sven) meldet jeden Status ausser 200 sofort an Viktor.
+
+### Technisch statt Disziplin (Inhaber 01.01.2027: «sowas darf nie wieder passieren»)
+
+1. **Gemeinsames Skript, Pflicht für jeden Serienabruf** (mehr als 5 Abrufe hintereinander): `/mnt/project-files/it/live-abruf/live_abruf.py`. Diese Regeln sind fest eingebaut: nur **ein Live-Lauf gleichzeitig über alle Teams** (Sperrdatei), 10 s Abstand (6 pro Minute), höchstens 300 Abrufe pro Lauf und 600 pro Tag für alle Teams zusammen, **Abbruch beim ersten 5xx oder 429 mit 30 Minuten Sperre für alle**, Protokoll jedes Abrufs in `state/log-JJJJ-MM-TT.tsv`. Eigene Schleifen mit curl, requests oder dem Connector sind verboten.
+2. **Grosse Prüfungen nie live:** Vollprüfungen (alle Waffen, alle Produkte, Suchtests) laufen gegen den nächtlichen Katalog-Export in `/mnt/project-files/shop/katalog-export/` oder gegen eine lokale Testkopie (WordPress Playground, wie bei den Plugin-Tests). Live wird höchstens eine Stichprobe von 20 Seiten geprüft.
+3. **Ausnahmen gibt nur Sven frei,** vorher und schriftlich: Datei `state/freigabe-sven.txt` mit Ablaufzeit und Obergrenze.
+4. **Kontrolle:** Sven vergleicht täglich die Cloudflare-Zahlen mit dem Protokoll des Skripts. Liegen Abrufe ausserhalb des Skripts vor, ist das ein Fall für das Fehlerregister. Dazu kommen das Rate-Limit in Cloudflare und der stündliche Verfügbarkeits-Check.
+
+Grenze der Technik: Ein Team kann das Skript technisch umgehen. Das verhindern das Cloudflare-Limit pro Lauf, der tägliche Abgleich durch Sven und der Eintrag im Register.
