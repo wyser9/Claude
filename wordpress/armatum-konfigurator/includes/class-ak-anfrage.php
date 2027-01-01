@@ -38,7 +38,7 @@ class AK_Anfrage {
 	 */
 	const AUSNAHME_KNOPF = 'Paket als Anfrage senden';
 	const AUSNAHME_LEISTE = 'Als Anfrage senden'; // kürzer für die Leiste
-	const AUSNAHME_SATZ  = 'Wir prüfen deine Unterlagen und melden uns.';
+	const AUSNAHME_SATZ  = 'Unverbindlich: Wir prüfen deine Anfrage und melden uns.';
 
 	public static function init() {
 		add_action( 'wc_ajax_ak_anfrage', array( __CLASS__, 'ajax' ) );

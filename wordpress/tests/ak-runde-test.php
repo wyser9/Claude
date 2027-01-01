@@ -54,7 +54,7 @@ check( 'P2 PHP: Freiraum der Waffe in den Daten', false !== strpos( (string) fil
 // P4: Waffe mit Ausnahmebewilligung
 seite( 'p4-ausnahme.html', array( 'AK_AUSNAHME' => '1' ) );
 require_once $plugin . '/includes/class-ak-anfrage.php';
-check( 'P4 Texte als Konstanten (Julia prüft)', 'Paket als Anfrage senden' === AK_Anfrage::AUSNAHME_KNOPF && 'Wir prüfen deine Unterlagen und melden uns.' === AK_Anfrage::AUSNAHME_SATZ );
+check( 'P4 Texte als Konstanten (Julia prüft)', 'Paket als Anfrage senden' === AK_Anfrage::AUSNAHME_KNOPF && 'Unverbindlich: Wir prüfen deine Anfrage und melden uns.' === AK_Anfrage::AUSNAHME_SATZ );
 check( 'P4 Server liefert ausnahme im Erwerb-Aufruf', false !== strpos( (string) file_get_contents( $plugin . '/includes/class-ak-frontend.php' ), "'ausnahme'      => ! empty( \$r['waffe_ausnahme'] )," ) );
 
 // P5: Geschlossene Tage beim Zurücklegen (Uhr im Browser auf Do 20.05.2027)

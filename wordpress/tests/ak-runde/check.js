@@ -253,7 +253,7 @@ const sections = {
 		}
 	},
 	async p4(browser) {
-		const SATZ = 'Wir prüfen deine Unterlagen und melden uns.';
+		const SATZ = 'Unverbindlich: Wir prüfen deine Anfrage und melden uns.';
 		const st = (page) => page.evaluate(() => {
 			const vis = el => !!el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
 			const add = document.querySelector('.ak-summary .ak-add'), anf = document.querySelector('.ak-summary .ak-anf-direkt');
