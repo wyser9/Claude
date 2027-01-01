@@ -1508,18 +1508,27 @@ class AK_Data {
 
 	/** Waffenart: Feld, sonst aus der Kategorie (Pistole, Revolver), sonst Langwaffe. */
 	public static function weapon_type( $product_id ) {
+		return self::weapon_type_source( $product_id )[0];
+	}
+
+	/**
+	 * Waffenart mit Herkunft (Runde 3, 01.01.2027, für den Setup-Check): array( Art, Quelle, Kategorie ).
+	 * Quelle 'feld' = Feld «Waffenart», 'kategorie' = Kategorie mit «pistol»/«revolver» im Namen (Name in [2]),
+	 * 'standard' = keine Angabe, Langwaffe angenommen. Rechnet wie bis 1.0.28 weapon_type().
+	 */
+	public static function weapon_type_source( $product_id ) {
 		$t = (string) self::meta( $product_id, 'waffenart' );
 		if ( isset( self::WEAPON_TYPES[ $t ] ) ) {
-			return $t;
+			return array( $t, 'feld', '' );
 		}
 		$pid   = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : $product_id;
 		$names = wp_get_post_terms( $pid, 'product_cat', array( 'fields' => 'names' ) );
 		foreach ( is_wp_error( $names ) ? array() : $names as $n ) {
 			if ( preg_match( '/pistol|revolver/i', $n ) ) {
-				return 'pistole';
+				return array( 'pistole', 'kategorie', wp_specialchars_decode( (string) $n ) );
 			}
 		}
-		return 'langwaffe';
+		return array( 'langwaffe', 'standard', '' );
 	}
 
 	/** Lampe/Laser aus dem Namen erkennen: Scout, M600, Rail Mount = Langwaffe; TLR-7, X300, XC1 = Kurzwaffe; sonst beide. */

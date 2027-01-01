@@ -187,6 +187,7 @@ class AK_Rest {
 			'mmPerPx'  => round( AK_Data::scale( $id ), 4 ),
 			'ready'    => AK_Data::is_ready( $id ),
 			'warn'     => array_values( $warn ),
+			'setup_warn' => 'waffe' === $role ? array_values( AK_Erwerb::setup_warnungen( $id ) ) : array(), // Runde 3 (01.01.2027)
 			'checked'  => (string) get_post_meta( $id, '_ak_checked', true ),
 			'cats'     => wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'names' ) ),
 			'attrs'    => $p ? array(

@@ -222,6 +222,39 @@ class AK_Erwerb {
 		return $m[0] ? (int) max( array_map( 'intval', $m[0] ) ) : 0;
 	}
 
+	/** Kategorien, die eine Waffe eindeutig als Faustfeuerwaffe einordnen (Setup-Check, Runde 3). */
+	const KATEGORIEN_FAUST = array( 'Pistolen', 'Revolver' );
+
+	/**
+	 * Setup-Check einer Waffe (Runde 3, 01.01.2027): Angaben, ohne die die Erwerbsprüfung womöglich falsch rechnet.
+	 * Schlüssel => Text fürs Admin (Produkt-Box, Prüfliste, REST). Ändert nichts an der Rechnung.
+	 *  magazin:   weder Feld «Magazin» noch Attribut «Magazinkapazität» (Magazingrenze nicht prüfbar).
+	 *  waffenart: Feld leer und die Art nur geraten: aus einer mehrdeutigen Kategorie (z.B. «Pistolenkaliber-Karabiner
+	 *             (PCC)» → Pistole) oder Langwaffe angenommen bei Pistolenkaliber.
+	 *  funktion:  Funktionsweise weder im Feld noch aus Kategorie, Name oder Plattform erkennbar.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function setup_warnungen( $weapon_id ) {
+		if ( 'waffe' !== AK_Data::role( $weapon_id ) ) {
+			return array();
+		}
+		$out = array();
+		if ( self::magazine( $weapon_id ) <= 0 ) {
+			$out['magazin'] = 'Magazinkapazität fehlt (Feld «Magazin [Schuss]» leer, kein Attribut «Magazinkapazität»): Die Erwerbsprüfung kann die Magazingrenze nicht prüfen.';
+		}
+		$src = AK_Data::weapon_type_source( $weapon_id );
+		if ( 'kategorie' === $src[1] && ! in_array( $src[2], self::KATEGORIEN_FAUST, true ) ) {
+			$out['waffenart'] = 'Waffenart nicht gesetzt: aus der Kategorie «' . $src[2] . '» als Pistole angenommen. Bitte im Feld «Waffenart» prüfen und setzen.';
+		} elseif ( 'standard' === $src[1] && in_array( 'pistole', AK_Data::caliber_classes( $weapon_id ), true ) ) {
+			$out['waffenart'] = 'Waffenart nicht gesetzt: Pistolenkaliber, als Langwaffe angenommen. Bitte im Feld «Waffenart» prüfen und setzen.';
+		}
+		if ( '' === self::function_type( $weapon_id ) ) {
+			$out['funktion'] = 'Funktionsweise unbekannt: bitte im Feld «Funktionsweise» setzen (sonst «Abklärung durch Armatum»).';
+		}
+		return $out;
+	}
+
 	/** Funktionsweise: Feld, sonst Kategorie, sonst Plattform/Waffenart, sonst '' (unbekannt). */
 	public static function function_type( $weapon_id ) {
 		$f = (string) AK_Data::meta( $weapon_id, 'funktion' );

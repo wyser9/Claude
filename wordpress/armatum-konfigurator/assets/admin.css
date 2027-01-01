@@ -9,6 +9,7 @@
 .ak-box .ak-canvas.ak-picking img { cursor: crosshair; outline: 2px dashed #d63638; }
 .ak-box .ak-marker { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; color: #fff; font: bold 11px/18px sans-serif; text-align: center; pointer-events: none; box-shadow: 0 0 0 2px #fff; }
 .ak-box .ak-status { font-weight: 600; }
+.ak-box .ak-setup-warn { margin: .3em 0; padding: .4em .6em; background: #fcf9e8; border-left: 4px solid #dba617; } /* Runde 3: Setup-Check Erwerb */
 .ak-box .ak-only-waffe, .ak-box .ak-only-optik, .ak-box .ak-only-montage, .ak-box .ak-only-zubehoer { display: none !important; }
 .ak-box[data-role="zubehoer"] .ak-only-zubehoer { display: inline-flex !important; }
 .ak-box[data-role="zubehoer"] p.ak-only-zubehoer { display: flex !important; }

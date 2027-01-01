@@ -379,5 +379,31 @@ check( 'P4: Kundenwaffe zählt nicht (nicht gekauft)', AK_Erwerb::for_selection(
 product( 90, 'Testwaffe kantonal', array( 'role' => 'waffe', 'plattform' => 'repetierer' ), array(), array( 'Repetierer' ), array( 658, 272 ) );
 check( 'P4: kantonale Ausnahmebewilligung = waffe_ausnahme', run( 90, array() )['waffe_ausnahme'], true );
 
+// --- Runde 3 (01.01.2027): Setup-Check Erwerb (Magazin, Waffenart, Funktion) ----------------------------------------
+// Wie B&T SPC9 (BT-500001) vor der Korrektur: PCC-Kategorie, Magazin leer, Waffenart leer.
+product( 91, 'B&T SPC9 Selbstladekarabiner', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19mm / 9mm Para', 'pa_art' => 'Halbautomat' ), array( 'Brügger &amp; Thomet', 'Pistolenkaliber-Karabiner (PCC)' ) );
+$sw = AK_Erwerb::setup_warnungen( 91 );
+check( 'Setup: SPC9 ohne Magazin = Warnung magazin', isset( $sw['magazin'] ), true );
+check( 'Setup: SPC9 aus PCC-Kategorie als Pistole geraten = Warnung waffenart', isset( $sw['waffenart'] ) && false !== strpos( $sw['waffenart'], '«Pistolenkaliber-Karabiner (PCC)» als Pistole' ), true );
+check( 'Setup: Herkunft der Waffenart = Kategorie', AK_Data::weapon_type_source( 91 ), array( 'pistole', 'kategorie', 'Pistolenkaliber-Karabiner (PCC)' ) );
+check( 'Setup: weapon_type() rechnet unverändert', AK_Data::weapon_type( 91 ), 'pistole' );
+check( 'Setup: «Selbstlade» im Namen = Halbautomat, keine Warnung funktion', isset( $sw['funktion'] ), false );
+// Nach der Korrektur (wie heute im Shop): Magazin 30, Waffenart Langwaffe.
+product( 92, 'B&T SPC9 Selbstladekarabiner', array( 'role' => 'waffe', 'magazin' => '30', 'waffenart' => 'langwaffe' ), array( 'pa_kaliber' => '9x19mm / 9mm Para' ), array( 'Pistolenkaliber-Karabiner (PCC)' ) );
+check( 'Setup: SPC9 korrigiert = keine Warnung', AK_Erwerb::setup_warnungen( 92 ), array() );
+// Magazin aus dem Attribut genügt; eindeutige Kategorie «Pistolen» ist keine Warnung.
+product( 93, 'Glock 19 Gen5', array( 'role' => 'waffe' ), array( 'pa_magazinkapazitaet' => '15 (17)', 'pa_kaliber' => '9mm Para' ), array( 'Pistolen' ) );
+check( 'Setup: Pistole mit Attribut Magazinkapazität = keine Warnung', AK_Erwerb::setup_warnungen( 93 ), array() );
+// Pistolenkaliber ohne Feld und ohne Pistolen-Kategorie: als Langwaffe geraten.
+product( 94, 'Testkarabiner 9mm Halbautomat', array( 'role' => 'waffe', 'magazin' => '10' ), array( 'pa_kaliber' => '9mm Para' ), array( 'Testmarke' ) );
+$sw = AK_Erwerb::setup_warnungen( 94 );
+check( 'Setup: Pistolenkaliber als Langwaffe geraten = Warnung waffenart', isset( $sw['waffenart'] ) && false !== strpos( $sw['waffenart'], 'als Langwaffe angenommen' ), true );
+check( 'Setup: Halbautomat im Namen = keine Warnung funktion', isset( $sw['funktion'] ), false );
+// Gewehrkaliber ohne Feld (Langwaffe angenommen) ist plausibel: keine Warnung Waffenart; Repetierer ohne Funktion = Warnung.
+product( 95, 'Testbüchse .308', array( 'role' => 'waffe', 'magazin' => '5' ), array( 'pa_kaliber' => '.308 Win' ), array( 'Testmarke' ) );
+check( 'Setup: Gewehrkaliber ohne Feld = nur Warnung funktion', array_keys( AK_Erwerb::setup_warnungen( 95 ) ), array( 'funktion' ) );
+product( 96, 'Testoptik', array( 'role' => 'optik' ) );
+check( 'Setup: nur für Waffen', AK_Erwerb::setup_warnungen( 96 ), array() );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

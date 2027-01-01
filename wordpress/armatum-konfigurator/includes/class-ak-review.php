@@ -227,6 +227,9 @@ class AK_Review {
 						<?php foreach ( $warn as $w ) : ?>
 							<span class="ak-review-warn"><?php echo esc_html( $labels[ $w ] ?? $w ); ?></span>
 						<?php endforeach; ?>
+						<?php foreach ( 'waffe' === $r ? AK_Erwerb::setup_warnungen( $id ) : array() as $w ) : // Runde 3: Setup-Check Erwerb ?>
+							<span class="ak-review-warn ak-setup-warn"><?php echo esc_html( $w ); ?></span>
+						<?php endforeach; ?>
 						<span class="ak-review-actions">
 							<button type="button" class="button button-primary ak-review-ok"><?php echo $check ? 'Geprüft ✔' : 'OK'; ?></button>
 							<a class="button" href="<?php echo esc_url( (string) get_edit_post_link( $id ) ); ?>#ak_konfigurator" target="_blank">Bearbeiten</a>

@@ -394,6 +394,9 @@ class AK_Admin {
 					· Reicht <?php echo esc_html( number_format( AK_Data::optic_depth( $post->ID ), 1, '.', '' ) ); ?> mm unter die Rohrachse<?php echo AK_Data::manual_depth( $post->ID ) > 0 ? ' (von Hand)' : ( AK_Data::point( $post->ID, 'bottom' ) ? '' : ' (geschätzt aus Objektivdurchmesser)' ); ?>
 				<?php endif; ?>
 			</p>
+			<?php foreach ( 'waffe' === $v['role'] ? AK_Erwerb::setup_warnungen( $post->ID ) : array() as $ak_sw ) : // Runde 3 (01.01.2027): Setup-Check Erwerb ?>
+				<p class="ak-setup-warn">⚠ <?php echo esc_html( $ak_sw ); ?></p>
+			<?php endforeach; ?>
 		</div>
 		<?php
 	}
