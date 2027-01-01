@@ -183,16 +183,17 @@ class BWS_Twint {
 	 * sonst eine lückenlose Folge von Transaktionen (z. B. bei Feiertagen), deren Netto-Summe passt.
 	 *
 	 * @param float $amount Gutgeschriebener Betrag.
+	 * @param int   $days   Suchfenster in Tagen (Standard 60).
 	 * @return array|null Lines.
 	 */
-	public static function match_credit( $amount ) {
+	public static function match_credit( $amount, $days = 60 ) {
 		$amount = round( (float) $amount, 2 );
-		foreach ( self::expected( 60 ) as $p ) {
+		foreach ( self::expected( max( 1, (int) $days ) ) as $p ) {
 			if ( abs( round( $p['net'], 2 ) - $amount ) < 0.005 ) {
 				return $p['lines'];
 			}
 		}
-		$ledger = self::ledger( gmdate( 'Y-m-d', time() - 60 * DAY_IN_SECONDS ) );
+		$ledger = self::ledger( gmdate( 'Y-m-d', time() - max( 1, (int) $days ) * DAY_IN_SECONDS ) );
 		$n      = count( $ledger );
 		for ( $end = $n - 1; $end >= 0; $end-- ) {
 			$sum = 0.0;

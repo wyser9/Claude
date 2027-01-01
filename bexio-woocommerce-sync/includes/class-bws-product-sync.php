@@ -437,7 +437,8 @@ class BWS_Product_Sync {
 				$sku = trim( (string) $parent->get_sku( 'edit' ) );
 			}
 		}
-		return $sku;
+		// HTML-Zeichen wie «&amp;» aus Importen nie nach bexio tragen, sonst entsteht ein Doppel (Brunox 31.12.).
+		return html_entity_decode( $sku, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	}
 
 	/**

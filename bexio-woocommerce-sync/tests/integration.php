@@ -940,9 +940,10 @@ t( 'TWINT: Gutschrift am nächsten Werktag', '2026-11-02' === BWS_Twint::payout_
 $exp = BWS_Twint::expected( max( 35, (int) ceil( ( time() - strtotime( '2026-11-01' ) ) / DAY_IN_SECONDS ) + 2 ) ); // Fixe Testdaten vom November: Fenster mitwachsen lassen.
 t( 'TWINT: Gutschrift 09.11. = 1948.42 wie Abrechnung', isset( $exp['2026-11-09'] ) && 9 === count( $exp['2026-11-09']['lines'] ) && abs( $exp['2026-11-09']['net'] - 1948.42 ) < 0.005 && abs( $exp['2026-11-09']['fee'] - 26.68 ) < 0.005, isset( $exp['2026-11-09'] ) ? wp_json_encode( array( $exp['2026-11-09']['net'], $exp['2026-11-09']['fee'] ) ) : '' );
 t( 'TWINT: Gutschrift 04.11. = 294.96', abs( $exp['2026-11-04']['net'] - 294.96 ) < 0.005 );
-$m = BWS_Twint::match_credit( 1948.42 );
+$tw_days = max( 60, (int) ceil( ( time() - strtotime( '2026-11-01' ) ) / DAY_IN_SECONDS ) + 2 ); // Testdaten vom November: Fenster mitwachsen lassen.
+$m = BWS_Twint::match_credit( 1948.42, $tw_days );
 t( 'TWINT: Bankbetrag 1948.42 zugeordnet', is_array( $m ) && 9 === count( $m ) );
-$m2 = BWS_Twint::match_credit( 294.96 + 374.77 );
+$m2 = BWS_Twint::match_credit( 294.96 + 374.77, $tw_days );
 t( 'TWINT: Gutschrift über 2 Tage (Feiertag) gefunden', is_array( $m2 ) && array( 32837, 32947 ) === wp_list_pluck( $m2, 'order_id' ), wp_json_encode( $m2 ) );
 t( 'TWINT: falscher Betrag -> nichts', null === BWS_Twint::match_credit( 1234.56 ) );
 BWS_Settings::save( array( 'twint_payout_mail' => 'yes', 'notify_email' => 'shop@armatum.ch' ) );
@@ -1306,6 +1307,11 @@ BWS_Stock_Import::run();
 t( 'Set N1: Waffe ausverkauft -> Set 0, kein Hinweis', (bool) $wcat && 0 === wc_get_product( $setp->get_id() )->get_stock_quantity() && ! get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ), wp_json_encode( array( (bool) $wcat, wc_get_product( $setp->get_id() )->get_stock_quantity(), get_option( BWS_Stock_Import::OPTION_SET_PROBLEMS ) ) ) );
 wp_delete_post( $pw->get_id(), true );
 delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
+// 1.16.15: SKU mit HTML-Zeichen (Brunox «BRG0,100LUB&amp;COR») wird dekodiert übertragen.
+$ent = new WC_Product_Simple(); $ent->set_props( array( 'name' => 'Brunox Test', 'regular_price' => '11.2' ) ); $ent->save();
+update_post_meta( $ent->get_id(), '_sku', 'BRX0,100LUB&amp;COR' );
+t( 'SKU: HTML-Zeichen dekodiert', 'BRX0,100LUB&COR' === BWS_Product_Sync::intern_code( wc_get_product( $ent->get_id() ) ), BWS_Product_Sync::intern_code( wc_get_product( $ent->get_id() ) ) );
+wp_delete_post( $ent->get_id(), true );
 wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
 $GLOBALS['bws_bexio_articles'][0]['stock_nr'] = 500;

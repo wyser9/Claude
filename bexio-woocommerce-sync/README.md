@@ -287,6 +287,12 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
 
+## 1.16.15
+
+- SKU mit HTML-Zeichen (z. B. «&amp;amp;» statt «&amp;» nach einem Import) wird vor dem Abgleich dekodiert. Sonst legt der Sync ein leeres Doppel in bexio an (Brunox Lub&Cor 31.12.). Bestehende Produkte verknüpfen sich beim nächsten Speichern über 422 mit dem richtigen Artikel.
+
+- Tests: TWINT-Zuordnung mit wachsendem Fenster für die festen November-Testdaten (Test schlug ab 01.01. wegen des 60-Tage-Fensters fehl; Livebetrieb unverändert 60 Tage).
+
 ## 1.16.14 (Ivo zu 1.16.13)
 
 - N1: Eine Waffe als Set-Teil (Seriennummer-Kategorie) gilt nie als «kein Lagerartikel». Sind alle Kopien verkauft, fällt das Set auf 0.
