@@ -1415,3 +1415,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | 01.01.2027 12:14 | Story | Konfigurator P5 Glock 45 Gen6 (76230) mit Holosun EPS Carry (78006898) + Streamlight TLR-7 X (69455); spiegelverkehrte Schlitten-/Griffbeschriftung entfernt | Story 18047615690845284 | gepostet; bexio 01.01.: 76230 1 (Seriennr.-Kopie), 78006898 1, TLR-7 X keine bexio-Zeile, Shop an Lager |
 | 01.01.2027 13:30 | Feed | #61 Neues Jahr, neue Batterie (Werkstatt-Tipp, Optik @holosun) | https://www.instagram.com/p/DhpzoRPIZMl/ + FB-Spiegel | gepostet |
 | 01.01.2027 15:59 | Feed | #58 Werkstatt-Rätsel Teil 2 Auflösung (Holster: @custom_gear.ch) | https://www.instagram.com/p/DhqElNSoby3/ + FB-Spiegel | gepostet |
+| 01.01.2027 16:50 | Story | Newsletter-Story «Einmal im Monat: Werkstatt, Neuheiten, Termine» (ohne Preise) | Story 18133553008879739 | gepostet |
