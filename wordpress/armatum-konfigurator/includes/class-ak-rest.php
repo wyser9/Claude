@@ -63,6 +63,22 @@ class AK_Rest {
 				'permission_callback' => array( __CLASS__, 'can' ),
 			)
 		);
+		// 1.0.28 (Viktor 02.01.2027): Nacht-Export lesen, rechnet nichts neu (AK_Export).
+		register_rest_route(
+			'ak/v1',
+			'/export',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'export' ),
+				'permission_callback' => array( __CLASS__, 'can' ),
+				'args'                => array(
+					'nur'       => array( 'type' => 'string', 'enum' => array( 'zaehlung', 'kopf' ) ),
+					'typ'       => array( 'type' => 'string', 'enum' => array( 'produkt', 'konfig', 'merker' ) ),
+					'seite'     => array( 'type' => 'integer', 'minimum' => 1 ),
+					'pro_seite' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => self::EXPORT_MAX_SEITE ),
+				),
+			)
+		);
 		register_rest_route(
 			'ak/v1',
 			'/setup',
@@ -253,6 +269,61 @@ class AK_Rest {
 			$out['img'] = array( 'url' => $src[0], 'w' => (int) $src[1], 'h' => (int) $src[2] );
 		}
 		return $out;
+	}
+
+	/** 1.0.28: Seitengrösse der Export-Route (Zeilen) und Grenze für die ganze Datei ohne Seiten (entpackt). */
+	const EXPORT_SEITE     = 250;
+	const EXPORT_MAX_SEITE = 1000;
+	const EXPORT_MAX_GANZ  = 8388608;
+
+	/**
+	 * 1.0.28: GET /ak/v1/export. Liest nur die Datei des letzten Nacht-Exports (bzw. die Option ak_export_aktuell).
+	 *  ?nur=zaehlung  Zahlen (eingemessen, sichtbar, ausgeblendet mit Grund) und Stand
+	 *  ?nur=kopf      Kopfzeile der Datei (Stand, Version, Zeilen je Typ, Zählung)
+	 *  ?seite=N[&pro_seite=250][&typ=produkt|konfig|merker]  eine Seite der Zeilen
+	 *  ohne Parameter  die ganze Datei, solange sie entpackt höchstens EXPORT_MAX_GANZ Bytes hat, sonst 413
+	 */
+	public static function export( WP_REST_Request $r ) {
+		$cur = get_option( AK_Export::CURRENT );
+		if ( ! is_array( $cur ) || ! AK_Export::current_file() ) {
+			return new WP_Error( 'ak_kein_export', 'Noch kein Nacht-Export vorhanden (ak_nacht_export läuft um 04:15).', array( 'status' => 404 ) );
+		}
+		$meta = array(
+			'stand'   => $cur['stand'],
+			'bytes'   => $cur['bytes'],
+			'roh'     => $cur['roh'],
+			'zeilen'  => $cur['zeilen'],
+			'etappen' => $cur['etappen'],
+			'dauer_s' => $cur['dauer_s'],
+			'peak_mb' => $cur['peak_mb'],
+		);
+		if ( 'zaehlung' === $r['nur'] ) {
+			return array( 'stand' => $cur['stand'], 'zaehlung' => $cur['zaehlung'], 'datei' => $meta );
+		}
+		$typ = (string) $r['typ'];
+		if ( 'kopf' === $r['nur'] ) {
+			$d = AK_Export::read( 'merker', 0, 1 );
+			return array( 'kopf' => $d ? $d[0] : null, 'datei' => $meta );
+		}
+		$n = '' === $typ ? array_sum( (array) $cur['zeilen'] ) : (int) ( $cur['zeilen'][ $typ ] ?? 0 );
+		if ( ! $r['seite'] ) {
+			if ( (int) $cur['roh'] > self::EXPORT_MAX_GANZ ) {
+				return new WP_Error( 'ak_export_gross', 'Datei zu gross für einen Abruf, bitte mit ?seite= lesen.', array( 'status' => 413, 'zeilen' => $n, 'pro_seite' => self::EXPORT_SEITE ) );
+			}
+			$d = AK_Export::read( $typ );
+			return array( 'kopf' => $d[0], 'seite' => 1, 'seiten' => 1, 'pro_seite' => $n, 'zeilen_gesamt' => $n, 'zeilen' => $d[1] );
+		}
+		$pro = $r['pro_seite'] ? (int) $r['pro_seite'] : self::EXPORT_SEITE;
+		$s   = (int) $r['seite'];
+		$d   = AK_Export::read( $typ, ( $s - 1 ) * $pro, $pro );
+		return array(
+			'kopf'          => $d[0],
+			'seite'         => $s,
+			'seiten'        => max( 1, (int) ceil( $n / $pro ) ),
+			'pro_seite'     => $pro,
+			'zeilen_gesamt' => $n,
+			'zeilen'        => $d[1],
+		);
 	}
 
 	public static function products( WP_REST_Request $r ) {

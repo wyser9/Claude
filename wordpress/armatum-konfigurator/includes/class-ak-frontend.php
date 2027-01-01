@@ -1008,32 +1008,61 @@ class AK_Frontend {
 	 * @param int  $part_id      Teil (?teil=) oder 0.
 	 * @param bool $placeholders 1.0.21: Links der Karten als Platzhalter {ak_waffe:ID} (für den Speicher, siehe picker_links).
 	 */
-	public static function build_picker( $part_id, $placeholders = false ) {
+	/**
+	 * Ab 1.0.28 (Nacht-Export, Viktor 02.01.2027): Waffen der Waffenauswahl, genau die Regel von build_picker() (dort
+	 * data-anzahl): eingerichtet und veröffentlicht (weapons()), lieferbar, kaufbar, passt zum Teil, nicht «Auswahl leer».
+	 *
+	 * @param int        $part_id Teil (?teil=) oder 0.
+	 * @param int[]|null $missing Erhält die Waffen ohne aktuellen Merker (zum Nachrechnen).
+	 * @param array|null $weg     Erhält id => Grund der ausgeblendeten Waffen aus weapons(): nicht_lieferbar,
+	 *                            nicht_kaufbar, passt_nicht, keine_optionen.
+	 * @return int[]
+	 */
+	public static function picker_ids( $part_id = 0, &$missing = null, &$weg = null ) {
+		$weg = array();
+		$all = self::weapons();
 		// 1.0.20 (Ivo F2): nicht lieferbare Waffen (outofstock) nicht anbieten. Direktaufruf ?waffe= zeigt den Hinweis.
-		$weapons = array_values( array_filter( self::weapons(), array( 'AK_Data', 'orderable' ) ) );
+		$weapons = array_values( array_filter( $all, array( 'AK_Data', 'orderable' ) ) );
+		foreach ( array_diff( $all, $weapons ) as $w ) {
+			$weg[ (int) $w ] = 'nicht_lieferbar';
+		}
+		unset( $all );
 		// 1.0.24 (H9): Waffen ohne Preis bzw. nicht kaufbar nicht anbieten (wie der Knopf auf der Produktseite).
 		// Ivo H12: Begriffe (Produkttyp) vorher gesammelt laden, Felder sind über weapons() geladen: keine Abfrage je Waffe.
 		if ( $weapons && function_exists( 'update_object_term_cache' ) ) {
 			update_object_term_cache( $weapons, 'product' );
 		}
+		$before  = $weapons;
 		$weapons = array_values( array_filter( $weapons, array( 'AK_Data', 'sellable' ) ) );
-		$part    = $part_id ? wc_get_product( $part_id ) : null;
-		if ( $part ) {
+		foreach ( array_diff( $before, $weapons ) as $w ) {
+			$weg[ (int) $w ] = 'nicht_kaufbar';
+		}
+		if ( $part_id && wc_get_product( $part_id ) ) {
+			$before  = $weapons;
 			$weapons = self::weapons_for_part( $weapons, $part_id );
+			foreach ( array_diff( $before, $weapons ) as $w ) {
+				$weg[ (int) $w ] = 'passt_nicht';
+			}
 		}
 		// Ab 1.0.13: Waffen ohne jede Option nicht anbieten (gleiche Regel wie der Knopf auf der Produktseite).
 		// 1.0.20: für alle Waffen auf einmal (known_empty_map), ohne jede Auswahl zu laden.
 		$missing = array();
 		$empty   = AK_Data::known_empty_map( $weapons, $missing );
-		$weapons = array_values(
-			array_filter(
-				$weapons,
-				function ( $w ) use ( $empty ) {
-					return empty( $empty[ (int) $w ] );
-				}
-			)
-		);
-		unset( $empty );
+		$out     = array();
+		foreach ( $weapons as $w ) {
+			if ( empty( $empty[ (int) $w ] ) ) {
+				$out[] = $w;
+			} else {
+				$weg[ (int) $w ] = 'keine_optionen';
+			}
+		}
+		return $out;
+	}
+
+	public static function build_picker( $part_id, $placeholders = false ) {
+		$missing = array();
+		$weapons = self::picker_ids( $part_id, $missing ); // 1.0.28: Regel in picker_ids() (auch für den Nacht-Export).
+		$part    = $part_id ? wc_get_product( $part_id ) : null;
 		// 1.0.20 (Funnel 14.12.): Waffen ohne Merker erscheinen noch (unbekannt ist nicht leer), WP-Cron rechnet sie
 		// im Hintergrund nach (AK_Data::warm_cache). Danach sind Sackgassen ohne Zubehör ausgeblendet. Ivo F1: Merker
 		// einer älteren Version gelten bis dahin weiter, Sackgassen bleiben also auch nach einer Teil-Änderung weg.

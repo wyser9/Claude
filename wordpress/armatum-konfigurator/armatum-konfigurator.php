@@ -34,6 +34,7 @@ require_once AK_DIR . 'includes/class-ak-settings.php';
 require_once AK_DIR . 'includes/class-ak-auto.php';
 require_once AK_DIR . 'includes/class-ak-report.php';
 require_once AK_DIR . 'includes/class-ak-rest.php';
+require_once AK_DIR . 'includes/class-ak-export.php'; // 1.0.28 (Viktor 02.01.2027): Nacht-Export
 require_once AK_DIR . 'includes/class-ak-review.php';
 
 // 1.0.22 (Ivo B2): Beim Deaktivieren den Speicher der Waffenauswahl ungültig machen. Was sich ändert, solange das Plugin
@@ -42,6 +43,8 @@ register_deactivation_hook(
 	__FILE__,
 	function () {
 		update_option( 'ak_picker_gen', (int) get_option( 'ak_picker_gen', 0 ) + 1, false );
+		wp_clear_scheduled_hook( 'ak_nacht_export' );        // 1.0.28: Nacht-Export
+		wp_clear_scheduled_hook( 'ak_nacht_export_etappe' );
 	}
 );
 
@@ -63,6 +66,7 @@ add_action(
 		AK_Auto::init();
 		AK_Report::init();
 		AK_Rest::init();
+		AK_Export::init();
 		AK_Review::init();
 	}
 );
