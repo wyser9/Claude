@@ -5,7 +5,7 @@
 //  - Mit Kompensator: kein Werksteil mehr sichtbar (rot = 0, kein doppeltes Teil), Kompensator sichtbar und sein hinteres
 //    Ende an der Gewindeschulter M (gleiche x-Position wie der Beginn des Werksteils bei «ak», «flip», «vflip»).
 //  - «alt» (ohne Feld, Schnitt ab M wie seit 1.0.15): nur Information, zeigt den Rest eines Werkskomps hinter M.
-const { chromium } = require('playwright');
+const { chromium } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const fs = require('fs');
 const dir = path.resolve(process.argv[2]);

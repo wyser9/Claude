@@ -1,7 +1,7 @@
 // Aufruf: node check.js <seite-mit-termin.html> <seite-ohne-termin.html>  (Seiten aus ak-mobile/gen.php, AK_RESTORE='',
 // AK_WAFFE_LAGER=onbackorder; erste mit AK_LIEFERTERMIN). Ab 1.0.28 (Julia 31.12.): Storno-Satz erst bei aktivem Knopf,
 // Computer direkt über dem Knopf, Handy in der Leiste; mit «Ich habe die Waffe schon» weg; Lieferzeit in der Zusammenfassung.
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const [mit, ohne] = process.argv.slice(2).map(p => 'file://' + path.resolve(p));
 const REST = 'sind Storno und Rückgabe ausgeschlossen, sobald wir beim Lieferanten bestellt haben.';

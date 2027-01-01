@@ -19,7 +19,7 @@
 //  A2 Senden: Nonce frisch per GET, bei abgelaufener Nonce einmal neu holen; Daten enthalten Auswahl und Link;
 //     Bestätigung «Danke, wir melden uns innert 1 Arbeitstag.»; GA4 paket_anfrage genau einmal, ohne Name/E-Mail/Telefon.
 //  A3 Zweite Anfrage innert einer Minute: Meldung des Servers (429) sichtbar.
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const full = path.resolve(process.argv[2]);
 const leer = path.resolve(process.argv[3]);

@@ -16,6 +16,8 @@
 
 $load = getenv( 'AK_WP_LOAD' );
 $url  = getenv( 'AK_TEST_URL' );
+require_once __DIR__ . '/live-guard.php'; // Live-Sperre (Pascal 02.01.2027): nie ungefragt gegen armatum.ch
+ak_live_guard( (string) $url );
 if ( ! $load || ! file_exists( $load ) || ! $url ) {
 	echo "Übersprungen: AK_WP_LOAD und AK_TEST_URL (laufender Webserver der Testumgebung) nötig.\n";
 	exit( 0 );

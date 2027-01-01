@@ -9,7 +9,7 @@
 // Ab 1.0.13: Meldung nach dem Paket-Knopf mit Warenkorb-Link (ohne Lieferfrist), Erwerbshinweis in der Leiste antippbar
 // (>= 44 px, springt zur Erwerbs-Zusammenfassung unter der Vorschau), Optik-Chips Zielfernrohr/Rotpunkt, Montage-Karten
 // mit Achshöhe, Sortierung nach Passung (AR-Höhe zuerst) und Suche in der Montage-Liste.
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const page_ = path.resolve(process.argv[2]);
 const label = process.argv[3];

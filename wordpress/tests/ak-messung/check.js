@@ -6,7 +6,7 @@
 //  - konfigurator_erwerb_details: «Details» in der Zusammenfassung bzw. «Details ›» in der Leiste, je Ort einmal.
 //  - konfigurator_kaufablauf: Link «So läuft der Kauf ab» / «Kaufablauf ›».
 //  - komponente_gewaehlt mit waffe_name (Dimension war in GA4 «(not set)»).
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const file = 'file://' + path.resolve(process.argv[2]);
 const fails = [];

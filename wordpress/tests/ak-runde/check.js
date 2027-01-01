@@ -9,7 +9,7 @@
 //  P6: Lampe/Laser je nach Slot: unten hängt der Körper unter der Schiene (Klemme oben, nötigenfalls gespiegelt),
 //      seitlich liegt die Körperachse auf dem Seitenpunkt, freigestellt vor dem Handschutz.
 //  P7: Link mit Eltern-ID eines variablen Teils (?teile=): Variante gewählt und in der Vorschau.
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
 const shots = process.argv[3] || dir;

@@ -6,7 +6,7 @@
 //    ak-mask-griff vorhanden und die Fläche der alten Schale ganz gefüllt: höchstens 0.5 % ihrer Pixel werden weiss
 //    (Lücke zwischen Abdeckung und neuem Griff).
 //  - «ohne» (ohne Feld, wie bis 1.0.22): nur Information, zeigt den Rest der Werksschale neben dem senkrechten Griff.
-const { chromium } = require('playwright');
+const { chromium } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const fs = require('fs');
 const dir = path.resolve(process.argv[2]);

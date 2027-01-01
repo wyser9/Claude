@@ -5,7 +5,7 @@
 //    Schlitten nur Platte (dunkel), kein Weiss (Optik schwebt nicht), Lücke so hoch wie die Platte (±1.5 px).
 //  - Langwaffe mit Foto: unverändert wie bis 1.0.23 (Foto sichtbar, keine flache Platte).
 //  - Platzhalter (Bildhinweis winkel): grauer Kasten in Plattenhöhe, Rotpunkt sitzt darauf (kein Weiss dazwischen).
-const { chromium } = require('playwright');
+const { chromium } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const fs = require('fs');
 const dir = path.resolve(process.argv[2]);

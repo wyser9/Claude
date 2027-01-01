@@ -6,7 +6,7 @@
 //  - Vorschau: Basis sitzt auf der Waffe (Unterkante = Optik-Anker), Ringe und Zielfernrohr auf der Basis (Pixel).
 //  - Rotpunkt über Basis mit Magnifier; Rotpunkt direkt auf der Waffe ohne Basis (kein Schritt Basis).
 //  - ?teil=<Basis> wählt eine Optik auf dieser Basis, ?teile=Rotpunkt,Basis,Magnifier stellt alles wieder her.
-const { chromium } = require('playwright');
+const { chromium } = require('../live-guard').playwright(); // Live-Sperre (Pascal 02.01.2027)
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
 const shotdir = process.argv[3] || dir;
