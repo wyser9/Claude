@@ -104,3 +104,8 @@ Mark 01.01. 20:44: Termine OK. #43 NICHT zusammenlegen, verschoben auf Fr 15.01.
 ## Mark 01.01. 21:23
 - Newsletter-Story ab 02.01. mit Nutzen im Text («Einmal im Monat: Occasionen und Angebote zuerst per Mail»), ohne Preise/Prozente (Aufgabe angepasst).
 - #66 zweiter Werkstatt-Tipp im Batterie-Format, Vorschlag «Kälte und Kondenswasser», Fr 08.01. 13:30, Bau am 04.01. zusammen mit #63/#64.
+
+### #67 Werkstatt-Tipp «Warum Matchmunition beim Kleinkaliber den Unterschied macht» (Mark 02.01. 00:26)
+- Anlass: SK .22 LR Rifle Match im Dezember Top-Seller (38 Stk.). Motiv: SK .22 LR Long Range Match 420158 (bexio 01.01.: 20 frei), NICHT Rifle Match 420108 (nur 2 frei).
+- Thema: Streuung, gleichmässige Geschwindigkeit, Temperatur, Lauf/Munition-Abstimmung. Ohne Ladedaten, ohne Preis, ohne Kaufaufruf. Munition -> Stufe 3 Julia + Carla vor dem Posten.
+- Termin-Vorschlag: So 10.01.2027 13:30 (zweiter Werkstatt-Tipp der Woche nach #66 Fr 08.01.). Bestand am Posttag erneut in bexio prüfen. Bild: eigenes Foto (Pascal hat eine leere SK-Packung) oder Herstellerbild mit Credit.
