@@ -114,6 +114,8 @@ class AK_Data {
 		);
 	}
 	public static function item_payload( $id ) { return $GLOBALS['items'][ $id ]; }
+	// Runde 3 (01.01.2027): variables Produkt 200 (nicht im Konfigurator) mit den Varianten 299 (passt nicht) und 202.
+	public static function variations( $id ) { return 200 === (int) $id ? array( 299, 202 ) : array(); }
 	public static function sellable( $id ) { return true; } // 1.0.24 (H14): Waffe mit Preis
 	public static function weapon_slot( $w, $slot ) { return array( 'anchor' => array( 'muendung' => array( 1950, 235 ), 'unten' => array( 1300, 270 ), 'seite' => array( 1300, 235 ), 'vorne' => array( 1700, 270 ), 'schaft' => array( 420, 250 ), 'griff' => array( 740, 270 ) )[ $slot ], 'interfaces' => array( '1/2x28' ) ); }
 	public static function split( $s ) { return array(); }

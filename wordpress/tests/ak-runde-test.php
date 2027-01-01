@@ -73,6 +73,15 @@ foreach ( array( 'unten', 'seite' ) as $sl ) {
 }
 check( 'P6 JS: Lampe/Laser je Slot platziert', false !== strpos( $js, "var FLEX_GROUPS = ['lampe', 'laser'];" ) && false !== strpos( $js, 'flex = flexPlacement(x.item, x.item.slot || x.g.slot);' ) );
 
+// Runde 3, P7: ?teile= mit Eltern-ID eines variablen Produkts (200 → Variante 202)
+seite( 'p7-eltern.html', array( 'AK_RESTORE' => '102,200,202' ) );
+$h7 = (string) file_get_contents( $tmp . '/p7-eltern.html' );
+check( 'P7 Eltern-ID in ?teile= wird zur passenden Variante (ohne Doppel)', false !== strpos( $h7, '"restore":[102,202]' ) );
+seite( 'p7-eltern-allein.html', array( 'AK_RESTORE' => '102,200' ) );
+check( 'P7 Eltern-ID allein wird zur Variante', false !== strpos( (string) file_get_contents( $tmp . '/p7-eltern-allein.html' ), '"restore":[102,202]' ) );
+seite( 'p7-fremd.html', array( 'AK_RESTORE' => '102,777' ) );
+check( 'P7 unbekannte ID bleibt unverändert', false !== strpos( (string) file_get_contents( $tmp . '/p7-fremd.html' ), '"restore":[102,777]' ) );
+
 exec( 'command -v node', $o2, $has_node );
 if ( 0 !== $has_node ) {
 	echo "Browserteil übersprungen: node fehlt.\n";

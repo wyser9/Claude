@@ -248,7 +248,7 @@
 	}
 	/**
 	 * Lage eines Lampen-/Laserbilds im Slot: { item (ggf. gespiegelte Kopie), p (Punkt, der auf den Slot kommt), cut }.
-	 * Rein rechnerisch, testbar über Konfigurator.flexPlacement.
+	 * Rein rechnerisch (Test: ak-runde P6).
 	 */
 	function flexPlacement(item, slot) {
 		var ay = bodyAxisY(item);

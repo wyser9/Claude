@@ -534,6 +534,23 @@ class AK_Frontend {
 		return 0;
 	}
 
+	/**
+	 * Runde 3 (01.01.2027): IDs aus ?teile= wie ?teil= auflösen. Ein variables Produkt (Eltern-ID, z.B. aus einem von Hand
+	 * gebauten Link oder der Produkt-URL) wird zur ersten passenden Variante; bis 1.0.28 blieb es ungewählt und die Vorschau
+	 * zeigte es nicht. Unpassende IDs bleiben, wie sie sind (der Browser übergeht sie wie bisher), doppelte fallen weg.
+	 *
+	 * @return int[]
+	 */
+	public static function resolve_restore( $weapon_id, $restore ) {
+		$out = array();
+		foreach ( (array) $restore as $id ) {
+			$id    = (int) $id;
+			$r     = $id ? self::resolve_part( $weapon_id, $id ) : 0;
+			$out[] = $r ? $r : $id;
+		}
+		return array_values( array_unique( $out ) );
+	}
+
 	private static function in_options( $weapon_id, $part_id ) {
 		$o = AK_Data::options_for_weapon( $weapon_id );
 		if ( array_key_exists( $part_id, $o['optics'] ) || in_array( $part_id, $o['mounts'], true ) || in_array( $part_id, $o['mag_mounts'], true ) ) {
@@ -1483,7 +1500,7 @@ class AK_Frontend {
 			'groups'    => $groups,
 			'adapters'  => $rails,
 			'preselect' => $part_id ? self::resolve_part( $weapon_id, $part_id ) : 0,
-			'restore'   => array_map( 'intval', (array) $restore ),
+			'restore'   => self::resolve_restore( $weapon_id, $restore ), // Runde 3 (01.01.2027): Eltern-ID → Variante
 			'ajaxUrl'   => WC_AJAX::get_endpoint( 'ak_add_package' ),
 			'erwerbUrl' => WC_AJAX::get_endpoint( 'ak_erwerb' ),
 			'reportUrl' => WC_AJAX::get_endpoint( 'ak_report' ),

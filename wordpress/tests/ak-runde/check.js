@@ -8,6 +8,7 @@
 // Runde 3 (01.01.2027):
 //  P6: Lampe/Laser je nach Slot: unten hängt der Körper unter der Schiene (Klemme oben, nötigenfalls gespiegelt),
 //      seitlich liegt die Körperachse auf dem Seitenpunkt, freigestellt vor dem Handschutz.
+//  P7: Link mit Eltern-ID eines variablen Teils (?teile=): Variante gewählt und in der Vorschau.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -383,6 +384,19 @@ const sections = {
 			}
 		}
 		await b2.close();
+	},
+	async p7(browser) {
+		for (const [vname, opts] of [['computer', DESK], ['handy', PHONE]]) {
+			const { ctx, page, errors } = await open(browser, opts, 'p7-eltern-allein.html');
+			const r = await page.evaluate(() => ({
+				stage: [...document.querySelectorAll('.ak-stage .ak-ph, .ak-stage img.ak-layer')].map(e => e.title || e.alt).filter(t => /^B&T/.test(t)).length,
+				checked: [...document.querySelectorAll('.ak-konfigurator input:checked')].some(i => /B&T Mündungsbremse/.test((i.closest('label,.ak-card') || i).textContent)),
+			}));
+			ok(r.stage === 1, 'P7 ' + vname + ': Variante aus Eltern-ID in der Vorschau', r);
+			ok(r.checked, 'P7 ' + vname + ': Variante aus Eltern-ID gewählt', r);
+			ok(!errors.length, 'P7 ' + vname + ': keine JS-Fehler', errors);
+			await ctx.close();
+		}
 	},
 };
 
