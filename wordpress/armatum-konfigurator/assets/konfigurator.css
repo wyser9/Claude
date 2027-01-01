@@ -361,3 +361,14 @@
 .ak-card.ak-card-empfehlung { border-color: #4e5743; box-shadow: inset 3px 0 0 #4e5743; }
 .ak-card-badge { display: inline-block; align-self: flex-start; margin: 0 0 .2em; padding: .05em .5em; border-radius: 3px; background: #4e5743; color: #fff; font-size: .72em; font-weight: 600; letter-spacing: .02em; line-height: 1.5; }
 .ak-card-reason { display: block; margin-top: .15em; color: #4e5743; font-size: .8em; line-height: 1.35; }
+
+/* 1.0.28 (Runde 01.01., P3): Liste nach der Wahl eingeklappt, Zeile mit «ändern». */
+.ak-step.ak-zu > .ak-step-body > .ak-list, .ak-step.ak-zu > .ak-step-body > .ak-filter, .ak-step.ak-zu > .ak-step-body > .ak-type-chips,
+.ak-step.ak-zu > .ak-step-body > .ak-step-note, .ak-step-mount.ak-zu > .ak-mount-filter, .ak-step-mount.ak-zu > .ak-mounts { display: none; }
+.ak-picked { display: flex; align-items: center; gap: .6em; margin: .2em 0 .4em; padding: .45em .6em; border: 1px solid #4e5743; border-radius: 4px; background: #f7f8f4; font-size: .9em; line-height: 1.3; }
+.ak-picked img { flex: none; width: 44px; height: 44px; object-fit: contain; background: #fff; }
+.ak-picked-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.ak-picked-name { font-weight: 600; }
+.ak-picked-price { color: #555; font-size: .92em; }
+.ak-konfigurator .ak-change { flex: none; min-height: 44px; min-width: 44px; margin: 0; padding: 0 .4em; background: none; border: 0; color: #4e5743; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ak-konfigurator .ak-change:hover, .ak-konfigurator .ak-change:focus-visible { color: #3e4535; background: none; }

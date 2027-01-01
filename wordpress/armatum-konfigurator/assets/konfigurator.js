@@ -588,6 +588,7 @@
 			self.setOptic(parseInt(this.value, 10));
 			self.trackPick('optik', self.optic);
 			self.update();
+			self.collapse($(this).closest('.ak-step'), !!self.optic); // 1.0.28 (Runde 01.01., P3)
 		});
 		$steps.on('change', '.ak-bases input', function () {
 			self.setBasis(parseInt(this.value, 10));
@@ -599,6 +600,7 @@
 			self.trackPick('montage', self.mount);
 			self.renderMags(self.mag ? self.mag.id : 0, self.magMount ? self.magMount.id : 0);
 			self.update();
+			self.collapse($(this).closest('.ak-step-mount'), !!self.mount); // 1.0.28 (Runde 01.01., P3)
 		});
 		$steps.on('change', '.ak-mags input', function () {
 			self.setMag(parseInt(this.value, 10));
@@ -615,6 +617,21 @@
 			self.setPart(key, parseInt(this.value, 10));
 			self.trackPick(key, self.parts[key]);
 			self.update();
+			self.collapse($(this).closest('.ak-step'), !!self.parts[key]); // 1.0.28 (Runde 01.01., P3)
+		});
+		// 1.0.28 (Runde 01.01., P3): «ändern» klappt die Liste wieder auf.
+		$steps.on('click', '.ak-change', function (e) {
+			e.preventDefault();
+			var $box = $(this).closest('.ak-step-mount').length ? $(this).closest('.ak-step-mount') : $(this).closest('.ak-step');
+			$box.removeClass('ak-zu');
+			self.pickedRows();
+			var $in = $box.find($box.hasClass('ak-step-mount') ? '.ak-mounts input:checked' : '> .ak-step-body > .ak-list input:checked').first();
+			if ($in.length) {
+				var card = $in.closest('.ak-card')[0];
+				var list = card && card.parentNode;
+				if (list && list.scrollHeight > list.clientHeight) { list.scrollTop = card.offsetTop - list.offsetTop - 8; }
+				$in[0].focus({ preventScroll: true });
+			}
 		});
 		$steps.on('change', '.ak-adapters input', function () {
 			var key = $(this).closest('.ak-step').data('group');
@@ -1404,6 +1421,51 @@
 		return state.ends.some(function (e) { return meets(it.ifs, e.ifs); });
 	};
 
+	/**
+	 * 1.0.28 (Runde 01.01., P3): Nach der Wahl eines Teils die Liste dieser Gruppe einklappen: statt Suche, Filter und
+	 * Karten steht eine Zeile «<Bild> <Name> · <Preis> ändern». Unterschritte (Montage, Magnifier, Adapterschiene) bleiben
+	 * sichtbar, die Montage-Liste klappt nach ihrer Wahl ebenso ein. «Kein …» klappt nicht ein. Steht die Zeile danach über
+	 * dem Fenster (bzw. unter der Vorschau am Handy), wird sie ins Bild geholt, damit man nicht drei Bildschirme scrollt.
+	 */
+	Konfigurator.prototype.collapse = function ($box, picked) {
+		if (!$box.length) { return; }
+		if (!picked) { $box.removeClass('ak-zu'); this.pickedRows(); return; }
+		$box.addClass('ak-zu');
+		this.pickedRows();
+		var row = $box.find('.ak-picked')[0];
+		if (!row) { return; }
+		var stage = this.$root.find('.ak-stage')[0];
+		var top = 8;
+		if (stage && window.getComputedStyle(stage).position === 'sticky') { top += stage.getBoundingClientRect().bottom; }
+		var r = row.getBoundingClientRect();
+		var H = window.innerHeight || document.documentElement.clientHeight;
+		if (r.top < top || r.bottom > H - 40) { window.scrollBy(0, r.top - top - 44); }
+	};
+
+	/** Zeile «gewählt … ändern» in jedem eingeklappten Schritt aktuell halten (nach jedem update()). */
+	Konfigurator.prototype.pickedRows = function () {
+		var self = this;
+		var row = function (it, label) {
+			return '<div class="ak-picked"><img src="' + esc(it.thumb) + '" alt="" loading="lazy"><span class="ak-picked-text"><span class="ak-picked-name">' + esc(it.name) + '</span>' +
+				'<span class="ak-picked-price">' + priceHtml(it, self.cfg) + '</span></span>' +
+				'<button type="button" class="ak-change" aria-label="' + esc(label + ' ändern') + '">ändern</button></div>';
+		};
+		this.$root.find('.ak-step').each(function () {
+			var $s = $(this), key = $s.data('group');
+			var it = key === 'optik' ? self.optic : self.parts[key];
+			var $body = $s.children('.ak-step-body');
+			$body.children('.ak-picked').remove();
+			if (!$s.hasClass('ak-zu')) { return; }
+			if (!it) { $s.removeClass('ak-zu'); return; }
+			$body.prepend(row(it, $s.find('> summary .ak-step-title').text()));
+		});
+		var $m = this.$root.find('.ak-step-mount');
+		$m.children('.ak-picked').remove();
+		if ($m.hasClass('ak-zu')) {
+			if (this.mount && !$m.prop('hidden')) { $m.children('h4').after(row(this.mount, 'Montage')); } else { $m.removeClass('ak-zu'); }
+		}
+	};
+
 	/** Zeigt im Kopf jedes Schritts die aktuelle Wahl. */
 	Konfigurator.prototype.updateChoices = function () {
 		var self = this;
@@ -1449,6 +1511,7 @@
 		// 1.0.28 (Runde 01.01., P2): Zielfernrohr: markierte Empfehlung zuoberst, nur Vorschlag (nichts vorgewählt).
 		var rec = this.optic.direct ? null : this.recommendMount(list);
 		this.mountRec = rec ? rec.m : null;
+		$step.removeClass('ak-zu'); // 1.0.28 (P3): neue Optik = Montage neu wählen
 		if (rec) { list = [rec.m].concat(list.filter(function (m) { return m !== rec.m; })); }
 		var html = '';
 		$.each(list, function (_, m) {
@@ -1811,6 +1874,7 @@
 		var cfg = this.cfg;
 		this.filterMuzzle();
 		this.updateChoices();
+		this.pickedRows(); // 1.0.28 (Runde 01.01., P3)
 		var own = !!this.own; // 1.0.28: Kundenwaffe, nicht in den Warenkorb und nicht im Total
 		var lines = own ? [] : [cfg.weapon];
 		if (this.basis && this.optic) { lines.push(this.basis); }

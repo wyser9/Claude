@@ -322,7 +322,8 @@ const views = [
 			q.value = 'warne'; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
 			out.search = cards.filter(c => c.offsetParent).map(c => +c.dataset.id);
 			if (out.search.join() !== '308') { out.fails.push('Montage-Suche: ' + out.search.join()); }
-			const optVis = [...step.querySelectorAll(':scope > .ak-step-body > .ak-list > .ak-card')].filter(c => c.offsetParent).length;
+			// 1.0.28 (P3): Optik-Liste ist nach der Wahl eingeklappt; geprüft wird, dass die Montage-Suche keine Optik-Karte filtert.
+			const optVis = [...step.querySelectorAll(':scope > .ak-step-body > .ak-list > .ak-card')].filter(c => !c.classList.contains('ak-hide-filter')).length;
 			if (optVis < 10) { out.fails.push('Montage-Suche filtert Optik-Liste mit'); }
 			q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); await tick();
 			cards[0].click(); await tick(); // Empfehlung übernehmen (Kunde wählt selbst)

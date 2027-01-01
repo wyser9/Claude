@@ -2,6 +2,7 @@
 // 1.0.28, Runde 01.01. (Pascal, Viktor): Verbesserungen aus der Abbruch-Analyse, je Punkt ein Abschnitt.
 //  P1: mitlaufende Zusammenfassung am Computer (Total, Lieferzeit, Storno erst bei aktivem Knopf, Erwerb, Knopf).
 //  P2: Montage-Empfehlung nach Wahl eines Zielfernrohrs (markiert zuoberst, nicht vorgewählt).
+//  P3: Liste nach der Wahl eines Teils eingeklappt, Zeile mit «ändern».
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -123,7 +124,11 @@ const sections = {
 				lines: document.querySelector('.ak-summary .ak-lines').textContent,
 			};
 		});
-		const pick = async (page, id) => { await page.evaluate(id => { const s = document.querySelector('.ak-step[data-group="optik"]'); if (s) { s.open = true; } }, id); await page.click('.ak-card[data-id="' + id + '"]'); await sleep(250); };
+		const pick = async (page, id) => {
+			await page.evaluate(() => { const s = document.querySelector('.ak-step[data-group="optik"]'); if (s) { s.open = true; } });
+			if (await page.$('.ak-step[data-group="optik"].ak-zu')) { await page.click('.ak-step[data-group="optik"] > .ak-step-body > .ak-picked .ak-change'); await sleep(100); } // P3: eingeklappt
+			await page.click('.ak-step[data-group="optik"] .ak-card[data-id="' + id + '"]'); await sleep(250);
+		};
 		// AR-15, Zielfernrohr 56 mm: übliche AR-Höhe 39.0 mm
 		let { ctx, page, errors } = await open(browser, DESK, 'p2-ar.html');
 		await pick(page, 106);
@@ -179,6 +184,67 @@ const sections = {
 		await shot(page, 'p2-handy-montage-empfehlung');
 		ok(!errors.length, 'P2 Handy: keine JS-Fehler', errors);
 		await ctx.close();
+	},
+	async p3(browser) {
+		const info = (page, g) => page.evaluate(g => {
+			const st = document.querySelector('.ak-step[data-group="' + g + '"]');
+			const list = st.querySelector(':scope > .ak-step-body > .ak-list');
+			const row = st.querySelector(':scope > .ak-step-body > .ak-picked');
+			const r = row ? row.getBoundingClientRect() : null;
+			const stage = document.querySelector('.ak-stage');
+			const sticky = getComputedStyle(stage).position === 'sticky';
+			const bar = document.querySelector('.ak-bar');
+			const barTop = getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : innerHeight;
+			return {
+				zu: st.classList.contains('ak-zu'), listVis: !!list && list.offsetParent !== null,
+				row: row ? row.textContent : '', h: Math.round(st.getBoundingClientRect().height),
+				rowInView: !!r && r.top >= (sticky ? stage.getBoundingClientRect().bottom - 1 : 0) && r.bottom <= barTop + 1,
+				checked: (st.querySelector(':scope > .ak-step-body > .ak-list input:checked') || {}).value || '',
+			};
+		}, g);
+		for (const [vname, opts] of [['computer', DESK], ['handy', PHONE]]) {
+			const { ctx, page, errors } = await open(browser, opts, 'p2-ar.html');
+			// Schalldämpfer: Teil weit unten in der Liste wählen
+			await page.evaluate(() => { const s = document.querySelector('.ak-step[data-group="schalldaempfer"]'); s.open = true; s.scrollIntoView({ block: 'start' }); });
+			await sleep(200);
+			const H0 = await page.evaluate(() => document.documentElement.scrollHeight);
+			await page.locator('.ak-step[data-group="schalldaempfer"] .ak-card[data-id="229"]').scrollIntoViewIfNeeded();
+			await page.click('.ak-step[data-group="schalldaempfer"] .ak-card[data-id="229"]'); await sleep(300);
+			let s = await info(page, 'schalldaempfer');
+			const H1 = await page.evaluate(() => document.documentElement.scrollHeight);
+			ok(s.zu && !s.listVis, 'P3 ' + vname + ': Liste nach der Wahl eingeklappt', s);
+			ok(/Hausken JD184 XTRM MKII Schalldämpfer 229/.test(s.row) && /ändern/.test(s.row), 'P3 ' + vname + ': Zeile mit Name und «ändern»', s.row);
+			ok(s.h < 190, 'P3 ' + vname + ': Schritt kompakt (< 190 px)', s.h);
+			ok(s.rowInView, 'P3 ' + vname + ': gewählte Zeile im Bild (nicht unter Vorschau/Leiste)', s);
+			ok(H1 < H0 - 150, 'P3 ' + vname + ': Seite kürzer (Liste weg)', { H0, H1 });
+			await shot(page, 'p3-' + vname + '-eingeklappt');
+			// ändern: Liste wieder offen, Wahl bleibt markiert
+			await page.click('.ak-step[data-group="schalldaempfer"] .ak-picked .ak-change'); await sleep(200);
+			s = await info(page, 'schalldaempfer');
+			ok(!s.zu && s.listVis && s.checked === '229', 'P3 ' + vname + ': «ändern» öffnet die Liste, Wahl markiert', s);
+			await shot(page, 'p3-' + vname + '-aendern');
+			// «Kein Schalldämpfer» klappt nicht ein
+			await page.click('.ak-step[data-group="schalldaempfer"] .ak-card[data-id="0"]'); await sleep(200);
+			s = await info(page, 'schalldaempfer');
+			ok(!s.zu && s.listVis, 'P3 ' + vname + ': «Kein …» klappt nicht ein', s);
+			// Zielfernrohr: Optik-Liste zu, Montage-Liste offen; nach Montage auch diese zu
+			await page.evaluate(() => { const s = document.querySelector('.ak-step[data-group="optik"]'); s.open = true; s.scrollIntoView({ block: 'start' }); });
+			await page.click('.ak-step[data-group="optik"] .ak-card[data-id="106"]'); await sleep(300);
+			s = await info(page, 'optik');
+			const mo = await page.evaluate(() => { const m = document.querySelector('.ak-step-mount'); return { zu: m.classList.contains('ak-zu'), vis: m.querySelector('.ak-mounts').offsetParent !== null }; });
+			ok(s.zu && mo.vis && !mo.zu, 'P3 ' + vname + ': Zielfernrohr gewählt: Optik-Liste zu, Montage-Liste offen', { s, mo });
+			await page.click('.ak-card-empfehlung'); await sleep(300);
+			const m2 = await page.evaluate(() => { const m = document.querySelector('.ak-step-mount'); const r = m.querySelector('.ak-picked'); return { zu: m.classList.contains('ak-zu'), row: r ? r.textContent : '' }; });
+			ok(m2.zu && /Badger/.test(m2.row) && /ändern/.test(m2.row), 'P3 ' + vname + ': Montage gewählt: Montage-Liste zu mit «ändern»', m2);
+			await shot(page, 'p3-' + vname + '-optik-montage');
+			// Optik ändern: Montage neu zu wählen (Liste offen)
+			await page.click('.ak-step[data-group="optik"] > .ak-step-body > .ak-picked .ak-change'); await sleep(150);
+			await page.click('.ak-step[data-group="optik"] .ak-card[data-id="108"]'); await sleep(300);
+			const m3 = await page.evaluate(() => { const m = document.querySelector('.ak-step-mount'); return { zu: m.classList.contains('ak-zu'), checked: !!m.querySelector('.ak-mounts input:checked') }; });
+			ok(!m3.zu && !m3.checked, 'P3 ' + vname + ': andere Optik: Montage-Liste wieder offen, nichts gewählt', m3);
+			ok(!errors.length, 'P3 ' + vname + ': keine JS-Fehler', errors);
+			await ctx.close();
+		}
 	},
 };
 
