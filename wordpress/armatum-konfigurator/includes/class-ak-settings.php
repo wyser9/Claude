@@ -70,12 +70,15 @@ class AK_Settings {
 		}
 		update_option( 'ak_cat_map', $map, false );
 		// 1.0.27 (Viktor 28.12.): Abholtage für «Zurücklegen, im Laden bezahlen». Ungültige Eingaben fallen weg.
-		$zur_alt = array( AK_Zuruecklegen::wochentage(), get_option( 'ak_zur_daten', array() ) );
+		$zur_alt = array( AK_Zuruecklegen::wochentage(), get_option( 'ak_zur_daten', array() ), AK_Zuruecklegen::geschlossen() );
 		$zur_wt  = isset( $_POST['ak_zur_wt'] ) && is_array( $_POST['ak_zur_wt'] ) ? AK_Zuruecklegen::parse_wochentage( array_map( 'sanitize_text_field', wp_unslash( $_POST['ak_zur_wt'] ) ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$zur_d   = isset( $_POST['ak_zur_daten'] ) ? AK_Zuruecklegen::parse_daten( sanitize_textarea_field( wp_unslash( $_POST['ak_zur_daten'] ) ) ) : array();
 		update_option( 'ak_zur_wochentage', $zur_wt, false );
 		update_option( 'ak_zur_daten', $zur_d, false );
-		if ( array( $zur_wt, $zur_d ) !== $zur_alt ) {
+		// 1.0.28 (Runde 01.01., P5): Schliesstage (leer speichern = keine).
+		$zur_zu = isset( $_POST['ak_zur_geschlossen'] ) ? AK_Zuruecklegen::parse_daten( sanitize_textarea_field( wp_unslash( $_POST['ak_zur_geschlossen'] ) ) ) : AK_Zuruecklegen::geschlossen();
+		update_option( 'ak_zur_geschlossen', $zur_zu, false );
+		if ( array( $zur_wt, $zur_d, $zur_zu ) !== $zur_alt ) {
 			AK_Data::purge_page_cache(); // Die Tage stehen in den Daten der Seite (Seiten-Cache).
 		}
 		self::back( 'saved' );
@@ -195,7 +198,11 @@ class AK_Settings {
 							<textarea id="ak_zur_daten" name="ak_zur_daten" rows="4" cols="20" class="code" placeholder="2027-01-16"><?php echo esc_textarea( implode( "\n", $ak_zur_d ) ); ?></textarea></p>
 							<p class="description">Ein Datum pro Zeile oder kommagetrennt, Form JJJJ-MM-TT. Ungültige Einträge werden beim Speichern verworfen.
 							Leer = offene Samstage aus dem Shortcode <code>[armatum_samstage]</code> (Snippet 109<?php echo function_exists( 'armatum_samstage_liste' ) ? ', zurzeit: ' . esc_html( implode( ', ', AK_Zuruecklegen::parse_daten( (array) armatum_samstage_liste() ) ) ) : ', zurzeit nicht gefunden: dann nur die Wochentage'; ?>).
-							Wählbar sind die Tage von heute + <?php echo (int) AK_Zuruecklegen::MIN_TAGE; ?> bis heute + <?php echo (int) AK_Zuruecklegen::MAX_TAGE; ?> Tage. Zurzeit: <?php echo esc_html( implode( ', ', array_map( array( 'AK_Zuruecklegen', 'datum' ), AK_Zuruecklegen::tage( AK_Zuruecklegen::today(), $ak_zur_wt, AK_Zuruecklegen::daten() ) ) ) ?: 'keiner' ); ?>.</p>
+							Wählbar sind die Tage von heute + <?php echo (int) AK_Zuruecklegen::MIN_TAGE; ?> bis heute + <?php echo (int) AK_Zuruecklegen::MAX_TAGE; ?> Tage, ohne Geschlossene Tage. Zurzeit: <?php echo esc_html( implode( ', ', array_map( array( 'AK_Zuruecklegen', 'datum' ), AK_Zuruecklegen::tage( AK_Zuruecklegen::today(), $ak_zur_wt, AK_Zuruecklegen::daten(), AK_Zuruecklegen::geschlossen() ) ) ) ?: 'keiner' ); ?>.</p>
+							<?php // 1.0.28 (Runde 01.01., P5, Pascal): Schliesstage, vorbelegt mit 2027-05-27. ?>
+							<p><label for="ak_zur_geschlossen">Geschlossene Tage</label><br>
+							<textarea id="ak_zur_geschlossen" name="ak_zur_geschlossen" rows="4" cols="20" class="code" placeholder="2027-05-27"><?php echo esc_textarea( implode( "\n", AK_Zuruecklegen::geschlossen() ) ); ?></textarea></p>
+							<p class="description">An diesen Tagen kann man nicht abholen, auch wenn der Wochentag oder ein einzelner Tag oben sie erlauben würde (Feiertage, Ferien). Ein Datum pro Zeile oder kommagetrennt, Form JJJJ-MM-TT. Leer speichern = keine Schliesstage.</p>
 						</td>
 					</tr>
 				</table>

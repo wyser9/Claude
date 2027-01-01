@@ -43,6 +43,13 @@ class AK_Zuruecklegen {
 	const KEIN_LADENTAG = 'Bitte wähle einen Donnerstag oder einen unserer offenen Samstage. Die aktuellen Öffnungszeiten findest du auf armatum.ch.';
 	/** Viktor 28.12.: Text der Auswahlliste, wenn im Fenster kein Ladentag liegt (Senden gesperrt). */
 	const KEIN_TAG = 'Zurzeit kein Abholtag wählbar, bitte schick uns eine Anfrage.';
+	/**
+	 * 1.0.28 (Runde 01.01., P5, Pascal): Schliesstage (Einstellung ak_zur_geschlossen, Liste von Daten) fallen als Abholtag
+	 * weg, auch wenn der Wochentag oder ein einzelnes Datum sie sonst erlauben würde. Vorbelegt, solange nie gespeichert.
+	 */
+	const GESCHLOSSEN_STANDARD = array( '2027-05-27' );
+	/** Meldung, wenn der gewählte Tag ein Schliesstag ist (Browser wie Server). */
+	const GESCHLOSSEN_TEXT = 'An diesem Tag ist unser Laden geschlossen. Bitte wähle einen anderen Abholtag.';
 	/** Wunschtag: höchstens so viele Kalendertage ab heute. */
 	const MAX_TAGE = 30;
 	/** Haltefrist ab Kevins Bestätigung (Pascal/Julia 28.12., R5). */
@@ -168,8 +175,17 @@ class AK_Zuruecklegen {
 		return $v;
 	}
 
-	/** Ladentag? Wochentag in $wt oder Datum in $daten. */
-	public static function ladentag( DateTimeImmutable $d, $wt, $daten ) {
+	/** 1.0.28 (P5): Schliesstage aus der Einstellung (nie gespeichert: Vorbelegung). */
+	public static function geschlossen() {
+		$v = get_option( 'ak_zur_geschlossen', false );
+		return false === $v ? self::GESCHLOSSEN_STANDARD : self::parse_daten( $v );
+	}
+
+	/** Ladentag? Wochentag in $wt oder Datum in $daten, und kein Schliesstag ($zu, 1.0.28). */
+	public static function ladentag( DateTimeImmutable $d, $wt, $daten, $zu = array() ) {
+		if ( in_array( $d->format( 'Y-m-d' ), (array) $zu, true ) ) {
+			return false;
+		}
 		return in_array( (int) $d->format( 'N' ), $wt, true ) || in_array( $d->format( 'Y-m-d' ), $daten, true );
 	}
 
@@ -180,12 +196,12 @@ class AK_Zuruecklegen {
 	}
 
 	/** Alle wählbaren Tage im Fenster (Y-m-d, aufsteigend), gleich wie zurTage() im JavaScript. */
-	public static function tage( $today, $wt, $daten ) {
+	public static function tage( $today, $wt, $daten, $zu = array() ) {
 		list( $min, $max ) = self::fenster( $today );
 		$d   = new DateTimeImmutable( $min, new DateTimeZone( self::TZ ) );
 		$out = array();
 		while ( $d->format( 'Y-m-d' ) <= $max ) {
-			if ( self::ladentag( $d, $wt, $daten ) ) {
+			if ( self::ladentag( $d, $wt, $daten, $zu ) ) {
 				$out[] = $d->format( 'Y-m-d' );
 			}
 			$d = $d->modify( '+1 day' );
@@ -199,6 +215,7 @@ class AK_Zuruecklegen {
 		return array(
 			'wt'    => self::wochentage(),
 			'daten' => array_values( array_filter( self::daten(), function ( $x ) use ( $today ) { return $x >= $today; } ) ),
+			'zu'    => array_values( array_filter( self::geschlossen(), function ( $x ) use ( $today ) { return $x >= $today; } ) ), // 1.0.28 (P5)
 		);
 	}
 
@@ -212,13 +229,17 @@ class AK_Zuruecklegen {
 	 * Wunschtag prüfen: '' = gültig, sonst Meldung für den Kunden (gleich im Browser, konfigurator.js zuruecklegen()).
 	 * $wt/$daten: wählbare Wochentage und Daten (null = aus den Einstellungen).
 	 */
-	public static function tag_fehler( $ymd, $today, $wt = null, $daten = null ) {
+	public static function tag_fehler( $ymd, $today, $wt = null, $daten = null, $zu = null ) {
 		$wt    = null === $wt ? self::wochentage() : $wt;
 		$daten = null === $daten ? self::daten() : $daten;
+		$zu    = null === $zu ? self::geschlossen() : $zu; // 1.0.28 (P5)
 		$ymd   = (string) $ymd;
 		$d     = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ymd ) ? DateTimeImmutable::createFromFormat( '!Y-m-d', $ymd, new DateTimeZone( self::TZ ) ) : false;
 		if ( ! $d || $d->format( 'Y-m-d' ) !== $ymd ) {
 			return 'Bitte wähle einen Wunschtag für die Abholung.';
+		}
+		if ( in_array( $ymd, (array) $zu, true ) ) {
+			return self::GESCHLOSSEN_TEXT;
 		}
 		if ( ! self::ladentag( $d, $wt, $daten ) ) {
 			return self::KEIN_LADENTAG;
@@ -227,7 +248,7 @@ class AK_Zuruecklegen {
 		if ( $ymd >= $min && $ymd <= $max ) {
 			return '';
 		}
-		$tage = self::tage( $today, $wt, $daten );
+		$tage = self::tage( $today, $wt, $daten, $zu );
 		if ( ! $tage ) {
 			return self::KEIN_TAG;
 		}

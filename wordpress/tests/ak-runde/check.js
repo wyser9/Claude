@@ -4,6 +4,7 @@
 //  P2: Montage-Empfehlung nach Wahl eines Zielfernrohrs (markiert zuoberst, nicht vorgewählt).
 //  P3: Liste nach der Wahl eines Teils eingeklappt, Zeile mit «ändern».
 //  P4: Waffe mit Ausnahmebewilligung: «Paket als Anfrage senden» gleichwertig neben dem Warenkorb.
+//  P5: Zurücklegen: Geschlossene Tage (Einstellung, vorbelegt 2027-05-27) sind kein Abholtag.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -303,6 +304,37 @@ const sections = {
 			s = await st(page);
 			ok(!s.anfVis && !s.barAnf && s.oldSummary, 'P4 ' + vname + ': ohne Ausnahmebewilligung wie bisher', s);
 			await ctx.close();
+		}
+	},
+	async p5(browser) {
+		const tage = async (opts, file, name) => {
+			const ctx = await browser.newContext(opts);
+			const page = await ctx.newPage();
+			const errors = [];
+			page.on('pageerror', e => errors.push(e.message));
+			await page.clock.install({ time: new Date('2027-05-20T10:00:00+02:00') }); // Do 20.05.2027: Fenster 22.05.–19.06.
+			await page.goto(url(file));
+			await page.clock.runFor(800);
+			const vis = await page.evaluate(() => { const z = document.querySelector('.ak-zur'); return !!z && !z.hidden; });
+			if (vis) {
+				await page.evaluate(() => document.querySelector('.ak-zur').scrollIntoView({ block: 'center' }));
+				await page.click('.ak-zur > summary'); await page.clock.runFor(300);
+			}
+			const opt = await page.evaluate(() => [...document.querySelectorAll('.ak-zur-tag option')].map(o => o.value).filter(Boolean));
+			// Für den Screenshot die Auswahlliste aufgeklappt zeigen (size), native Listen erscheinen sonst nicht im Bild.
+			if (name) { await page.evaluate(() => { const s = document.querySelector('.ak-zur-tag'); s.size = s.options.length; s.style.height = 'auto'; s.scrollIntoView({ block: 'center' }); }); await shot(page, name); }
+			await ctx.close();
+			return { vis, opt, errors };
+		};
+		for (const [vname, opts] of [['computer', DESK], ['handy', PHONE]]) {
+			let r = await tage(opts, 'p5-standard.html', 'p5-' + vname + '-abholtage');
+			ok(r.vis, 'P5 ' + vname + ': Zurücklegen sichtbar (alles an Lager)', r);
+			ok(JSON.stringify(r.opt) === JSON.stringify(['2027-06-03', '2027-06-10', '2027-06-17']), 'P5 ' + vname + ': Do 27.05.2027 (vorbelegt geschlossen) fehlt', r.opt);
+			ok(!r.errors.length, 'P5 ' + vname + ': keine JS-Fehler', r.errors);
+			r = await tage(opts, 'p5-offen.html');
+			ok(r.opt[0] === '2027-05-27' && r.opt.length === 4, 'P5 ' + vname + ': ohne Schliesstage ist 27.05. wählbar', r.opt);
+			r = await tage(opts, 'p5-liste.html');
+			ok(JSON.stringify(r.opt) === JSON.stringify(['2027-05-27', '2027-06-17']), 'P5 ' + vname + ': eigene Liste (03.06., 10.06.) fällt weg', r.opt);
 		}
 	},
 };

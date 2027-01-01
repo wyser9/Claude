@@ -152,7 +152,7 @@ $GLOBALS['opts']['ak_zur_daten'] = "2027-01-02\nfalsch";
 check( 'Text in der Option: streng gelesen', AK_Zuruecklegen::daten(), array( '2027-01-02' ) );
 $GLOBALS['opts']['ak_zur_daten'] = array();
 $cfg = AK_Zuruecklegen::cfg( '2026-12-28' );
-check( 'cfg fürs JavaScript: vergangene Daten weg', $cfg, array( 'wt' => array( 4 ), 'daten' => array( '2027-01-02', '2027-01-16', '2027-01-30' ) ) );
+check( 'cfg fürs JavaScript: vergangene Daten weg', $cfg, array( 'wt' => array( 4 ), 'daten' => array( '2027-01-02', '2027-01-16', '2027-01-30' ), 'zu' => array( '2027-05-27' ) ) ); // 1.0.28 (P5): mit Schliesstagen
 
 // --- Wunschtag: Fenster [heute+2, heute+30], Do plus offene Samstage ---
 $wt = array( 4 );
@@ -415,6 +415,23 @@ foreach ( $herk as $name => $c ) {
 	}
 }
 unset( $GLOBALS['herkunft'] );
+
+// --- 1.0.28 (Runde 01.01., P5): Geschlossene Tage ----------------------------------------------------------------
+$GLOBALS['opts'] = array();
+check( 'P5: Vorbelegung 2027-05-27 (nie gespeichert)', AK_Zuruecklegen::geschlossen(), array( '2027-05-27' ) );
+check( 'P5: Tage ohne Schliesstag (Do 27.05. fällt weg)', AK_Zuruecklegen::tage( '2027-05-20', array( 4 ), array(), array( '2027-05-27' ) ), array( '2027-06-03', '2027-06-10', '2027-06-17' ) );
+check( 'P5: Schliesstag schlägt einzelnes Datum', AK_Zuruecklegen::tage( '2027-05-20', array(), array( '2027-05-27', '2027-05-29' ), array( '2027-05-27' ) ), array( '2027-05-29' ) );
+check( 'P5: tag_fehler Schliesstag', AK_Zuruecklegen::tag_fehler( '2027-05-27', '2027-05-20', array( 4 ), array() ), AK_Zuruecklegen::GESCHLOSSEN_TEXT );
+check( 'P5: tag_fehler nächster Donnerstag ok', AK_Zuruecklegen::tag_fehler( '2027-06-03', '2027-05-20', array( 4 ), array() ), '' );
+check( 'P5: Text', AK_Zuruecklegen::GESCHLOSSEN_TEXT, 'An diesem Tag ist unser Laden geschlossen. Bitte wähle einen anderen Abholtag.' );
+$GLOBALS['opts'] = array( 'ak_zur_geschlossen' => array() );
+check( 'P5: leer gespeichert = keine Schliesstage', AK_Zuruecklegen::geschlossen(), array() );
+check( 'P5: tag_fehler ohne Schliesstage: 27.05. ok', AK_Zuruecklegen::tag_fehler( '2027-05-27', '2027-05-20', array( 4 ), array() ), '' );
+$GLOBALS['opts'] = array( 'ak_zur_geschlossen' => array( '2027-01-07', 'unsinn', '2027-02-30' ) );
+check( 'P5: gespeicherte Liste, Ungültiges fällt weg', AK_Zuruecklegen::geschlossen(), array( '2027-01-07' ) );
+check( 'P5: cfg() enthält künftige Schliesstage (zu)', AK_Zuruecklegen::cfg( '2027-01-01' )['zu'], array( '2027-01-07' ) );
+check( 'P5: cfg() ohne vergangene Schliesstage', AK_Zuruecklegen::cfg( '2027-01-08' )['zu'], array() );
+$GLOBALS['opts'] = array();
 
 echo ( $fail ? "\n$fail von $n Prüfungen fehlgeschlagen\n" : "\nAlle $n Prüfungen ok\n" );
 exit( $fail ? 1 : 0 );

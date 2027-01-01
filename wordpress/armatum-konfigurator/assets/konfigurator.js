@@ -688,12 +688,13 @@
 	function zurYmd(d) { return d.toISOString().slice(0, 10); }
 	function zurPlus(d, n) { return new Date(d.getTime() + n * 86400000); }
 	function zurDatum(ymd) { var d = zurDate(ymd); return d ? WOTAG[d.getUTCDay()] + ', ' + ymd.slice(8, 10) + '.' + ymd.slice(5, 7) + '.' + ymd.slice(0, 4) : ''; }
-	/** Wählbare Tage (Y-m-d) im Fenster; t = cfg.zurTage { wt: [ISO], daten: [Y-m-d] }. */
+	/** Wählbare Tage (Y-m-d) im Fenster; t = cfg.zurTage { wt: [ISO], daten: [Y-m-d], zu: [Y-m-d] (1.0.28: Schliesstage) }. */
 	function zurListe(t, heute) {
 		t = t || {};
-		var wt = t.wt || [], daten = t.daten || [], h = zurDate(heute || zurHeute()), out = [];
+		var wt = t.wt || [], daten = t.daten || [], zu = t.zu || [], h = zurDate(heute || zurHeute()), out = [];
 		for (var i = 2; i <= 30; i++) {
 			var d = zurPlus(h, i), iso = d.getUTCDay() || 7, ymd = zurYmd(d);
+			if (zu.indexOf(ymd) !== -1) { continue; } // 1.0.28 (Runde 01.01., P5): Schliesstag
 			if (wt.indexOf(iso) !== -1 || daten.indexOf(ymd) !== -1) { out.push(ymd); }
 		}
 		return out;

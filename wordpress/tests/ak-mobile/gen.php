@@ -7,6 +7,7 @@
  * Drittes Argument 1 = mit theme-sim.css (Nachbildung typischer Blocksy-/WooCommerce-Regeln, nicht das Original).
  * jQuery: /usr/share/javascript/jquery/jquery.min.js oder Umgebungsvariable AK_JQUERY.
  * Optionen als JSON in AK_OPTS, z.B. AK_OPTS='{"ak_flycart_mode":"lift"}'.
+ * Ab 1.0.28: AK_ALLES_LAGER=1 (alles an Lager, Zurücklegen sichtbar).
  * Ab 1.0.28: AK_AUSNAHME=1 (Waffe mit Ausnahmebewilligung), AK_PLATTFORM ('' = keine), AK_FREIRAUM (mm).
  * Ab 1.0.28: AK_WAFFE_LAGER=onbackorder|instock (Lagerstatus Waffe), AK_LIEFERTERMIN / AK_LIEFFRIST (Produkt-Meta der Waffe).
  * Ab 1.0.27: AK_LZ=1 = Daten wie 1.0.27 (ohne priceHtml, srcset mit verkleinerten Bildkopien im Ausgabe-Ordner).
@@ -213,6 +214,9 @@ if ( getenv( 'AK_LZ' ) ) {
 
 // Ab 1.0.28 (Storno-Satz, Julia 31.12.): AK_WAFFE_LAGER=onbackorder|instock setzt den Lagerstatus der Waffe,
 // AK_LIEFERTERMIN / AK_LIEFFRIST = Produkt-Meta _armatum_liefertermin / _armatum_lieffrist der Waffe (sonst leer).
+if ( getenv( 'AK_ALLES_LAGER' ) ) { // 1.0.28 (P5): alle Artikel an Lager (Zurücklegen sichtbar)
+	foreach ( $GLOBALS['items'] as $i => $it ) { $GLOBALS['items'][ $i ]['lager'] = 'instock'; $GLOBALS['items'][ $i ]['stock'] = 'An Lager'; }
+}
 if ( getenv( 'AK_WAFFE_LAGER' ) ) {
 	$GLOBALS['items'][1]['lager'] = (string) getenv( 'AK_WAFFE_LAGER' );
 }

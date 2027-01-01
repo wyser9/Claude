@@ -57,6 +57,14 @@ require_once $plugin . '/includes/class-ak-anfrage.php';
 check( 'P4 Texte als Konstanten (Julia prüft)', 'Paket als Anfrage senden' === AK_Anfrage::AUSNAHME_KNOPF && 'Wir prüfen deine Unterlagen und melden uns.' === AK_Anfrage::AUSNAHME_SATZ );
 check( 'P4 Server liefert ausnahme im Erwerb-Aufruf', false !== strpos( (string) file_get_contents( $plugin . '/includes/class-ak-frontend.php' ), "'ausnahme'      => ! empty( \$r['waffe_ausnahme'] )," ) );
 
+// P5: Geschlossene Tage beim Zurücklegen (Uhr im Browser auf Do 20.05.2027)
+seite( 'p5-standard.html', array( 'AK_ALLES_LAGER' => '1' ) );
+seite( 'p5-offen.html', array( 'AK_ALLES_LAGER' => '1', 'AK_OPTS' => '{"ak_zur_geschlossen":[]}' ) );
+seite( 'p5-liste.html', array( 'AK_ALLES_LAGER' => '1', 'AK_OPTS' => '{"ak_zur_geschlossen":["2027-06-03","2027-06-10"]}' ) );
+$set = (string) file_get_contents( $plugin . '/includes/class-ak-settings.php' );
+check( 'P5 Einstellung «Geschlossene Tage» unter WooCommerce → Konfigurator', false !== strpos( $set, '<label for="ak_zur_geschlossen">Geschlossene Tage</label>' ) && false !== strpos( $set, "update_option( 'ak_zur_geschlossen', \$zur_zu, false );" ) );
+check( 'P5 Speichern leert den Seiten-Cache bei Änderung', false !== strpos( $set, 'if ( array( $zur_wt, $zur_d, $zur_zu ) !== $zur_alt ) {' ) );
+
 exec( 'command -v node', $o2, $has_node );
 if ( 0 !== $has_node ) {
 	echo "Browserteil übersprungen: node fehlt.\n";
