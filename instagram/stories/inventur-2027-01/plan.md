@@ -7,16 +7,19 @@ Vorbereitet 18.12.2026 (Irene). Nur Zubehör, KEINE Waffen (auch nicht die 6 Lag
 **ACHTUNG 28.12. (Julia/Mark): Rabatte nur im Shop und Newsletter, nie auf Instagram/Facebook.** Story 01 («bis −20 %») und Story 02 («statt 98.–») vor dem Posten neu rendern: ohne Prozent, ohne Streichpreis, höchstens Januarpreis ohne Vergleich. Ausserdem gilt seit 25.12.: max. 1 Verkaufs-Story pro Tag (Konfigurator); diese Inventur-Storys nur mit Marks OK statt der Konfigurator-Story.
 Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Munition.
 
-| Termin | Datei | Inhalt | Newsletter-Hinweis |
-|---|---|---|---|
-| Sa 02.01. 09:00 | story-01-start.jpg | Start, Zubehör bis −20 %, Firma + Sitz | nein (armatum.ch) |
-| Di 05.01. 18:30 | story-02-gehoerschutz.jpg | Walkers Razor BIGWPRSEM CHF 77.90 statt 98.– (Gehörschutz darf Preis zeigen) | ja |
-| Sa 09.01. 10:00 | story-03-taschen.jpg | 5.11 SOMS 3.0 RR56476-186, ohne Preis | nein |
-| Do 14.01. 18:30 | story-04-optik.jpg | Holosun HS510C 78001220, Harris HAS-BRM-MLOK, ohne Preis | ja |
-| Do 21.01. 18:30 | story-05-versand.jpg | Gratisversand ab CHF 199 (ausser Waffen, Munition, Sperrgut, >30 kg) | nein |
-| Fr 29.01. 18:30 | story-06-endspurt.jpg | Nur noch bis Sonntag 31.01. | ja |
+**NEU 01.01.2027 (Mark): alter Plan ersetzt.** Walker's Razor und Harris haben im Januar keine Aktion, SOMS auch nicht -> raus. Keine Preise, keine Prozente. Storys 01 (Start mit «bis −20 %») gestrichen, am 02.01. läuft nur neu/inventur-0201.jpg. Termine der übrigen Storys offen: nur mit Marks OK anstelle der Konfigurator-Story (max. 1 Verkaufs-Story pro Tag).
 
-Vor jedem Posten prüfen: Artikel an Lager, Januar-Aktionspreis aktiv (Razor 77.90), sonst Story anpassen.
+| Datei | Inhalt | Artikelnr. | Bestand 01.01. |
+|---|---|---|---|
+| story-02-lampe.jpg | Streamlight TLR-7 X USB | 69455 | Shop an Lager (bexio ohne Zeile mit dieser Nr.) |
+| story-03-rotpunkt.jpg | Trijicon RMR Type 2 3.25 MOA | RM06-C-700672 | bexio 1 |
+| story-04-optik-tresor.jpg | Holosun HS510C + Vaultek DS2e | 78001220, DS2e-BK | bexio je 1 |
+| story-05-versand.jpg | Gratisversand ab CHF 199 (ausser Waffen, Munition, Sperrgut, >30 kg) | | |
+| story-06-endspurt.jpg | Nur noch bis Sonntag 31.01., ohne Prozent | | |
+
+Alle 4 Artikel haben Januarpreis im Shop (02.–31.01.), auf Instagram aber nie Preis oder Rabatt nennen. SureFire HUB nicht verwenden (Mündungsaufsatz mit Dämpferaufnahme, Mark 01.01.).
+
+Vor jedem Posten prüfen: Bestand in bexio und Januarpreis aktiv, sonst Story anpassen. Carla prüft neu (01.01.).
 Keine Highlights, kein FB (nur Storys). Kein «Restposten/läuft aus».
 Renderer: instagram/whatsapp/status.mjs mit Safe-Zone (Padding 290/400, Kartenbild max. 300 px, Option "row").
 Carla 18.12.: CI-freigegeben (Korrekturen Story 3 Abstand, Story 6 Fuss umgesetzt). Posten mit dem Commit, der in redaktionsplan.md als «Carla-OK» steht.

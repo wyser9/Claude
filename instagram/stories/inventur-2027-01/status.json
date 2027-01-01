@@ -2,69 +2,56 @@
  "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
  "status": [
   {
-   "name": "story-01-start",
-   "kicker": "2. bis 31. Januar 2027",
-   "title": "Inventur in\nFulenbach",
-   "body": "**Zubehör bis −20 %**\nim Laden und auf armatum.ch\n\nArmatum GmbH, Fulenbach SO",
-   "pill": "armatum.ch"
-  },
-  {
-   "name": "story-02-gehoerschutz",
+   "name": "story-02-lampe",
    "kicker": "Inventur in Fulenbach",
-   "title": "Gehörschutz",
+   "title": "Waffenlampe",
    "images": [
     {
-     "src": "razor.jpg",
-     "caption": "Walkers Razor, schwarz\n**CHF 77.90** statt 98.–"
+     "src": "tlr7x.jpg",
+     "caption": "Streamlight TLR-7 X USB\nBild: Streamlight"
     }
    ],
    "pill": "Newsletter: armatum.ch/newsletter"
   },
   {
-   "name": "story-03-taschen",
+   "name": "story-03-rotpunkt",
    "kicker": "Inventur in Fulenbach",
-   "title": "Taschen und\nAusrüstung",
+   "title": "Rotpunkt",
    "images": [
     {
-     "src": "soms.jpg",
-     "caption": "z. B. 5.11 SOMS 3.0 Einsatztasche"
+     "src": "rmr.jpg",
+     "caption": "Trijicon RMR Type 2\nBild: Trijicon"
     }
    ],
-   "body": "**bis −20 %** · Armatum GmbH, Fulenbach SO",
+   "body": "Armatum GmbH, Fulenbach SO",
    "pill": "armatum.ch",
    "bodyTop": 30,
    "bodyGap": 20
   },
   {
-   "name": "story-04-optik",
+   "name": "story-04-optik-tresor",
    "kicker": "Inventur in Fulenbach",
-   "title": "Optik und\nZweibein",
+   "title": "Optik und\nTresor",
    "images": [
     {
-     "src": "hs510c.jpg",
-     "caption": "Holosun HS510C"
-    },
-    {
-     "src": "harris.jpg",
-     "caption": "Harris Zweibein M-LOK"
+     "src": "hs510c-ds2e.jpg",
+     "caption": "Holosun HS510C · Vaultek DS2e\nBilder: Holosun, Vaultek"
     }
    ],
-   "pill": "Newsletter: armatum.ch/newsletter",
-   "row": true,
-   "body": "**bis −20 %** im Januar"
+   "pill": "Newsletter: armatum.ch/newsletter"
   },
   {
    "name": "story-05-versand",
    "kicker": "Inventur in Fulenbach",
    "title": "Gratisversand\nab CHF 199",
-   "body": "ausser Waffen, Munition, Sperrgut\nund Sendungen über 30 kg\n\n**Zubehör bis −20 %** bis 31. Januar\nArmatum GmbH, Fulenbach SO",
+   "body": "ausser Waffen, Munition, Sperrgut\nund Sendungen über 30 kg\n\nArmatum GmbH, Fulenbach SO",
    "pill": "armatum.ch"
   },
   {
    "name": "story-06-endspurt",
    "kicker": "Nur noch bis Sonntag",
    "title": "Inventur in\nFulenbach",
-   "body": "**Zubehör bis −20 %**\nbis 31. Januar 2027\n\nArmatum GmbH, Fulenbach SO · armatum.ch",
+   "body": "Zubehör im Laden und auf armatum.ch\nbis 31. Januar 2027\n\nArmatum GmbH, Fulenbach SO",
    "pill": "Newsletter: armatum.ch/newsletter"
   }
  ]
