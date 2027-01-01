@@ -28,3 +28,6 @@ Kein Preis, kein Kaufaufruf, kein Gratis-Hinweis. Standort Fulenbach. FB-Spiegel
 - Folie: 01.jpg (1080×1350), Rohbild p-batterie.jpg / p-roh-maskiert.jpg.
 - Hersteller: @holosun (offizieller EU-Vertrieb, geprüft 30.12.). Springfield Armory: kein gesichertes offizielles Konto gefunden (@springfield_armory, @springfieldarmory = Privatkonten) -> nicht markieren.
 - Julia OK 31.12. 11:36 (Seriennummer unlesbar, Mündung nicht zum Betrachter, kein Angebot, Batteriewechsel = Wartung Zubehör). Carla OK 31.12. mit Korrektur (dunkler Verlauf oben, Logo lesbar, umgesetzt). Posten Fr 01.01. 13:30.
+
+## GEPOSTET 01.01.2027 13:30
+https://www.instagram.com/p/DhpzoRPIZMl/ (FB-Spiegel 130239823495660_122332693088032290, utm_campaign=61).
