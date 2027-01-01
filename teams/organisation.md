@@ -158,4 +158,6 @@ Anlass: Am 01.01.2027 um 22:00 sperrte Hostpoint armatum.ch mit einem Passwort. 
 3. **Ausnahmen gibt nur Sven frei,** vorher und schriftlich: Datei `state/freigabe-sven.txt` mit Ablaufzeit und Obergrenze.
 4. **Kontrolle:** Sven vergleicht täglich die Cloudflare-Zahlen mit dem Protokoll des Skripts. Liegen Abrufe ausserhalb des Skripts vor, ist das ein Fall für das Fehlerregister. Dazu kommen das Rate-Limit in Cloudflare und der stündliche Verfügbarkeits-Check.
 
+5. **Aufrufe über den WordPress-Connector** (Lesen und Schreiben, zum Beispiel Textänderungen oder Produkt-Updates) kann das Skript nicht drosseln. Für sie gilt deshalb dieselbe Grenze von Hand: nie parallel, nacheinander mit mindestens 10 s Abstand, höchstens 20 Produkte pro Sammel-Update und Schluss beim ersten Fehler (5xx, 429, Zeitüberschreitung). Sven prüft das im täglichen Abgleich mit.
+
 Grenze der Technik: Ein Team kann das Skript technisch umgehen. Das verhindern das Cloudflare-Limit pro Lauf, der tägliche Abgleich durch Sven und der Eintrag im Register.
