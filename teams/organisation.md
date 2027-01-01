@@ -138,3 +138,15 @@ Der Inhaber sagt: «Von jetzt an, wenn etwas schief läuft, will ich, dass ihr d
 4. **Melden:** Pro Fall eine Zeile an Viktor mit Fehler, Ursache, Änderung und Prüftermin. Viktor führt das Register in `gesamtleitung/prozesse/fehlerregister.md` und übernimmt die Zeile in den Tagesbericht.
 
 Erster Fall (01.01.2027): Leerlauf am Feiertag, RAD-Website vom Inhaber zuerst gesehen, keine Trends aus den USA. Ursache: Die Runden endeten ohne Selbst-Erinnerung, und es gab keine tägliche Beobachtung von Mitbewerbern und Trends. Änderung: Selbst-Erinnerung nach jeder Runde in höchstens 2 Stunden, Leerlauf-Check alle 3 Stunden (Viktor) und Marktwache täglich um 07:17 (Mike für die Schweiz, Tina weltweit mit Schwerpunkt USA). Nachprüfung am 02.01. um 07:45.
+
+## Abrufe auf der Live-Seite (Gesamtleitung 01.01.2027, nach Hostpoint-Sperre)
+
+Anlass: Am 01.01.2027 um 22:00 sperrte Hostpoint armatum.ch mit einem Passwort. Auslöser waren eigene Prüfläufe: rund 2'100 Seitenabrufe auf /konfigurator/ zwischen 21:05 und 22:00, dazu Vollkatalog-Läufe und Sammel-Updates. Für alle Rollen, Skripte und geplanten Aufgaben gilt deshalb:
+
+- Höchstens **6 Abrufe pro Minute** auf armatum.ch, nie parallel. Mit Test-Header höchstens 60 Seiten pro Stunde.
+- **Abbruch beim ersten 503 oder 429**, Meldung an Sven und danach keinen neuen Versuch vor 30 Minuten.
+- Keine Schleifen über /konfigurator/ oder über alle Produktseiten. Zählungen kommen aus Daten (REST-Export), nicht aus Seitenabrufen.
+- Der **ganze Katalog** kommt nur aus dem gemeinsamen Export (1× pro Nacht, getaktet). Niemand liest ihn selbst.
+- Vollprüfungen laufen nur nachts, in Etappen zu 50.
+- Cloudflare begrenzt zusätzlich: 6 Abrufe pro 10 s pro IP auf /konfigurator und /wp-json/wc/store/v1/products. Warenkorb und Kasse sind ausgenommen.
+- Ein stündlicher Verfügbarkeits-Check (Sven) meldet jeden Status ausser 200 sofort an Viktor.
