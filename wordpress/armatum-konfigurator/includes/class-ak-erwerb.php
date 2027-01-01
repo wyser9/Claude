@@ -330,7 +330,7 @@ class AK_Erwerb {
 			return 'yes' === $v;
 		}
 		$pid = AK_Data::parent_of( $part_id ) ? AK_Data::parent_of( $part_id ) : $part_id;
-		return (bool) preg_match( '/brace|stabili[sz]er/i', (string) get_the_title( $pid ) );
+		return AK_Data::name_has_brace( get_the_title( $pid ) ) || (bool) preg_match( '/brace/i', (string) get_the_title( $pid ) );
 	}
 
 	/** Laserzielgerät: Gruppe Laser, Feld «laser», sonst Name (bei Lampen). Nachtsicht-/Wärmebild bei Optik. */

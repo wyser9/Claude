@@ -1524,7 +1524,28 @@ class AK_Data {
 	 * (Marken, «Gebrauchtwaffen / Occasionen», Kommission, «Luftpistolen / Luftgewehr», «Sale %» …) sagen nichts zur Art.
 	 */
 	const KAT_FAUST = array( 'Pistolen', 'Revolver' );
-	const KAT_LANG  = array( 'Gewehre', 'Sturmgewehre', 'Präzisionsgewehre', 'Repetierer', 'Unterhebelrepetierer', 'Flinten', 'Maschinenpistolen', 'Pistolenkaliber-Karabiner (PCC)' );
+	const KAT_LANG  = array( 'Gewehre', 'Sturmgewehre', 'Präzisionsgewehre', 'Repetierer', 'Unterhebelrepetierer', 'Flinten' );
+
+	/**
+	 * Julia 02.01.2027: «Maschinenpistolen» heisst seit 30.12.2026 «Pistolenkaliber-Karabiner (PCC)». Der erste Name gilt,
+	 * die übrigen sind Aliase (alter Name) und werden in Texten durch den ersten ersetzt.
+	 */
+	const KAT_PCC = array( 'Pistolenkaliber-Karabiner (PCC)', 'Maschinenpistolen' );
+
+	/**
+	 * PCC_SICHER: false = eine Waffe nur in PCC ohne erfasste Waffenart kommt in die Abklärung (in der Kategorie gibt es
+	 * auch Pistolen ohne Schaft, z.B. TP9, GHM9-/APC9-Pistolen). Auf true stellen, sobald bei allen Waffen der Kategorie
+	 * das Feld «Waffenart» erfasst ist: dann zählt PCC wie KAT_LANG als Langwaffe.
+	 */
+	const PCC_SICHER = false;
+
+	/** Brace (Pistolen-Stabilisator) im Namen: Brace, Pistol Brace, Stabilizer/Stabiliser, Armstütze (Julia 02.01.2027). */
+	const BRACE_RE = '/\bbrace\b|pistol[- ]?brace|stabili[sz]er|armst(ü|ue|u)tze/iu';
+
+	/** Brace im Produktnamen (HTML-Entities werden aufgelöst). */
+	public static function name_has_brace( $name ) {
+		return (bool) preg_match( self::BRACE_RE, str_replace( "\u{00AD}", '', html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ) ) ); // ohne weiche Trennstriche
+	}
 
 	/** Waffenart für die Auswahl im Konfigurator: Feld, sonst aus der Kategorie, bei Abklärung die Vermutung. */
 	public static function weapon_type( $product_id ) {
@@ -1540,7 +1561,8 @@ class AK_Data {
 	 *   grund     => kurzer Text (Kategorie bzw. Grund der Abklärung) ).
 	 * Ein erfasstes Feld hat immer Vorrang. Ohne Feld: genau eine Art aus KAT_FAUST/KAT_LANG = diese Art; keine Art
 	 * (z.B. nur «Gebrauchtwaffen / Occasionen») oder ein Konflikt (Faust- und Langwaffen-Kategorie, Langwaffen-Kategorie
-	 * mit Brace) = Abklärung.
+	 * mit Brace) = Abklärung. Nur PCC (auch Alias «Maschinenpistolen»): Abklärung, solange PCC_SICHER false ist, sonst
+	 * wie KAT_LANG. Eine Faust- oder Langwaffen-Kategorie daneben entscheidet.
 	 */
 	public static function weapon_type_info( $product_id ) {
 		$t = (string) self::meta( $product_id, 'waffenart' );
@@ -1551,15 +1573,21 @@ class AK_Data {
 		$names = wp_get_post_terms( $pid, 'product_cat', array( 'fields' => 'names' ) );
 		$faust = array();
 		$lang  = array();
+		$pcc   = array();
 		foreach ( is_wp_error( $names ) ? array() : (array) $names as $n ) {
 			$n = trim( html_entity_decode( (string) $n, ENT_QUOTES, 'UTF-8' ) );
 			if ( in_array( $n, self::KAT_FAUST, true ) ) {
 				$faust[] = $n;
 			} elseif ( in_array( $n, self::KAT_LANG, true ) ) {
 				$lang[] = $n;
+			} elseif ( in_array( $n, self::KAT_PCC, true ) ) {
+				$pcc[] = self::KAT_PCC[0]; // Alias «Maschinenpistolen» = neuer Name
 			}
 		}
-		$brace = 'yes' === (string) self::meta( $product_id, 'brace' ) || ( 'no' !== (string) self::meta( $product_id, 'brace' ) && preg_match( '/\bbrace\b|stabili[sz]er/i', (string) get_the_title( $pid ) ) );
+		if ( $pcc && self::PCC_SICHER ) {
+			$lang = array_merge( $lang, $pcc );
+		}
+		$brace = 'yes' === (string) self::meta( $product_id, 'brace' ) || ( 'no' !== (string) self::meta( $product_id, 'brace' ) && self::name_has_brace( get_the_title( $pid ) ) );
 		if ( $faust && ! $lang ) {
 			return array( 'art' => 'pistole', 'quelle' => 'kategorie', 'vermutung' => 'pistole', 'grund' => 'Kategorie «' . $faust[0] . '»' );
 		}
@@ -1572,6 +1600,10 @@ class AK_Data {
 		} elseif ( $lang ) {
 			$grund = 'Kategorie «' . $lang[0] . '», aber mit Brace';
 			$verm  = 'pistole';
+		} elseif ( $pcc ) {
+			// PCC_SICHER = false: Pistole ohne Schaft oder Karabiner? Für die Teile-Auswahl wie bisher Langwaffe, mit Brace Pistole.
+			$grund = 'Kategorie «' . $pcc[0] . '»: Pistole oder Karabiner nicht erfasst';
+			$verm  = $brace ? 'pistole' : 'langwaffe';
 		} else {
 			$grund = 'keine Kategorie mit Waffenart';
 			$verm  = 'langwaffe'; // wie bis 1.0.28: «pistol»/«revolver» im Namen einer Kategorie, sonst Langwaffe

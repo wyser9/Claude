@@ -384,7 +384,7 @@ check( 'P4: kantonale Ausnahmebewilligung = waffe_ausnahme', run( 90, array() )[
 product( 91, 'B&T SPC9 Selbstladekarabiner', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19mm / 9mm Para', 'pa_art' => 'Halbautomat' ), array( 'Brügger &amp; Thomet', 'Pistolenkaliber-Karabiner (PCC)' ) );
 $sw = AK_Erwerb::setup_warnungen( 91 );
 check( 'Setup: SPC9 ohne Magazin = Warnung magazin', isset( $sw['magazin'] ), true );
-check( 'Setup: SPC9 ohne Feld = «Waffenart nicht erfasst (Vermutung: Langwaffe …)»', 0 === strpos( $sw['waffenart'] ?? '', 'Waffenart nicht erfasst (Vermutung: Langwaffe, aus Kategorie «Pistolenkaliber-Karabiner (PCC)»)' ), true );
+check( 'Setup: SPC9 ohne Feld = «Waffenart nicht erfasst (Abklärung: …)» (PCC_SICHER false)', 0 === strpos( $sw['waffenart'] ?? '', 'Waffenart nicht erfasst (Abklärung: Kategorie «Pistolenkaliber-Karabiner (PCC)»: Pistole oder Karabiner nicht erfasst)' ), true );
 check( 'Setup: «Selbstlade» im Namen = Halbautomat, keine Warnung funktion', isset( $sw['funktion'] ), false );
 // Nach der Korrektur (wie heute im Shop): Magazin 30, Waffenart Langwaffe.
 product( 92, 'B&T SPC9 Selbstladekarabiner', array( 'role' => 'waffe', 'magazin' => '30', 'waffenart' => 'langwaffe' ), array( 'pa_kaliber' => '9x19mm / 9mm Para' ), array( 'Pistolenkaliber-Karabiner (PCC)' ) );
@@ -400,7 +400,8 @@ check( 'Setup: nur für Waffen', AK_Erwerb::setup_warnungen( 96 ), array() );
 
 // --- Julia 01.01.2027: Waffenart ohne Feld nur aus eindeutigen Kategorien, sonst Abklärung ---------------------------
 check( 'Kategorien: Faust = Pistolen, Revolver', AK_Data::KAT_FAUST, array( 'Pistolen', 'Revolver' ) );
-check( 'Kategorien: Langwaffen inkl. PCC und Maschinenpistolen', array_values( array_intersect( array( 'Sturmgewehre', 'Präzisionsgewehre', 'Unterhebelrepetierer', 'Flinten', 'Maschinenpistolen', 'Pistolenkaliber-Karabiner (PCC)' ), AK_Data::KAT_LANG ) ), array( 'Sturmgewehre', 'Präzisionsgewehre', 'Unterhebelrepetierer', 'Flinten', 'Maschinenpistolen', 'Pistolenkaliber-Karabiner (PCC)' ) );
+check( 'Kategorien: Langwaffen ohne PCC', array_values( array_intersect( array( 'Sturmgewehre', 'Präzisionsgewehre', 'Unterhebelrepetierer', 'Flinten', 'Maschinenpistolen', 'Pistolenkaliber-Karabiner (PCC)' ), AK_Data::KAT_LANG ) ), array( 'Sturmgewehre', 'Präzisionsgewehre', 'Unterhebelrepetierer', 'Flinten' ) );
+check( 'Kategorien: PCC mit Alias Maschinenpistolen', AK_Data::KAT_PCC, array( 'Pistolenkaliber-Karabiner (PCC)', 'Maschinenpistolen' ) );
 // Pistole nur in «Gebrauchtwaffen / Occasionen» (und Marke): Abklärung, strengere Bedingung, Kundentext, Dokumente-Zusatz.
 product( 100, 'Glock 17 Gen4 (Occasion)', array( 'role' => 'waffe', 'funktion' => 'halbautomat' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '17 Schuss' ), array( 'Gebrauchtwaffen / Occasionen', 'Glock' ), array( 617, 272 ) );
 $i = AK_Data::weapon_type_info( 100 );
@@ -413,21 +414,43 @@ check( 'Occasion: Kundentext der Abklärung', false !== strpos( AK_Erwerb::kunde
 check( 'Occasion: Dokumente-Zusatz bleibt (teile_pflicht)', $r['teile_pflicht'], true );
 check( 'Occasion: keine Sperre', $r['sperre'], array() );
 check( 'Occasion: Feld «Waffenart» hat Vorrang', ( function () { product( 101, 'Glock 17 Gen4 (Occasion)', array( 'role' => 'waffe', 'waffenart' => 'pistole', 'funktion' => 'halbautomat' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '17 Schuss' ), array( 'Gebrauchtwaffen / Occasionen' ), array( 617, 272 ) ); $r = run( 101, array() ); return array( $r['stufe'], $r['abklaerung'] ); } )(), array( AK_Erwerb::WES, array() ) );
-// PCC = Langwaffe (auch wenn «pistol» im Namen der Kategorie steckt).
+// PCC (Julia 02.01.2027): nur PCC ohne Feld = Abklärung, solange AK_Data::PCC_SICHER false ist (auch TP9/APC9-Pistolen in PCC).
+check( 'PCC_SICHER steht auf false', AK_Data::PCC_SICHER, false );
 product( 102, 'CZ Scorpion EVO 3 S1 Carbine', array( 'role' => 'waffe', 'funktion' => 'halbautomat', 'laenge_ohne_schaft' => '700' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), array( 'CZ', 'Pistolenkaliber-Karabiner (PCC)' ), array( 617, 272 ) );
 $i = AK_Data::weapon_type_info( 102 );
-check( 'PCC: Langwaffe aus Kategorie', array( $i['art'], $i['quelle'] ), array( 'langwaffe', 'kategorie' ) );
-check( 'PCC: keine Abklärung', run( 102, array() )['abklaerung'], array() );
+check( 'PCC: Abklärung statt Langwaffe', array( $i['art'], $i['quelle'], $i['grund'] ), array( '', 'abklaerung', 'Kategorie «Pistolenkaliber-Karabiner (PCC)»: Pistole oder Karabiner nicht erfasst' ) );
+check( 'PCC: Vermutung für die Teile-Auswahl bleibt Langwaffe', AK_Data::weapon_type( 102 ), 'langwaffe' );
+$r = run( 102, array() );
+check( 'PCC: Abklärung im Ergebnis', has( $r['abklaerung'], 'Waffenart nicht erfasst (Kategorie «Pistolenkaliber-Karabiner (PCC)»' ), true );
+check( 'PCC: Kundentext der Abklärung', false !== strpos( AK_Erwerb::kunden_text( $r ), 'Wir klären die Erwerbsbedingung für diese Waffe ab' ), true );
+product( 108, 'CZ Scorpion EVO 3 S1 Carbine', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat', 'laenge_ohne_schaft' => '700' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '10 Schuss' ), array( 'Pistolenkaliber-Karabiner (PCC)' ), array( 617, 272 ) );
+check( 'PCC mit Feld «Waffenart» = Langwaffe: keine Abklärung', array( AK_Data::weapon_type_info( 108 )['art'], run( 108, array() )['abklaerung'] ), array( 'langwaffe', array() ) );
+product( 109, 'Grand Power Stribog SP9A3 Pistole', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19 mm' ), array( 'Pistolenkaliber-Karabiner (PCC)', 'Pistolen' ) );
+check( 'PCC + Pistolen: Pistole aus Kategorie', array( AK_Data::weapon_type_info( 109 )['art'], AK_Data::weapon_type_info( 109 )['grund'] ), array( 'pistole', 'Kategorie «Pistolen»' ) );
+product( 110, 'Testkarabiner PCC', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19 mm' ), array( 'Pistolenkaliber-Karabiner (PCC)', 'Gewehre' ) );
+check( 'PCC + Gewehre: Langwaffe aus Kategorie', AK_Data::weapon_type_info( 110 )['art'], 'langwaffe' );
+// Alter Name «Maschinenpistolen» = Alias, Texte mit neuem Namen.
 product( 103, 'B&T GHM9 Maschinenpistole Karabiner', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19 mm' ), array( 'Maschinenpistolen' ) );
-check( 'Maschinenpistolen: Langwaffe', AK_Data::weapon_type_info( 103 )['art'], 'langwaffe' );
-// PCC mit Brace: Konflikt, Abklärung.
+$i = AK_Data::weapon_type_info( 103 );
+check( 'Alias Maschinenpistolen: wie PCC, Grund mit neuem Namen', array( $i['art'], $i['grund'] ), array( '', 'Kategorie «Pistolenkaliber-Karabiner (PCC)»: Pistole oder Karabiner nicht erfasst' ) );
+check( 'Kein «Maschinenpistolen» mehr in KAT_LANG', in_array( 'Maschinenpistolen', AK_Data::KAT_LANG, true ), false );
+// PCC mit Brace: Abklärung, Vermutung Pistole.
 product( 104, 'CZ Scorpion EVO 3 S1 mit Brace', array( 'role' => 'waffe', 'funktion' => 'halbautomat' ), array( 'pa_kaliber' => '9x19 mm', 'pa_magazinkapazitaet' => '20 Schuss' ), array( 'Pistolenkaliber-Karabiner (PCC)' ), array( 617, 272 ) );
 $i = AK_Data::weapon_type_info( 104 );
-check( 'PCC mit Brace: Abklärung', array( $i['art'], $i['grund'] ), array( '', 'Kategorie «Pistolenkaliber-Karabiner (PCC)», aber mit Brace' ) );
+check( 'PCC mit Brace: Abklärung, Vermutung Pistole', array( $i['art'], $i['vermutung'] ), array( '', 'pistole' ) );
 $r = run( 104, array() );
-check( 'PCC mit Brace: Abklärung im Ergebnis, strengere Bedingung (20 > 10 als Langwaffe)', array( has( $r['abklaerung'], 'Waffenart nicht erfasst' ), $r['stufe'] ), array( true, AK_Erwerb::AB ) );
+check( 'PCC mit Brace: Abklärung im Ergebnis, strengere Bedingung (20 > 10 als Pistole)', array( has( $r['abklaerung'], 'Waffenart nicht erfasst' ), $r['stufe'] ), array( true, AK_Erwerb::AB ) );
 product( 105, 'PCC Karabiner (Brace-Feld)', array( 'role' => 'waffe', 'brace' => 'yes' ), array( 'pa_kaliber' => '9x19 mm' ), array( 'Pistolenkaliber-Karabiner (PCC)' ) );
 check( 'PCC mit Feld Brace = ja: Abklärung', AK_Data::weapon_type_info( 105 )['quelle'], 'abklaerung' );
+// Brace in Langwaffen-Kategorie: neue Suchwörter Armstütze, Pistol Brace (Julia 02.01.2027).
+foreach ( array( 'AR-15 Pistole mit Armstütze', 'AR-15 Pistole mit Armstuetze', 'AR-15 Pistol-Brace Kit', 'AR-15 mit SBA3 Pistol Brace', 'AR-15 mit Arm&shy;stütze', 'AR-15 Stabiliser' ) as $k => $nm ) {
+	product( 120 + $k, $nm, array( 'role' => 'waffe' ), array( 'pa_kaliber' => '5.56x45 mm' ), array( 'Sturmgewehre' ) );
+	check( 'Brace im Namen «' . $nm . '»: Abklärung', AK_Data::weapon_type_info( 120 + $k )['quelle'], 'abklaerung' );
+}
+check( 'name_has_brace: Armstütze', AK_Data::name_has_brace( 'Armstütze SB Tactical' ), true );
+check( 'name_has_brace: Embrace/Bracelet nicht', array( AK_Data::name_has_brace( 'Embrace Holster' ), AK_Data::name_has_brace( 'Bracelet' ) ), array( false, false ) );
+product( 130, 'SB Tactical Armstütze SBA4', array( 'role' => 'teil' ), array(), array() );
+check( 'Teil «Armstütze»: is_brace', AK_Erwerb::is_brace( 130 ), true );
 // Zwei Kategorien mit widersprüchlicher Art.
 product( 106, 'Testwaffe doppelt', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '9x19 mm' ), array( 'Pistolen', 'Sturmgewehre' ) );
 check( 'Konflikt Pistolen + Sturmgewehre: Abklärung', array( AK_Data::weapon_type_info( 106 )['art'], AK_Data::weapon_type_info( 106 )['grund'] ), array( '', 'Kategorien «Pistolen» und «Sturmgewehre» widersprechen sich' ) );
