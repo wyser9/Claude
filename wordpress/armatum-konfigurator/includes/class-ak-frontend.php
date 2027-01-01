@@ -1187,11 +1187,13 @@ class AK_Frontend {
 		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
 			return self::render_empty( $weapon_id );
 		}
+		// Serverzeit 02.01.2027: erst alles auf einmal laden (Felder, Begriffe, Bilder), dann den Lagerstatus filtern.
+		// Bis dahin las available_options() den Lagerstatus je Teil einzeln (eine Abfrage je Teil, live rund 800 je Aufruf).
+		AK_Data::prime_items( self::payload_ids( $weapon_id, $options ) ); // 1.0.26 (Ivo Punkt 3): alles auf einmal laden.
 		$options = AK_Data::available_options( $options ); // 1.0.20 (Ivo F2): nicht lieferbare Teile nicht anbieten.
 		if ( empty( $options['optics'] ) && empty( $options['parts'] ) ) {
 			return self::render_empty( $weapon_id, true );
 		}
-		AK_Data::prime_items( self::payload_ids( $weapon_id, $options ) ); // 1.0.26 (Ivo Punkt 3): alles auf einmal laden.
 		AK_Data::check_time();
 
 		$optics   = array();

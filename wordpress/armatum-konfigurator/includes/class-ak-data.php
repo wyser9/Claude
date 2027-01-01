@@ -801,21 +801,33 @@ class AK_Data {
 		}
 	}
 
+	/**
+	 * Serverzeit 02.01.2027: Nur jeder VISIT_SAMPLE-te Besuch (zufällig) wird geschrieben und zählt dafür VISIT_SAMPLE.
+	 * Die Reihenfolge der meistbesuchten Waffen bleibt im Mittel gleich, aber nicht mehr jeder ungecachte Aufruf schreibt
+	 * die Option ak_visits (unter Last stauten sich die Schreibzugriffe auf dieselbe Zeile). 1 = jeder Besuch wie bisher.
+	 */
+	const VISIT_SAMPLE = 10;
+
 	/** Besuch einer Waffe im Konfigurator zählen (für das Vorwärmen der meistbesuchten Waffen). */
-	public static function note_visit( $weapon_id ) {
+	public static function note_visit( $weapon_id, $roll = null ) {
 		$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( '' === $ua || preg_match( '/bot|crawl|spider|slurp|preview|monitor/i', $ua ) ) {
-			return;
+			return false;
+		}
+		$roll = null === $roll ? wp_rand( 1, self::VISIT_SAMPLE ) : (int) $roll;
+		if ( 1 !== $roll ) {
+			return false;
 		}
 		$visits = get_option( 'ak_visits', array() );
 		$visits = is_array( $visits ) ? $visits : array();
 		$id     = (int) $weapon_id;
-		$visits[ $id ] = ( isset( $visits[ $id ] ) ? (int) $visits[ $id ] : 0 ) + 1;
+		$visits[ $id ] = ( isset( $visits[ $id ] ) ? (int) $visits[ $id ] : 0 ) + self::VISIT_SAMPLE;
 		if ( count( $visits ) > 300 ) {
 			arsort( $visits );
 			$visits = array_slice( $visits, 0, 200, true );
 		}
 		update_option( 'ak_visits', $visits, false );
+		return true;
 	}
 
 	/** Feste Vorwärm-Liste (Option ak_warm_fixed, Einstellungen), ab 1.0.9. */
@@ -3713,13 +3725,38 @@ class AK_Data {
 	public static function brand( $product_id ) {
 		$pid = self::parent_of( $product_id ) ? self::parent_of( $product_id ) : $product_id;
 		if ( taxonomy_exists( 'product_brand' ) ) {
-			$names = wp_get_post_terms( $pid, 'product_brand', array( 'fields' => 'names' ) );
-			if ( $names && ! is_wp_error( $names ) ) {
+			$names = self::term_names( $pid, 'product_brand' );
+			if ( $names ) {
 				return trim( implode( ', ', array_map( 'wp_specialchars_decode', $names ) ) );
 			}
 		}
 		$product = wc_get_product( $product_id );
 		return $product ? trim( wp_specialchars_decode( (string) $product->get_attribute( 'pa_hersteller' ) ) ) : '';
+	}
+
+	/**
+	 * Serverzeit 02.01.2027: Namen der Begriffe eines Produkts, nach Namen sortiert (wie wp_get_post_terms mit
+	 * fields=names). Liegen die Begriffe schon im Objektcache (prime_items → update_object_term_cache), ohne Abfrage;
+	 * wp_get_post_terms fragt dagegen jedes Mal die Datenbank (bis dahin eine Abfrage je Karte für die Marke).
+	 *
+	 * @return string[]
+	 */
+	public static function term_names( $product_id, $taxonomy ) {
+		$pid = (int) $product_id;
+		if ( function_exists( 'wp_cache_get' ) && function_exists( 'get_the_terms' ) && false !== wp_cache_get( $pid, $taxonomy . '_relationships' ) ) {
+			$terms = get_the_terms( $pid, $taxonomy );
+			if ( is_wp_error( $terms ) ) {
+				return array();
+			}
+			$names = array();
+			foreach ( $terms ? $terms : array() as $t ) {
+				$names[] = (string) $t->name;
+			}
+			sort( $names, SORT_STRING | SORT_FLAG_CASE );
+			return $names;
+		}
+		$names = wp_get_post_terms( $pid, $taxonomy, array( 'fields' => 'names' ) );
+		return is_wp_error( $names ) || ! $names ? array() : array_map( 'strval', (array) $names );
 	}
 
 	/** Teil mit Bildhinweis «winkel» (nur Schrägansicht): in der Vorschau grauer Platzhalter statt Foto. Waffen nie. */
