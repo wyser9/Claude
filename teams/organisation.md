@@ -127,3 +127,14 @@ Jede Rolle macht diese Prüfungen von sich aus, ohne dass der Inhaber sie verlan
 2. **Vor Veröffentlichung** (Newsletter, Produktseite, Kategorietext, Konfigurator): Lies den Text wie ein skeptischer Kunde. Wo würde er zweifeln oder abspringen? Korrigiere das vor dem Veröffentlichen.
 3. **Technische Daten und Rechtsfragen:** Markiere jede Behauptung ohne Beleg und alles, wo du nicht sicher bist. Ohne Beleg wird nichts veröffentlicht: Quelle nachliefern, bei Julia oder Walter prüfen oder weglassen.
 4. **Instagram und Ideen:** Schreib zuerst zehn Ideen auf und streiche die sieben naheliegendsten. Weiter geht es mit den drei übrigen.
+
+## Fehler heisst Prozess verbessern (Inhaber 01.01.2027)
+
+Der Inhaber sagt: «Von jetzt an, wenn etwas schief läuft, will ich, dass ihr den Prozess analysiert und sofort verbessert, damit das nicht mehr vorkommt.» Das gilt für jede Rolle und ohne Aufforderung.
+
+1. **Sofort:** Fehler beheben und die Ursache im Ablauf suchen, nicht bei einer Person oder beim Zufall. Die Frage lautet: «Welcher Schritt, welche Regel oder welche Prüfung fehlte?»
+2. **Gleichentags:** Den Ablauf ändern, also die Regel, die Checkliste, die geplante Aufgabe oder den Code, und die Änderung den betroffenen Threads melden.
+3. **Nachprüfen:** Jede Änderung bekommt einen Prüftermin, bei dem kontrolliert wird, ob sie wirkt. Wirkt sie nicht, folgt eine neue Änderung.
+4. **Melden:** Pro Fall eine Zeile an Viktor mit Fehler, Ursache, Änderung und Prüftermin. Viktor führt das Register in `gesamtleitung/prozesse/fehlerregister.md` und übernimmt die Zeile in den Tagesbericht.
+
+Erster Fall (01.01.2027): Leerlauf am Feiertag, RAD-Website vom Inhaber zuerst gesehen, keine Trends aus den USA. Ursache: Die Runden endeten ohne Selbst-Erinnerung, und es gab keine tägliche Beobachtung von Mitbewerbern und Trends. Änderung: Selbst-Erinnerung nach jeder Runde in höchstens 2 Stunden, Leerlauf-Check alle 3 Stunden (Viktor) und Marktwache täglich um 07:17 (Mike für die Schweiz, Tina weltweit mit Schwerpunkt USA). Nachprüfung am 02.01. um 07:45.
