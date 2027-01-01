@@ -99,3 +99,4 @@ Bestand 01.01.: SIG 552-1 Commando Occasion 104129 Shop 1; B&T SPC9 SD PDW Occas
 - #64 «Kennst du aus dem Game. Kommt aus Thun.» B&T SPC9 (laut zwei Quellen Vorbild der «ISO Nightshade» in CoD MW4): Reel aus Pascals Fotos CH24-11452, keine Spielbilder, Vorschlag Sa 09.01. 11:00 (neben Inventur-Story Rotpunkt).
 - #65 Kinostart The Beekeeper 2 (DE 14.01., CH-Datum prüfen): Glock 17 Gen5 MOS 39952, Formulierung «laut IMFDB», keine Filmbilder, erst nach CH-Kinostart.
 Alle: ganze Waffe erlaubt, Seriennummer ab, Mündung nie frontal, kein Preis, kein Kauf-/DM-Aufruf, Stufe 3 Julia + Carla (mit Satz «Preise, Rabatte und Bestand am [Datum] mit dem Shop abgeglichen»).
+Mark 01.01. 20:44: Termine OK. #43 NICHT zusammenlegen, verschoben auf Fr 15.01. (12.01. nur Ton-Quiz #62), in #43 Verweis «die kleine Schwester kennst du schon». #65 nur Schweizer Kinostart als Datum, Glock vorher in bexio prüfen, kein Filmausschnitt.
