@@ -92,3 +92,10 @@ Julia 23.12. zu den Save-Karussells: beide Ja.
 ## Trend-Motive Viktor, Entscheid Mark 31.12. (Bestand bexio 31.12.)
 - «Prisma statt Rotpunkt» (Hawke Frontier 1x15, Bestand 0): nur Technik-Beitrag als Text-/Vergleichsgrafik «Prisma vs. Rotpunkt», kein Produktbild, kein Preis, kein Kaufaufruf, kein Produktlink.
 - «PCC kurz erklärt» = Scorpion-Beitrag Januar Woche 3 (ersetzt dort das Werkstatt-Rätsel): Hauptstück CZ Scorpion EVO 3 S1 9mm L012102 (Bestand 1), Ladehilfe BT-231229 (Bestand 2) als Detail. Schalldämpfer SD-988100 NICHT ins Bild. Wortwahl «Pistolenkaliber-Karabiner», nie «Maschinenpistole». Mündung nie frontal, Seriennummer abdecken, Stufe 3 (Julia/Carla).
+
+## USA-Trends (Pascal 01.01. «Was läuft auf der Welt?», Trend-Thread, Quelle /mnt/project-files/gesamtleitung/trends/2027-01-01-usa-filme-games-social.md)
+Bestand 01.01.: SIG 552-1 Commando Occasion 104129 Shop 1; B&T SPC9 SD PDW Occasion CH24-11452 Shop 1; Glock 17 Gen5 MOS 39952 bexio 1 (Seriennr.-Kopie). Am Posttag neu prüfen.
+- #63 «Amerika staunt über ein Gewehr aus der Schweiz» (Garand-Thumb-Video SIG 553, 20.12., 678k Aufrufe): Reel aus Shop-/Ladenfotos 104129, neuer Blickwinkel (letzter Beitrag 21.02.), Vorschlag Do 07.01. 17:30. Mit #43 SG553 (12.01.) abstimmen: #43 bleibt Technik, #63 ist der Trend-Aufhänger, oder zusammenlegen (Mark entscheidet). Garand Thumb nicht markieren ausser mit Pascals OK (Privatperson/Creator).
+- #64 «Kennst du aus dem Game. Kommt aus Thun.» B&T SPC9 (laut zwei Quellen Vorbild der «ISO Nightshade» in CoD MW4): Reel aus Pascals Fotos CH24-11452, keine Spielbilder, Vorschlag Sa 09.01. 11:00 (neben Inventur-Story Rotpunkt).
+- #65 Kinostart The Beekeeper 2 (DE 14.01., CH-Datum prüfen): Glock 17 Gen5 MOS 39952, Formulierung «laut IMFDB», keine Filmbilder, erst nach CH-Kinostart.
+Alle: ganze Waffe erlaubt, Seriennummer ab, Mündung nie frontal, kein Preis, kein Kauf-/DM-Aufruf, Stufe 3 Julia + Carla (mit Satz «Preise, Rabatte und Bestand am [Datum] mit dem Shop abgeglichen»).
