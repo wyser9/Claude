@@ -411,7 +411,7 @@ class BWS_Product_Sync {
 			$article_id = self::find_article_id( $sku );
 			if ( $article_id ) {
 				// Ivo B1 (1.16.6): auch hier nur bei passendem Namen verknüpfen (sonst freie Position).
-				self::guard_first_link( $product, $article_id, array( 'intern_code' => $sku, 'intern_name' => wp_strip_all_tags( $product->get_name() ), 'sale_price' => self::current_price( $product ) ) );
+				self::guard_first_link( $product, $article_id, array( 'intern_code' => $sku, 'intern_name' => html_entity_decode( wp_strip_all_tags( $product->get_name() ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ), 'sale_price' => self::current_price( $product ) ) );
 				update_post_meta( $product->get_id(), self::META_ARTICLE_ID, $article_id );
 				$product->update_meta_data( self::META_ARTICLE_ID, $article_id );
 				bws_log( 'info', sprintf( 'Produkt #%d mit bestehendem bexio-Artikel %d (%s) verknüpft.', $product->get_id(), $article_id, $sku ) );
@@ -917,7 +917,7 @@ class BWS_Product_Sync {
 			'user_id'           => BWS_Lookup::user_id(),
 			'article_type_id'   => $product->is_virtual() ? 2 : 1, // 1 = physisch, 2 = Dienstleistung.
 			'intern_code'       => self::intern_code( $product ),
-			'intern_name'       => BWS_Util::truncate( wp_strip_all_tags( $name ), 255 ),
+			'intern_name'       => BWS_Util::truncate( html_entity_decode( wp_strip_all_tags( $name ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ), 255 ), // «B&amp;T» nie als Entity nach bexio.
 			'intern_description' => $description,
 			'sale_price'        => BWS_Util::amount( self::current_price( $product ), 2 ),
 			'tax_income_id'     => BWS_Lookup::tax_id_for_rate( self::tax_rate( $product ) ),

@@ -1311,6 +1311,9 @@ delete_option( BWS_Stock_Import::OPTION_SET_PROBLEMS );
 $ent = new WC_Product_Simple(); $ent->set_props( array( 'name' => 'Brunox Test', 'regular_price' => '11.2' ) ); $ent->save();
 update_post_meta( $ent->get_id(), '_sku', 'BRX0,100LUB&amp;COR' );
 t( 'SKU: HTML-Zeichen dekodiert', 'BRX0,100LUB&COR' === BWS_Product_Sync::intern_code( wc_get_product( $ent->get_id() ) ), BWS_Product_Sync::intern_code( wc_get_product( $ent->get_id() ) ) );
+$ent->set_name( 'B&amp;T Magazin Test' ); $ent->save();
+$pl = BWS_Product_Sync::build_payload( wc_get_product( $ent->get_id() ) );
+t( 'Name: HTML-Zeichen dekodiert («B&T»)', 'B&T Magazin Test' === $pl['intern_name'], $pl['intern_name'] );
 wp_delete_post( $ent->get_id(), true );
 wp_delete_post( $setp->get_id(), true ); // Folgetests mit erzwungen knappem Speicher erwarten genau 1 Bündel.
 // 1.15.3: Speicher knapp nach der Artikelschleife -> Seriennummern/Bündel in frischer Etappe.
