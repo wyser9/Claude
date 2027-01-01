@@ -195,6 +195,75 @@
 		}
 	}
 
+	/**
+	 * 1.0.28 (Runde 01.01., Seitenmontage): Lampen und Laser sitzen je nach Waffe unten (Slot «unten») oder seitlich
+	 * (Slot «seite»), das Produktfoto hat aber nur eine Lage: mal mit der Klemme unter dem Körper (SureFire M340/M640,
+	 * Holosun IRIS), mal darüber (Streamlight HL-X, Holosun P.ID). Der Anker liegt an der Klemme. Bis 1.0.27 wurde der
+	 * Anker immer auf den Slot-Punkt gelegt, egal in welchem Slot: unten lag der Körper dann im Handschutz (dunkel, weil
+	 * das Foto auf Weiss multipliziert wird), seitlich stand er auf dem Handschutz.
+	 * Jetzt: Achse des Körpers = Punkt «Rohranker» (tubeAnchor), sonst Mitte der breiten Zeilen des Inhalts (vom Bild gemessen,
+	 * sonst Bildmitte). Unten hängt der Körper unter der Klemme (Foto senkrecht gespiegelt, wenn die Klemme unten ist),
+	 * seitlich liegt die Achse auf dem Slot-Punkt und das Teil wird freigestellt vor dem Handschutz gezeichnet.
+	 */
+	var FLEX_GROUPS = ['lampe', 'laser'];
+	var BOX = {}; // Bild-URL -> [y0, y1] Körper (breite Zeilen des Inhalts) in Originalpixeln, false = nicht messbar, null = läuft
+	function measureBox(item, done) {
+		var url = item.img;
+		if (!url || Object.prototype.hasOwnProperty.call(BOX, url)) { return; }
+		BOX[url] = null;
+		var im = new Image();
+		im.crossOrigin = 'anonymous';
+		im.onload = function () {
+			try {
+				var k = Math.min(1, 300 / Math.max(im.naturalWidth, im.naturalHeight));
+				var w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+				var c = document.createElement('canvas'); c.width = w; c.height = h;
+				var g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+				// Je Zeile die Breite des Inhalts (nicht weiss, nicht durchsichtig). Körper = Zeilen mit mindestens 60 % der
+				// grössten Breite; die Klemme ist schmaler und zählt nicht zur Achse.
+				var px = g.getImageData(0, 0, w, h).data, rw = [], max = 0, y0 = -1, y1 = -1, y, x;
+				for (y = 0; y < h; y++) {
+					var a0 = -1, a1 = -1;
+					for (x = 0; x < w; x++) {
+						var o = (y * w + x) * 4;
+						if (px[o + 3] > 20 && Math.min(px[o], px[o + 1], px[o + 2]) < 225) { if (a0 < 0) { a0 = x; } a1 = x; }
+					}
+					rw[y] = a0 < 0 ? 0 : a1 - a0 + 1;
+					max = Math.max(max, rw[y]);
+				}
+				for (y = 0; y < h; y++) { if (max && rw[y] >= max * 0.6) { if (y0 < 0) { y0 = y; } y1 = y; } }
+				var f = (item.imgH || im.naturalHeight) / h;
+				BOX[url] = y0 >= 0 ? [y0 * f, (y1 + 1) * f] : false;
+			} catch (e) { BOX[url] = false; } // fremdes Bild: Bildmitte
+			if (BOX[url]) { done(); }
+		};
+		im.onerror = function () { BOX[url] = false; };
+		im.src = url;
+	}
+	/** Senkrechte Lage der Körperachse im Originalbild (ungespiegelt). */
+	function bodyAxisY(item) {
+		if (item.tubeAnchor) { return item.tubeAnchor[1]; }
+		var b = BOX[item.img];
+		return b ? (b[0] + b[1]) / 2 : (item.imgH || 0) / 2;
+	}
+	/**
+	 * Lage eines Lampen-/Laserbilds im Slot: { item (ggf. gespiegelte Kopie), p (Punkt, der auf den Slot kommt), cut }.
+	 * Rein rechnerisch, testbar über Konfigurator.flexPlacement.
+	 */
+	function flexPlacement(item, slot) {
+		var ay = bodyAxisY(item);
+		if (slot === 'seite') {
+			return { item: item, p: [item.anchor[0], ay], cut: !item.cutout && !item.ph };
+		}
+		if (slot === 'unten') {
+			// Klemme im angezeigten Bild unter der Körperachse? Dann senkrecht spiegeln, damit der Körper unten hängt.
+			var shownAnchor = item.vflip ? item.imgH - item.anchor[1] : item.anchor[1];
+			var shownAxis = item.vflip ? item.imgH - ay : ay;
+			if (!item.ph && shownAnchor > shownAxis + 1) { return { item: $.extend({}, item, { vflip: !item.vflip }), p: item.anchor, cut: false }; }
+		}
+		return { item: item, p: item.anchor, cut: false };
+	}
+
 	var NONE = {
 		optik: 'Keine Optik',
 		schaft: 'Original-Schulterstütze behalten',
@@ -1693,7 +1762,13 @@
 					list.push({ mask: true, left: wl.left, top: wl.top, w: at[0] - wl.left, h: wl.h, z: 1 });
 				}
 			}
-			var pl = place(x.item, x.item.anchor, at[0], at[1]);
+			// 1.0.28 (Runde 01.01.): Lampe/Laser je nach Slot hängend (unten) bzw. mit der Achse auf dem Punkt (seite).
+			var flex = null;
+			if (FLEX_GROUPS.indexOf(x.g.key) >= 0 && CHAIN.indexOf(x.g.key) < 0) {
+				if (!x.item.tubeAnchor) { measureBox(x.item, function () { self.draw(); }); }
+				flex = flexPlacement(x.item, x.item.slot || x.g.slot);
+			}
+			var pl = flex ? place(flex.item, flex.p, at[0], at[1]) : place(x.item, x.item.anchor, at[0], at[1]);
 			if (pl.ph && CHAIN.indexOf(x.g.key) >= 0) {
 				// 1.0.18 (Ivo F5): Platzhalter in der Mündungskette immer ab dem Anker nach vorne und mittig auf der Laufachse,
 				// deckungsgleich mit muzzle() (Kette geht bei Anker + Länge weiter).
@@ -1702,7 +1777,7 @@
 			}
 			// 1.0.23: Griff drehen (Winkel der Waffe + Neigung des Teils, Grad im Uhrzeigersinn, um den Ankerpunkt).
 			var rot = x.g.key === 'griff' && !pl.ph ? (w.griffWinkel || 0) + (x.item.neigung || 0) : 0;
-			list.push($.extend(pl, { z: x.g.layer, autocut: AUTOCUT.indexOf(x.g.key) >= 0 && !x.item.cutout && !x.item.ph, rot: rot, pivot: rot ? pt(x.item, x.item.anchor) : null }));
+			list.push($.extend(pl, { z: x.g.layer, autocut: (AUTOCUT.indexOf(x.g.key) >= 0 || (flex && flex.cut)) && !x.item.cutout && !x.item.ph, rot: rot, pivot: rot ? pt(x.item, x.item.anchor) : null }));
 		});
 		// Ab 1.0.15 (Pascal 03.12.): Sitzt ein Mündungsteil direkt auf dem Laufgewinde (Punkt M), den Original-Aufsatz der Waffe
 		// abdecken. Sonst liegt die neue Bremse sichtbar über dem Werks-Feuerdämpfer.

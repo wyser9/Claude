@@ -5,6 +5,9 @@
 //  P3: Liste nach der Wahl eines Teils eingeklappt, Zeile mit «ändern».
 //  P4: Waffe mit Ausnahmebewilligung: «Paket als Anfrage senden» gleichwertig neben dem Warenkorb.
 //  P5: Zurücklegen: Geschlossene Tage (Einstellung, vorbelegt 2027-05-27) sind kein Abholtag.
+// Runde 3 (01.01.2027):
+//  P6: Lampe/Laser je nach Slot: unten hängt der Körper unter der Schiene (Klemme oben, nötigenfalls gespiegelt),
+//      seitlich liegt die Körperachse auf dem Seitenpunkt, freigestellt vor dem Handschutz.
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2]);
@@ -336,6 +339,50 @@ const sections = {
 			r = await tage(opts, 'p5-liste.html');
 			ok(JSON.stringify(r.opt) === JSON.stringify(['2027-05-27', '2027-06-17']), 'P5 ' + vname + ': eigene Liste (03.06., 10.06.) fällt weg', r.opt);
 		}
+	},
+	async p6(browser) {
+		// Eigener Browser mit Dateizugriff, damit die Freistellung (Canvas) file://-Bilder lesen darf wie im Shop die eigenen.
+		const b2 = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+		const SLOT = { unten: [1300, 270], seite: [1300, 235] }; // gen.php weapon_slot, rifle.png 2000 x 600
+		for (const slot of ['unten', 'seite']) {
+			for (const id of [241, 242]) {
+				const { ctx, page, errors } = await open(b2, DESK, 'p6-' + slot + '-' + id + '.html');
+				await page.waitForTimeout(900);
+				const r = await page.evaluate(() => {
+					const w = [...document.querySelectorAll('.ak-stage img.ak-layer')].find(i => /rifle\.png/.test(i.dataset.src));
+					const l = [...document.querySelectorAll('.ak-stage img.ak-layer')].find(i => /lamp\.png/.test(i.dataset.src));
+					if (!w || !l) { return null; }
+					const a = w.getBoundingClientRect(), b = l.getBoundingClientRect();
+					return { w: [a.left, a.top, a.width], l: [b.left, b.top, b.width, b.height], cls: l.className, zw: +w.style.zIndex, zl: +l.style.zIndex };
+				});
+				ok(r, 'P6 ' + slot + ' ' + id + ': Lampe und Waffe auf der Bühne');
+				if (r) {
+					const s = r.w[2] / 2000, ls = r.l[2] / 400;
+					const sx = r.w[0] + SLOT[slot][0] * s, sy = r.w[1] + SLOT[slot][1] * s;
+					const v = / ak-vflip/.test(r.cls);
+					// Körper im gezeigten Bild: y 30-110, gespiegelt 90-170; Klemme 110-180 bzw. 20-90.
+					const body = v ? [90, 170] : [30, 110];
+					const bodyMid = r.l[1] + (body[0] + body[1]) / 2 * ls;
+					ok(Math.abs(r.l[0] + 200 * ls - sx) < 2, 'P6 ' + slot + ' ' + id + ': Anker waagrecht auf dem Slot', { sx, l: r.l });
+					if (slot === 'unten') {
+						const anc = r.l[1] + (v ? 200 - (id === 241 ? 180 : 30) : (id === 241 ? 180 : 30)) * ls;
+						ok(v === (id === 241), 'P6 unten ' + id + ': nur die Lampe mit Klemme unten wird gespiegelt', r.cls);
+						ok(Math.abs(anc - sy) < 2, 'P6 unten ' + id + ': Klemme am Punkt unten', { anc, sy });
+						ok(r.l[1] + body[0] * ls >= sy - 1, 'P6 unten ' + id + ': Körper ganz unter der Schiene (nicht im Handschutz)', { top: r.l[1] + body[0] * ls, sy });
+						ok(!/ak-cutout|ak-autocut/.test(r.cls), 'P6 unten ' + id + ': keine Freistellung nötig', r.cls);
+					} else {
+						ok(!v, 'P6 seite ' + id + ': nicht gespiegelt', r.cls);
+						ok(Math.abs(bodyMid - sy) < 2, 'P6 seite ' + id + ': Körperachse auf dem Seitenpunkt (nicht obenauf)', { bodyMid, sy });
+						ok(/ak-cutout/.test(r.cls), 'P6 seite ' + id + ': freigestellt (nicht dunkel multipliziert)', r.cls);
+						ok(r.zl > r.zw, 'P6 seite ' + id + ': vor der Waffe', { zl: r.zl, zw: r.zw });
+					}
+				}
+				ok(!errors.length, 'P6 ' + slot + ' ' + id + ': keine JS-Fehler', errors);
+				if (id === 241) { await page.evaluate(() => document.querySelector('.ak-stage').scrollIntoView({ block: 'center' })); await page.locator('.ak-stage').screenshot({ path: path.join(shots, 'r3-p6-' + slot + '-klemme-unten.png') }); }
+				await ctx.close();
+			}
+		}
+		await b2.close();
 	},
 };
 

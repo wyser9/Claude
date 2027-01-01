@@ -65,6 +65,14 @@ $set = (string) file_get_contents( $plugin . '/includes/class-ak-settings.php' )
 check( 'P5 Einstellung «Geschlossene Tage» unter WooCommerce → Konfigurator', false !== strpos( $set, '<label for="ak_zur_geschlossen">Geschlossene Tage</label>' ) && false !== strpos( $set, "update_option( 'ak_zur_geschlossen', \$zur_zu, false );" ) );
 check( 'P5 Speichern leert den Seiten-Cache bei Änderung', false !== strpos( $set, 'if ( array( $zur_wt, $zur_d, $zur_zu ) !== $zur_alt ) {' ) );
 
+// Runde 3, P6: Lampe je Slot (unten/seite), 241 Klemme unten, 242 Klemme oben
+foreach ( array( 'unten', 'seite' ) as $sl ) {
+	foreach ( array( 241, 242 ) as $li ) {
+		seite( 'p6-' . $sl . '-' . $li . '.html', array( 'AK_RESTORE' => '102,' . $li, 'AK_LAMPE_SLOT' => $sl ) );
+	}
+}
+check( 'P6 JS: Lampe/Laser je Slot platziert', false !== strpos( $js, "var FLEX_GROUPS = ['lampe', 'laser'];" ) && false !== strpos( $js, 'flex = flexPlacement(x.item, x.item.slot || x.g.slot);' ) );
+
 exec( 'command -v node', $o2, $has_node );
 if ( 0 !== $has_node ) {
 	echo "Browserteil übersprungen: node fehlt.\n";

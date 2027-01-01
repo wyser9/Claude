@@ -109,7 +109,8 @@ class AK_Data {
 				'zweibein'         => range( 251, 252 ),
 				'schaft'           => range( 261, 263 ),
 			),
-			'slots'  => array(), 'adapters' => array(),
+			'slots'  => getenv( 'AK_LAMPE_SLOT' ) ? array( 241 => (string) getenv( 'AK_LAMPE_SLOT' ), 242 => (string) getenv( 'AK_LAMPE_SLOT' ) ) : array(),
+			'adapters' => array(),
 		);
 	}
 	public static function item_payload( $id ) { return $GLOBALS['items'][ $id ]; }
@@ -214,6 +215,14 @@ if ( getenv( 'AK_LZ' ) ) {
 
 // Ab 1.0.28 (Storno-Satz, Julia 31.12.): AK_WAFFE_LAGER=onbackorder|instock setzt den Lagerstatus der Waffe,
 // AK_LIEFERTERMIN / AK_LIEFFRIST = Produkt-Meta _armatum_liefertermin / _armatum_lieffrist der Waffe (sonst leer).
+// 1.0.28 (Runde 3, Seitenmontage): AK_LAMPE_SLOT=seite|unten: Lampen 241 und 242 als echtes Foto lamp.png (400 x 200,
+// Körper y 30-110, Klemme y 110-180) im angegebenen Slot. 241: Anker an der Klemme unten (y 180, wie SureFire M340C),
+// 242: Anker oben am Körper (y 30, wie Streamlight HL-X).
+if ( getenv( 'AK_LAMPE_SLOT' ) ) {
+	foreach ( array( 241 => 180, 242 => 30 ) as $i => $ay ) {
+		$GLOBALS['items'][ $i ] = array_merge( $GLOBALS['items'][ $i ], array( 'ph' => false, 'img' => AK_T . 'lamp.png', 'thumb' => AK_T . 'thumb.png', 'imgW' => 400, 'imgH' => 200, 'mmPerPx' => 0.3, 'anchor' => array( 200, $ay ), 'length' => 120 ) );
+	}
+}
 if ( getenv( 'AK_ALLES_LAGER' ) ) { // 1.0.28 (P5): alle Artikel an Lager (Zurücklegen sichtbar)
 	foreach ( $GLOBALS['items'] as $i => $it ) { $GLOBALS['items'][ $i ]['lager'] = 'instock'; $GLOBALS['items'][ $i ]['stock'] = 'An Lager'; }
 }
