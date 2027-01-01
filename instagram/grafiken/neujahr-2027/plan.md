@@ -18,3 +18,6 @@ Schreib A, B oder C in die Kommentare 👇
 
 ## Freigaben 29.12.
 Julia OK ohne Änderungen (in Kommentarantworten keine Ladedaten), Carla CI-OK, Viktor freigegeben nach beiden OKs. Posting 01.01. 11:00 eingeplant. Carla: Werkbank-Foto mit Presse nicht mehr als Titelbild verwenden (3× gelaufen).
+
+## GEPOSTET 01.01.2027 10:59
+https://www.instagram.com/reel/DhpiOy-v58R/ (FB-Spiegel mit Cover, utm neujahr-2027).
