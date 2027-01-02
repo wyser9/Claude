@@ -61,7 +61,7 @@ Regel: Fällt ein Beitrag aus (fehlende Freigabe, Fehler), ziehe ich am gleichen
 | Sa 02.01. 09:15 | #48 Inventur: Zubehör-Karussell (HS510C 78001220, TLR-7X 69455, Razor BIGWPRSEM, Harris HAS-BRM-MLOK; OHNE Preise; Link inventur-zubehoer mit UTM, Firma + Sitz) | gebaut 29.12. (grafiken/48-inventur), Julia + Carla OK 29.12., Posting 09:15 gesetzt |
 | So 03.01. 18:30 | #55 Ordonnanz «Die Pistole 49» (SIG P210, eigene Shopfotos, Seriennummer unkenntlich) | Entwurf 28.12., Julia + Carla + Viktor |
 | Mo 04.01. 11:00 | P210 Kurz-Reel 10 s (ganze Waffe zusätzlich als Reel, Mark 29.12.) | gebaut 29.12., Posting-Aufgabe gesetzt |
-| Di 05.01. 18:30 | #56 Ordonnanz Sturmgewehr 57 (Fotos von Pascal via Viktor bis 02.01., sonst Vorrat) | Fotoanfrage 28.12. |
+| Di 05.01. 18:30 | #56 Stgw 57 VERSCHOBEN (02.01.: keine Fotos da). 05.01. ist mit #68 Gen5/Gen6 17:30 belegt, kein Ersatz nötig. Neuer Termin, sobald Pascals Fotos da sind | Fotoanfrage 28.12. offen |
 | Mi 06.01. | #42 Unterhebel .357 | Julia offen |
 | Do 07.01. | #49 SAVE-Karussell 2 «Wiederladen: 7-Punkte-Checkliste an der Werkbank» (Arbeitsablauf, NIE Ladedaten/Pulver/Mengen) | Stufe 3 bis 05.01. |
 | Fr 08.01. | Umfrage «Revolver oder Pistole am Stand?» A/B | |
