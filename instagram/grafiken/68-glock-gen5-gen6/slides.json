@@ -1,0 +1,84 @@
+{
+"slides": [
+{
+"type": "fototitel",
+"image": "p-titel.jpg",
+"kicker": "Oben Gen5, unten Gen6",
+"title": "Was ist neu\nan der Gen6?",
+"sub": "Sechs Unterschiede, die du in der Hand spürst.",
+"size": 100
+},
+{
+"type": "split",
+"theme": "hell",
+"image": "p-beaver.jpg",
+"photoH": 760,
+"tag": "1 · Griff",
+"title": "Grösserer Beavertail",
+"body": "Bei der Gen5 kam er mit dem Rückenteil. Jetzt ist er **fest im Griffstück**, dazu eine leichte Wölbung für die Handfläche."
+},
+{
+"type": "split",
+"theme": "dunkel",
+"image": "p-grip.jpg",
+"photoH": 760,
+"tag": "2 · Textur",
+"title": "RTF6 bis zum Daumen",
+"body": "Die Griffstruktur reicht **höher hinauf** und bis auf die neue Daumenauflage."
+},
+{
+"type": "split",
+"theme": "hell",
+"image": "p-trigger.jpg",
+"photoH": 760,
+"tag": "3 · Abzug",
+"title": "Flach statt gewölbt",
+"body": "Der Abzug sitzt **näher am Griff**, der Abzugsbügel ist hinten hinterschnitten."
+},
+{
+"type": "split",
+"theme": "oliv",
+"image": "p-serr.jpg",
+"photoH": 760,
+"tag": "4 · Verschluss",
+"title": "Tiefere Rillen vorne",
+"body": "Die vorderen Rillen sind **tiefer geschnitten**. Mehr Halt beim Durchladen und bei der Sichtkontrolle."
+},
+{
+"type": "split",
+"theme": "dunkel",
+"image": "p-optik.jpg",
+"photoH": 760,
+"tag": "5 · Optik",
+"title": "Rotpunkt sitzt tiefer",
+"body": "Statt MOS mit Adapterplatte: Die Schrauben greifen **direkt in den Stahl-Verschluss**."
+},
+{
+"type": "split",
+"theme": "hell",
+"image": "p-slidestop.jpg",
+"photoH": 760,
+"tag": "6 · Bedienung",
+"title": "Hebel mit Schutzrand",
+"body": "Ein erhöhter Rand schützt den beidseitigen Verschlussfanghebel vor **ungewolltem Betätigen**."
+},
+{
+"type": "liste",
+"theme": "oliv",
+"kicker": "Gut zu wissen",
+"title": "Was bleibt, was nicht",
+"items": [
+"**Magazine** passen weiter über die Generationen",
+"**Lauf und Abzugsteile** sind neu und nicht tauschbar",
+"**Eine** gefangene Schliessfeder statt zwei",
+"**Safe Action** mit drei passiven Sicherungen bleibt"
+]
+},
+{
+"type": "zitat",
+"theme": "dunkel",
+"text": "Welche Generation\nschiesst du?\nA Gen5, B Gen6\noder C noch älter?",
+"von": "Schreib es in die Kommentare."
+}
+]
+}
