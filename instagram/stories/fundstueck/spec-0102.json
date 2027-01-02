@@ -1,0 +1,20 @@
+{
+ "logo": "/home/user/repo/instagram/assets/logo-weiss.png",
+ "status": [
+  {
+   "name": "fs-0102-dd-set",
+   "kicker": "Fundstück des Tages",
+   "title": "Daniel Defense",
+   "images": [
+    {
+     "src": "dd-set-eng.jpg",
+     "caption": "Set Hinterschaft, Pistolengriff und\nM-LOK-Vordergriff in FDE · Bild: Daniel Defense"
+    }
+   ],
+   "body": "Inventur in Fulenbach\nArmatum GmbH, Fulenbach SO",
+   "pill": "Alle Inventur-Stücke: Link in der Bio",
+   "bodyTop": 30,
+   "bodyGap": 20
+  }
+ ]
+}

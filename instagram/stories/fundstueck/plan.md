@@ -1,0 +1,17 @@
+# Story «Fundstück des Tages» (Mark 02.01.2027), täglich 19:30 bis 31.01.
+
+- Ein Artikel von /inventur-zubehoer/, jeden Tag ein anderer. Kein Preis, kein Prozent, keine Waffe, keine Munition, keine Schalldämpfer/Mündungsteile, nie Walker's/Harris/SOMS/RMR/HS510C/SureFire HUB. TLR-7 X, Burris FastFire E und Vaultek DS2e haben eigene Inventur-Storys -> hier nicht.
+- Link-Sticker geht per API NICHT -> Pill «Alle Inventur-Stücke: Link in der Bio» (Bio-Link /inventur-zubehoer/, utm_campaign=inventur-2027-01). UTM «fundstueck» nur messbar, wenn Pascal den Sticker in der App setzt.
+- Vorlage: spec-0102.json (Kicker «Fundstück des Tages», Titel = Marke, Bild freigestellt + Credit, Zeile «Inventur in Fulenbach / Armatum GmbH, Fulenbach SO», Pill endet ≤ 1536 px). Carla prüft die Vorlage einmal (02.01.), danach Stufe 1 Mark.
+- Vor jeder Story: bexio einzeln (main_code) ≥ 1 UND im Katalog-Export on_sale true; sonst nächstes Stück.
+- Bild: aus dem Katalog-Export, höchstens 1 Einzelabruf über live_abruf.py.
+
+## Reihenfolge (Vorschlag)
+| Datum | Artikel | Artikelnr. |
+|---|---|---|
+| Sa 02.01. | Daniel Defense Set Hinterschaft, Pistolengriff, M-LOK-Vordergriff FDE | 28-088-12065-011 (bexio 02.01.: 1) |
+| So 03.01. | AIM Field Sports 50 Tactical Drag Bag | 26815-X |
+| Mo 04.01. | Shotkam Gen4 Schienenhalterung | Shotkamgen4schienenhalterung |
+| Di 05.01. | Nine Reloaded Steuerkurve Aluminium | A-00054 |
+| Mi 06.01. | WBP AK Picatinny Seitenmontage | DE061 |
+| danach | weitere Stücke von /inventur-zubehoer/ (Einzelabruf der Seite, Liste hier nachführen) | |
