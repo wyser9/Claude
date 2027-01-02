@@ -70,7 +70,6 @@ class AK_Settings {
 		}
 		update_option( 'ak_cat_map', $map, false );
 		// 1.0.27 (Viktor 28.12.): Abholtage für «Zurücklegen, im Laden bezahlen». Ungültige Eingaben fallen weg.
-		$zur_alt = array( AK_Zuruecklegen::wochentage(), get_option( 'ak_zur_daten', array() ), AK_Zuruecklegen::geschlossen() );
 		$zur_wt  = isset( $_POST['ak_zur_wt'] ) && is_array( $_POST['ak_zur_wt'] ) ? AK_Zuruecklegen::parse_wochentage( array_map( 'sanitize_text_field', wp_unslash( $_POST['ak_zur_wt'] ) ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$zur_d   = isset( $_POST['ak_zur_daten'] ) ? AK_Zuruecklegen::parse_daten( sanitize_textarea_field( wp_unslash( $_POST['ak_zur_daten'] ) ) ) : array();
 		update_option( 'ak_zur_wochentage', $zur_wt, false );
@@ -78,9 +77,10 @@ class AK_Settings {
 		// 1.0.28 (Runde 01.01., P5): Schliesstage (leer speichern = keine).
 		$zur_zu = isset( $_POST['ak_zur_geschlossen'] ) ? AK_Zuruecklegen::parse_daten( sanitize_textarea_field( wp_unslash( $_POST['ak_zur_geschlossen'] ) ) ) : AK_Zuruecklegen::geschlossen();
 		update_option( 'ak_zur_geschlossen', $zur_zu, false );
-		if ( array( $zur_wt, $zur_d, $zur_zu ) !== $zur_alt ) {
-			AK_Data::purge_page_cache(); // Die Tage stehen in den Daten der Seite (Seiten-Cache).
-		}
+		// 1.0.27.1 (Ivo 02.01.): immer leeren, auch ohne Änderung (auch mit den Schliesstagen aus 1.0.28). Die
+		// Öffnungs-Samstage kommen aus Snippet 109 (armatum_samstage_liste) und ändern sich ohne dieses Formular;
+		// «Speichern» muss sie nachziehen.
+		AK_Data::purge_page_cache(); // Die Tage stehen in den Daten der Seite (Seiten-Cache).
 		self::back( 'saved' );
 	}
 

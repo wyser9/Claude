@@ -305,6 +305,10 @@ Grundlage: `/mnt/project-files/konfigurator/vorschlaege-kaeufe-2026-12-30.md`, V
 - **Link «Konfigurieren» in Produktlisten** (Kategorie-, Archivseiten, Shortcodes): Hook `woocommerce_after_shop_loop_item` (Priorität 15, nach dem Warenkorb-Knopf), dezenter Textlink `.ak-loop-link` auf `/konfigurator/?waffe=<ID>&einstieg=liste` (GA4-Einstieg «liste»). Gleiche Regel wie der Knopf auf der Produktseite (eingerichtet, veröffentlicht, lieferbar, kaufbar, Auswahl nicht bekannt leer). Keine Abfrage je Produkt: `AK_Frontend::loop_visible()` rechnet die Liste einmal (Option `ak_loop_waffen_<g|a>`, Schlüssel wie die Waffenauswahl, höchstens 1 h) und liest sie danach einmal je Anfrage. Testmodus: nur für Admins.
 - **Installation:** Die Version wechselt in der dritten Stelle (1.0.27 → 1.0.28), wie bei 1.0.27 werden darum alle Stände neu gerechnet. Nach 22 Uhr installieren oder danach schonend vorwärmen.
 - Tests: neu `wordpress/tests/ak-eigene-waffe-test.php` (110 Prüfungen); `ak-erwerb-test.php` an Bst. d ohne Abklärung angepasst (138); `ak-zuruecklegen-test.php` lädt die neue Klasse und prüft die Einleitung (164).
+## Neu in 1.0.27.1 (Ivo 02.01.)
+
+- **Zurücklegen-Einstellungen:** «Speichern» unter WooCommerce → Konfigurator leert den Seiten-Cache jetzt immer, auch ohne Änderung im Formular. Die offenen Samstage kommen aus Snippet 109 (`armatum_samstage_liste()`) und ändern sich ausserhalb des Formulars; bisher blieben sie bis zum Ablauf des Caches alt (`class-ak-settings.php`).
+- Patch-Version: `code_version()` bleibt 1.0.27, die Stände bleiben gültig.
 
 ## Neu in 1.0.27 (Handy-Ladezeit, Wochenversion, vorbereitet 25.12.)
 

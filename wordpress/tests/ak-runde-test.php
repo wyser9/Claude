@@ -63,7 +63,8 @@ seite( 'p5-offen.html', array( 'AK_ALLES_LAGER' => '1', 'AK_OPTS' => '{"ak_zur_g
 seite( 'p5-liste.html', array( 'AK_ALLES_LAGER' => '1', 'AK_OPTS' => '{"ak_zur_geschlossen":["2027-06-03","2027-06-10"]}' ) );
 $set = (string) file_get_contents( $plugin . '/includes/class-ak-settings.php' );
 check( 'P5 Einstellung «Geschlossene Tage» unter WooCommerce → Konfigurator', false !== strpos( $set, '<label for="ak_zur_geschlossen">Geschlossene Tage</label>' ) && false !== strpos( $set, "update_option( 'ak_zur_geschlossen', \$zur_zu, false );" ) );
-check( 'P5 Speichern leert den Seiten-Cache bei Änderung', false !== strpos( $set, 'if ( array( $zur_wt, $zur_d, $zur_zu ) !== $zur_alt ) {' ) );
+// 1.0.27.1 (Ivo 02.01.): Speichern leert den Seiten-Cache immer (Samstage aus Snippet 109), auch mit Schliesstagen.
+check( 'P5 Speichern speichert die Schliesstage und leert den Seiten-Cache immer', (bool) preg_match( "/update_option\\( 'ak_zur_geschlossen', \\\$zur_zu, false \\);\\s*(\\/\\/[^\\n]*\\s*)*AK_Data::purge_page_cache\\(\\);/", $set ) && false === strpos( $set, '$zur_alt' ) );
 
 // Runde 3, P6: Lampe je Slot (unten/seite), 241 Klemme unten, 242 Klemme oben
 foreach ( array( 'unten', 'seite' ) as $sl ) {
