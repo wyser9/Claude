@@ -18,3 +18,4 @@
 | danach | weitere Stücke von /inventur-zubehoer/ (Einzelabruf der Seite, Liste hier nachführen) | |
 
 Mark 02.01. 17:31: an den Inventur-Story-Tagen 05./09./14./21./29.01. KEIN Fundstück. Stopp, wenn an einem Tag >1 Follower verloren und Fundstück der einzige Unterschied. Kein Sticker, Messung Link-Taps aufs Profil vs. Vortag.
+Carla 02.01. 17:31: Serienvorlage CI-OK, danach keine Einzelprüfung. Credit IMMER eigene Zeile «Bild: <Hersteller>». Zu Carla nur bei frontalem Lauf oder sichtbarem Preisetikett.
