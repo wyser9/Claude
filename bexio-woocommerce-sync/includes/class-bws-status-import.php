@@ -171,7 +171,15 @@ class BWS_Status_Import {
 				$order->set_date_paid( time() );
 				$order->save();
 			} else {
-				$order->payment_complete();
+				// Ivo 1.16.16 Befund 1: payment_complete() setzt je nach Zahlart (Barzahlung «cod») direkt «Abgeschlossen».
+				// Hier immer «In Bearbeitung»; abgeschlossen wird erst, wenn auch der bexio-Auftrag erledigt ist (Pascal 20.12.).
+				$force = function () { return 'processing'; };
+				add_filter( 'woocommerce_payment_complete_order_status', $force, 999 );
+				try {
+					$order->payment_complete();
+				} finally {
+					remove_filter( 'woocommerce_payment_complete_order_status', $force, 999 );
+				}
 				if ( ! $order->is_paid() ) {
 					$order->update_status( 'processing' );
 				}
@@ -181,7 +189,9 @@ class BWS_Status_Import {
 		}
 
 		// Bestellungen ohne Versand (z.B. nur virtuelle Artikel) schliesst WooCommerce beim Bezahlen selbst ab.
-		if ( self::ORDER_DONE === (int) ( $kb['kb_item_status_id'] ?? 0 ) && ! $order->has_status( 'completed' ) ) {
+		// Gesperrte Bestellungen (Kundendokumente: «Dokumente fehlen») nie abschliessen und nichts melden (Ivo 1.16.16, Salome Punkt 2).
+		$hold = (array) apply_filters( 'bws_no_complete_statuses', array( 'dok-fehlen' ) );
+		if ( self::ORDER_DONE === (int) ( $kb['kb_item_status_id'] ?? 0 ) && ! $order->has_status( 'completed' ) && ! $order->has_status( $hold ) ) {
 			$order->update_status( 'completed', sprintf( 'bexio: Rechnung %s bezahlt und Auftrag %s erledigt.', $numbers, $kb['document_nr'] ?? $kb['id'] ) );
 			$done[] = 'completed';
 			bws_log( 'info', sprintf( 'Bestellung #%s -> Abgeschlossen (bexio-Auftrag erledigt).', $order->get_order_number() ) );

@@ -917,7 +917,7 @@ t( 'TWINT: falsche Datei abgelehnt', false !== strpos( $bad, 'keine TWINT-Abrech
 // --- TWINT-Gutschrift ohne Portal (Protokoll des TWINT-Plugins) ---
 global $wpdb;
 $lt = $wpdb->prefix . 'twint_transactions_log';
-$wpdb->query( "CREATE TABLE IF NOT EXISTS {$lt} (id INTEGER PRIMARY KEY AUTOINCREMENT, pairing_id TEXT, order_id INTEGER, soap_action TEXT, api_method TEXT, request TEXT, response TEXT, soap_request TEXT, soap_response TEXT, exception_text TEXT, created_at TEXT)" );
+$wpdb->query( "CREATE TABLE IF NOT EXISTS {$lt} (id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, pairing_id TEXT, order_id INTEGER, soap_action TEXT, api_method TEXT, request TEXT, response TEXT, soap_request TEXT, soap_response TEXT, exception_text TEXT, created_at TEXT)" );
 $wpdb->query( "DELETE FROM {$lt}" );
 $addlog = function ( $method, $order, $pairing, $ref, $amount, $fee, $at ) use ( $wpdb, $lt ) {
 	$wpdb->insert( $lt, array( 'pairing_id' => $pairing, 'order_id' => $order, 'api_method' => $method, 'response' => wp_json_encode( array( 'id' => $pairing, 'merchantTransactionReference' => $ref, 'status' => 'SUCCESS', 'amount' => array( 'currency' => 'CHF', 'amount' => $amount ) ) ), 'soap_response' => null === $fee ? '[]' : '["<ns2:Order><ns2:Fee><Amount>' . $fee . '</Amount><Currency>CHF</Currency></ns2:Fee></ns2:Order>"]', 'created_at' => $at ) );
@@ -1900,4 +1900,48 @@ BWS_Stock_Import::run();
 $rep = get_option( BWS_Copy_Prices::OPTION_REPORT );
 t( 'Preis in bexio geändert: Befund und Abgleich eingeplant', 1 === $rep['main_n'] && false !== strpos( $rep['main'][0], '19442: bexio 999.00, Shop 700.00' ) && as_has_scheduled_action( 'bws_sync_product', array( $gun->get_id() ), BWS_AS_GROUP ), wp_json_encode( $rep ) );
 
+// 1.16.16 Ivo Befund 1: Barzahlung (cod) nach Zahlung «In Bearbeitung», nicht «Abgeschlossen»; «Dokumente fehlen» nie abschliessen.
+BWS_Settings::save( array( 'status_from_bexio' => 'yes', 'sync_orders' => 'yes' ) );
+$st = function ( $o ) { return wc_get_order( $o->get_id() )->get_status(); };
+$cod_like = function ( $status ) { return 'completed'; }; // wie WC_Gateway_COD::change_payment_complete_order_status
+add_filter( 'woocommerce_payment_complete_order_status', $cod_like, 10 );
+$oc1 = $mk( 'on-hold', 821 ); $oc1->set_payment_method( 'cod' ); $oc1->save();
+$GLOBALS['bws_kb'][821] = array( 'id' => 821, 'document_nr' => 'AU-821', 'title' => 'WooCommerce Bestellung #' . $oc1->get_order_number(), 'kb_item_status_id' => 5, 'contact_id' => 71, 'total' => '120.00', 'is_valid_from' => '2026-10-01' );
+$GLOBALS['bws_invoices'][] = array( 'id' => 21, 'document_nr' => 'RE-21', 'contact_id' => 71, 'title' => 'WooCommerce Bestellung #' . $oc1->get_order_number(), 'kb_item_status_id' => 9, 'total' => '120.00', 'is_valid_from' => '2026-10-02' );
+BWS_Status_Import::check( wc_get_order( $oc1->get_id() ) );
+t( 'Barzahlung bezahlt -> In Bearbeitung (nicht Abgeschlossen)', 'processing' === $st( $oc1 ) && wc_get_order( $oc1->get_id() )->get_date_paid(), $st( $oc1 ) );
+remove_filter( 'woocommerce_payment_complete_order_status', $cod_like, 10 );
+register_post_status( 'wc-dok-fehlen', array( 'label' => 'Dokumente fehlen', 'public' => false ) );
+add_filter( 'wc_order_statuses', function ( $s ) { $s['wc-dok-fehlen'] = 'Dokumente fehlen'; return $s; } );
+$oc2 = $mk( 'processing', 822 ); $oc2->set_date_paid( time() ); $oc2->save(); $oc2->update_status( 'dok-fehlen' );
+$GLOBALS['bws_kb'][822] = array( 'id' => 822, 'document_nr' => 'AU-822', 'title' => 'WooCommerce Bestellung #' . $oc2->get_order_number(), 'kb_item_status_id' => 6, 'contact_id' => 72, 'total' => '120.00', 'is_valid_from' => '2026-10-01' );
+$GLOBALS['bws_invoices'][] = array( 'id' => 22, 'document_nr' => 'RE-22', 'contact_id' => 72, 'title' => 'WooCommerce Bestellung #' . $oc2->get_order_number(), 'kb_item_status_id' => 9, 'total' => '120.00', 'is_valid_from' => '2026-10-02' );
+$done = BWS_Status_Import::check( wc_get_order( $oc2->get_id() ) );
+t( '«Dokumente fehlen» + Auftrag erledigt: bleibt, kein Abschluss gemeldet', 'dok-fehlen' === $st( $oc2 ) && ! in_array( 'completed', (array) $done, true ), $st( $oc2 ) . wp_json_encode( $done ) );
+
+// 1.16.16 Ivo Befund 2: leeres bexio-Doppel mit «&amp;»-Code überschreibt den Bestand nicht; echter Artikel mit «&» zählt.
+$bx = new WC_Product_Simple(); $bx->set_props( array( 'name' => 'Brunox Test', 'regular_price' => '11.2' ) ); $bx->save();
+update_post_meta( $bx->get_id(), '_sku', 'BRT0,100LUB&amp;COR' ); wc_delete_product_transients( $bx->get_id() );
+$bxo = wc_get_product( $bx->get_id() ); $bxo->set_stock_status( 'onbackorder' ); $bxo->save();
+BWS_Settings::save( array( 'stock_mode' => 'from_bexio' ) );
+foreach ( array( array( 7201, 7202 ), array( 7202, 7201 ) ) as $order_ids ) {
+	update_post_meta( $bx->get_id(), '_bws_article_id', 7201 ); // verknüpft mit dem echten Artikel
+	$arts = array(
+		7201 => array( 'id' => 7201, 'intern_code' => 'BRT0,100LUB&COR', 'is_stock' => true, 'stock_nr' => 10, 'stock_available_nr' => 10 ),
+		7202 => array( 'id' => 7202, 'intern_code' => 'BRT0,100LUB&amp;COR', 'is_stock' => true, 'stock_nr' => 0, 'stock_available_nr' => 0 ),
+	);
+	$GLOBALS['bws_bexio_articles'] = array( $arts[ $order_ids[0] ], $arts[ $order_ids[1] ] );
+	BWS_Stock_Import::run();
+	t( 'Doppel mit &amp; zuletzt/zuerst: Bestand vom verknüpften Artikel (' . implode( ',', $order_ids ) . ')', 'instock' === wc_get_product( $bx->get_id() )->get_stock_status(), wc_get_product( $bx->get_id() )->get_stock_status() );
+}
+update_post_meta( $bx->get_id(), '_bws_article_id', 7202 ); // live-Fall: mit leerem Doppel verknüpft, Doppel kein Lagerartikel
+$GLOBALS['bws_bexio_articles'] = array(
+	array( 'id' => 7201, 'intern_code' => 'BRT0,100LUB&COR', 'is_stock' => true, 'stock_nr' => 10, 'stock_available_nr' => 10 ),
+	array( 'id' => 7202, 'intern_code' => 'BRT0,100LUB&amp;COR', 'is_stock' => false, 'stock_nr' => 0, 'stock_available_nr' => 0 ),
+);
+$bxo = wc_get_product( $bx->get_id() ); $bxo->set_stock_status( 'onbackorder' ); $bxo->save();
+BWS_Stock_Import::run();
+t( 'Live-Fall Brunox: verknüpft mit leerem Doppel -> Bestand bleibt bis zur Neuverknüpfung unverändert', 'onbackorder' === wc_get_product( $bx->get_id() )->get_stock_status() );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";
+if ( $GLOBALS["fail"] ) { exit( 1 ); } // Ivo 1.16.16 Befund 3: Fehler = Exit 1.

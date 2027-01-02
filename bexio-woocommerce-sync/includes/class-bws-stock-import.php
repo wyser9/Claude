@@ -254,6 +254,7 @@ class BWS_Stock_Import {
 		$ctx   = array(
 			'field'      => $field,
 			'by_id'      => BWS_Product_Sync::products_by_article_id(),
+			'ids'        => array_flip( array_map( 'intval', array_column( $state['articles'], 'id' ) ) ),
 			'serials'    => self::serial_stock( $state['articles'], $field ),
 			'serial_cat' => self::serial_category_ids(),
 		);
@@ -317,6 +318,7 @@ class BWS_Stock_Import {
 		$ctx      = array(
 			'field'      => $field,
 			'by_id'      => BWS_Product_Sync::products_by_article_id(),
+			'ids'        => array_flip( array_map( 'intval', array_column( $articles, 'id' ) ) ),
 			'serials'    => self::serial_stock( $articles, $field ),
 			'serial_cat' => self::serial_category_ids(),
 		);
@@ -385,7 +387,7 @@ class BWS_Stock_Import {
 		$serial     = $serials[ $code ]['stock'] ?? 0;
 
 		$is_stock = ! empty( $article['is_stock'] ) && isset( $article[ $field ] );
-		$product  = self::find_product( $article, $ctx['by_id'] );
+		$product  = self::find_product( $article, $ctx['by_id'], $ctx['ids'] ?? array() );
 		BWS_Copy_Prices::check( $article, $product, $serials, $stats );
 
 		// Nur Lagerartikel – bei anderen Artikeln ist der Bestand in bexio immer 0.
@@ -828,10 +830,23 @@ class BWS_Stock_Import {
 	 * @param array $by_id   bexio Artikel-ID => Produkt-ID.
 	 * @return WC_Product|null
 	 */
-	private static function find_product( array $article, array $by_id ) {
+	private static function find_product( array $article, array $by_id, array $ids = array() ) {
 		$product_id = 0;
-		if ( ! empty( $article['intern_code'] ) ) {
-			$product_id = wc_get_product_id_by_sku( $article['intern_code'] );
+		$code       = (string) ( $article['intern_code'] ?? '' );
+		if ( '' !== $code ) {
+			$product_id = wc_get_product_id_by_sku( $code );
+			// Shop-SKU mit HTML-Zeichen gespeichert («&amp;», Brunox 31.12.), bexio-Code echt «&» (Ivo 1.16.16, Befund 2).
+			if ( ! $product_id && false !== strpos( $code, '&' ) ) {
+				$product_id = wc_get_product_id_by_sku( str_replace( '&', '&amp;', $code ) );
+			}
+		}
+		// Gleiche Artikelnummer, aber das Produkt ist mit einem ANDEREN vorhandenen bexio-Artikel verknüpft
+		// (leeres Doppel, alte Doubletten): nur der verknüpfte Artikel bestimmt den Bestand.
+		if ( $product_id && $ids && isset( $article['id'] ) ) {
+			$linked = (int) get_post_meta( $product_id, BWS_Product_Sync::META_ARTICLE_ID, true );
+			if ( $linked && $linked !== (int) $article['id'] && isset( $ids[ $linked ] ) ) {
+				$product_id = 0;
+			}
 		}
 		if ( ! $product_id && isset( $article['id'], $by_id[ (int) $article['id'] ] ) ) {
 			$product_id = $by_id[ (int) $article['id'] ];
