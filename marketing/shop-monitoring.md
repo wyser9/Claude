@@ -196,3 +196,7 @@
 - Shop-Check aus Export: 10 neu (7 Glock-Magazine mit orangem Zubringer, bestellbar; 3 Armatum-Munitionstaschen 19x11x11 cm, an Lager), 48 geändert (Januar-Inventur gestartet, u. a. TLR-7 X und HS510C in Aktion; Namensbereinigungen), 0 entfernt.
 - Occasionen: 48, davon 0 mit «onbackorder».
 - Idee: Armatum-Munitionstasche als Werkstatt-/Standtag-Motiv (eigene Marke, ohne Preis), an Mark.
+
+### Kommentar-Runde 02.01.2027 17:52
+- #48 Inventur (Dhr7RJ8lTdi): 2 neue Kommentare (EN), beide harmlos beantwortet: «B — a quality red dot…» -> «Agreed! 🎯 Which red dot is on your rifle right now?»; «Good selection of accessories.» -> «Thanks! 👌 Which one would you pick: A, B or C?»
+- Übrige 9 Beiträge: keine neuen Kommentare. Nichts Heikles, nichts an Viktor.
