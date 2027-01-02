@@ -174,11 +174,11 @@ class BWS_Status_Import {
 				// Ivo 1.16.16 Befund 1: payment_complete() setzt je nach Zahlart (Barzahlung «cod») direkt «Abgeschlossen».
 				// Hier immer «In Bearbeitung»; abgeschlossen wird erst, wenn auch der bexio-Auftrag erledigt ist (Pascal 20.12.).
 				$force = function () { return 'processing'; };
-				add_filter( 'woocommerce_payment_complete_order_status', $force, 999 );
+				add_filter( 'woocommerce_payment_complete_order_status', $force, 100 ); // 100: nach COD (10), vor Kundendokumente (999).
 				try {
 					$order->payment_complete();
 				} finally {
-					remove_filter( 'woocommerce_payment_complete_order_status', $force, 999 );
+					remove_filter( 'woocommerce_payment_complete_order_status', $force, 100 );
 				}
 				if ( ! $order->is_paid() ) {
 					$order->update_status( 'processing' );
