@@ -12,6 +12,9 @@
 | Sa 02.01. | Daniel Defense Set Hinterschaft, Pistolengriff, M-LOK-Vordergriff FDE | 28-088-12065-011 (bexio 02.01.: 1) |
 | So 03.01. | AIM Field Sports 50 Tactical Drag Bag | 26815-X |
 | Mo 04.01. | Shotkam Gen4 Schienenhalterung | Shotkamgen4schienenhalterung |
-| Di 05.01. | Nine Reloaded Steuerkurve Aluminium | A-00054 |
-| Mi 06.01. | WBP AK Picatinny Seitenmontage | DE061 |
+| Di 05.01. | KEINE (Inventur-Story-Tag, Mark 02.01.) | |
+| Mi 06.01. | Nine Reloaded Steuerkurve Aluminium | A-00054 |
+| Do 07.01. | WBP AK Picatinny Seitenmontage | DE061 |
 | danach | weitere Stücke von /inventur-zubehoer/ (Einzelabruf der Seite, Liste hier nachführen) | |
+
+Mark 02.01. 17:31: an den Inventur-Story-Tagen 05./09./14./21./29.01. KEIN Fundstück. Stopp, wenn an einem Tag >1 Follower verloren und Fundstück der einzige Unterschied. Kein Sticker, Messung Link-Taps aufs Profil vs. Vortag.
