@@ -228,7 +228,7 @@ $mit = ' im Original und deinen gültigen Ausweis (Pass/ID).';
 foreach ( array(
 	'WES'               => array( $fall( AK_Erwerb::WES ), 'Für die Waffe bringst du bitte mit: WES (Waffenerwerbsschein)' . $mit ),
 	'kantonal (Bst. d)' => array( $fall( AK_Erwerb::KANTON ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung' . $mit ),
-	'Sportschütze/Sammler' => array( $fall( AK_Erwerb::AB ), 'Für die Waffe bringst du bitte mit: ' . AK_Erwerb::TEXT_AB . $mit ),
+	'Sportschütze/Sammler' => array( $fall( AK_Erwerb::AB ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung für Sportschützen oder Sammler' . $mit ),
 	'Vertrag'           => array( $fall( AK_Erwerb::VERTRAG ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit ),
 	'Strafregister'     => array( $fall( AK_Erwerb::STRAF ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit ),
 	'nur Ausweis'       => array( $fall( AK_Erwerb::AUSWEIS ), 'Für die Waffe bringst du bitte mit: deinen gültigen Ausweis (Pass/ID).' ),

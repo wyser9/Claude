@@ -285,7 +285,7 @@ Grundlage: `/mnt/project-files/konfigurator/vorschlaege-kaeufe-2026-12-30.md`, V
   - Er lautet immer «Für die Waffe bringst du bitte mit: <Dokumente> im Original und deinen gültigen Ausweis (Pass/ID).». Beispiele:
     - WES: «WES (Waffenerwerbsschein)».
     - Kantonal (z.B. Bst. d): «kantonale Ausnahmebewilligung».
-    - Sportschütze/Sammler: `TEXT_AB`.
+    - Sportschütze/Sammler (Bst. c, Sportschütze, Sammler): «kantonale Ausnahmebewilligung für Sportschützen oder Sammler» (Julia 02.01.; die Texte in `AK_Erwerb` bleiben).
     - Vertrag und Strafregister: «unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)».
     - Nur Ausweis: «… mit: deinen gültigen Ausweis (Pass/ID).».
   - Sonderfälle:

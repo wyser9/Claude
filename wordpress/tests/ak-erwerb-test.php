@@ -465,7 +465,9 @@ $ds  = function ( $w, $parts = array() ) {
 };
 check( 'H5 echt: Glock 17 (WES)', $ds( 2 ), 'Für die Waffe bringst du bitte mit: WES (Waffenerwerbsschein)' . $mit );
 check( 'H5 echt: AXSR (Vertrag + Strafregister)', $ds( 4 ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit );
-check( 'H5 echt: Mini Jack (Sportschütze/Sammler)', $ds( 3 ), 'Für die Waffe bringst du bitte mit: ' . AK_Erwerb::TEXT_AB . $mit );
+check( 'H5 echt: Mini Jack (Sportschütze/Sammler)', $ds( 3 ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung für Sportschützen oder Sammler' . $mit );
+check( 'H5 echt: SIG P211 (Sportschütze)', $ds( 7 ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung für Sportschützen oder Sammler' . $mit );
+check( 'H5: Text in AK_Erwerb unverändert', AK_Erwerb::TEXT_AB, 'Ausnahmebewilligung für Sportschützen oder Sammler (Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler)' );
 check( 'H5 echt: Waffe ohne Attribut = Abklärungssatz', $ds( 8 ), AK_Erwerb::ABKLAERUNG_KUNDE );
 check( 'H5 echt: Waffenart offen (Occasion) = Abklärungssatz', $ds( 100 ), AK_Erwerb::ABKLAERUNG_KUNDE );
 product( 140, 'Testwaffe kantonal', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat' ), array( 'pa_kaliber' => '5.56x45 mm NATO', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 658, 272 ) );

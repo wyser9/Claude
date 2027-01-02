@@ -291,7 +291,7 @@ class AK_Zuruecklegen {
 	 */
 	const BRING = array(
 		AK_Erwerb::KANTON  => AK_Erwerb::TEXT_KANTON,
-		AK_Erwerb::AB      => AK_Erwerb::TEXT_AB,
+		AK_Erwerb::AB      => 'kantonale Ausnahmebewilligung für Sportschützen oder Sammler', // Julia 02.01.2027 (nur dieser Satz)
 		AK_Erwerb::WES     => AK_Erwerb::TEXT_WES,
 		AK_Erwerb::STRAF   => 'unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)',
 		AK_Erwerb::VERTRAG => 'unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)',
