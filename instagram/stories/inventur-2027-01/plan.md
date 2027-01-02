@@ -28,3 +28,5 @@ Carla 18.12.: CI-freigegeben (Korrekturen Story 3 Abstand, Story 6 Fuss umgesetz
 
 
 **02.01.2027 (Mark):** neu/inventur-0201.jpg heute freigegeben. Alter Ordner /mnt/project-files/instagram/inventur-2027-01/ mit VERALTET.md markiert.
+
+**Carla 02.01. 08:16:** CI-OK für neue story-03 (Burris FastFire E 300267), Termin Sa 09.01. 10:00.
