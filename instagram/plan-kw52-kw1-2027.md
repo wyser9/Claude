@@ -109,3 +109,10 @@ Mark 01.01. 20:44: Termine OK. #43 NICHT zusammenlegen, verschoben auf Fr 15.01.
 - Anlass: SK .22 LR Rifle Match im Dezember Top-Seller (38 Stk.). Motiv: SK .22 LR Long Range Match 420158 (bexio 01.01.: 20 frei), NICHT Rifle Match 420108 (nur 2 frei).
 - Thema: Streuung, gleichmässige Geschwindigkeit, Temperatur, Lauf/Munition-Abstimmung. Ohne Ladedaten, ohne Preis, ohne Kaufaufruf. Munition -> Stufe 3 Julia + Carla vor dem Posten.
 - Termin-Vorschlag: So 10.01.2027 13:30 (zweiter Werkstatt-Tipp der Woche nach #66 Fr 08.01.). Bestand am Posttag erneut in bexio prüfen. Bild: eigenes Foto (Pascal hat eine leere SK-Packung) oder Herstellerbild mit Credit.
+
+### Marktwache-Motive 02.01. (Mark, gesamtleitung/trends/2027-01-02-marktwache.md) – ohne Preis, Rabatt, Kaufaufruf, Stufe 3
+- #68 Mo 11.01. 17:30 Karussell «Gen5 neben Gen6»: Glock 45 Gen6 OR/FS 76230 (bexio 02.01.: 1). Gen5 für Vergleich in bexio prüfen, sonst nur Gen6 im Detail. Seriennummer abdecken, Mündung nie frontal.
+- #70 Mi 13.01. 17:30 Erklär-Karussell «Rotpunkt oder Prismenvisier bei Astigmatismus» (r/ar15-Diskussion), ohne medizinische Versprechen, Hinweis «Augenarzt/Optiker fragen».
+- #71 Sa 16.01. 11:00 Detailmotiv RAD Solutions SG55X Ladehebel XL SRX.000.1012 (bexio 02.01.: 1), Anknüpfung an #43 SG553 vom Fr 15.01.
+- #69 Do 21.01. 17:30 «Schweizer Gewehr in Hollywood» zum US-Start «Lords of War» 22.01. (SG 550-Variante, Beretta 92FS Inox, MP5 laut IMFDb). Nur Filmthema, keine Filmwerbung, kein Filmbild.
+- Bestand jeweils am Posttag erneut einzeln in bexio prüfen.
