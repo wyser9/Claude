@@ -235,6 +235,11 @@ Aus den Tests mit 100 simulierten Kunden (Berichte `konfigurator/testkunden-2026
 - **Feld «Freigegebene Kaliber»** (`_ak_kaliber_frei`, Mündungsteile, v.a. Schalldämpfer): Liste mit Komma, Semikolon oder `|`; Einträge sind Kaliber genau wie im Attribut «Kaliber» der Waffe (Vergleich ohne Leerzeichen, «mm», Gross/klein, Komma = Punkt, z.B. «.300 AAC Blackout, 7.62x35 mm») und/oder die Klassen `kk`, `pistole`, `gewehr`. Gesetzt passt das Teil nur noch an Waffen mit einem dieser Kaliber bzw. dieser Klasse, zusätzlich zur Bohrungsregel; Waffe ohne Kaliberangabe passt dann nicht. Leer = nur Bohrungsregel wie bisher. Fall: Acheron ACS E1 .300 BLK (110-006-060) nicht mehr an .308 / .300 WM.
 - **Prüfung** `wordpress/tests/ak-mobile/check.js` erweitert (Pixel 7, 360 px, Desktop): Blast Regulator wählbar, blendet Dämpfer aus und nach Abwahl wieder ein; Meldung mit Warenkorb-Link und ohne Lieferfrist, Erwerbshinweis antippbar ≥ 44 px und springt sichtbar zur Zusammenfassung, Art-Chips filtern richtig, Montage-Reihenfolge, Achshöhe auf der Karte, Montage-Suche filtert nur die Montagen. Die Testseite (`gen.php`) enthält dazu Zielfernrohre und acht Montagen mit verschiedenen Achshöhen. Screenshots: `/mnt/project-files/konfigurator/screenshots/1.0.13-*`.
 
+## Neu in 1.0.27.1 (Ivo 02.01.)
+
+- **Zurücklegen-Einstellungen:** «Speichern» unter WooCommerce → Konfigurator leert den Seiten-Cache jetzt immer, auch ohne Änderung im Formular. Die offenen Samstage kommen aus Snippet 109 (`armatum_samstage_liste()`) und ändern sich ausserhalb des Formulars; bisher blieben sie bis zum Ablauf des Caches alt (`class-ak-settings.php`).
+- Patch-Version: `code_version()` bleibt 1.0.27, die Stände bleiben gültig.
+
 ## Neu in 1.0.27 (Handy-Ladezeit, Wochenversion, vorbereitet 25.12.)
 
 Grundlage: Messung 24.12. (`/mnt/project-files/konfigurator/handy-ladezeit-2026-12-24/bericht.md`, Top 5). LCP der Konfigurator-Seiten auf dem Handy kalt 3.9–4.6 s; grösster Posten ist das Vorschau-Bild (Original 1600 px), dann die Daten im HTML (DDM4 1.6 MB im Attribut `data-config`) und der Aufbau aller Listen vor dem ersten Zeichnen.

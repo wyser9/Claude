@@ -75,9 +75,10 @@ class AK_Settings {
 		$zur_d   = isset( $_POST['ak_zur_daten'] ) ? AK_Zuruecklegen::parse_daten( sanitize_textarea_field( wp_unslash( $_POST['ak_zur_daten'] ) ) ) : array();
 		update_option( 'ak_zur_wochentage', $zur_wt, false );
 		update_option( 'ak_zur_daten', $zur_d, false );
-		if ( array( $zur_wt, $zur_d ) !== $zur_alt ) {
-			AK_Data::purge_page_cache(); // Die Tage stehen in den Daten der Seite (Seiten-Cache).
-		}
+		// 1.0.27.1 (Ivo 02.01.): immer leeren, auch ohne Änderung. Die Öffnungs-Samstage kommen aus
+		// Snippet 109 (armatum_samstage_liste) und ändern sich ohne dieses Formular; «Speichern» muss sie nachziehen.
+		unset( $zur_alt );
+		AK_Data::purge_page_cache(); // Die Tage stehen in den Daten der Seite (Seiten-Cache).
 		self::back( 'saved' );
 	}
 
