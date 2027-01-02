@@ -21,3 +21,7 @@ Schreib es in die Kommentare 👇
 Bilder: @glockinc
 
 #glock #glockgen6 #gen6 #glock45 #glock17 #pistole #sportschiessen #schiesssport #schweiz #fulenbach #armatum
+
+## Freigaben
+- Julia 02.01. 07:42: Stufe 3 OK für Di 05.01. 17:30. Hinweis: Schliessfeder/Tauschbarkeit aus Test (gunsamerica), bei Widerspruch in Kommentaren sachlich auf Quelle verweisen. Bestandsprüfung am Posttag nicht nötig (kein Angebot).
+- Carla: ausstehend.
