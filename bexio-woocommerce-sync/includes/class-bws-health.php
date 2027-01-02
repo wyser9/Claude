@@ -184,6 +184,12 @@ class BWS_Health {
 			}
 		}
 
+		// 4b. Preisabgleich Shop–bexio (nächtlich, Hauptartikel und Seriennummer-Kopien).
+		$prices = BWS_Copy_Prices::finding();
+		if ( $prices ) {
+			$findings[] = $prices;
+		}
+
 		// 5. Neue Produkte ohne Gewicht, Artikelnummer oder Kategorie.
 		$incomplete = self::incomplete_products();
 		if ( $incomplete ) {

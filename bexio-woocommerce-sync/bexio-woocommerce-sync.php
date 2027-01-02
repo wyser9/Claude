@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       bexio WooCommerce Sync
  * Description:       Überträgt Artikel und Bestellungen inkl. Besteller (Kontakt) von WooCommerce nach bexio übernimmt täglich den Lagerstatus und stündlich den Zahlungs-/Erledigt-Status aus bexio.
- * Version:           1.16.15
+ * Version:           1.16.16
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BWS_VERSION', '1.16.15' );
+define( 'BWS_VERSION', '1.16.16' );
 define( 'BWS_FILE', __FILE__ );
 define( 'BWS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BWS_LOG_SOURCE', 'bexio-sync' );
@@ -26,6 +26,7 @@ require_once BWS_DIR . 'includes/class-bws-settings.php';
 require_once BWS_DIR . 'includes/class-bws-client.php';
 require_once BWS_DIR . 'includes/class-bws-lookup.php';
 require_once BWS_DIR . 'includes/class-bws-product-sync.php';
+require_once BWS_DIR . 'includes/class-bws-copy-prices.php';
 require_once BWS_DIR . 'includes/class-bws-contact-sync.php';
 require_once BWS_DIR . 'includes/class-bws-order-sync.php';
 require_once BWS_DIR . 'includes/class-bws-stock-import.php';
@@ -90,11 +91,15 @@ add_action(
 				// Pascal 30.11.2026: Warn-Mail nicht mehr nötig, das Team prüft das Ergebnis selbst.
 				BWS_Settings::save( array( 'health_mail' => 'no' ) );
 			}
+			// Pascal 02.01.2027: «Bestellungen sollen immer nach Bexio übertragen werden» – auch «In Wartestellung»
+			// (Banküberweisung, später Barzahlung), in bexio nie als bezahlt.
+			BWS_Order_Sync::upgrade_on_hold( $installed );
 			BWS_Sales::install();
 			update_option( 'bws_version', BWS_VERSION, false );
 		}
 
 		BWS_Product_Sync::init();
+		BWS_Copy_Prices::init();
 		BWS_Order_Sync::init();
 		BWS_Stock_Import::init();
 		BWS_Backfill::init();

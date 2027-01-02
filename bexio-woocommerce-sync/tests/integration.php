@@ -1833,4 +1833,68 @@ $po3 = BWS_Purchase_Orders::rest_list( $preq )->get_data();
 t( 'Einkauf: Lieferant nach 429 beim nächsten Mal da', 'Arxma AG' === $po3['orders'][0]['supplier'], wp_json_encode( array( $po2['orders'], $po3['orders'] ) ) );
 t( 'Einkauf: keine neuen Optionen', $opt_before === (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options}" ) );
 
+// 1.16.16: Bestellungen «In Wartestellung» sofort nach bexio (Pascal 02.01.2027).
+t( 'Standard: In Wartestellung wird übertragen', in_array( 'on-hold', BWS_Settings::defaults()['order_statuses'] ?? array( 'on-hold' ), true ) );
+BWS_Settings::save( array( 'sync_orders' => 'yes', 'order_statuses' => array( 'processing', 'completed' ) ) );
+t( 'Update von 1.16.15: on-hold ergänzt', BWS_Order_Sync::upgrade_on_hold( '1.16.15' ) && in_array( 'on-hold', BWS_Settings::get( 'order_statuses' ), true ) && in_array( 'processing', BWS_Settings::get( 'order_statuses' ), true ) );
+t( 'Update ab 1.16.16 / Neuinstallation: nichts', ! BWS_Order_Sync::upgrade_on_hold( '1.16.16' ) && ! BWS_Order_Sync::upgrade_on_hold( '' ) );
+$oh = wc_create_order(); $oh->add_product( wc_get_product( $gun2->get_id() ), 1 ); $oh->set_payment_method( 'bacs' );
+$oh->set_address( array( 'first_name' => 'Bank', 'last_name' => 'Kunde', 'address_1' => 'Weg 3', 'postcode' => '4600', 'city' => 'Olten', 'country' => 'CH', 'email' => 'bank' . wp_rand() . '@muster.ch' ), 'billing' );
+$oh->calculate_totals(); $oh->save();
+as_unschedule_all_actions( 'bws_sync_order', array( $oh->get_id() ), BWS_AS_GROUP );
+$oh->update_status( 'on-hold' );
+t( 'Banküberweisung «In Wartestellung» sofort eingeplant', (bool) as_has_scheduled_action( 'bws_sync_order', array( $oh->get_id() ), BWS_AS_GROUP ) );
+as_unschedule_all_actions( 'bws_sync_order', array( $oh->get_id() ), BWS_AS_GROUP );
+t( 'Nachholen wartender Bestellungen', BWS_Order_Sync::sync_waiting() >= 1 && as_has_scheduled_action( 'bws_sync_order', array( $oh->get_id() ), BWS_AS_GROUP ) );
+as_unschedule_all_actions( 'bws_sync_order', array( $oh->get_id() ), BWS_AS_GROUP );
+$GLOBALS['bws_requests'] = array();
+BWS_Order_Sync::sync( wc_get_order( $oh->get_id() ) );
+$ohp = array_values( array_filter( $GLOBALS['bws_requests'], function ( $q ) { return 'POST' === $q[0] && '2.0/kb_order' === $q[1]; } ) );
+t( 'In Wartestellung: Auftrag angelegt, keine Rechnung/Zahlung', 1 === count( $ohp ) && ! array_filter( $GLOBALS['bws_requests'], function ( $q ) { return false !== strpos( $q[1], 'invoice' ) || false !== strpos( $q[1], 'payment' ); } ), wp_json_encode( array_column( $GLOBALS['bws_requests'], 1 ) ) );
+t( 'In Wartestellung: im Shop nicht bezahlt', ! wc_get_order( $oh->get_id() )->is_paid() && ! wc_get_order( $oh->get_id() )->get_date_paid() );
+
+// 1.16.16: Preise der Seriennummer-Kopien folgen dem Shop, nächtlicher Preisabgleich.
+$kom = new WC_Product_Simple(); $kom->set_props( array( 'name' => 'Kommissionswaffe', 'sku' => 'KOM-1', 'regular_price' => '500', 'category_ids' => array( $c_pis ) ) ); $kom->save();
+$gp = wc_get_product( $gun->get_id() ); $gp->set_regular_price( '700' ); $gp->set_sale_price( '' ); $gp->save();
+update_post_meta( $gun->get_id(), '_bws_article_id', 6001 );
+$GLOBALS['bws_bexio_articles'] = array(
+	array( 'id' => 6001, 'intern_code' => '19442', 'intern_name' => 'Ruger RXM', 'is_stock' => false, 'stock_nr' => 0, 'stock_available_nr' => 0, 'sale_price' => '700.000000' ),
+	array( 'id' => 6002, 'intern_code' => '096-77116', 'intern_name' => 'Ruger RXM SN', 'deliverer_code' => '19442', 'is_stock' => true, 'stock_nr' => 1, 'stock_available_nr' => 1, 'sale_price' => '650.000000' ),
+	array( 'id' => 6003, 'intern_code' => '096-77117', 'intern_name' => 'Ruger RXM SN', 'deliverer_code' => '19442', 'is_stock' => true, 'stock_nr' => 1, 'stock_available_nr' => 1, 'sale_price' => '700.000000' ),
+	array( 'id' => 6010, 'intern_code' => 'KOM-1', 'intern_name' => 'Kommission', 'deliverer_code' => '19442', 'is_stock' => true, 'stock_nr' => 1, 'stock_available_nr' => 1, 'sale_price' => '500.000000' ),
+	array( 'id' => 6011, 'intern_code' => '096-1-OCC', 'intern_name' => 'Occasion', 'deliverer_code' => '19442', 'is_stock' => true, 'stock_nr' => 1, 'stock_available_nr' => 1, 'sale_price' => '450.000000' ),
+);
+as_unschedule_all_actions( BWS_Copy_Prices::HOOK );
+BWS_Stock_Import::run();
+$rep = get_option( BWS_Copy_Prices::OPTION_REPORT );
+t( 'Preisabgleich: 1 Kopie abweichend, Kommission/Occasion ausgenommen', 1 === $rep['copies_n'] && 0 === $rep['main_n'] && false !== strpos( $rep['copies'][0], '096-77116 (19442): bexio 650.00, Shop 700.00' ), wp_json_encode( $rep ) );
+t( 'Preisabgleich: Korrektur eingeplant', (bool) as_has_scheduled_action( BWS_Copy_Prices::HOOK, array( $gun->get_id() ), BWS_AS_GROUP ) );
+$cposts = function () { $o = array(); foreach ( $GLOBALS['bws_requests'] as $q ) { if ( 'POST' === $q[0] && preg_match( '#^2\.0/article/(\d+)$#', $q[1], $mm ) ) { $o[ (int) $mm[1] ] = $q[2]; } } return $o; };
+$GLOBALS['bws_requests'] = array();
+BWS_Copy_Prices::run_job( $gun->get_id() );
+$cp = $cposts();
+t( 'Kopie auf Shop-Preis gesetzt, nur Code/Name/Preis', array( 6002 ) === array_keys( $cp ) && 700.0 === (float) $cp[6002]['sale_price'] && '096-77116' === $cp[6002]['intern_code'] && 3 === count( $cp[6002] ), wp_json_encode( $cp ) );
+t( 'Befund in Tagesprüfung ohne IDs', false !== strpos( BWS_Copy_Prices::finding(), '096-77116' ) && false === strpos( BWS_Copy_Prices::finding(), '6002' ) );
+// Aktion beginnt: Produkt speichern -> Hauptartikel und alle Kopien (ausser Kommission/Occasion) auf Aktionspreis.
+foreach ( $GLOBALS['bws_bexio_articles'] as &$ba ) { if ( 6002 === $ba['id'] ) { $ba['sale_price'] = '700.000000'; } } unset( $ba );
+$gp = wc_get_product( $gun->get_id() ); $gp->set_sale_price( '600' );
+$GLOBALS['bws_requests'] = array();
+BWS_Product_Sync::sync( $gp );
+$cp = $cposts();
+t( 'Aktion: Haupt + 2 Kopien auf 600', isset( $cp[6001], $cp[6002], $cp[6003] ) && 600.0 === (float) $cp[6002]['sale_price'] && 600.0 === (float) $cp[6003]['sale_price'] && ! isset( $cp[6010] ) && ! isset( $cp[6011] ), wp_json_encode( $cp ) );
+$GLOBALS['bws_requests'] = array();
+BWS_Product_Sync::sync( $gp );
+$cp = $cposts();
+t( 'Erneut speichern ohne Preisänderung: Kopien nicht erneut geschrieben', array( 6001 ) === array_keys( $cp ), wp_json_encode( array_keys( $cp ) ) );
+update_post_meta( $gun->get_id(), BWS_Copy_Prices::META_OWN, 'yes' );
+t( 'Eigener Preis je Produkt: keine Kopien', array() === BWS_Copy_Prices::copies( wc_get_product( $gun->get_id() ) ) );
+delete_post_meta( $gun->get_id(), BWS_Copy_Prices::META_OWN );
+// Preis direkt in bexio geändert -> Shop gilt, Befund.
+$gp->set_sale_price( '' ); $gp->save();
+$GLOBALS['bws_bexio_articles'][0]['sale_price'] = '999.000000';
+as_unschedule_all_actions( 'bws_sync_product' );
+BWS_Stock_Import::run();
+$rep = get_option( BWS_Copy_Prices::OPTION_REPORT );
+t( 'Preis in bexio geändert: Befund und Abgleich eingeplant', 1 === $rep['main_n'] && false !== strpos( $rep['main'][0], '19442: bexio 999.00, Shop 700.00' ) && as_has_scheduled_action( 'bws_sync_product', array( $gun->get_id() ), BWS_AS_GROUP ), wp_json_encode( $rep ) );
+
 echo $GLOBALS["fail"] ? "\n" . $GLOBALS["fail"] . " FEHLER\n" : "\nAlle Integrationstests bestanden.\n";

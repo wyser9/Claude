@@ -35,6 +35,65 @@ class BWS_Order_Sync {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_changed' ), 20, 3 );
 		add_action( 'bws_sync_order', array( __CLASS__, 'run_job' ), 10, 1 );
 		add_action( 'woocommerce_after_order_object_save', array( __CLASS__, 'on_order_saved' ), 20, 1 );
+		add_action( 'bws_sync_waiting_orders', array( __CLASS__, 'sync_waiting' ), 10, 0 );
+	}
+
+	/**
+	 * Einmalig nach dem Update auf 1.16.16: wartende Bestellungen («In Wartestellung», letzte 60 Tage)
+	 * ohne bexio-Auftrag nachholen. Läuft im Hintergrund, nicht im Seitenaufruf des Updates.
+	 */
+	public static function upgrade_on_hold( $installed ) {
+		if ( '' === (string) $installed || ! version_compare( (string) $installed, '1.16.16', '<' ) ) {
+			return false;
+		}
+		$st = (array) BWS_Settings::get( 'order_statuses' );
+		if ( ! in_array( 'on-hold', $st, true ) ) {
+			$st[] = 'on-hold';
+			BWS_Settings::save( array( 'order_statuses' => $st ) );
+		}
+		self::enqueue_waiting();
+		return true;
+	}
+
+	/**
+	 * Plant das Nachholen wartender Bestellungen ein (siehe sync_waiting).
+	 */
+	public static function enqueue_waiting() {
+		if ( function_exists( 'as_schedule_single_action' ) ) {
+			if ( ! as_has_scheduled_action( 'bws_sync_waiting_orders', array(), BWS_AS_GROUP ) ) {
+				as_schedule_single_action( time() + 5 * MINUTE_IN_SECONDS, 'bws_sync_waiting_orders', array(), BWS_AS_GROUP );
+			}
+			return;
+		}
+		self::sync_waiting();
+	}
+
+	/**
+	 * Wartende Bestellungen der eingestellten Status ohne bexio-Auftrag einplanen.
+	 *
+	 * @return int Anzahl eingeplanter Bestellungen.
+	 */
+	public static function sync_waiting() {
+		if ( ! BWS_Settings::enabled( 'sync_orders' ) || ! in_array( 'on-hold', (array) BWS_Settings::get( 'order_statuses' ), true ) ) {
+			return 0;
+		}
+		$orders = wc_get_orders(
+			array(
+				'status'       => array( 'on-hold' ),
+				'date_created' => '>' . ( time() - 60 * DAY_IN_SECONDS ),
+				'limit'        => 200,
+			)
+		);
+		$n = 0;
+		foreach ( $orders as $order ) {
+			if ( $order->get_meta( self::META_ORDER_ID ) || self::is_placeholder( $order ) ) {
+				continue;
+			}
+			self::enqueue( $order->get_id() );
+			$n++;
+		}
+		bws_log( 'info', sprintf( 'Update 1.16.16: %d wartende Bestellung(en) «In Wartestellung» für bexio eingeplant.', $n ) );
+		return $n;
 	}
 
 	/**

@@ -365,7 +365,7 @@ class BWS_Stock_Import {
 	 * @return array
 	 */
 	public static function compact( $article ) {
-		$keep = array( 'id', 'intern_code', 'is_stock', 'stock_nr', 'stock_available_nr', 'deliverer_code' );
+		$keep = array( 'id', 'intern_code', 'is_stock', 'stock_nr', 'stock_available_nr', 'deliverer_code', 'sale_price' ); // sale_price: Preisabgleich (1.16.16).
 		return array_intersect_key( (array) $article, array_flip( $keep ) );
 	}
 
@@ -386,6 +386,7 @@ class BWS_Stock_Import {
 
 		$is_stock = ! empty( $article['is_stock'] ) && isset( $article[ $field ] );
 		$product  = self::find_product( $article, $ctx['by_id'] );
+		BWS_Copy_Prices::check( $article, $product, $serials, $stats );
 
 		// Nur Lagerartikel – bei anderen Artikeln ist der Bestand in bexio immer 0.
 		// Ausnahme: Hauptartikel der Seriennummer-Kategorie (Waffen), deren Bestand aus den Kopien kommt.
@@ -626,6 +627,8 @@ class BWS_Stock_Import {
 
 	private static function finish( array $stats ) {
 		self::prune_set_problems();
+		BWS_Copy_Prices::save_report( $stats );
+		unset( $stats['prices'] );
 		update_option( self::OPTION_LAST, $stats, false );
 		bws_log(
 			'info',
@@ -690,6 +693,9 @@ class BWS_Stock_Import {
 			$sums[ $parent ]['codes'][] = $code;
 			if ( ! empty( $article['id'] ) ) {
 				$sums[ $parent ]['copies'][ (int) $article['id'] ] = $code;
+				if ( array_key_exists( 'sale_price', $article ) ) {
+					$sums[ $parent ]['prices'][ (int) $article['id'] ] = (float) $article['sale_price'];
+				}
 			}
 		}
 		// Für die Zuordnung bei Bestellungen merken: Hauptartikel-Nr. => [bexio-ID => Seriennummer], älteste zuerst.

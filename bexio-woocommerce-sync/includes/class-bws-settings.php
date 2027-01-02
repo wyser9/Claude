@@ -33,7 +33,7 @@ class BWS_Settings {
 			'twint_payment'      => 'no',  // TWINT: Zahlung auf das bexio-Konto «TWINT» verbuchen (Pascal 20.12.2026). Einschalten nach Kontrolle der Konten (REST enable_payments).
 			'twint_fees'         => 'no',  // TWINT: Kommission pro Gutschrift als Buchung (Aufwand an TWINT-Konto).
 			'twint_payout_mail'  => 'yes', // Mail am Gutschriftstag: welche Bestellungen die TWINT-Sammelgutschrift enthält.
-			'order_statuses'     => array( 'processing', 'completed' ),
+			'order_statuses'     => array( 'on-hold', 'processing', 'completed' ), // Pascal 02.01.2027: immer übertragen.
 			'price_mode'         => function_exists( 'wc_prices_include_tax' ) && wc_prices_include_tax() ? 'gross' : 'net',
 			'sku_fallback'       => 'yes',
 			'user_id'            => '',

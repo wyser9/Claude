@@ -259,6 +259,13 @@ class BWS_Product_Sync {
 
 		bws_log( 'info', sprintf( 'Produkt #%d -> bexio Artikel %d (%s)', $product->get_id(), $article_id, $payload['intern_code'] ) );
 
+		// Seriennummer-Kopien erhalten denselben Verkaufspreis (1.16.16); Fehler dort brechen den Abgleich nicht ab.
+		try {
+			BWS_Copy_Prices::after_sync( $product );
+		} catch ( Exception $e ) {
+			bws_log( 'warning', sprintf( 'Produkt #%d: Preis der Seriennummer-Kopien – %s', $product->get_id(), $e->getMessage() ) );
+		}
+
 		return $article_id;
 	}
 

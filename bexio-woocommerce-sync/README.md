@@ -287,6 +287,12 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 - Neu `GET bws/v1/purchase-orders?offset=&limit=`: Einkaufsbestellungen nur lesend, mit Positionen und Lieferant (bexio 3.0/purchase_orders). `raw=1` zeigt die erste Bestellung unverändert.
 - Namensprüfung (Ivo 1.16.8): Bestehen beide Namen nur aus Allerwelts- und Zahlwörtern, gelten sie als gleich, wenn alle Wörter übereinstimmen («Hülsen .308 Win» = «HUELSEN 308 WIN»).
 
+## 1.16.16
+
+- Bestellungen immer nach bexio (Pascal 02.01.2027): «In Wartestellung» (Banküberweisung, Scheck, später Barzahlung bei Abholung) wird sofort als Auftrag übertragen, nicht erst ab «In Bearbeitung». In bexio und im Shop bleibt die Bestellung unbezahlt, bis die Zahlung eingeht; TWINT-Rechnung nur bei bezahlten TWINT-Bestellungen wie bisher. Beim Update wird «In Wartestellung» in den Einstellungen ergänzt und wartende Bestellungen der letzten 60 Tage ohne Auftrag werden nachgeholt. «Zahlung ausstehend» und «Fehlgeschlagen» (abgebrochene Zahlungen) bleiben bewusst aussen vor.
+- Preise der Seriennummer-Kopien folgen dem Shop: nach jedem Produkt-Abgleich (auch bei Beginn und Ende einer Aktion, die WooCommerce als Speichern ausführt) erhalten alle Kopien den aktuellen Shop-Preis. Ausgenommen: Kopien mit eigenem Shop-Produkt (Kommission, Occasion), Artikelnummer auf -OCC, Produkt-Meta `_bws_copy_price_own=yes`, Option `bws_copy_price_keep` (Liste Artikelnummern), Filter `bws_copy_price_keep`.
+- Nächtlicher Preisabgleich im Lagerimport: Hauptartikel und Kopien werden mit dem Shop-Preis verglichen. Abweichungen (z. B. Preis direkt in bexio geändert) werden auf den Shop-Preis gesetzt und in der Tagesprüfung gemeldet (Option `bws_price_check`).
+
 ## 1.16.15
 
 - SKU mit HTML-Zeichen (z. B. «&amp;amp;» statt «&amp;» nach einem Import) wird vor dem Abgleich dekodiert. Sonst legt der Sync ein leeres Doppel in bexio an (Brunox Lub&Cor 31.12.). Bestehende Produkte verknüpfen sich beim nächsten Speichern über 422 mit dem richtigen Artikel.
