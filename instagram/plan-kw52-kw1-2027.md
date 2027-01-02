@@ -111,7 +111,7 @@ Mark 01.01. 20:44: Termine OK. #43 NICHT zusammenlegen, verschoben auf Fr 15.01.
 - Termin-Vorschlag: So 10.01.2027 13:30 (zweiter Werkstatt-Tipp der Woche nach #66 Fr 08.01.). Bestand am Posttag erneut in bexio prüfen. Bild: eigenes Foto (Pascal hat eine leere SK-Packung) oder Herstellerbild mit Credit.
 
 ### Marktwache-Motive 02.01. (Mark, gesamtleitung/trends/2027-01-02-marktwache.md) – ohne Preis, Rabatt, Kaufaufruf, Stufe 3
-- #68 Mo 11.01. 17:30 Karussell «Gen5 neben Gen6»: Glock 45 Gen6 OR/FS 76230 (bexio 02.01.: 1). Gen5 für Vergleich in bexio prüfen, sonst nur Gen6 im Detail. Seriennummer abdecken, Mündung nie frontal.
+- #68 Di 05.01. 17:30 (vorgezogen Mark/Viktor 02.01., gebaut 02.01., grafiken/68-glock-gen5-gen6/) Karussell «Gen5 neben Gen6»: Glock 45 Gen6 OR/FS 76230 (bexio 02.01.: 1). Gen5 für Vergleich in bexio prüfen, sonst nur Gen6 im Detail. Seriennummer abdecken, Mündung nie frontal.
 - #70 Mi 13.01. 17:30 Erklär-Karussell «Rotpunkt oder Prismenvisier bei Astigmatismus» (r/ar15-Diskussion), ohne medizinische Versprechen, Hinweis «Augenarzt/Optiker fragen».
 - #71 Sa 16.01. 11:00 Detailmotiv RAD Solutions SG55X Ladehebel XL SRX.000.1012 (bexio 02.01.: 1), Anknüpfung an #43 SG553 vom Fr 15.01.
 - #69 Do 21.01. 17:30 «Schweizer Gewehr in Hollywood» zum US-Start «Lords of War» 22.01. (SG 550-Variante, Beretta 92FS Inox, MP5 laut IMFDb). Nur Filmthema, keine Filmwerbung, kein Filmbild.
