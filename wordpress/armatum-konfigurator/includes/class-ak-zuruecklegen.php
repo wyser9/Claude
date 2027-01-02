@@ -13,7 +13,7 @@
  *   an Lager sind (stock_status «instock»; «onbackorder» zählt nicht). Im Browser ein-/ausgeblendet
  *   (assets/konfigurator.js, Feld «lager» aus AK_Data::item_payload), hier nochmals geprüft.
  * - Wunschtag (Viktor 28.12.): Auswahlliste der Ladentage im Fenster [heute + 2, heute + 30] Kalendertage, Europe/Zurich.
- *   Ladentage = Wochentage aus der Einstellung ak_zur_wochentage (Standard Donnerstag, 17–21 Uhr) plus einzelne Daten
+ *   Ladentage = Wochentage aus der Einstellung ak_zur_wochentage (Standard Donnerstag, Laden Do 16–19 Uhr) plus einzelne Daten
  *   aus ak_zur_daten (leer = Öffnungs-Samstage aus Snippet 109, armatum_samstage_liste()). Beides unter
  *   WooCommerce → Konfigurator änderbar, ohne neue Version. Feiertage nicht berücksichtigt (Kevins Bestätigung).
  * - Die Mail geht NUR an info@armatum.ch (fest), Reply-To = Kunde, der Kunde bekommt KEINE Mail.
@@ -342,7 +342,7 @@ class AK_Zuruecklegen {
 		$h .= '<tr><td style="padding:2px 12px 2px 0;color:#777">Wunschtag Abholung</td><td><strong>' . esc_html( self::datum( $c['tag'] ) ) . '</strong></td></tr>';
 		$h .= '</table>';
 		if ( '' !== $c['message'] ) {
-			$h .= '<p style="margin:0 0 4px;color:#777">Nachricht</p><p style="margin:0 0 16px;white-space:pre-wrap">' . nl2br( esc_html( $c['message'] ) ) . '</p>';
+			$h .= '<p style="margin:0 0 4px;color:#777">Nachricht</p><p style="margin:0 0 16px">' . nl2br( esc_html( $c['message'] ) ) . '</p>';
 		}
 		$h .= '<table style="width:100%;border-collapse:collapse;margin:0 0 12px"><tr><th style="text-align:left;padding:4px 8px 4px 0"></th><th style="text-align:left">Artikel</th><th style="text-align:left;padding-left:12px">Art.-Nr.</th><th style="text-align:left;padding-left:12px">Lager</th><th style="text-align:right;padding-left:12px">Preis</th></tr>' . $rows . '</table>';
 		if ( '' !== $erwerb ) {
@@ -350,7 +350,7 @@ class AK_Zuruecklegen {
 		}
 		$h .= '<p><a href="' . esc_url( $url ) . '">Zusammenstellung im Konfigurator öffnen</a><br><small style="color:#777">' . esc_html( $url ) . '</small></p>';
 		$h .= '<p style="margin:16px 0 4px;color:#777">Vorschlag für die Bestätigung an den Kunden (bitte prüfen und anpassen):</p>';
-		$h .= '<div style="padding:8px 12px;border-left:3px solid #b9bfae;white-space:pre-wrap">' . nl2br( esc_html( self::bestaetigung( $lines, $c['name'], $c['tag'], $docs, $kundenwaffe ) ) ) . '</div>';
+		$h .= '<div style="padding:8px 12px;border-left:3px solid #b9bfae">' . nl2br( esc_html( self::bestaetigung( $lines, $c['name'], $c['tag'], $docs, $kundenwaffe ) ) ) . '</div>';
 		return $h;
 	}
 

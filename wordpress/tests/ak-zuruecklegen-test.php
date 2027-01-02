@@ -433,5 +433,10 @@ check( 'P5: cfg() enthält künftige Schliesstage (zu)', AK_Zuruecklegen::cfg( '
 check( 'P5: cfg() ohne vergangene Schliesstage', AK_Zuruecklegen::cfg( '2027-01-08' )['zu'], array() );
 $GLOBALS['opts'] = array();
 
+// Ivo 02.01. H4/H6: Mail an info@ ohne white-space:pre-wrap neben nl2br (Zeilen doppelt), Ladenzeit Do 16–19 Uhr.
+$src = (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-zuruecklegen.php' );
+check( 'H4: Mail nur nl2br, kein pre-wrap', array( false !== strpos( $src, 'nl2br( esc_html( $c[\'message\'] ) )' ), false === strpos( $src, 'pre-wrap' ) ), array( true, true ) );
+check( 'H6: keine Ladenzeit 17–21 Uhr mehr', false === strpos( $src, '17–21' ), true );
+
 echo ( $fail ? "\n$fail von $n Prüfungen fehlgeschlagen\n" : "\nAlle $n Prüfungen ok\n" );
 exit( $fail ? 1 : 0 );
