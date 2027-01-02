@@ -51,7 +51,7 @@
 "photoH": 760,
 "tag": "5 · Optik",
 "title": "Rotpunkt sitzt tiefer",
-"body": "Statt MOS mit Adapterplatte: Die Schrauben greifen **direkt in den Stahl-Verschluss**."
+"body": "Statt MOS mit Adapterplatte: Die Schrauben greifen **direkt in den Stahlverschluss**."
 },
 {
 "type": "split",
@@ -77,7 +77,7 @@
 {
 "type": "zitat",
 "theme": "dunkel",
-"text": "Welche Generation\nschiesst du?\nA Gen5, B Gen6\noder C noch älter?",
+"text": "Welche Generation\nschiesst du?\nA) Gen5\nB) Gen6\nC) Noch älter",
 "von": "Schreib es in die Kommentare."
 }
 ]

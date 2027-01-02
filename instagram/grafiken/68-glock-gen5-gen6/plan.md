@@ -15,7 +15,7 @@ Die neue Glock-Generation ist da, und in den USA wird gerade überall verglichen
 Welche Generation schiesst du?
 A) Gen5
 B) Gen6
-C) noch älter
+C) Noch älter
 Schreib es in die Kommentare 👇
 
 Bilder: @glockinc
@@ -24,4 +24,4 @@ Bilder: @glockinc
 
 ## Freigaben
 - Julia 02.01. 07:42: Stufe 3 OK für Di 05.01. 17:30. Hinweis: Schliessfeder/Tauschbarkeit aus Test (gunsamerica), bei Widerspruch in Kommentaren sachlich auf Quelle verweisen. Bestandsprüfung am Posttag nicht nötig (kein Angebot).
-- Carla: ausstehend.
+- Carla 02.01. 07:42: CI OK nach Umfärbung der türkisen GLOCK-Markierungslinien (Folien 2, 4, 5) auf Messing #b89b5e; «Stahlverschluss», Antworten als Liste. Umgesetzt 02.01.
