@@ -94,7 +94,12 @@ class AK_Data {
 	public static function role( $id ) { return array( 10 => 'waffe', 11 => 'waffe', 20 => 'optik', 21 => 'montage', 22 => 'optik', 23 => 'optik' )[ (int) $id ] ?? ''; }
 	public static function sellable( $id ) { return true; }
 }
-class AK_Erwerb {
+class AK_Erwerb { // Stufen und Wortlaute wie class-ak-erwerb.php (geprüft unten, H5)
+	const KEINE = 0; const AUSWEIS = 1; const VERTRAG = 2; const STRAF = 3; const WES = 4; const AB = 5; const KANTON = 6;
+	const TEXT_AB = 'Ausnahmebewilligung für Sportschützen oder Sammler (Kleine Ausn.-Bewilligung Sportschütze oder Ausnahmebewilligung Sammler)';
+	const TEXT_KANTON = 'kantonale Ausnahmebewilligung';
+	const TEXT_WES = 'WES (Waffenerwerbsschein)';
+	const ABKLAERUNG_KUNDE = 'Wir klären die Erwerbsbedingung für diese Waffe ab und melden uns vor der Bestellung.';
 	public static $sperre = array();
 	public static function for_selection( $w, $ids ) { return array( 'sperre' => self::$sperre, 'satz' => 'Für diese Zusammenstellung brauchst du mindestens: WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID).' ); }
 	public static function kauf_liste( $r ) { return 'WES (Waffenerwerbsschein) + gültige Ausweiskopie (Pass/ID)'; }
@@ -202,17 +207,49 @@ check( 'Betreff', AK_Zuruecklegen::subject( $lines, 'Hans Muster', '2026-12-30' 
 check( 'Betreff einzeilig (Injection)', 0 === preg_match( "/[\r\n]/", AK_Zuruecklegen::subject( $lines, "Eva\r\nBcc: x@y.ch", '2026-12-30' ) ), true );
 check( 'Betreff ohne Tags', false === strpos( AK_Zuruecklegen::subject( $lines, '<b>Eva</b>', '2026-12-30' ), '<' ), true );
 $c    = array( 'name' => 'Eva <script>x</script>', 'email' => 'eva@example.ch', 'phone' => '079 123 45 67', 'message' => "Hallo\n<img src=x onerror=alert(1)>", 'tag' => '2026-12-30' );
-$body = AK_Zuruecklegen::body( $lines, 'https://armatum.ch/konfigurator/?waffe=10&teile=20,21', $c, 'Für diese Zusammenstellung brauchst du mindestens: WES.', 'WES (Waffenerwerbsschein) + Ausweis', 'wc_price' );
+$wes  = array( 'stufe' => AK_Erwerb::WES, 'sperre' => array(), 'abklaerung' => array() );
+$body = AK_Zuruecklegen::body( $lines, 'https://armatum.ch/konfigurator/?waffe=10&teile=20,21', $c, 'Für diese Zusammenstellung brauchst du mindestens: WES.', $wes, 'wc_price' );
 check( 'Body: kein <script>', false === strpos( $body, '<script' ), true );
 check( 'Body: kein <img>', false === strpos( $body, '<img' ), true );
 check( 'Body: Name escaped', false !== strpos( $body, 'Eva &lt;script&gt;' ), true );
 check( 'Body: Teilename escaped', false !== strpos( $body, 'SIG MCX Spear LT 11.5&quot;' ) && false === strpos( $body, '<CompM5>' ), true );
-foreach ( array( 'MCX-LT-11B', '200715', 'FST-MCR', 'An Lager (3 Stk.)', 'CHF 3\'290.00', 'CHF 4\'458.00', 'Mittwoch, 30.12.2026', '079 123 45 67', 'eva@example.ch', 'waffe=10&amp;teile=20,21', 'Erwerb laut Konfigurator', 'Der Kauf kommt erst bei Bezahlung im Laden zustande.', 'WES (Waffenerwerbsschein) + Ausweis', '10 Tage', 'keine Lagerbuchung' ) as $want ) {
+foreach ( array( 'MCX-LT-11B', '200715', 'FST-MCR', 'An Lager (3 Stk.)', 'CHF 3\'290.00', 'CHF 4\'458.00', 'Mittwoch, 30.12.2026', '079 123 45 67', 'eva@example.ch', 'waffe=10&amp;teile=20,21', 'Erwerb laut Konfigurator', 'Der Kauf kommt erst bei Bezahlung im Laden zustande.', 'Für die Waffe bringst du bitte mit: WES (Waffenerwerbsschein) im Original und deinen gültigen Ausweis (Pass/ID).', '10 Tage', 'keine Lagerbuchung' ) as $want ) {
 	check( 'Body enthält: ' . $want, false !== strpos( $body, $want ), true );
 }
-$b = AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', '' );
-check( 'Vorlage ohne Dokumentliste: allgemeiner Satz', false !== strpos( $b, 'nötigen Erwerbsdokumente im Original' ), true );
+$b = AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $wes );
 check( 'Vorlage: Kauf-Satz', false !== strpos( $b, AK_Zuruecklegen::KAUF_SATZ ), true );
+check( 'H5: Ausweis nur einmal, keine Ausweiskopie', array( substr_count( $b, 'Ausweis' ), false === strpos( $b, 'Ausweiskopie' ), false === strpos( $b, 'dazu deinen Ausweis' ) ), array( 1, true, true ) );
+
+// --- H5 (Julia 02.01.2027): Dokumentensatz aus der Erwerbsbedingung, je Fall ---
+$fall = function ( $stufe, $extra = array() ) {
+	return array_merge( array( 'stufe' => $stufe, 'sperre' => array(), 'abklaerung' => array() ), $extra );
+};
+$mit = ' im Original und deinen gültigen Ausweis (Pass/ID).';
+foreach ( array(
+	'WES'               => array( $fall( AK_Erwerb::WES ), 'Für die Waffe bringst du bitte mit: WES (Waffenerwerbsschein)' . $mit ),
+	'kantonal (Bst. d)' => array( $fall( AK_Erwerb::KANTON ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung' . $mit ),
+	'Sportschütze/Sammler' => array( $fall( AK_Erwerb::AB ), 'Für die Waffe bringst du bitte mit: ' . AK_Erwerb::TEXT_AB . $mit ),
+	'Vertrag'           => array( $fall( AK_Erwerb::VERTRAG ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit ),
+	'Strafregister'     => array( $fall( AK_Erwerb::STRAF ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit ),
+	'nur Ausweis'       => array( $fall( AK_Erwerb::AUSWEIS ), 'Für die Waffe bringst du bitte mit: deinen gültigen Ausweis (Pass/ID).' ),
+	'keine Dokumente'   => array( $fall( AK_Erwerb::KEINE ), '' ),
+	'Abklärung'         => array( $fall( AK_Erwerb::WES, array( 'abklaerung' => array( 'Waffenart nicht erfasst' ) ) ), AK_Erwerb::ABKLAERUNG_KUNDE ),
+	'Sperre'            => array( $fall( AK_Erwerb::KANTON, array( 'sperre' => array( 'x' ) ) ), AK_Erwerb::ABKLAERUNG_KUNDE ),
+	'unbekannt'         => array( null, AK_Erwerb::ABKLAERUNG_KUNDE ),
+	'alter Text statt Prüfung' => array( 'WES + Ausweis', AK_Erwerb::ABKLAERUNG_KUNDE ),
+) as $was => $f ) {
+	check( 'H5 Satz: ' . $was, AK_Zuruecklegen::dokumente_satz( $f[0] ), $f[1] );
+}
+check( 'H5 Vorlage Abklärung: Abklärungssatz, keine Dokumentenliste', array( false !== strpos( AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $fall( AK_Erwerb::WES, array( 'abklaerung' => array( 'x' ) ) ) ), AK_Erwerb::ABKLAERUNG_KUNDE ), false === strpos( AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $fall( AK_Erwerb::WES, array( 'abklaerung' => array( 'x' ) ) ) ), 'bringst du' ) ), array( true, true ) );
+check( 'H5 Vorlage ohne Dokumente: kein Satz, Gruss direkt', false !== strpos( AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $fall( AK_Erwerb::KEINE ) ), "im Laden.\n\nFreundliche Grüsse" ), true );
+check( 'H5 Kundenwaffe: «Für die Teile»', false !== strpos( AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $fall( AK_Erwerb::KANTON ), 'Glock 17' ), 'gratis. Für die Teile bringst du bitte mit: kantonale Ausnahmebewilligung' . $mit ), true );
+check( 'H5 Kundenwaffe ohne bewilligungspflichtige Teile: kein Satz', false === strpos( AK_Zuruecklegen::bestaetigung( $lines, 'Hans', '2026-12-30', $fall( AK_Erwerb::KEINE ), 'Glock 17' ), 'bringst du' ), true );
+// Stub-Konstanten = echte Werte in class-ak-erwerb.php.
+$esrc = (string) file_get_contents( dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-erwerb.php' );
+foreach ( array( 'KEINE', 'AUSWEIS', 'VERTRAG', 'STRAF', 'WES', 'AB', 'KANTON', 'TEXT_AB', 'TEXT_KANTON', 'TEXT_WES', 'ABKLAERUNG_KUNDE' ) as $k ) {
+	$v = constant( 'AK_Erwerb::' . $k );
+	check( "Stub AK_Erwerb::$k wie im Plugin", 1 === preg_match( '/const ' . $k . '\s*=\s*' . preg_quote( is_int( $v ) ? (string) $v : "'" . $v . "'", '/' ) . ';/', $esrc ), true );
+}
 
 // --- Kein «Reservation»/«reservier» in Texten (Julia 28.12.) ---
 $f     = AK_Zuruecklegen::form_html();

@@ -457,5 +457,21 @@ check( 'Konflikt Pistolen + Sturmgewehre: Abklärung', array( AK_Data::weapon_ty
 product( 107, 'Testwaffe Luft', array( 'role' => 'waffe' ), array( 'pa_kaliber' => '4.5 mm' ), array( 'Luftpistolen / Luftgewehr' ) );
 check( '«Luftpistolen / Luftgewehr»: keine Art, Abklärung', AK_Data::weapon_type_info( 107 )['quelle'], 'abklaerung' );
 
+// --- H5 (Julia 02.01.2027): Dokumentensatz der Zurücklegen-Bestätigung aus der echten Erwerbsprüfung -------------
+require_once dirname( __DIR__ ) . '/armatum-konfigurator/includes/class-ak-zuruecklegen.php';
+$mit = ' im Original und deinen gültigen Ausweis (Pass/ID).';
+$ds  = function ( $w, $parts = array() ) {
+	return AK_Zuruecklegen::dokumente_satz( AK_Erwerb::for_selection( $w, $parts ) );
+};
+check( 'H5 echt: Glock 17 (WES)', $ds( 2 ), 'Für die Waffe bringst du bitte mit: WES (Waffenerwerbsschein)' . $mit );
+check( 'H5 echt: AXSR (Vertrag + Strafregister)', $ds( 4 ), 'Für die Waffe bringst du bitte mit: unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)' . $mit );
+check( 'H5 echt: Mini Jack (Sportschütze/Sammler)', $ds( 3 ), 'Für die Waffe bringst du bitte mit: ' . AK_Erwerb::TEXT_AB . $mit );
+check( 'H5 echt: Waffe ohne Attribut = Abklärungssatz', $ds( 8 ), AK_Erwerb::ABKLAERUNG_KUNDE );
+check( 'H5 echt: Waffenart offen (Occasion) = Abklärungssatz', $ds( 100 ), AK_Erwerb::ABKLAERUNG_KUNDE );
+product( 140, 'Testwaffe kantonal', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'halbautomat' ), array( 'pa_kaliber' => '5.56x45 mm NATO', 'pa_magazinkapazitaet' => '10 Schuss' ), $semi, array( 658, 272 ) );
+check( 'H5 echt: kantonale Ausnahmebewilligung', $ds( 140 ), 'Für die Waffe bringst du bitte mit: kantonale Ausnahmebewilligung' . $mit );
+product( 141, 'Testwaffe nur Ausweis', array( 'role' => 'waffe', 'waffenart' => 'langwaffe', 'funktion' => 'repetierer' ), array( 'pa_kaliber' => '.22 LR', 'pa_magazinkapazitaet' => '5 Schuss' ), array( 'Repetierer' ), array( 272 ) );
+check( 'H5 echt: nur Ausweis', $ds( 141 ), 'Für die Waffe bringst du bitte mit: deinen gültigen Ausweis (Pass/ID).' );
+
 echo "\n{$count} Prüfungen, {$fails} Fehler\n";
 exit( $fails ? 1 : 0 );

@@ -286,8 +286,46 @@ class AK_Zuruecklegen {
 	}
 
 	/**
-	 * Vorformulierte Bestätigung für Kevin (Text, wird in der Mail escaped). $docs = Erwerbsdokumente der Waffe.
-	 * Ab 1.0.28: $kundenwaffe (Name) = nur Teile, die Waffe bringt der Kunde; $docs = Dokumente für die Teile.
+	 * Ab 1.0.28 (Ivo H5, Julia 02.01.2027): Dokumente je Stufe für die Bestätigung, gleiche Zuordnung und Wortlaute wie
+	 * AK_Erwerb (TERM_STUFE, TEXT_*). Vertrag und Strafregister immer zusammen (wie SATZ_VERTRAG).
+	 */
+	const BRING = array(
+		AK_Erwerb::KANTON  => AK_Erwerb::TEXT_KANTON,
+		AK_Erwerb::AB      => AK_Erwerb::TEXT_AB,
+		AK_Erwerb::WES     => AK_Erwerb::TEXT_WES,
+		AK_Erwerb::STRAF   => 'unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)',
+		AK_Erwerb::VERTRAG => 'unterschriebenen Vertrag, Strafregisterauszug (höchstens 3 Monate alt)',
+	);
+	const BRING_AUSWEIS = 'deinen gültigen Ausweis (Pass/ID)';
+
+	/**
+	 * Ab 1.0.28 (Ivo H5, Julia 02.01.2027): Dokumentensatz der Bestätigung aus der Erwerbsbedingung (Ergebnis von
+	 * AK_Erwerb::evaluate/for_selection), immer «Für <wen> bringst du bitte mit: <Dokumente> im Original und deinen
+	 * gültigen Ausweis (Pass/ID).». Unbekannt, in Abklärung oder gesperrt: AK_Erwerb::ABKLAERUNG_KUNDE.
+	 * Keine Dokumente nötig: '' (kein Satz).
+	 *
+	 * @param array|mixed $r    Ergebnis der Erwerbsprüfung.
+	 * @param string      $fuer «die Waffe» bzw. «die Teile».
+	 */
+	public static function dokumente_satz( $r, $fuer = 'die Waffe' ) {
+		if ( ! is_array( $r ) || ! isset( $r['stufe'] ) || ! empty( $r['abklaerung'] ) || ! empty( $r['sperre'] ) ) {
+			return AK_Erwerb::ABKLAERUNG_KUNDE;
+		}
+		$s = (int) $r['stufe'];
+		if ( $s <= AK_Erwerb::KEINE ) {
+			return '';
+		}
+		$t = 'Für ' . $fuer . ' bringst du bitte mit: ';
+		if ( isset( self::BRING[ $s ] ) ) {
+			return $t . self::BRING[ $s ] . ' im Original und ' . self::BRING_AUSWEIS . '.';
+		}
+		return $t . self::BRING_AUSWEIS . '.'; // nur Ausweis
+	}
+
+	/**
+	 * Vorformulierte Bestätigung für Kevin (Text, wird in der Mail escaped). $docs = Ergebnis der Erwerbsprüfung der
+	 * Waffe allein (ab 1.0.28, Satz über dokumente_satz()).
+	 * Ab 1.0.28: $kundenwaffe (Name) = nur Teile, die Waffe bringt der Kunde; $docs = Erwerbsprüfung mit Kundenwaffe.
 	 */
 	public static function bestaetigung( $lines, $name, $ymd, $docs, $kundenwaffe = '' ) {
 		$t = 'Hallo ' . $name . "\n\n";
@@ -295,17 +333,17 @@ class AK_Zuruecklegen {
 			$t .= 'Danke für deine Nachricht. Wir haben die Teile für deine ' . $kundenwaffe . ' für dich zurückgelegt. Du kannst sie wie gewünscht am ' . self::datum( $ymd ) . ' im Laden abholen. Wir halten sie ' . self::HALTEN . " Tage ab heute für dich bereit.\n\n";
 			$t .= self::KAUF_SATZ . ' Bezahlen kannst du bei der Abholung im Laden.' . "\n\n";
 			$t .= 'Bring deine Waffe mit, dann montieren wir die Teile gratis.';
-			if ( '' !== trim( (string) $docs ) ) {
-				$t .= ' Für die Teile bringst du bitte mit: ' . rtrim( trim( (string) $docs ), '.' ) . '. Die Erwerbsdokumente brauchen wir im Original, dazu deinen Ausweis.';
+			$satz = self::dokumente_satz( $docs, 'die Teile' );
+			if ( '' !== $satz ) {
+				$t .= ' ' . $satz;
 			}
 			return $t . "\n\nFreundliche Grüsse\nArmatum";
 		}
 		$t .= 'Danke für deine Nachricht. Wir haben dein Paket mit ' . $lines[0]['name'] . ' für dich zurückgelegt. Du kannst es wie gewünscht am ' . self::datum( $ymd ) . ' im Laden abholen. Wir halten es ' . self::HALTEN . " Tage ab heute für dich bereit.\n\n";
 		$t .= self::KAUF_SATZ . ' Bezahlen kannst du bei der Abholung im Laden.' . "\n\n";
-		$t .= '' !== trim( (string) $docs )
-			? 'Für die Waffe bringst du bitte mit: ' . rtrim( trim( (string) $docs ), '.' ) . '. Die Erwerbsdokumente brauchen wir im Original, dazu deinen Ausweis.'
-			: 'Für die Waffe bringst du bitte die nötigen Erwerbsdokumente im Original und deinen Ausweis mit.';
-		$t .= "\n\nFreundliche Grüsse\nArmatum";
+		$satz = self::dokumente_satz( $docs, 'die Waffe' );
+		$t   .= $satz;
+		$t   .= ( '' !== $satz ? "\n\n" : '' ) . "Freundliche Grüsse\nArmatum";
 		return $t;
 	}
 
@@ -450,7 +488,7 @@ class AK_Zuruecklegen {
 
 		// Erwerbsdokumente der Waffe allein (für Kevins Bestätigung), sonst der Satz der ganzen Zusammenstellung.
 		// 1.0.28: mit Kundenwaffe die Dokumente für die Teile (Kombinationsregeln mit der Kundenwaffe eingerechnet).
-		$docs  = AK_Erwerb::kauf_liste( $own ? $erwerb : AK_Erwerb::for_selection( $weapon, array() ) );
+		$docs  = $own ? $erwerb : AK_Erwerb::for_selection( $weapon, array() ); // 1.0.28 (H5): Ergebnis, Satz in dokumente_satz()
 		$kunde = $own ? AK_Data::plain_name( $weapon ) : '';
 		$c     = array( 'name' => $name, 'email' => $email, 'phone' => $phone, 'message' => $msg, 'tag' => $tag );
 		$html = self::body(
@@ -458,7 +496,7 @@ class AK_Zuruecklegen {
 			$url,
 			$c,
 			(string) $erwerb['satz'],
-			(string) $docs,
+			$docs,
 			function ( $n ) {
 				return wp_kses_post( wc_price( $n ) );
 			},
