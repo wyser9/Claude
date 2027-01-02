@@ -1419,3 +1419,4 @@ Hinweis: Die Instagram-Verbindung über Composio ist aktiv. Ich veröffentliche 
 | Di 05.01.2027 17:30 | #68 Feed-Karussell «Gen5 neben Gen6» (Glock 45 Gen6 76230 / Glock 17 Gen5 39952, Herstellerbilder GLOCK), grafiken/68-glock-gen5-gen6/, wartet auf Julia (Stufe 3) + Carla (CI) | geplant |
 | Sa 02.01.2027 09:16 | #48 Feed-Karussell «Inventur in Fulenbach» (TLR-7 X, Burris FastFire E 300267, Vaultek DS2e; RMR/HS510C raus) https://www.instagram.com/p/Dhr7RJ8lTdi/ + FB | gepostet, Carla OK 02.01. |
 | Sa 02.01.2027 17:58 | #59 Meme «Obligatorisches» | Einzelbild | GEPOSTET https://www.instagram.com/p/Dhs3FfDlHeb/ (18186135463432394), FB 130239823495660_122332830410032290 |
+| Sa 02.01.2027 19:28 | Story Fundstück 1: Daniel Defense Set FDE (28-088-12065-011) | Story | GEPOSTET 17883567090567507 |

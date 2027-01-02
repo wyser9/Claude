@@ -19,3 +19,5 @@
 
 Mark 02.01. 17:31: an den Inventur-Story-Tagen 05./09./14./21./29.01. KEIN Fundstück. Stopp, wenn an einem Tag >1 Follower verloren und Fundstück der einzige Unterschied. Kein Sticker, Messung Link-Taps aufs Profil vs. Vortag.
 Carla 02.01. 17:31: Serienvorlage CI-OK, danach keine Einzelprüfung. Credit IMMER eigene Zeile «Bild: <Hersteller>». Zu Carla nur bei frontalem Lauf oder sichtbarem Preisetikett.
+
+- 02.01. 19:28 GEPOSTET: fs-0102-dd-set.jpg (Daniel Defense Set FDE 28-088-12065-011, bexio 1, on_sale true), Story 17883567090567507. Follower vorher 2498 (01.01.: 2499).
