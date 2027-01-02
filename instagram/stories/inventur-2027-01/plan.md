@@ -12,8 +12,8 @@ Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Mu
 | Datei | Inhalt | Artikelnr. | Bestand 01.01. |
 |---|---|---|---|
 | story-02-lampe.jpg | Streamlight TLR-7 X USB | 69455 | Shop an Lager (bexio ohne Zeile mit dieser Nr.) |
-| story-03-rotpunkt.jpg | Trijicon RMR Type 2 3.25 MOA | RM06-C-700672 | bexio 1 |
-| story-04-optik-tresor.jpg | Holosun HS510C + Vaultek DS2e | 78001220, DS2e-BK | bexio je 1 |
+| story-03-rotpunkt.jpg | Burris FastFire E 3 MOA (ersetzt RMR, Mark 02.01.: Pascal hat RMR am 01.01. aus Newsletter/Aushang genommen) | 300267 | bexio 02.01.: 1; Shop Januarpreis aktiv |
+| story-04-optik-tresor.jpg | Holosun HS510C + Vaultek DS2e (Mark 02.01.: HS510C heikel; Katalog-Export 02.01. zeigt HS510C aber mit Januarpreis, Entscheid Mark offen) | 78001220, DS2e-BK | bexio je 1 |
 | story-05-versand.jpg | Gratisversand ab CHF 199 (ausser Waffen, Munition, Sperrgut, >30 kg) | | |
 | story-06-endspurt.jpg | Nur noch bis Sonntag 31.01., ohne Prozent | | |
 
@@ -25,3 +25,6 @@ Vor jedem Posten prüfen: Bestand in bexio und Januarpreis aktiv, sonst Story an
 Keine Highlights, kein FB (nur Storys). Kein «Restposten/läuft aus».
 Renderer: instagram/whatsapp/status.mjs mit Safe-Zone (Padding 290/400, Kartenbild max. 300 px, Option "row").
 Carla 18.12.: CI-freigegeben (Korrekturen Story 3 Abstand, Story 6 Fuss umgesetzt). Posten mit dem Commit, der in redaktionsplan.md als «Carla-OK» steht.
+
+
+**02.01.2027 (Mark):** neu/inventur-0201.jpg heute freigegeben. Alter Ordner /mnt/project-files/instagram/inventur-2027-01/ mit VERALTET.md markiert.
