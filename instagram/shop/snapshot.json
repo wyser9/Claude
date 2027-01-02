@@ -246,6 +246,7 @@
 },
 "12570": {
 "cats": [
+"Batterie / Akku",
 "Streamlight",
 "Waffenzubehör"
 ],
@@ -335,6 +336,7 @@
 "12842": {
 "cats": [
 "Eotech",
+"Vergrösserung / Magnifier",
 "Visiere / Optik"
 ],
 "images": 4,
@@ -639,7 +641,8 @@
 "13199": {
 "cats": [
 "Armatum",
-"Ausrüstung"
+"Ausrüstung",
+"Plattenträger Zubehör"
 ],
 "images": 3,
 "name": "Body Armor Hanger / Kleiderbügel",
@@ -653,7 +656,8 @@
 "13203": {
 "cats": [
 "Armatum",
-"Ausrüstung"
+"Ausrüstung",
+"Plattenträger Zubehör"
 ],
 "images": 1,
 "name": "Kleiderhaken für Einsatzgurt",
@@ -903,7 +907,7 @@
 "on_sale": false,
 "price": "71400",
 "regular": "71400",
-"short": "Stoeger M3000 M3K: halbautomatische Flinte im Kaliber 12/76 mit Inertia-Driven-System, vergrösserten Bedienelementen, Ladebereich für schnelles Nachladen, Synthetikschaft in Schwarz und Fiber-Optik-Korn.",
+"short": "Stoeger M3000 M3K: halbautomatische Flinte im Kaliber 12/76 mit Inertia-Driven-System, 26″ Lauf, vergrösserten Bedienelementen und angeschrägter Ladeöffnung für schnelles Nachladen. Synthetikschaft in Schwarz, per Shim-Kit anpassbar, und Fiber-Optik-Korn.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-halbautomat-m3000-m3k/"
 },
@@ -1156,7 +1160,7 @@
 "on_sale": false,
 "price": "4740",
 "regular": "4740",
-"short": "Glock Magazin 33 Schuss Das Glock Magazin 33 Schuss ist ein hochwertiges, robustes Magazin, das speziell für maximale Kapazität und zuverlässige Leistung entwickelt wurde. Dieses Magazin ist ideal für Besitzer von Glock-Pistolen, die eine hohe Magazinkapazität für Training, Wettkämpfe oder Verteidig",
+"short": "Original Glock Magazin in 9mm Para mit 33 Schuss, schwarz. Passt zu Glock 17, 19, 26 und 34.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/glock-magazin-33-schuss/"
 },
@@ -1177,6 +1181,7 @@
 "13751": {
 "cats": [
 "Aimpoint",
+"Vergrösserung / Magnifier",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -1452,7 +1457,7 @@
 "on_sale": false,
 "price": "2690",
 "regular": "2690",
-"short": "Kompakter vertikaler Vordergriff zur Direktmontage in M-LOK-Schlitze von Aluminium- und Polymer-Handschützen. 76mm lang, 40g, strukturierte Oberfläche, Befestigungsteile inklusive. Farbe: Schwarz.",
+"short": "Kompakter vertikaler Vordergriff aus hochfestem Polymer für die Direktmontage in M-LOK-Slots. 76mm lang, 40g, TSP-Textur mit Rillen vorne und hinten, Montagematerial dabei. Made in USA, Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-m-lok-vertical-grip-kaufen-kompakter-vordergriff-4/"
 },
@@ -1474,6 +1479,7 @@
 "cats": [
 "Eotech",
 "Rotpunkt / Red Dots",
+"Vergrösserung / Magnifier",
 "Visiere / Optik"
 ],
 "images": 11,
@@ -1680,8 +1686,8 @@
 ],
 "images": 1,
 "name": "Ruger American Rimfire Standard «Swiss Edition» Set mit Alot Zielfernrohr 4×32 und Montage",
-"on_sale": false,
-"price": "62900",
+"on_sale": true,
+"price": "59900",
 "regular": "62900",
 "short": "Set: Die Ruger American Rimfire Standard «Swiss Edition» in .22 LR inklusive Alot Zielfernrohr 4×32 und Montage 1″ Weaver . Kleinkalibergewehr mit Edelstahl-Lauf, einstellbarem Abzug und ergonomischem Schaft für Jagd, Sport und Training.",
 "stock": "in-stock",
@@ -2169,7 +2175,8 @@
 "14378": {
 "cats": [
 "Acheron",
-"Handschutz"
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "Acheron Handguard KWS Rail System SG552/SG553",
@@ -2308,6 +2315,7 @@
 },
 "14484": {
 "cats": [
+"Montagen",
 "Springfield Armory",
 "Visiere / Optik"
 ],
@@ -2322,15 +2330,16 @@
 },
 "14503": {
 "cats": [
+"Bipod / Zweibein",
 "Brügger & Thomet",
 "Griffe"
 ],
 "images": 2,
-"name": "B&T Vordergriff mit integriertem Zweibein",
+"name": "B&T Unigrip QD mit Zweibein, Schwarz",
 "on_sale": false,
 "price": "15900",
 "regular": "15900",
-"short": "B&T Unigrip mit Zweibein im Griff: Beine ausziehbar von 128mm auf 203mm, ±15° drehbar, 246g, Schnellbefestigung ohne Werkzeug für Schienen nach STANAG 4694 (Picatinny). Schwarz.",
+"short": "B&T Unigrip mit Zweibein im Griff: Griff aus Polymer, Zweibein aus Aluminium, Beine ausziehbar von 128mm auf 203mm, ±15° drehbar, 246g. QD-Schnellbefestigung ohne Werkzeug für Schienen nach STANAG 4694 (Picatinny). Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-vordergriff-mit-integriertem-zweibein/"
 },
@@ -2395,7 +2404,8 @@
 "cats": [
 "Magazine",
 "Sale %",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin STGW90 20 Schuss mit Nocken",
@@ -2636,11 +2646,11 @@
 "Upper"
 ],
 "images": 1,
-"name": "Strike Industries Charging Handle Old-School",
+"name": "Strike Industries Charging Handle Old School AR-15, Schwarz",
 "on_sale": false,
 "price": "5560",
 "regular": "5560",
-"short": "Der Strike Industries Charging Handle Old-School ist ein klassisch designter Ladehebel für AR15. Er bietet zuverlässige Funktion und Haltbarkeit, ideal für Schützen, die ein minimalistisches, aber robustes Design bevorzugen.",
+"short": "Schlichter Ladehebel von Strike Industries für AR-15 und M4 in .223 Rem / 5.56×45, aus geschmiedetem Aluminium 7075-T6, hart eloxiert, rund 45 g. In Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-charging-handle-old-school-klassischer-ladehebel-fuer-ar15/"
 },
@@ -2650,11 +2660,11 @@
 "Upper"
 ],
 "images": 12,
-"name": "Strike Industries AR Forward Assist for AR15/AR10",
+"name": "Strike Industries AR Forward Assist Schliesshilfe für AR-15",
 "on_sale": false,
 "price": "3260",
 "regular": "3260",
-"short": "Der Strike Industries AR Forward Assist bietet robuste Zuverlässigkeit für AR-15/AR-10-Plattformen. Mit verbessertem Griff und leichtem Design sorgt er für maximale Kontrolle beim Nachladen.",
+"short": "Komplette Schliesshilfe von Strike Industries für AR-Plattformen aus wärmebehandeltem Carbonstahl, mit Feder und Spannstift.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-ar-forward-assist-fuer-ar-15-ar-10-plattformen/"
 },
@@ -2792,11 +2802,11 @@
 "Strike Industries"
 ],
 "images": 5,
-"name": "Strike Industries Miller Comp für .223/5.56 – 1/2-28″",
+"name": "Strike Industries Miller Comp .223/5.56, Gewinde 1/2″-28",
 "on_sale": false,
 "price": "5020",
 "regular": "5020",
-"short": "Der Strike Industries Miller Comp ist eine leistungsstarke Mündungsbremse, die Rückstoss und Mündungshochschlag minimiert. Langlebig, einfach zu installieren und ideal für AR15-Systeme.",
+"short": "Kompensator Miller Comp von Strike Industries für .223 Rem / 5.56×45 mit Gewinde 1/2″-28 UNEF. Stahl AISI 1144, schwarz nitriert, 66 mm lang, rund 81 g, mit Kontermutter.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-miller-comp-hochleistungs-muendungsbremse-fuer-maximale-kontrolle/"
 },
@@ -2820,11 +2830,11 @@
 "Strike Industries"
 ],
 "images": 4,
-"name": "Strike Industries Mini King Comp für .223/5.56 – 1/2-28″",
+"name": "Strike Industries Mini King Comp .223/5.56, Gewinde 1/2″-28",
 "on_sale": false,
 "price": "7990",
 "regular": "7990",
-"short": "Der Strike Industries Mini King ist ein kompakter Mündungsbrems- und Kompensator-Hybrid, der Rückstoss und Mündungshochschlag reduziert. Leicht, robust und ideal für kompakte AR-Systeme.",
+"short": "Kompakter Einkammer-Kompensator Mini King Comp von Strike Industries für .223 Rem / 5.56×45 mit Gewinde 1/2″-28 UNEF. Edelstahl 416, schwarz nitriert, 58.42 mm lang, kompatibel mit SI Oppressor.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-mini-king-kompakter-muendungsbrems-und-kompensator-hybrid/"
 },
@@ -2915,6 +2925,7 @@
 "14799": {
 "cats": [
 "Griffe",
+"Pistolengriffe",
 "Strike Industries"
 ],
 "images": 3,
@@ -2929,6 +2940,7 @@
 "14801": {
 "cats": [
 "Griffe",
+"Pistolengriffe",
 "Strike Industries"
 ],
 "images": 7,
@@ -3020,7 +3032,7 @@
 "on_sale": false,
 "price": "6510",
 "regular": "6510",
-"short": "Strike Industries AR Ambi Magazine Release: beidseitig bedienbarer Magazinauslöser als Drop-in-Ersatz für AR-15/M16 Lower Receiver mit Mil-Spec-Magazinauslöser, damit du das Magazin von links und rechts auslösen kannst.",
+"short": "Strike Industries AR Ambi Magazine Release: beidseitig bedienbarer Magazinauslöser als Drop-in-Ersatz für Gehäuse nach AR15/M16-Standard mit Mil-Spec-Magazinauslöser. Mit Feder und Auslöserknopf, damit du das Magazin von links und rechts auslöst.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-ar-modular-bolt-catch-optimierter-bolt-catch-fuer-ar-plattformen/"
 },
@@ -3040,7 +3052,7 @@
 },
 "14809": {
 "cats": [
-"Mündungsfeuerdämpfer",
+"Lower",
 "Strike Industries"
 ],
 "images": 5,
@@ -3141,6 +3153,7 @@
 "14816": {
 "cats": [
 "Griffe",
+"Pistolengriffe",
 "Strike Industries"
 ],
 "images": 4,
@@ -3155,6 +3168,7 @@
 "14817": {
 "cats": [
 "Griffe",
+"Pistolengriffe",
 "Strike Industries"
 ],
 "images": 4,
@@ -3402,14 +3416,15 @@
 "on_sale": false,
 "price": "10900",
 "regular": "10900",
-"short": "Gürtelholster Blackhawk Omnivore Multifit mit Level-2-Sicherung für über 150 Pistolen mit Zubehörschiene, mit Gürtelschlaufe und Paddle, wahlweise für Streamlight TLR-1/TLR-2 oder SureFire X300.",
+"short": "Blackhawk Omnivore Multifit Holster mit aktiver Sicherung und Daumenentriegelung für über 150 Pistolen mit Zubehörschiene. Für Rechts- oder Linkshänder, ohne Lampe oder für Streamlight TLR-1 / TLR-2 und SureFire X300U-A.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/blackhawk-omnivore-multifit-holster-universelles-holster-fuer-ueber-150-pistolenmodelle/"
 },
 "15233": {
 "cats": [
 "Blackhawk",
-"Holster"
+"Holster",
+"Magazintaschen"
 ],
 "images": 2,
 "name": "BlackHawk Magazinhalter CQC doppelt zu Magazin 2-reihig",
@@ -3423,7 +3438,8 @@
 "15236": {
 "cats": [
 "Blackhawk",
-"Holster"
+"Holster",
+"Magazintaschen"
 ],
 "images": 1,
 "name": "BlackHawk Magazintasche doppelt für Pistolenmagazin",
@@ -3610,8 +3626,8 @@
 ],
 "images": 2,
 "name": "DiamondBack DB15 Trooper",
-"on_sale": false,
-"price": "99900",
+"on_sale": true,
+"price": "91900",
 "regular": "99900",
 "short": "Die DiamondBack DB15 Trooper ist ein präzises und vielseitiges AR-15-Gewehr im Kaliber 5.56 NATO, ausgestattet mit einem M-LOK-Handschutz und einem 16-Zoll-Lauf für beste Leistung und Zuverlässigkeit.",
 "stock": "available-on-backorder",
@@ -3694,8 +3710,8 @@
 ],
 "images": 13,
 "name": "Springfield Armory Echelon OSP U-Notch Comp 9mm Para",
-"on_sale": false,
-"price": "79800",
+"on_sale": true,
+"price": "71900",
 "regular": "79800",
 "short": "Springfield Armory Echelon Comp 4.5F in 9mm Para mit integriertem Kompensator, 4.5″ Lauf mit Port, Optic-Ready-Schlitten mit Variable Interface System und U-Dot-Visierung. Mit Magazinen zu 17 und 20 Schuss.",
 "stock": "available-on-backorder",
@@ -3731,6 +3747,7 @@
 },
 "15539": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Mesa Tactical Products"
 ],
@@ -4996,8 +5013,8 @@
 ],
 "images": 11,
 "name": "Springfield Armory Echelon 4″ Compact OSP U-Notch",
-"on_sale": false,
-"price": "75900",
+"on_sale": true,
+"price": "68900",
 "regular": "75900",
 "short": "Die Springfield Armory Echelon 4″ Compact OSP mit U-Notch bietet modulare Optikaufnahme, Präzision und Ergonomie im Kaliber 9×19 – kompakt und vielseitig.",
 "stock": "available-on-backorder",
@@ -5178,8 +5195,8 @@
 ],
 "images": 2,
 "name": "Fiocchi Rubber Buck cal. 12/70",
-"on_sale": false,
-"price": "1500",
+"on_sale": true,
+"price": "1290",
 "regular": "1500",
 "short": "Fiocchi Rubber Buck cal. 12/70: Schrotpatrone mit Gummigeschossen, Kal. 12, Geschossgewicht 8.75g / 135gr, Packung mit 10 Patronen.",
 "stock": "in-stock",
@@ -6477,8 +6494,8 @@
 ],
 "images": 2,
 "name": "Messerschmitt ME1911.45ACP Black",
-"on_sale": false,
-"price": "99000",
+"on_sale": true,
+"price": "89900",
 "regular": "99000",
 "short": "Die Messerschmitt ME1911 .45 ACP Black – ein zeitloser Klassiker für anspruchsvolle Schützen!",
 "stock": "available-on-backorder",
@@ -6491,8 +6508,8 @@
 ],
 "images": 1,
 "name": "Magazin Schmeisser AR15 60 Schuss",
-"on_sale": false,
-"price": "8900",
+"on_sale": true,
+"price": "7190",
 "regular": "8900",
 "short": "Schmeisser AR15 60 Schuss Magazin aus Polymer im Kaliber .223 Rem / 5.56x45mm für AR-15-Waffen mit STANAG-Magazinschacht.",
 "stock": "in-stock",
@@ -6759,8 +6776,8 @@
 ],
 "images": 3,
 "name": "Norma .308 Win Golden Target 11.3g/175 gr",
-"on_sale": false,
-"price": "4690",
+"on_sale": true,
+"price": "3790",
 "regular": "4690",
 "short": "Norma Golden Target .308 175gr: Matchpatrone aus der Golden-Target-Linie von Norma im Kaliber .308 Win mit 175gr / 11.3g HPBT-Geschoss. BC 0.547 (G1), V0 790 m/s laut Norma. Packung zu 20 Patronen.",
 "stock": "in-stock",
@@ -6816,8 +6833,8 @@
 ],
 "images": 6,
 "name": "Burris FastFire E 3 MOA",
-"on_sale": false,
-"price": "39900",
+"on_sale": true,
+"price": "32900",
 "regular": "39900",
 "short": "Das Burris FastFire E überzeugt mit einem präzisen 3-MOA-Leuchtpunkt, automatischer Helligkeitsregelung und einer extrem leichten, robusten Bauweise – geeignet für vielseitige Anwendungen.",
 "stock": "in-stock",
@@ -6882,7 +6899,9 @@
 "17386": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Iron Sights / Kimme + Korn",
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "G+E Stgw90 Irisblende, mit Filterkassette (2023)",
@@ -6896,7 +6915,9 @@
 "17391": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Iron Sights / Kimme + Korn",
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Irisblende Modell Match 90",
@@ -6966,7 +6987,8 @@
 "17422": {
 "cats": [
 "Birchwood Casey",
-"Waffenschrank"
+"Schiesstimer, Chronographen & Ziele",
+"Zubehör"
 ],
 "images": 2,
 "name": "Birchwood Casey Resetting AIRGUN Target",
@@ -7195,7 +7217,8 @@
 "cats": [
 "Ladehebel / Charging Handle",
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "RAD Solutions SG55X Ladehebel",
@@ -7210,7 +7233,8 @@
 "cats": [
 "Ladehebel / Charging Handle",
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "RAD Solutions SG55X Ladehebel XL",
@@ -7225,7 +7249,8 @@
 "cats": [
 "Handschutz",
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "RAD Solutions SG55X Picatinny-Schiene 0600",
@@ -7240,7 +7265,8 @@
 "cats": [
 "Hinterschäfte / Stock",
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 7,
 "name": "RAD Solutions SG55X/SG75X Buffertube-Adapter",
@@ -7254,7 +7280,8 @@
 "17606": {
 "cats": [
 "Montagen",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 8,
 "name": "RAD Solutions SG55X Picatinny-Montage für Optik",
@@ -7269,7 +7296,8 @@
 "cats": [
 "Hinterschäfte / Stock",
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "RAD Solutions SG55X/SG75X Buffertube Adapter inkl. Buffertube",
@@ -7287,8 +7315,8 @@
 ],
 "images": 10,
 "name": "AIM FIELD SPORTS 50 Tactical Drag Bag",
-"on_sale": false,
-"price": "24990",
+"on_sale": true,
+"price": "20900",
 "regular": "24990",
 "short": "Gepolsterte Gewehrtasche für Gewehre bis 125 cm Gesamtlänge. Mit Rucksackträgern, Putzstockfach und zwei grossen Aussentaschen, aus 1000D Cordura.",
 "stock": "in-stock",
@@ -7513,6 +7541,7 @@
 "17782": {
 "cats": [
 "Handschutz",
+"Hinterschäfte / Stock",
 "Tikka"
 ],
 "images": 2,
@@ -7671,8 +7700,8 @@
 ],
 "images": 2,
 "name": "Fiocchi Primer Large Rifle Sniper",
-"on_sale": false,
-"price": "2590",
+"on_sale": true,
+"price": "2090",
 "regular": "2590",
 "short": "Fiocchi Large Rifle Sniper Zündhütchen (080529) zum Wiederladen, laut Fiocchi für Matchbüchsen. Packung mit 150 Stück.",
 "stock": "in-stock",
@@ -8192,7 +8221,8 @@
 "18277": {
 "cats": [
 "Armatum",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "Gummikappe für Ladehebel Stgw90",
@@ -8206,7 +8236,8 @@
 "18284": {
 "cats": [
 "Armatum",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Endstück Gewehrkolben Stgw90",
@@ -9190,7 +9221,8 @@
 "18790": {
 "cats": [
 "Burris",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 4,
 "name": "Burris Fullfield Zielfernrohr 2.5-10x42mm",
@@ -9204,7 +9236,8 @@
 "18795": {
 "cats": [
 "Burris",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 4,
 "name": "Burris Fullfield 3-12x56mm Zielfernrohr beleuchtet",
@@ -9218,7 +9251,8 @@
 "18801": {
 "cats": [
 "Burris",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 4,
 "name": "Burris Fullfield 3-12x42mm Zielfernrohr",
@@ -9367,7 +9401,7 @@
 "on_sale": false,
 "price": "2990",
 "regular": "2990",
-"short": "Walker’s Razor Slim Passive: faltbarer Kapselgehörschutz mit sehr flachen, gummierten Kapseln und NRR 27 dB, gepolstertem Kopfbügel und ohne Batterie. In Schwarz oder FDE.",
+"short": "Walker’s Razor Slim Passive: faltbarer Kapselgehörschutz mit sehr flachen, gummierten Schalen, Kopfbügel mit Metalldrahtrahmen und ohne Batterie. Dämmung NRR 27 dB (US-Norm). In Schwarz oder FDE.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/walkers-razor-slim-passive-gehoerschuetzer-schlank-komfortabel/"
 },
@@ -9830,8 +9864,8 @@
 ],
 "images": 3,
 "name": "B&T RBS Schalldämpfer Print-X Compact",
-"on_sale": false,
-"price": "44900",
+"on_sale": true,
+"price": "39900",
 "regular": "44900",
 "short": "Kompakter Gewehr-Schalldämpfer von B&T aus der PRINT-X Reihe mit Reduced Backpressure System. 128 mm lang, 44 mm Durchmesser, HUB-Gewinde 1.375×24, in Inconel (345 g) oder Titan (251 g).",
 "stock": "in-stock",
@@ -10139,8 +10173,8 @@
 ],
 "images": 2,
 "name": "Nine Reloaded Steuerkurve Aluminium",
-"on_sale": false,
-"price": "3900",
+"on_sale": true,
+"price": "3190",
 "regular": "3900",
 "short": "CNC-gefräste Nine Reloaded Steuerkurve aus Aluminium für zuverlässigen Materialfluss im Nine Reloaded Loader. Robust, präzise und wartungsfreundlich.",
 "stock": "in-stock",
@@ -10252,8 +10286,8 @@
 ],
 "images": 2,
 "name": "Shotkam Gen4 Schienenhalterung",
-"on_sale": false,
-"price": "4900",
+"on_sale": true,
+"price": "3990",
 "regular": "4900",
 "short": "Aluminium-Schienenhalterung für die ShotKam Gen 3 und Gen 4: passt auf Picatinny- und Weaver-Schienen ab 50 mm Länge. Nicht für die Gen 4 Mini.",
 "stock": "in-stock",
@@ -10393,8 +10427,8 @@
 ],
 "images": 4,
 "name": "Vaultek SMART STATION DS2e",
-"on_sale": false,
-"price": "36990",
+"on_sale": true,
+"price": "29900",
 "regular": "36990",
 "short": "Kompakter, flacher Safe mit automatisch öffnender Schublade und Smart Sense™-Tastenfeld. Vaultek Smart Station DS2e bietet USB- und USB-C-Ladeanschlüsse, LED-Innenlicht und solide Diebstahlschutzfunktionen.",
 "stock": "in-stock",
@@ -10574,8 +10608,8 @@
 ],
 "images": 2,
 "name": "Ruger American Rifle Predator 6.5 Creedmoor Moss Green",
-"on_sale": false,
-"price": "84900",
+"on_sale": true,
+"price": "80900",
 "regular": "84900",
 "short": "Die Ruger American Rifle Predator 6.5 Creedmoor bietet ein verstellbares Abzugssystem, kaltgehämmerten Lauf, Power-Bedding, ergonomischen Schaft und hohe Präzision.",
 "stock": "available-on-backorder",
@@ -10964,7 +10998,8 @@
 "19649": {
 "cats": [
 "Lower",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Sig Sauer SG56X Lower mit STANAG Adapter",
@@ -10978,6 +11013,7 @@
 "19653": {
 "cats": [
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -11050,6 +11086,7 @@
 "19683": {
 "cats": [
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 7,
@@ -11123,8 +11160,9 @@
 },
 "19722": {
 "cats": [
-"Actioncam /Kameras",
-"Garmin"
+"Garmin",
+"Schiesstimer, Chronographen & Ziele",
+"Zubehör"
 ],
 "images": 9,
 "name": "Garmin Xero C1 Pro Chronograph",
@@ -11398,8 +11436,8 @@
 ],
 "images": 1,
 "name": "Agilite Magnetix Battle Belt Ranger Green",
-"on_sale": false,
-"price": "19990",
+"on_sale": true,
+"price": "19900",
 "regular": "19990",
 "short": "Der Agilite Magnetix Battle Belt Ranger Green besteht aus Innen- und Aussengurt mit magnetischer Ausrichtung, MOLLE bis zur Schnalle und COBRA-Schnalle mit D-Ring. Grössen S bis XL.",
 "stock": "in-stock",
@@ -11779,7 +11817,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder 201: Treibladungspulver für Patronen mit kleinem Hülsenvolumen im Verhältnis zum Kaliber, etwa .223 Rem, 9.3×57, .45-70 und .458 Lott.",
+"short": "Norma Powder 201: Treibladungspulver für Patronen mit kleinem Hülsenvolumen im Verhältnis zum Kaliber, etwa .223 Rem, 9.3×57, .45-70 und .458 Lott. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-201-treibladungspulver/"
 },
@@ -11793,7 +11831,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder 202: für die .308 Win entwickeltes Treibladungspulver, laut Norma auch für 8×57, 9.3×62, 9.3x74R sowie .375 H&H Mag und .35 Whelen mit schweren Geschossen.",
+"short": "Norma Powder 202: für die .308 Win entwickeltes Treibladungspulver, laut Norma auch für 8×57, 9.3×62, 9.3x74R sowie .375 H&H Mag und .35 Whelen mit schweren Geschossen. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-202-treibladungspulver/"
 },
@@ -11807,7 +11845,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder 203-B: flexibles Treibladungspulver für Patronen von der .22-250 bis zur .358 Norma Mag, laut Norma gut für 6mm Norma BR und .308 Win mit schwereren Geschossen.",
+"short": "Norma Powder 203-B: flexibles Treibladungspulver für Patronen von der .22-250 bis zur .358 Norma Mag, laut Norma gut für 6mm Norma BR und .308 Win mit schwereren Geschossen. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-203-b-treibladungspulver/"
 },
@@ -11821,7 +11859,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder 204: langsam abbrennendes Treibladungspulver von Norma für schwere Geschosse in .270 WSM, 6.5×55, .30-06 Spring und 7mm-08 Rem sowie für die .460 Wby Mag.",
+"short": "Norma Powder 204: langsam abbrennendes Treibladungspulver von Norma für schwere Geschosse in .270 WSM, 6.5×55, .30-06 Spring und 7mm-08 Rem sowie für die .460 Wby Mag. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-204-treibladungspulver/"
 },
@@ -11835,7 +11873,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder 217: Treibladungspulver mit hohem Energiegehalt für grosse Magnumpatronen wie .338 Lapua Mag, .300 Norma Mag und .338 Norma Mag. Meist ist ein Magnum-Zündhütchen nötig.",
+"short": "Norma Powder 217: Treibladungspulver mit hohem Energiegehalt für grosse Magnumpatronen wie .338 Lapua Mag, .300 Norma Mag und .338 Norma Mag. Meist ist ein Magnum-Zündhütchen nötig. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-217-treibladungspulver/"
 },
@@ -11849,7 +11887,7 @@
 "on_sale": false,
 "price": "6990",
 "regular": "6990",
-"short": "Norma Powder URP: Präzisionspulver mit hohem Nitroglyceringehalt und geringerer Feuchtigkeitsempfindlichkeit, laut Norma für 6.5 Creedmoor, 7×64 und .30-06 Spring.",
+"short": "Norma Powder URP: Präzisionspulver mit hohem Nitroglyceringehalt und geringerer Feuchtigkeitsempfindlichkeit, laut Norma für 6.5 Creedmoor, 7×64 und .30-06 Spring. Inhalt 500 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-powder-urp-treibladungspulver/"
 },
@@ -11860,8 +11898,8 @@
 ],
 "images": 1,
 "name": "Pulver Reload Swiss RS24 500g",
-"on_sale": false,
-"price": "6900",
+"on_sale": true,
+"price": "5590",
 "regular": "6900",
 "short": "Ein leistungsstarkes und zuverlässiges Pulver , das speziell für gleichmässige und präzise Wiederladungen entwickelt wurde! Das RS24 ist ein poröses, extrudiertes Blättchenpulver auf Basis Nitrocellulose.",
 "stock": "in-stock",
@@ -13963,7 +14001,7 @@
 "on_sale": false,
 "price": "11900",
 "regular": "11900",
-"short": "Norma Vulkan Geschoss im Durchmesser .366 (9.3mm) mit 232gr / 15.0g: Teilmantelgeschoss (SP) zum Wiederladen von Jagdpatronen. Packung mit 100 Stück.",
+"short": "Norma Vulkan Geschoss zum Wiederladen im Durchmesser 9.3mm (.366): Teilmantelgeschoss (SP) mit 232gr / 15g und einem ballistischen Koeffizienten von 0.278 (G1).",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/norma-bullet-93-mm-366-vulkan-150g-232gr/"
 },
@@ -14723,6 +14761,8 @@
 },
 "20622": {
 "cats": [
+"9mm Para / 9x19mm",
+"Munition",
 "Swiss P"
 ],
 "images": 2,
@@ -22240,7 +22280,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Hornady Matrizensatz 8.5×55 Blaser: Series III 2-Die Rifle Set mit Kalibriermatrize und Setzmatrize, für Geschosse mit .338″ Durchmesser und Pressen mit Lock-N-Load oder 7/8″-14-Gewinde.",
+"short": "Hornady Matrizensatz 8.5×55 Blaser: Series III 2-Die Rifle Set mit Kalibriermatrize (Zip Spindle, elliptischer Expander) und Setzmatrize mit In-line-Setzsystem, für Geschosse mit .338″ Durchmesser und Pressen mit Lock-N-Load oder 7/8″-14-Gewinde. In der Hornady-Box.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-series-iii-2-die-rifle-set-8-5x55-blaser-338/"
 },
@@ -24550,7 +24590,7 @@
 "on_sale": false,
 "price": "4990",
 "regular": "4990",
-"short": "Die Hornady Decapping Die (Universal Decapping Die) ist eine Entzündermatrize für Hülsen mit gecrimpten Zündglocken, wie sie bei Militärhülsen vorkommen. So entlastest du deine Kalibriermatrizen.",
+"short": "Die Hornady Decapping Die (Universal Decapping Die) ist eine Entzündermatrize mit 7/8×14-Gewinde für Hülsen mit gecrimpten Zündglocken, wie sie bei Militärhülsen vorkommen. So trennst du das Entzündern vom Kalibrieren und entlastest deine Kalibriermatrizen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hornady-decapping-die-entzuendermatrize-fuer-wiederlader/"
 },
@@ -26094,11 +26134,11 @@
 "Ladehilfe / Speedloader"
 ],
 "images": 2,
-"name": "B&T Ladehilfe für MP9/TP9, APC9, KH9, GHM9 und P26 Magazine",
+"name": "B&T Ladehilfe für 9-mm-Magazine von B&T",
 "on_sale": false,
 "price": "2090",
 "regular": "2090",
-"short": "Ladehilfe aus Polymer für die 9mm-Magazine von B&T MP9/TP9, APC9, KH9, GHM9 und P26. Nimmt Federdruck ab und erleichtert das Füllen der Magazine.",
+"short": "Werksladehilfe von B&T für 9-mm-Magazine von B&T. Sie nimmt Federdruck ab und erleichtert dir das Füllen der Magazine. Passt nicht auf Magazine anderer Marken.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-ladehilfe-magazine-9mm-fuer-mp9-apc9-ghm9/"
 },
@@ -26126,7 +26166,7 @@
 "on_sale": false,
 "price": "9900",
 "regular": "9900",
-"short": "2-Kammer-Kompensator von B&T für .223 Rem / 5.56x45mm mit Gewinde 1/2×28 UNEF. Verringert Rückstoss und Mündungsanstieg und nimmt über die M.A.R.S. QD Schnittstelle passende B&T Schalldämpfer auf.",
+"short": "Kompensator von B&T für 5.56x45mm / .223 Rem mit Gewinde 1/2″-28 UNEF. Er verringert Rückstoss und Mündungsanstieg und nimmt über die M.A.R.S. QD Schnittstelle passende B&T Schalldämpfer ohne Werkzeug auf.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/bt-kompensator-mars-qd-1-2x28-2-kammer/"
 },
@@ -26787,7 +26827,7 @@
 "on_sale": false,
 "price": "1190",
 "regular": "1190",
-"short": "Adapter Rail für AFG-2 zur Montage auf M-LOK Plattformen mit stabiler und kompakter Bauweise.",
+"short": "Adapterschiene aus Polymer für den Magpul AFG-2 an M-LOK-Handschützern. Gleicher Fussabdruck wie der AFG-2, flacher als Picatinny, 3 M-LOK-Slots, Montagematerial dabei. Made in USA, Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-afg-2-m-lok-adapter-kaufen-rail-fuer-vordergriff/"
 },
@@ -29335,7 +29375,7 @@
 "on_sale": false,
 "price": "890",
 "regular": "890",
-"short": "Magpul Dummy Rounds 5.56×45 im 5er-Pack: Übungspatronen aus hartem Polymer für Waffenhandhabung, Nachlade- und Störungsübungen an AR15 und M4. Made in USA.",
+"short": "Magpul Dummy Rounds 5.56×45 im 5er-Pack: Pufferpatronen aus schwarzem Hartpolymer ohne Treibladung für Funktionskontrolle, Handhabung, Nachlade- und Störungsdrills an AR15 und M4. Made in USA.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-dummy-rounds-5-56x45-5er-pack/"
 },
@@ -30153,6 +30193,7 @@
 },
 "22747": {
 "cats": [
+"Flinten-Zubehör",
 "Gewehrriemen",
 "Magpul"
 ],
@@ -31729,7 +31770,7 @@
 "on_sale": false,
 "price": "2090",
 "regular": "2090",
-"short": "Magpul Rail Cover Type 1 in Flat Dark Earth: zwei 9.5″ lange M-LOK-Abdeckungen aus hitzebeständigem Gummi, an Schnittlinien kürzbar. Passend für alle M-LOK-Systeme, auch für MOE-Handschützer.",
+"short": "Magpul Rail Cover Type 1 in Flat Dark Earth: zwei 9.5″ lange M-LOK-Abdeckungen aus hitzebeständigem Gummi, je sechs Slots lang und an Schnittlinien kürzbar. Passend für alle M-LOK-Systeme, auch für MOE-Handschützer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/magpul-m-lok-rail-cover-type-1-2/"
 },
@@ -32533,6 +32574,7 @@
 },
 "22969": {
 "cats": [
+"Flinten-Zubehör",
 "Handschutz",
 "Magpul"
 ],
@@ -32547,6 +32589,7 @@
 },
 "22970": {
 "cats": [
+"Flinten-Zubehör",
 "Handschutz",
 "Magpul"
 ],
@@ -32561,6 +32604,7 @@
 },
 "22971": {
 "cats": [
+"Flinten-Zubehör",
 "Handschutz",
 "Magpul"
 ],
@@ -32575,6 +32619,7 @@
 },
 "22972": {
 "cats": [
+"Flinten-Zubehör",
 "Handschutz",
 "Magpul"
 ],
@@ -35796,6 +35841,7 @@
 },
 "23233": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Magpul"
 ],
@@ -35810,6 +35856,7 @@
 },
 "23234": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Magpul"
 ],
@@ -35838,6 +35885,7 @@
 },
 "23237": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Magpul"
 ],
@@ -35852,6 +35900,7 @@
 },
 "23238": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Magpul"
 ],
@@ -35866,6 +35915,7 @@
 },
 "23240": {
 "cats": [
+"Flinten-Zubehör",
 "Hinterschäfte / Stock",
 "Magpul"
 ],
@@ -37387,8 +37437,8 @@
 ],
 "images": 3,
 "name": "WBP AK Picatinny Seitenmontage",
-"on_sale": false,
-"price": "21990",
+"on_sale": true,
+"price": "17900",
 "regular": "21990",
 "short": "Stabile Seitenmontage mit Picatinny-Schiene für AK Plattformen zur sicheren Befestigung von Optiken.",
 "stock": "in-stock",
@@ -37656,8 +37706,8 @@
 ],
 "images": 1,
 "name": "Holosun HS510C Red Circle Dot Reflexvisier Open Solar",
-"on_sale": false,
-"price": "42990",
+"on_sale": true,
+"price": "34900",
 "regular": "42990",
 "short": "Offenes Reflexvisier mit grossem Sichtfenster und Multi-Reticle System für schnelle Zielerfassung",
 "stock": "in-stock",
@@ -40214,7 +40264,8 @@
 "cats": [
 "Magazine",
 "Sale %",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG550 30 Schuss ohne Nocken",
@@ -40229,7 +40280,8 @@
 "cats": [
 "Magazine",
 "Sale %",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG550 30 Schuss mit Nocken",
@@ -41046,7 +41098,8 @@
 "24929": {
 "cats": [
 "GPO German Precision Optics",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 5,
 "name": "GPO SPECTRA 8X 2-16X50i G4i Fiber Rail – mit Schiene",
@@ -41235,8 +41288,8 @@
 ],
 "images": 4,
 "name": "B&T 3-Kammer Kompensator APR .308 Win",
-"on_sale": false,
-"price": "17990",
+"on_sale": true,
+"price": "14900",
 "regular": "17990",
 "short": "Robuster 3-Kammer Kompensator für B&T APR Präzisionsgewehre im Kaliber .308 Winchester mit effektiver Rückstossreduktion.",
 "stock": "in-stock",
@@ -41404,11 +41457,11 @@
 "Visiere / Optik"
 ],
 "images": 2,
-"name": "Sig Sauer Juliet5 5x Magnifier",
+"name": "SIG Sauer Juliet5-Micro 5×24 Magnifier, Schwarz",
 "on_sale": false,
 "price": "29900",
 "regular": "29900",
-"short": "5-fach Magnifier mit 24mm Objektiv für Rotpunktvisiere, mit per Druckknopf zur Seite klappbarer Picatinny-Montage. Aluminiumgehäuse nach IPX7, 272g, lebenslange Garantie von SIG Sauer.",
+"short": "5-fach Magnifier mit 24mm Objektiv für dein Rotpunktvisier, mit per Druckknopf zur Seite klappbarer Picatinny-Montage. Aluminiumgehäuse nach IPX-7, 272g, Bikini-Schutzdeckel, Infinite Guarantee von SIG Sauer.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/juliet5-5x-magnifier-sig-sauer/"
 },
@@ -41472,6 +41525,7 @@
 "cats": [
 "Brügger & Thomet",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 2,
@@ -42538,7 +42592,7 @@
 "on_sale": false,
 "price": "6590",
 "regular": "6590",
-"short": "Unity Tactical MRDS Top Ring für die FAST LPVO Montage mit 30mm Mittelrohr: trägt eine Mini-Red-Dot in 12-Uhr-Position über dem Zielfernrohr. Aus 7075-T6 Aluminium, Type III harteloxiert, in Schwarz.",
+"short": "Oberer Montagering von Unity Tactical für die FAST LPVO Montage mit 30 mm Mittelrohr. Trägt über eine FAST-Adapterplatte ein Mini-Rotpunktvisier über dem Zielfernrohr. Aluminium 7075-T6, eloxiert Typ III, Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/unity-tactical-mrds-top-ring-for-fast-lpvo-30mm-black/"
 },
@@ -44087,7 +44141,8 @@
 "Hinterschäfte / Stock",
 "Ordonanz",
 "Sale %",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Wangenauflage Schwarz für Stgw 90 Kolben",
@@ -44103,7 +44158,8 @@
 "Hinterschäfte / Stock",
 "Ordonanz",
 "Sale %",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Wangenauflage Grün für Stgw 90 Kolben",
@@ -44117,9 +44173,11 @@
 "25986": {
 "cats": [
 "Hinterschäfte / Stock",
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
 "Sale %",
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -44134,9 +44192,11 @@
 "25989": {
 "cats": [
 "Hinterschäfte / Stock",
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
 "Sale %",
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -44151,9 +44211,11 @@
 "25990": {
 "cats": [
 "Hinterschäfte / Stock",
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
 "Sale %",
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -44321,7 +44383,8 @@
 },
 "26111": {
 "cats": [
-"Brügger & Thomet"
+"Brügger & Thomet",
+"Lampen / Laser"
 ],
 "images": 4,
 "name": "B&T WML GEN-3 Waffenlampe 1100 Lumen mit Weisslicht",
@@ -44384,7 +44447,7 @@
 "on_sale": false,
 "price": "32900",
 "regular": "32900",
-"short": "Die Akkar Karatay 612 Torso in OD Green ist eine Repetierflinte mit Pump-Action im Kaliber 12/76, mit 15″ Lauf und 5 Schuss Magazinkapazität. Für Sportschützen und das Flintentraining.",
+"short": "Flinte Akkar 612 Torso im Kaliber 12/76 mit 38 cm Lauf, festem Zylinder-Choke und Kapazität 5+1. Mit Pistolengriff, Mündungsbremse und Korn mit Faseroptik, Gewicht 2.20 kg.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/akkar-karatay-612-od-green-kal-12-76/"
 },
@@ -44828,6 +44891,7 @@
 "27009": {
 "cats": [
 "Arken Optics",
+"Optik-Zubehör",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -44843,6 +44907,7 @@
 "27012": {
 "cats": [
 "Arken Optics",
+"Optik-Zubehör",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -44858,6 +44923,7 @@
 "27015": {
 "cats": [
 "Arken Optics",
+"Optik-Zubehör",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -44873,6 +44939,7 @@
 "27018": {
 "cats": [
 "Arken Optics",
+"Optik-Zubehör",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -44888,6 +44955,7 @@
 "27021": {
 "cats": [
 "Arken Optics",
+"Optik-Zubehör",
 "Visiere / Optik",
 "Zielfernrohre / Scopes"
 ],
@@ -46897,8 +46965,8 @@
 ],
 "images": 4,
 "name": "SureFire Fast-Attach HUB 5.56 mm – Mündungsadapter für HUB-Schalldämpfer",
-"on_sale": false,
-"price": "36900",
+"on_sale": true,
+"price": "29900",
 "regular": "36900",
 "short": "Original SureFire Fast-Attach HUB 5.56 mm zur Umrüstung von HUB-Schalldämpfern mit 1 3/8-24 Gewinde auf das bewährte SureFire SOCOM Fast-Attach Schnellwechselsystem.",
 "stock": "in-stock",
@@ -47299,7 +47367,7 @@
 "on_sale": false,
 "price": "14900",
 "regular": "14900",
-"short": "Abzug Tyrant CNC I.T.T.S. für die Springfield Armory Echelon in Schwarz mit schwarzer Schraube: 20 % kürzerer Vorzugsweg, festerer Reset, Aluminium mit Sicherheitszunge aus Edelstahl, Schraube statt Spannstift.",
+"short": "Austauschabzug Tyrant CNC I.T.T.S. für die Springfield Armory Echelon: Aluminium der 6000er-Serie, Sicherungszunge aus Edelstahl, Schraube statt Spannstift. Nur für Abzugsstangen mit Bohrung über 2.07 mm.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/tyrant-cnc-echelon-trigger-schwarz-mit-schwarzer-schraube/"
 },
@@ -48440,6 +48508,7 @@
 },
 "28369": {
 "cats": [
+"Optik-Zubehör",
 "Zero Compromise Optic",
 "Zielfernrohre / Scopes"
 ],
@@ -48581,6 +48650,7 @@
 },
 "28437": {
 "cats": [
+"Bipod / Zweibein",
 "Griffe",
 "Strike Industries"
 ],
@@ -48627,11 +48697,11 @@
 "Werkzeuge"
 ],
 "images": 2,
-"name": "Strike Industries NATO Dummy Rounds Blindpatronen-Set Polymer Schwarz",
+"name": "Strike Industries Polymer Ammo Collection NATO, 5 Pufferpatronen",
 "on_sale": false,
 "price": "1490",
 "regular": "1490",
-"short": "Das Strike Industries NATO Dummy Rounds Set besteht aus wiederverwendbaren Übungspatronen aus schwarzem Polymer. Geeignet für Lade- und Entladeübungen, Magazinhandling, Funktionskontrollen und die Simulation von Störungen ohne scharfe Munition.",
+"short": "Fünf Pufferpatronen aus Polymer ohne Treibladung in einer Kunststoffbox, je eine in 9mm, 5.7×28, 5.56×45, 7.62×51 und 6.8×51. Für Trockentraining, Sicherheitsausbildung und den Vergleich der Kaliber.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-nato-dummy-rounds-polymer-schwarz/"
 },
@@ -48838,8 +48908,8 @@
 ],
 "images": 4,
 "name": "Streamlight TLR-7 X USB Waffenlampe Schwarz",
-"on_sale": false,
-"price": "23990",
+"on_sale": true,
+"price": "20900",
 "regular": "23990",
 "short": "Die Streamlight TLR-7 X USB 69455 in Schwarz bietet 500 Lumen, 5’000 Candela und bis zu 140 m Leuchtweite. Inklusive wiederaufladbarem SL-B9 USB-C Akku, Multi-Fuel-Betrieb mit CR123A und beidseitiger Bedienung.",
 "stock": "in-stock",
@@ -49057,6 +49127,8 @@
 },
 "28638": {
 "cats": [
+".222 Remington",
+"Munition",
 "Sako"
 ],
 "images": 2,
@@ -52785,8 +52857,8 @@
 ],
 "images": 1,
 "name": "Hornady Geschoss .358 250 gr SP-RP InterLock, 100 Stk",
-"on_sale": false,
-"price": "6200",
+"on_sale": true,
+"price": "4990",
 "regular": "6200",
 "short": "Hornady InterLock Jagdgeschoss SP-RP (Spire Point Recoil Proof) im Kaliber 35 Cal (.358″) mit 250gr. Mit InterLock-Ring, einteiligem Kern und Cannelure, 100 Stk zum Wiederladen.",
 "stock": "in-stock",
@@ -55081,8 +55153,8 @@
 ],
 "images": 1,
 "name": "Fiocchi 7.62×39 FMJ 123gr",
-"on_sale": false,
-"price": "3990",
+"on_sale": true,
+"price": "3290",
 "regular": "3990",
 "short": "Fiocchi 7.62×39mm Büchsenmunition mit 123gr / ca. 8.0g FMJ-Vollmantelgeschoss. Klassische Laborierung für Training und sportliches Schiessen mit Waffen im Kaliber 7.62×39mm.",
 "stock": "in-stock",
@@ -55204,7 +55276,9 @@
 },
 "29978": {
 "cats": [
-"Hornady"
+".243 Winchester",
+"Hornady",
+"Munition"
 ],
 "images": 1,
 "name": "Hornady American Whitetail Tipped .243 Win 95 gr SST, 20 Stk",
@@ -55245,7 +55319,9 @@
 },
 "29983": {
 "cats": [
-"Hornady"
+".270 Win",
+"Hornady",
+"Munition"
 ],
 "images": 1,
 "name": "Hornady American Whitetail Tipped .270 Win 130 gr SST, 20 Stk",
@@ -55258,7 +55334,9 @@
 },
 "29984": {
 "cats": [
-"Hornady"
+"7mm-08 Remington",
+"Hornady",
+"Munition"
 ],
 "images": 1,
 "name": "Hornady American Whitetail Tipped 7mm-08 Rem 139 gr SST, 20 Stk",
@@ -55565,8 +55643,9 @@
 },
 "30043": {
 "cats": [
-"Batterie / Akku",
-"PACT – Schiesstimer, Chronographen & Zubehör"
+"PACT – Schiesstimer, Chronographen & Zubehör",
+"Schiesstimer, Chronographen & Ziele",
+"Zubehör"
 ],
 "images": 1,
 "name": "PACT Club Timer III – Schiesstimer mit PAR-Zeit & Gürtelclip",
@@ -55581,6 +55660,7 @@
 "cats": [
 "Brügger & Thomet",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 4,
@@ -55596,6 +55676,7 @@
 "cats": [
 "Brügger & Thomet",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 2,
@@ -55611,6 +55692,7 @@
 "cats": [
 "Brügger & Thomet",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 2,
@@ -55988,6 +56070,7 @@
 },
 "30094": {
 "cats": [
+"Handschellen",
 "High Speed Gear"
 ],
 "images": 3,
@@ -56015,6 +56098,7 @@
 },
 "30096": {
 "cats": [
+"Handschellen",
 "High Speed Gear"
 ],
 "images": 2,
@@ -56028,6 +56112,7 @@
 },
 "30097": {
 "cats": [
+"Handschellen",
 "High Speed Gear"
 ],
 "images": 1,
@@ -56111,7 +56196,9 @@
 },
 "30103": {
 "cats": [
-"Direct Action"
+"Direct Action",
+"Flinten-Zubehör",
+"Plattenträger Zubehör"
 ],
 "images": 1,
 "name": "Direct Action Magnetic Shotgun Holder Coyote Brown",
@@ -56124,7 +56211,9 @@
 },
 "30104": {
 "cats": [
-"Direct Action"
+"Direct Action",
+"Flinten-Zubehör",
+"Plattenträger Zubehör"
 ],
 "images": 1,
 "name": "Direct Action Magnetic Shotgun Holder schwarz",
@@ -56548,8 +56637,8 @@
 ],
 "images": 1,
 "name": "TCH Handschelle Modell 810 Standard mit Gelenk Nickelschwarz – 20 Schliesspositionen",
-"on_sale": false,
-"price": "5990",
+"on_sale": true,
+"price": "4890",
 "regular": "5990",
 "short": "TCH Modell 810 Standard Gelenkhandschelle in Nickelschwarz mit beidseitigem Schlüsselloch, 4 Zähnen pro Raststück und 20 Schliesspositionen.",
 "stock": "in-stock",
@@ -58158,8 +58247,8 @@
 ],
 "images": 1,
 "name": "Agilite AMAP III Assault Pack Ranger Green – modularer Rucksack 4–18 Liter",
-"on_sale": false,
-"price": "17090",
+"on_sale": true,
+"price": "16900",
 "regular": "17090",
 "short": "Modularer Assault- und Crossover-Rucksack von Agilite in Einheitsgrösse. Volumen 4 bis 18 Liter plus 8 Liter Beavertail, 0.96kg, am Plattenträger oder allein tragbar. Ausführung: Ranger Green.",
 "stock": "in-stock",
@@ -58498,7 +58587,7 @@
 "on_sale": false,
 "price": "4000",
 "regular": "4000",
-"short": "Revolver Snap Cap im Kaliber .32 S&W Long für Sicherheitstraining, Funktionstests und Abzugstraining. 6 Stück aus CNC-gefrästem, hart eloxiertem Aluminium.",
+"short": "A-Zoom Revolver Snap Caps im Kaliber .32 S&W Long, 6 Stück. Pufferpatronen ohne Treibladung für das Trockentraining, die deinen Revolver schonen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/a-zoom-pufferpatrone-32-sw-long-6-stueck/"
 },
@@ -59155,9 +59244,9 @@
 ],
 "images": 3,
 "name": "Pistole CZ TS 2 Orange 9mm Para 20-Schuss – Meistermodell für IPSC Standard",
-"on_sale": true,
+"on_sale": false,
 "price": "249900",
-"regular": "307900",
+"regular": "249900",
 "short": "Die CZ TS 2 Orange ist das Meistermodell des CZ Shooting Teams: Stahlpistole in 9mm Para mit 20 Schuss, Bull-Lauf, Single-Action-Abzug (8 N) und beidhändiger Sicherung. Für die IPSC Standard Division. Gewicht 1460g.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/pistole-cz-ts-2-orange-9mm-para-20-schuss/"
@@ -59738,6 +59827,7 @@
 },
 "31093": {
 "cats": [
+"Schiesstimer, Chronographen & Ziele",
 "Walkers",
 "Zubehör"
 ],
@@ -62315,6 +62405,7 @@
 "31933": {
 "cats": [
 "Brügger & Thomet",
+"Rotpunkt / Red Dots",
 "Waffenzubehör"
 ],
 "images": 3,
@@ -63009,6 +63100,7 @@
 "cats": [
 "Carl Walther",
 "LOK Grips",
+"Pistolen Upgrade",
 "Zubehör"
 ],
 "images": 1,
@@ -63250,11 +63342,11 @@
 "Ladehilfe / Speedloader"
 ],
 "images": 1,
-"name": "HKS Speedloader 586-A .38/.357 Mag für S&W 586, 686, 581, 681, Ruger GP100",
+"name": "HKS Speedloader 586-A .38 Special/.357 Magnum, 6 Schuss",
 "on_sale": false,
 "price": "3290",
 "regular": "3290",
-"short": "Speedloader HKS 586-A für sechs Patronen .38 Special oder .357 Magnum, passend für S&W 586, 686, 581, 681 und Ruger GP100.",
+"short": "HKS Speedloader 586-A für sechs Patronen .38 Special oder .357 Magnum, passend für Smith & Wesson 586, 686 (6 Schuss), 581, 681 und L-Rahmen, Ruger GP100, Colt New Service .38 Special und Chiappa Rhino.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hks-speedloader-586-a-38-357-mag-fuer-sw-586-686-581-681-ruger-gp100/"
 },
@@ -64012,8 +64104,8 @@
 ],
 "images": 1,
 "name": "Hornady Frontier .300 Blackout 125 gr FMJ, 150 Stk",
-"on_sale": false,
-"price": "23990",
+"on_sale": true,
+"price": "19900",
 "regular": "23990",
 "short": "Hornady Frontier .300 Blackout mit 125gr FMJ-Geschoss und V0 662 m/s in der grossen Packung: 150 Patronen mit Messinghülse für Training und Zielschiessen.",
 "stock": "in-stock",
@@ -64179,11 +64271,11 @@
 "German Sport Guns"
 ],
 "images": 3,
-"name": "GSG-9 SD-Laufadapter Kal. 9mm Para 1/2″x28 UNEF",
+"name": "GSG-9 Gewindeadapter M13x1 auf 1/2″x28 UNEF, Kal. 9mm Para",
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "SD-Laufadapter von German Sport Guns für die GSG-9 im Kaliber 9mm Para. Stellt am Lauf ein Gewinde ½»x28 UNEF für passende Mündungsteile bereit.",
+"short": "Gewindeadapter von German Sport Guns für die GSG-9 im Kaliber 9mm Para: setzt auf das Mündungsgewinde M13x1 und stellt ein Gewinde 1/2″x28 UNEF für passende Mündungsteile bereit.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/gsg-9-sd-laufadapter-kal-9mm-para-1-2x28-unef/"
 },
@@ -64218,7 +64310,8 @@
 "32436": {
 "cats": [
 "Holosun",
-"Rotpunkt / Red Dots"
+"Rotpunkt / Red Dots",
+"Vergrösserung / Magnifier"
 ],
 "images": 6,
 "name": "Holosun ARO-CORE-RD2-HM3X-SET Rotpunktvisier mit 3x Magnifier",
@@ -64231,8 +64324,10 @@
 },
 "32452": {
 "cats": [
+"Bipod / Zweibein",
 "Montagen",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 8,
 "name": "RAD Solutions SG55X Tri-Rail Zweibein-Adapter",
@@ -64323,7 +64418,7 @@
 "on_sale": false,
 "price": "10990",
 "regular": "10990",
-"short": "Arken Halo Ti Montageringe für 34mm Mittelrohr mit 32mm Höhe der optischen Achse. Paarweise gefertigt aus 7075-T6 Aluminium und Titan, mit Rückstossnasen und Torx-Schrauben für Picatinny-Schienen.",
+"short": "Arken Halo Ti Montageringe für 34 mm Mittelrohr mit 32 mm Höhe der optischen Achse. Aus Aluminium 7075-T6 und Titan, mattschwarz, mit Torx-Schrauben für Schienen nach MIL-STD Picatinny.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/arken-optics-halo-ti-montagering-34-mm-32-mm-hoehe/"
 },
@@ -64713,8 +64808,8 @@
 "images": 6,
 "name": "Nightforce NX8 1-8×24 F1 CAPPED Zielfernrohr – FDE, FC-DMx",
 "on_sale": false,
-"price": "242990",
-"regular": "242990",
+"price": "246900",
+"regular": "246900",
 "short": "Das Nightforce NX8 1-8×24 F1 Capped in FDE mit FC-DMx-Absehen ist ein kompaktes LPVO: echte 1x-Vergrösserung, tageslichttaugliche Beleuchtung in der ersten Bildebene, abgedeckter Höhenturm, Klicks von 0.2 MRAD und 490 g.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/nightforce-nx8-1-8x24-f1-capped-zielfernrohr-fde-fc-dmx/"
@@ -64964,6 +65059,7 @@
 "32761": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 5,
@@ -64978,6 +65074,7 @@
 "32762": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 5,
@@ -64992,6 +65089,7 @@
 "32769": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 6,
@@ -65206,8 +65304,8 @@
 ],
 "images": 4,
 "name": "B&T HUB Adapter 3-Lug",
-"on_sale": false,
-"price": "27240",
+"on_sale": true,
+"price": "21900",
 "regular": "27240",
 "short": "B&T HUB Adapter 3-Lug (9mm): Adapter der universellen HUB Schnittstelle, mit der sich Schalldämpfer und Adapter beliebig kombinieren und auf verschiedenen Waffen einsetzen lassen.",
 "stock": "available-on-backorder",
@@ -65475,7 +65573,7 @@
 "on_sale": false,
 "price": "6590",
 "regular": "6590",
-"short": "Black Fox Spectrum BF-782 OR: Klappmesser mit satinierter D2-Klinge (59–61 HRC), Griff und Spacer aus schwarzem G10 und Clip aus poliertem Edelstahl.",
+"short": "Black Fox Spectrum BF-782 OR von Fox Knives: Klappmesser mit satinierter D2-Klinge (59 bis 61 HRC), Griffschalen und Spacer aus schwarzem G10, Schrauben und Clip aus poliertem Edelstahl.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/black-fox-spectrum-bf-782-or-klappmesser-d2-g10/"
 },
@@ -65653,8 +65751,8 @@
 ],
 "images": 4,
 "name": "B&T Feuerscheindämpfer für M.A.R.S. QD SD 5/8×24",
-"on_sale": false,
-"price": "9990",
+"on_sale": true,
+"price": "8090",
 "regular": "9990",
 "short": "Feuerscheindämpfer von B&T mit Gewinde 5/8×24. Er dämpft das Mündungsfeuer und dient als Aufnahme für B&T M.A.R.S. QD Schalldämpfer, die du ohne Werkzeug in wenigen Sekunden montierst.",
 "stock": "in-stock",
@@ -65670,7 +65768,7 @@
 "on_sale": false,
 "price": "9990",
 "regular": "9990",
-"short": "Feuerscheindämpfer von B&T mit Gewinde 1/2×28. Er dämpft das Mündungsfeuer und dient als Aufnahme für B&T M.A.R.S. QD Schalldämpfer, die du ohne Werkzeug in wenigen Sekunden montierst.",
+"short": "Feuerscheindämpfer von B&T für 5.56mm / .223 Rem mit Gewinde 1/2″-28 UNEF. Er dämpft das Mündungsfeuer und dient als Aufnahme für B&T M.A.R.S. QD Schalldämpfer, die du ohne Werkzeug in wenigen Sekunden aufsetzt und abnimmst.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/bt-feuerscheindaempfer-fuer-m-a-r-s-qd-sd-1-2x28/"
 },
@@ -66322,7 +66420,8 @@
 "34217": {
 "cats": [
 "Montagen",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "RAD Solutions SG55X Picatinny-Montage für Optik lang",
@@ -67288,6 +67387,7 @@
 "34422": {
 "cats": [
 "MDT",
+"Schiesstimer, Chronographen & Ziele",
 "Zubehör"
 ],
 "images": 4,
@@ -67988,7 +68088,8 @@
 "34768": {
 "cats": [
 "Acheron",
-"Handschutz"
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "Acheron KWS Rail System SG 550 / SG 750",
@@ -68408,7 +68509,8 @@
 "35064": {
 "cats": [
 "Acheron",
-"Handschutz"
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "Acheron KWS Rail System SG 551 / SG 751",
@@ -68436,7 +68538,8 @@
 "35069": {
 "cats": [
 "Acheron",
-"Montagen"
+"Montagen",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "Acheron QD55x Rail Montageschiene für SG 550 / Stgw 90",
@@ -69280,6 +69383,7 @@
 "35359": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -69294,6 +69398,7 @@
 "35360": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -71520,6 +71625,7 @@
 "35631": {
 "cats": [
 "Adapter",
+"Bipod / Zweibein",
 "ERATAC"
 ],
 "images": 1,
@@ -72206,6 +72312,7 @@
 "35680": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72220,6 +72327,7 @@
 "35681": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72234,6 +72342,7 @@
 "35682": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -72248,6 +72357,7 @@
 "35683": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -72262,6 +72372,7 @@
 "35684": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 4,
@@ -72276,6 +72387,7 @@
 "35685": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 3,
@@ -72290,6 +72402,7 @@
 "35686": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72304,6 +72417,7 @@
 "35687": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -72318,6 +72432,7 @@
 "35688": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 3,
@@ -72332,6 +72447,7 @@
 "35689": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72346,6 +72462,7 @@
 "35690": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72360,6 +72477,7 @@
 "35691": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 2,
@@ -72374,6 +72492,7 @@
 "35692": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 3,
@@ -72388,6 +72507,7 @@
 "35693": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 3,
@@ -72402,6 +72522,7 @@
 "35694": {
 "cats": [
 "ERATAC",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 3,
@@ -72640,6 +72761,7 @@
 "35753": {
 "cats": [
 "Adapter",
+"Bipod / Zweibein",
 "ERATAC"
 ],
 "images": 1,
@@ -72654,6 +72776,7 @@
 "35754": {
 "cats": [
 "Adapter",
+"Bipod / Zweibein",
 "ERATAC"
 ],
 "images": 1,
@@ -72933,6 +73056,7 @@
 },
 "36103": {
 "cats": [
+"Schiesstimer, Chronographen & Ziele",
 "Stoeger Airguns",
 "Zubehör"
 ],
@@ -72947,6 +73071,7 @@
 },
 "36104": {
 "cats": [
+"Schiesstimer, Chronographen & Ziele",
 "Stoeger Airguns",
 "Zubehör"
 ],
@@ -72961,6 +73086,7 @@
 },
 "36105": {
 "cats": [
+"Schiesstimer, Chronographen & Ziele",
 "Stoeger Airguns",
 "Zubehör"
 ],
@@ -73130,7 +73256,9 @@
 "36178": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Iron Sights / Kimme + Korn",
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Diopterplatte",
@@ -73144,7 +73272,9 @@
 "36179": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Iron Sights / Kimme + Korn",
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Kornträger extended",
@@ -73158,7 +73288,8 @@
 "36180": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Schafterhöhung fest Standardkolben Set",
@@ -73172,7 +73303,8 @@
 "36181": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 2.5 mm Standardkolben",
@@ -73186,7 +73318,8 @@
 "36182": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 5 mm Standardkolben",
@@ -73200,7 +73333,8 @@
 "36183": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 7.5 mm Standardkolben",
@@ -73214,7 +73348,8 @@
 "36184": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 10 mm Standardkolben",
@@ -73228,7 +73363,8 @@
 "36185": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 12.5 mm Standardkolben",
@@ -73242,7 +73378,8 @@
 "36186": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 15 mm Standardkolben",
@@ -73256,7 +73393,8 @@
 "36187": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 17.5 mm Standardkolben",
@@ -73270,7 +73408,8 @@
 "36188": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 20 mm Standardkolben",
@@ -73284,7 +73423,8 @@
 "36189": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 22.5 mm Standardkolben",
@@ -73298,7 +73438,8 @@
 "36190": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Zusatzerhöhung 25 mm Standardkolben",
@@ -73312,7 +73453,8 @@
 "36660": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Schafterhöhung fest Schiebekolben Set",
@@ -73326,7 +73468,8 @@
 "36661": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "G+E Stgw 90 Schafterhöhung fest Schiebekolben +20 mm",
@@ -73511,7 +73654,8 @@
 "37314": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer-Zubehör"
+"Schalldämpfer-Zubehör",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM Stgw 90 / SIG PE90",
@@ -73539,7 +73683,8 @@
 "37324": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer-Zubehör"
+"Schalldämpfer-Zubehör",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM SIG 550",
@@ -73553,7 +73698,8 @@
 "37329": {
 "cats": [
 "Brügger & Thomet",
-"Schalldämpfer-Zubehör"
+"Schalldämpfer-Zubehör",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 4,
 "name": "B&T HUB-Adapter für PRINT-X Schalldämpfer – UM SIG 551 SB",
@@ -73623,7 +73769,8 @@
 "37353": {
 "cats": [
 "Brügger & Thomet",
-"Hinterschäfte / Stock"
+"Hinterschäfte / Stock",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "B&T Schulterstütze klappbar, Helmversion, 6-fach verstellbar – für SIG 55x",
@@ -73637,6 +73784,8 @@
 "37356": {
 "cats": [
 "Brügger & Thomet",
+"Hülsenfänger",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenzubehör"
 ],
 "images": 2,
@@ -73651,6 +73800,8 @@
 "37360": {
 "cats": [
 "Brügger & Thomet",
+"Hülsenfänger",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenzubehör"
 ],
 "images": 3,
@@ -73707,6 +73858,7 @@
 "37383": {
 "cats": [
 "B&T Industries",
+"Bipod / Zweibein",
 "Montagen"
 ],
 "images": 1,
@@ -73805,6 +73957,7 @@
 "37415": {
 "cats": [
 "Brügger & Thomet",
+"Optik-Zubehör",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -73833,6 +73986,7 @@
 "37425": {
 "cats": [
 "Brügger & Thomet",
+"Optik-Zubehör",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -73847,6 +74001,7 @@
 "37434": {
 "cats": [
 "Brügger & Thomet",
+"Optik-Zubehör",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -73861,6 +74016,7 @@
 "37439": {
 "cats": [
 "Brügger & Thomet",
+"Optik-Zubehör",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -74225,6 +74381,7 @@
 "37540": {
 "cats": [
 "Brügger & Thomet",
+"Hülsenfänger",
 "Waffenzubehör"
 ],
 "images": 1,
@@ -74239,6 +74396,7 @@
 "37545": {
 "cats": [
 "Brügger & Thomet",
+"Hülsenfänger",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -74253,6 +74411,7 @@
 "37550": {
 "cats": [
 "Brügger & Thomet",
+"Hülsenfänger",
 "Waffenzubehör"
 ],
 "images": 4,
@@ -74266,6 +74425,7 @@
 },
 "37555": {
 "cats": [
+"Bipod / Zweibein",
 "Brügger & Thomet",
 "Griffe"
 ],
@@ -76795,7 +76955,7 @@
 "on_sale": false,
 "price": "3690",
 "regular": "3690",
-"short": "Modularer Magazinauslöser von Strike Industries für Glock Gen 4 und Gen 5, mit Polymerkörper und zwei wechselbaren Druckknöpfen aus Aluminium, in Schwarz.",
+"short": "Modularer Magazinauslöser von Strike Industries für Glock Gen 4 und Gen 5: Körper aus Polymer, zwei austauschbare Tasten aus eloxiertem 6061-Aluminium mit griffiger Drückfläche. In Schwarz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-magazinhalter-fuer-glock-gen-4-5-schwarz/"
 },
@@ -77377,7 +77537,8 @@
 "cats": [
 "Hogue",
 "Ordonanz",
-"Pistolengriffe"
+"Pistolengriffe",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Hogue Pistolengriff Stgw 90 mit Fingermulden",
@@ -77392,7 +77553,8 @@
 "cats": [
 "Hogue",
 "Ordonanz",
-"Pistolengriffe"
+"Pistolengriffe",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Hogue Pistolengriff Stgw 90",
@@ -77559,6 +77721,8 @@
 },
 "38329": {
 "cats": [
+"Iron Sights / Kimme + Korn",
+"Pistolen Upgrade",
 "Springfield Armory",
 "Visiere / Optik"
 ],
@@ -77629,6 +77793,8 @@
 },
 "38340": {
 "cats": [
+"Iron Sights / Kimme + Korn",
+"Pistolen Upgrade",
 "Springfield Armory",
 "Visiere / Optik"
 ],
@@ -77643,6 +77809,8 @@
 },
 "38341": {
 "cats": [
+"Iron Sights / Kimme + Korn",
+"Pistolen Upgrade",
 "Springfield Armory",
 "Visiere / Optik"
 ],
@@ -77917,7 +78085,7 @@
 "on_sale": false,
 "price": "5890",
 "regular": "5890",
-"short": "Sehr flache Universal-Optikmontage G.U.M. V2 von Strike Industries für Glock, ohne Schlittenfräsung.",
+"short": "Flache Montageplatte G.U.M. V2 aus Stahl S45C für Mini-Rotpunktvisiere auf Glock Gen 1 bis 5. Footprints C-MORE, DeltaPoint Pro, Docter/Noblex, RMR und Shield, 6.10 mm hoch, rund 37 g, mit grossem Schraubensatz.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/strike-industries-g-u-m-optikmontage-fuer-glock-v2/"
 },
@@ -77931,7 +78099,7 @@
 "on_sale": false,
 "price": "2290",
 "regular": "2290",
-"short": "6 Picatinny-Schienenabdeckungen von Strike Industries mit Kabelführung für Lampen- und Laserkabel.",
+"short": "Sechs Picatinny-Schienenabdeckungen von Strike Industries aus SI PolyFlex, mit Kabelführung in mehrere Richtungen für Kabel bis 3.5 mm. Für Schienen nach MIL-STD-1913.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-schienenabdeckung-mit-kabelmanagement-6-stueck/"
 },
@@ -77945,7 +78113,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Kompakter Handstopp für Picatinny von Strike Industries mit Kabelführung, in FDE.",
+"short": "Kompakter Handstopp von Strike Industries für Picatinny-Schienen mit eingebauter Kabelführung, aus SI Polymer Extreme, rund 32 g, mit Klemmleiste, Schrauben und Torx-Schlüssel. In FDE.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-mini-handstopp-mit-kabelmanagement-fde/"
 },
@@ -77959,7 +78127,7 @@
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Kompakter Handstopp für Picatinny von Strike Industries mit Kabelführung, in Schwarz.",
+"short": "Kompakter Handstopp von Strike Industries für Picatinny-Schienen mit eingebauter Kabelführung, aus SI Polymer Extreme, rund 32 g, mit Klemmleiste, Schrauben und Torx-Schlüssel. In Schwarz.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/strike-industries-picatinny-mini-handstopp-mit-kabelmanagement-schwarz/"
 },
@@ -78600,8 +78768,8 @@
 ],
 "images": 2,
 "name": "Springfield Armory 1911 DS Prodigy Comp Coyote Pistole 9mm Para 5″ AOS",
-"on_sale": false,
-"price": "228900",
+"on_sale": true,
+"price": "206900",
 "regular": "228900",
 "short": "Springfield Armory 1911 DS Prodigy Comp in 9mm Para und Coyote Brown mit 5″-Bull-Match-Lauf, integriertem Kompensator, Picatinny-Schiene und AOS für Leuchtpunktvisiere. Magazine mit 17 und 20 Schuss.",
 "stock": "in-stock",
@@ -83990,8 +84158,8 @@
 ],
 "images": 1,
 "name": "Daniel Defense DD4 MK18 RIII Halbautomat 5.56 NATO 10.3″",
-"on_sale": false,
-"price": "278900",
+"on_sale": true,
+"price": "251900",
 "regular": "278900",
 "short": "Kompakter Halbautomat von Daniel Defense in 5.56 NATO, schwarz: kaltgehämmerter 10.3″-Lauf mit Drall 1:7, Carbine-Gassystem, RIS III 9.5″ mit M-LOK, vollständig beidseitig bedienbares DD4-Lower.",
 "stock": "in-stock",
@@ -85418,7 +85586,7 @@
 "on_sale": false,
 "price": "56900",
 "regular": "56900",
-"short": "Element Optics Helix 6-24×50 Gen 2 mit APR-2D-MRAD-Absehen in der ersten Bildebene. Werkzeuglose Türme mit 0.1 MRAD Klickwert und Zero-Stop, Seitenparallaxe ab 10 m, 30mm Mittelrohr, 830g.",
+"short": "Element Optics Helix 6-24×50 Gen 2 mit APR-2D-MRAD-Absehen in der ersten Bildebene. Werkzeuglose Türme mit 0.1 MRAD Klickwert und Zero-Stop, Seitenparallaxe ab 10 m, 30mm Mittelrohr aus Aluminium, 830g. Mit Sonnenblende und Schutzkappen.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/element-optics-helix-gen-2-6-24x50-ffp-zielfernrohr-apr-2d-mrad/"
 },
@@ -88291,7 +88459,8 @@
 "40208": {
 "cats": [
 "Hawke",
-"Montagen"
+"Montagen",
+"Optik-Zubehör"
 ],
 "images": 1,
 "name": "Hawke Wasserwaage für Picatinny-Schiene",
@@ -88305,6 +88474,7 @@
 "40209": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88319,6 +88489,7 @@
 "40210": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88333,6 +88504,7 @@
 "40211": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88347,6 +88519,7 @@
 "40212": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88361,6 +88534,7 @@
 "40213": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88375,6 +88549,7 @@
 "40214": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88389,6 +88564,7 @@
 "40215": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88403,6 +88579,7 @@
 "40216": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88417,6 +88594,7 @@
 "40217": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88431,6 +88609,7 @@
 "40218": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88445,6 +88624,7 @@
 "40219": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88459,6 +88639,7 @@
 "40220": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88473,6 +88654,7 @@
 "40221": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88487,6 +88669,7 @@
 "40222": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88501,6 +88684,7 @@
 "40223": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88515,6 +88699,7 @@
 "40224": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88529,6 +88714,7 @@
 "40225": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88543,6 +88729,7 @@
 "40226": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88557,6 +88744,7 @@
 "40227": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88571,6 +88759,7 @@
 "40228": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88585,6 +88774,7 @@
 "40229": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88599,6 +88789,7 @@
 "40230": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -88613,6 +88804,7 @@
 "40231": {
 "cats": [
 "Hawke",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -90090,7 +90282,7 @@
 "on_sale": false,
 "price": "100900",
 "regular": "100900",
-"short": "Hawke Frontier 30 FD 1-8×24 mit Absehen LRX Tactical, Punkt über Glasfaser beleuchtet. H7-Optik, 100mm Augenabstand, Zoomhebel, 1/2 MOA Klicks.",
+"short": "Hawke Frontier 30 FD 1-8×24 mit Absehen LRX Tactical in der zweiten Bildebene, Beleuchtung über Faseroptik. 30mm Mittelrohr, 100mm Augenabstand, rückstellbare 1/2-MOA-Türme, Zoomhebel und Metall-Klappdeckel dabei.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-1-8x24-zielfernrohr-30-mm-l4rx-tactical-fiber-dot-beleuchtet/"
 },
@@ -90314,7 +90506,7 @@
 "on_sale": false,
 "price": "55900",
 "regular": "55900",
-"short": "Hawke Frontier ED X Gen2 10×34 in Grün: Fernglas mit ED-Glas, Magnesiumgehäuse und 525 g Gewicht. Wasserdicht, stickstoffgefüllt, mit Stativgewinde.",
+"short": "Hawke Frontier ED X Gen 2 10×34 in Grün: kompaktes Fernglas mit ED-Glas, BAK-4-Dachkantprismen und Magnesiumgehäuse, 525 g. Wasserdicht, stickstoffgefüllt, mit Stativgewinde und No-Fault Lifetime Warranty.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/hawke-frontier-hd-x-gen2-fernglas-10x34-gruen/"
 },
@@ -91203,6 +91395,7 @@
 "40527": {
 "cats": [
 "Daniel Defense",
+"Iron Sights / Kimme + Korn",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -91431,8 +91624,8 @@
 ],
 "images": 1,
 "name": "Daniel Defense Set Hinterschaft, Pistolengriff und M-LOK-Vordergriff FDE",
-"on_sale": false,
-"price": "19900",
+"on_sale": true,
+"price": "16900",
 "regular": "19900",
 "short": "Abgestimmtes Set von Daniel Defense für AR-15 in FDE (bei Daniel Defense Mil Spec+): spielfreier Teleskopschaft für Mil-Spec-Rohre mit zwei Schaftkappen, Pistolengriff im 1911-Winkel mit integriertem Abzugsbügel und schlanker M-LOK-Vordergriff.",
 "stock": "in-stock",
@@ -94800,7 +94993,8 @@
 "40956": {
 "cats": [
 "Lower",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Sig Sauer SG56X Lower mit STANAG Adapter FDE",
@@ -94814,7 +95008,8 @@
 "40957": {
 "cats": [
 "Lower",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "Sig Sauer SG56X Lower mit STANAG Adapter Grün",
@@ -95023,6 +95218,8 @@
 },
 "40977": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95050,6 +95247,8 @@
 },
 "40979": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95063,6 +95262,8 @@
 },
 "40980": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95090,6 +95291,8 @@
 },
 "40983": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95117,6 +95320,8 @@
 },
 "40985": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95144,6 +95349,8 @@
 },
 "40987": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95171,6 +95378,8 @@
 },
 "40990": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95198,6 +95407,8 @@
 },
 "40992": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95225,6 +95436,8 @@
 },
 "40994": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95252,6 +95465,8 @@
 },
 "40996": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95279,6 +95494,8 @@
 },
 "40999": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -95375,7 +95592,8 @@
 },
 "41006": {
 "cats": [
-"Schalldämpfer"
+"Schalldämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Schalldämpfer D40 für SG553 .300 Blackout",
@@ -95388,7 +95606,9 @@
 },
 "41007": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95402,7 +95622,9 @@
 },
 "41008": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95416,7 +95638,9 @@
 },
 "41009": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95430,7 +95654,9 @@
 },
 "41010": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95444,7 +95670,9 @@
 },
 "41011": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95458,7 +95686,9 @@
 },
 "41012": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95472,7 +95702,9 @@
 },
 "41013": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95486,7 +95718,9 @@
 },
 "41014": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95500,7 +95734,9 @@
 },
 "41015": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95514,7 +95750,9 @@
 },
 "41016": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95528,7 +95766,9 @@
 },
 "41017": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95584,7 +95824,9 @@
 },
 "41031": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95598,7 +95840,9 @@
 },
 "41032": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95612,7 +95856,8 @@
 },
 "41033": {
 "cats": [
-"Ladehebel / Charging Handle"
+"Ladehebel / Charging Handle",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Ladehebel gerade für SG55x",
@@ -95625,7 +95870,8 @@
 },
 "41034": {
 "cats": [
-"Ladehebel / Charging Handle"
+"Ladehebel / Charging Handle",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Ladehebel gerade für SG75x",
@@ -95639,7 +95885,8 @@
 "41035": {
 "cats": [
 "Conversion Kit",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Umbaukit Halbautomat",
@@ -95652,7 +95899,9 @@
 },
 "41036": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -95796,7 +96045,8 @@
 },
 "41050": {
 "cats": [
-"Mündungsfeuerdämpfer"
+"Mündungsfeuerdämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Rotex für SG55x, Type A2 1/2″-28 UNEF",
@@ -95809,7 +96059,8 @@
 },
 "41052": {
 "cats": [
-"Mündungsfeuerdämpfer"
+"Mündungsfeuerdämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Standard für SG55x, Type A2 1/2″-28 UNEF",
@@ -95822,7 +96073,8 @@
 },
 "41053": {
 "cats": [
-"Mündungsfeuerdämpfer"
+"Mündungsfeuerdämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Rotex für SG55x, M14x1 L",
@@ -95835,7 +96087,8 @@
 },
 "41054": {
 "cats": [
-"Mündungsfeuerdämpfer"
+"Mündungsfeuerdämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Standard für SG55x, M14x1 L",
@@ -95848,7 +96101,8 @@
 },
 "41055": {
 "cats": [
-"Mündungsfeuerdämpfer"
+"Mündungsfeuerdämpfer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Standard für SG553-R / SG553 300BK / SG750 / SG751, Type A2 5/8″-24 UNEF",
@@ -96050,6 +96304,7 @@
 "41074": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -96203,6 +96458,7 @@
 },
 "41086": {
 "cats": [
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -96244,6 +96500,7 @@
 },
 "41089": {
 "cats": [
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -98631,7 +98888,8 @@
 },
 "41320": {
 "cats": [
-"Munition"
+"Munition",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "Sako Gamehead .25-06 Rem – 7.6g/117gr Büchsenpatrone",
@@ -99505,7 +99763,8 @@
 "41411": {
 "cats": [
 "Munition",
-"SIG Sauer"
+"SIG Sauer",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "Sig Sauer Elite Ball 10mm Auto 180 gr FMJ – 50 Stück",
@@ -99622,6 +99881,7 @@
 },
 "41420": {
 "cats": [
+".277 SIG Fury / 6.8x51mm",
 "Munition",
 "SIG Sauer"
 ],
@@ -100508,6 +100768,7 @@
 },
 "41494": {
 "cats": [
+".277 SIG Fury / 6.8x51mm",
 "Munition",
 "SIG Sauer"
 ],
@@ -101082,6 +101343,7 @@
 },
 "41556": {
 "cats": [
+".277 SIG Fury / 6.8x51mm",
 "Munition",
 "SIG Sauer"
 ],
@@ -101110,6 +101372,7 @@
 },
 "41561": {
 "cats": [
+".277 SIG Fury / 6.8x51mm",
 "Munition",
 "SIG Sauer"
 ],
@@ -101138,6 +101401,7 @@
 },
 "41564": {
 "cats": [
+".277 SIG Fury / 6.8x51mm",
 "Munition",
 "SIG Sauer"
 ],
@@ -101939,6 +102203,7 @@
 "41628": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -101967,6 +102232,7 @@
 "41630": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -101981,6 +102247,7 @@
 "41631": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -101995,6 +102262,7 @@
 "41632": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102009,6 +102277,7 @@
 "41634": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102037,6 +102306,7 @@
 "41636": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102051,6 +102321,7 @@
 "41638": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102079,6 +102350,7 @@
 "41640": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102093,6 +102365,7 @@
 "41642": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102121,6 +102394,7 @@
 "41644": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102149,6 +102423,7 @@
 "41646": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102163,6 +102438,7 @@
 "41647": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102177,6 +102453,7 @@
 "41648": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102191,6 +102468,7 @@
 "41649": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102205,6 +102483,7 @@
 "41650": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102219,6 +102498,7 @@
 "41651": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -102233,6 +102513,7 @@
 "41652": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103422,6 +103703,7 @@
 "41778": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103463,6 +103745,7 @@
 "41781": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103504,6 +103787,7 @@
 "41784": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103532,6 +103816,7 @@
 "41786": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103573,6 +103858,7 @@
 "41789": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103628,6 +103914,7 @@
 "41793": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103669,6 +103956,7 @@
 "41796": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103697,6 +103985,7 @@
 "41798": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103725,6 +104014,7 @@
 "41800": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103753,6 +104043,7 @@
 "41802": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103781,6 +104072,7 @@
 "41804": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103809,6 +104101,7 @@
 "41806": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103837,6 +104130,7 @@
 "41808": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103865,6 +104159,7 @@
 "41810": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103893,6 +104188,7 @@
 "41812": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103921,6 +104217,7 @@
 "41814": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103949,6 +104246,7 @@
 "41816": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -103977,6 +104275,7 @@
 "41818": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -104005,6 +104304,7 @@
 "41820": {
 "cats": [
 "Nightforce",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -112147,7 +112447,8 @@
 "42657": {
 "cats": [
 "Munition",
-"RWS"
+"RWS",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "RWS Viehbetäubungs-Kartusche 9 mm blau (50)",
@@ -112175,7 +112476,8 @@
 "42659": {
 "cats": [
 "Munition",
-"RWS"
+"RWS",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "RWS Viehbetäubungs-Kartusche 9 mm grün (50)",
@@ -112203,7 +112505,8 @@
 "42661": {
 "cats": [
 "Munition",
-"RWS"
+"RWS",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "RWS Viehbetäubungs-Kartusche 9 mm rot (50)",
@@ -112217,7 +112520,8 @@
 "42662": {
 "cats": [
 "Munition",
-"RWS"
+"RWS",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "RWS Viehbetäubungs-Kartusche 9 mm gelb (50)",
@@ -114239,6 +114543,7 @@
 },
 "42837": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114253,6 +114558,7 @@
 },
 "42838": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114267,6 +114573,7 @@
 },
 "42840": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114296,6 +114603,7 @@
 },
 "42842": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114326,6 +114634,7 @@
 },
 "42844": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114356,6 +114665,7 @@
 },
 "42846": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114370,6 +114680,7 @@
 },
 "42847": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114446,6 +114757,7 @@
 },
 "42855": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114474,6 +114786,7 @@
 },
 "42857": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114488,6 +114801,7 @@
 },
 "42858": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114502,6 +114816,7 @@
 },
 "42860": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -114530,6 +114845,7 @@
 },
 "42862": {
 "cats": [
+"Optik-Zubehör",
 "Steiner",
 "Visiere / Optik"
 ],
@@ -115125,7 +115441,8 @@
 "42911": {
 "cats": [
 "Steiner",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 2,
 "name": "Steiner T332 3×32 Rapid Dot 5.56 – Prismenvisier",
@@ -115139,7 +115456,8 @@
 "42912": {
 "cats": [
 "Steiner",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 2,
 "name": "Steiner T432 4×32 Rapid Dot 5.56 – Prismenvisier",
@@ -115153,7 +115471,8 @@
 "42913": {
 "cats": [
 "Steiner",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 1,
 "name": "Steiner T536 5×36 Rapid Dot 5.56 – Prismenvisier",
@@ -116510,7 +116829,8 @@
 "43347": {
 "cats": [
 "Ausrüstung",
-"Helikon-Tex"
+"Helikon-Tex",
+"Taschenlampen"
 ],
 "images": 3,
 "name": "Helikon-Tex Lightstick 6″ Leuchtstab",
@@ -117426,8 +117746,8 @@
 ],
 "images": 1,
 "name": "Trijicon RMR Type 2 Adjustable LED 3.25 MOA ohne Montage",
-"on_sale": false,
-"price": "80900",
+"on_sale": true,
+"price": "64900",
 "regular": "80900",
 "short": "Trijicon RMR Type 2 Adjustable LED mit rotem 3.25-MOA-Punkt, 8 Helligkeitsstufen, Automatikmodus und CR2032-Batterie. Gehäuse aus geschmiedetem Aluminium, wasserdicht bis 20 m, 34 g. Lieferung ohne Montage.",
 "stock": "in-stock",
@@ -117478,7 +117798,9 @@
 "43999": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Iron Sights / Kimme + Korn",
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "G+E Stgw 90 Diopterschutzdeckel",
@@ -118039,7 +118361,8 @@
 "44579": {
 "cats": [
 "Grünig + Elmiger",
-"Ordonanz"
+"Ordonanz",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 3,
 "name": "G+E Stgw 90 Flimmerband mit Verstellschnalle",
@@ -118071,8 +118394,8 @@
 ],
 "images": 2,
 "name": "Schmeisser AR15 S4F Special Edition 10.5″ .223 Rem OD Green / FDE",
-"on_sale": false,
-"price": "244900",
+"on_sale": true,
+"price": "220900",
 "regular": "244900",
 "short": "Kompakte Schmeisser AR15 S4F mit 10.5 Zoll Matchlauf in OD Green, kombiniert mit FDE-Anbauteilen. Inklusive Falke LE, Frontgrip, Magpul CTR Schaft, MOE K2 Griff und 30-Schuss-Magazin.",
 "stock": "in-stock",
@@ -118205,11 +118528,11 @@
 "Stoeger"
 ],
 "images": 1,
-"name": "Stoeger Picatinny-Schiene für M3000, M3500 und M3K",
+"name": "Stoeger Picatinny-Schiene für M3000, M3500, M3K, P3000 und P3500",
 "on_sale": false,
 "price": "1990",
 "regular": "1990",
-"short": "Original Stoeger Picatinny-Schiene zur Montage von Rotpunktvisier und Optik auf den Halbautomaten M3000, M3500 und M3K im Kaliber 12.",
+"short": "Original Stoeger Picatinny-Schiene aus Aluminium in Schwarz für Rotpunktvisier und Optik auf den Flinten M3000, M3500, M3K, P3000 und P3500 im Kaliber 12.",
 "stock": "available-on-backorder",
 "url": "https://armatum.ch/produkt/stoeger-picatinny-schiene-fuer-m3000-m3500-und-m3k/"
 },
@@ -118818,7 +119141,8 @@
 "45212": {
 "cats": [
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "RAD Solutions SG55X/SG75X Sicherungshebel (2 Stück)",
@@ -118832,7 +119156,8 @@
 "45213": {
 "cats": [
 "Ladehebel / Charging Handle",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "RAD Solutions SG75X Ladehebel",
@@ -118847,7 +119172,8 @@
 "cats": [
 "Ordonanz",
 "Pistolengriffe",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "RAD Solutions SG55X Precision Grip Pistolengriff 75 Grad",
@@ -118861,7 +119187,8 @@
 "45215": {
 "cats": [
 "Montagen",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "RAD Solutions Picatinny-Schiene für SG55X Tri-Rail",
@@ -118875,7 +119202,8 @@
 "45216": {
 "cats": [
 "Montagen",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "RAD Solutions Lightbar für SG55X Tri-Rail",
@@ -118889,7 +119217,8 @@
 "45217": {
 "cats": [
 "Ordonanz",
-"RAD Solutions"
+"RAD Solutions",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "RAD Solutions SG55X/SG75X Sicherungshebel lang",
@@ -118930,7 +119259,8 @@
 },
 "45241": {
 "cats": [
-"Brügger & Thomet"
+"Brügger & Thomet",
+"Lampen / Laser"
 ],
 "images": 4,
 "name": "B&T WML GEN-3 Waffenlampe mit Weisslicht FDE",
@@ -119083,7 +119413,8 @@
 },
 "45257": {
 "cats": [
-"CZ"
+"CZ",
+"Pistolen Upgrade"
 ],
 "images": 2,
 "name": "CZ Shadow 2 Target Zusatzgewicht (Rahmengewicht)",
@@ -120357,7 +120688,8 @@
 "45709": {
 "cats": [
 "Hornady",
-"Munition"
+"Munition",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "Hornady V-Match .224 Valkyrie 62 gr ELD-VT, 20 Stk",
@@ -120385,7 +120717,8 @@
 "45711": {
 "cats": [
 "Hornady",
-"Munition"
+"Munition",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "Hornady Match .25 Creedmoor 134 gr ELD Match, 20 Stk",
@@ -120399,7 +120732,8 @@
 "45712": {
 "cats": [
 "Hornady",
-"Munition"
+"Munition",
+"Weitere Kaliber"
 ],
 "images": 1,
 "name": "Hornady Frontier 6.8 Rem SPC 110 gr FMJ, 20 Stk",
@@ -120625,6 +120959,7 @@
 "45754": {
 "cats": [
 "GPO German Precision Optics",
+"Optik-Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -120796,7 +121131,8 @@
 "45784": {
 "cats": [
 "MAK",
-"Visiere / Optik"
+"Visiere / Optik",
+"Zielfernrohre / Scopes"
 ],
 "images": 1,
 "name": "MAK MAKstorm 4x30i HD Prismenvisier – Ballistic Circle Dot",
@@ -121748,7 +122084,8 @@
 "46075": {
 "cats": [
 "Gewehrriemen",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Gewehrriemen Standard schwarz",
@@ -121761,6 +122098,8 @@
 },
 "46076": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -121774,6 +122113,8 @@
 },
 "46077": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -121787,6 +122128,8 @@
 },
 "46078": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -121800,6 +122143,8 @@
 },
 "46079": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -121813,6 +122158,8 @@
 },
 "46080": {
 "cats": [
+"Handschutz",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Upper"
 ],
 "images": 1,
@@ -121827,7 +122174,8 @@
 "46081": {
 "cats": [
 "Ladehebel / Charging Handle",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 2,
 "name": "SIG Sauer Ladehebel einteilig für SG55x / SG56x",
@@ -121841,7 +122189,8 @@
 "46082": {
 "cats": [
 "Ladehebel / Charging Handle",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Ladehebel schräg für SG55x",
@@ -121854,6 +122203,7 @@
 },
 "46083": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
 "SIG Sauer",
 "Visiere / Optik"
@@ -121869,8 +122219,10 @@
 },
 "46084": {
 "cats": [
+"Iron Sights / Kimme + Korn",
 "Ordonanz",
 "SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Visiere / Optik"
 ],
 "images": 1,
@@ -121885,7 +122237,8 @@
 "46085": {
 "cats": [
 "Mündungsfeuerdämpfer",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Mündungsfeuerdämpfer Rotex für SG553-R / SG553 300BK / SG750 / SG751, 5/8″-24 UNEF",
@@ -121942,7 +122295,8 @@
 "cats": [
 "Bipod / Zweibein",
 "Ordonanz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Zweibein verstellbar schwarz für Stgw 90 / SG550 / PE90",
@@ -121957,7 +122311,8 @@
 "cats": [
 "Bipod / Zweibein",
 "Ordonanz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Zweibein verstellbar grün für Stgw 90 / SG550 / PE90",
@@ -121972,7 +122327,8 @@
 "cats": [
 "Bipod / Zweibein",
 "Ordonanz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Zweibein verstellbar silber für Stgw 90 / SG550 / PE90",
@@ -121986,7 +122342,8 @@
 "46092": {
 "cats": [
 "Pistolengriffe",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Pistolengriff ergonomisch schwarz für SG55x / SG75x",
@@ -122000,7 +122357,8 @@
 "46093": {
 "cats": [
 "Handschutz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Picatinny-Handschutzschiene seitlich für SG551 / SG751",
@@ -122014,7 +122372,8 @@
 "46094": {
 "cats": [
 "Handschutz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Picatinny-Handschutzschiene seitlich für SG553",
@@ -122028,7 +122387,8 @@
 "46095": {
 "cats": [
 "Handschutz",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Picatinny-Handschutzschiene unten für SG55x / SG75x",
@@ -122042,7 +122402,8 @@
 "46096": {
 "cats": [
 "Montagen",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Picatinny-Schiene für Verschlussgehäuse SG55x mit Diopter",
@@ -122181,7 +122542,8 @@
 },
 "46106": {
 "cats": [
-"Hinterschäfte / Stock"
+"Hinterschäfte / Stock",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Schiebeschaft schwarz",
@@ -122195,7 +122557,8 @@
 "46110": {
 "cats": [
 "Magazine",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG55x 5 Schuss ohne Nocken",
@@ -122209,7 +122572,8 @@
 "46111": {
 "cats": [
 "Magazine",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG55x 10 Schuss ohne Nocken",
@@ -122223,7 +122587,8 @@
 "46113": {
 "cats": [
 "Magazine",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG750 / SG751 10 Schuss ohne Nocken",
@@ -122237,7 +122602,8 @@
 "46114": {
 "cats": [
 "Magazine",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG750 / SG751 20 Schuss mit Nocken",
@@ -122251,7 +122617,8 @@
 "46115": {
 "cats": [
 "Magazine",
-"SIG Sauer"
+"SIG Sauer",
+"Stgw 90 / SG 55x / SG 75x Zubehör"
 ],
 "images": 1,
 "name": "SIG Sauer Magazin SG750 / SG751 20 Schuss ohne Nocken",
@@ -123622,6 +123989,7 @@
 },
 "46718": {
 "cats": [
+"Flinten-Zubehör",
 "Real Avid",
 "Werkzeuge"
 ],
@@ -124015,6 +124383,7 @@
 "46895": {
 "cats": [
 "Hornady",
+"Schiesstimer, Chronographen & Ziele",
 "Zubehör"
 ],
 "images": 1,
@@ -124756,6 +125125,7 @@
 },
 "47207": {
 "cats": [
+"Flinten-Zubehör",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -124770,6 +125140,7 @@
 },
 "47208": {
 "cats": [
+"Flinten-Zubehör",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -124784,6 +125155,7 @@
 },
 "47209": {
 "cats": [
+"Flinten-Zubehör",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -124798,6 +125170,7 @@
 },
 "47210": {
 "cats": [
+"Flinten-Zubehör",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -124812,6 +125185,7 @@
 },
 "47211": {
 "cats": [
+"Flinten-Zubehör",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -124826,6 +125200,7 @@
 },
 "47212": {
 "cats": [
+"Flinten-Zubehör",
 "Montagen",
 "TacStar"
 ],
@@ -124854,6 +125229,7 @@
 },
 "47214": {
 "cats": [
+"Flinten-Zubehör",
 "Handschutz",
 "TacStar"
 ],
@@ -124868,6 +125244,7 @@
 },
 "47215": {
 "cats": [
+"Hülsenfänger",
 "TacStar",
 "Waffenzubehör"
 ],
@@ -125401,6 +125778,7 @@
 "47423": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -125429,6 +125807,7 @@
 "47425": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -125443,6 +125822,7 @@
 "47426": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -125457,6 +125837,7 @@
 "47427": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -125471,6 +125852,7 @@
 "47428": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -125485,6 +125867,7 @@
 "47429": {
 "cats": [
 "Erla",
+"Stgw 90 / SG 55x / SG 75x Zubehör",
 "Waffenreinigung & Pflege"
 ],
 "images": 1,
@@ -126172,5 +126555,145 @@
 "short": "Schlanke Taschenlampe von Streamlight für zwei AAA-Batterien, mit drei Leuchtarten und IPX7.",
 "stock": "in-stock",
 "url": "https://armatum.ch/produkt/streamlight-taschenlampe-protac-2aaa/"
+},
+"47599": {
+"cats": [
+"Brügger & Thomet",
+"Magazine"
+],
+"images": 1,
+"name": "B&T Magazin 9mm Para 30 Schuss für TP9, APC9, SPC9 und GHM9",
+"on_sale": false,
+"price": "4490",
+"regular": "4490",
+"short": "Original B&T Magazin in 9mm Para mit 30 Schuss und Gummiabschluss am Boden, für MP9, TP9, APC9, SPC9 und GHM9.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/bt-magazin-9mm-para-30-schuss-fuer-tp9-apc9-spc9-und-ghm9/"
+},
+"47600": {
+"cats": [
+"Armatum",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "Armatum Munitionstasche 19x11x11 cm Schwarz",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Munitionstasche in Schwarz, 19 x 11 x 11 cm, für Patronenschachteln auf dem Weg zum Stand. An Lager in Fulenbach.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/armatum-munitionstasche-19x11x11-cm-schwarz/"
+},
+"47601": {
+"cats": [
+"Armatum",
+"Rucksack / Taschen"
+],
+"images": 1,
+"name": "Armatum Munitionstasche 19x11x11 cm Grün",
+"on_sale": false,
+"price": "1490",
+"regular": "1490",
+"short": "Munitionstasche in Grün, 19 x 11 x 11 cm, für Patronenschachteln auf dem Weg zum Stand. An Lager in Fulenbach.",
+"stock": "in-stock",
+"url": "https://armatum.ch/produkt/armatum-munitionstasche-19x11x11-cm-gruen/"
+},
+"47614": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 17 Schuss für Glock 17, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Original Glock Magazin in 9mm Para mit 17 Schuss und orangem Zubringer, passend für Glock 17, 17L, 34, 45, 19, 26 und 49.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-17-schuss-fuer-glock-17-oranger-zubringer-schwarz/"
+},
+"47616": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 15 Schuss für Glock 19, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Original Glock Magazin in 9mm Para mit 15 Schuss und orangem Zubringer, passend für Glock 19, 49 und 26.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-15-schuss-fuer-glock-19-oranger-zubringer-schwarz/"
+},
+"47617": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 17 Schuss für Glock 19, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Original Glock Magazin in 9mm Para mit 17 Schuss (15+2), verlängertem Boden und orangem Zubringer, passend für Glock 19, 49 und 26.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-17-schuss-fuer-glock-19-oranger-zubringer-schwarz/"
+},
+"47618": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 19 Schuss für Glock 19X, oranger Zubringer, Coyote",
+"on_sale": false,
+"price": "3690",
+"regular": "3690",
+"short": "Original Glock Magazin in Coyote, 9mm Para, mit 19 Schuss (17+2), verlängertem Boden und orangem Zubringer, passend für Glock 19X, 19, 26 und 49.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-19-schuss-fuer-glock-19x-oranger-zubringer-coyote/"
+},
+"47619": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 10 Schuss für Glock 26, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Original Glock Magazin in 9mm Para mit 10 Schuss und orangem Zubringer, passend für die Glock 26.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-10-schuss-fuer-glock-26-oranger-zubringer-schwarz/"
+},
+"47620": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 10 Schuss für Glock 43X und 48, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "3490",
+"regular": "3490",
+"short": "Original Glock Magazin in 9mm Para mit 10 Schuss und orangem Zubringer, passend für Glock 43X und 48.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-10-schuss-fuer-glock-43x-und-48-oranger-zubringer-schwarz/"
+},
+"47621": {
+"cats": [
+"Glock",
+"Magazine"
+],
+"images": 1,
+"name": "Glock Magazin 24 Schuss 9mm Para, oranger Zubringer, Schwarz",
+"on_sale": false,
+"price": "5090",
+"regular": "5090",
+"short": "Original Glock Magazin in 9mm Para mit 24 Schuss und orangem Zubringer, für Glock-Pistolen in 9x19mm ausser den schmalen Modellen 43, 43X und 48.",
+"stock": "available-on-backorder",
+"url": "https://armatum.ch/produkt/glock-magazin-24-schuss-9mm-para-oranger-zubringer-schwarz/"
 }
 }

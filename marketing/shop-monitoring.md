@@ -190,3 +190,9 @@
 ## 01.01.2027 22:14 STOPP (Viktor/Mark, Hostpoint-Sperre, DDoS-Verdacht)
 - Shop-Check-Aufgabe (11:52/17:52, je ca. 90 Seiten Store API) ausgeschaltet.
 - Umbau (Viktor 22:24): ein naechtlicher Katalog-Export 03:20 ueber /mnt/project-files/it/live-abruf/live_abruf.py (instagram/shop/katalog_export.py, 10 s Abstand, Abbruch bei 5xx/429), Ablage /mnt/project-files/shop/katalog-export/. shop_check.py rechnet nur noch aus katalog-aktuell.json. Einschalten erst nach Svens Entwarnung.
+
+## 02.01.2027 03:20 Katalog-Export (erster Nachtlauf)
+- Export ok: 8996 Produkte, 90 Seiten, 16 Min, über live_abruf.py, keine Fehler. Datei /mnt/project-files/shop/katalog-export/katalog-aktuell.json.
+- Shop-Check aus Export: 10 neu (7 Glock-Magazine mit orangem Zubringer, bestellbar; 3 Armatum-Munitionstaschen 19x11x11 cm, an Lager), 48 geändert (Januar-Inventur gestartet, u. a. TLR-7 X und HS510C in Aktion; Namensbereinigungen), 0 entfernt.
+- Occasionen: 48, davon 0 mit «onbackorder».
+- Idee: Armatum-Munitionstasche als Werkstatt-/Standtag-Motiv (eigene Marke, ohne Preis), an Mark.
