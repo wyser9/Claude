@@ -13,7 +13,7 @@ Darum Stufe 2: Prüfung Carla (CI). Julia/Viktor nicht nötig, da keine Waffe/Mu
 |---|---|---|---|
 | story-02-lampe.jpg | Streamlight TLR-7 X USB | 69455 | Shop an Lager (bexio ohne Zeile mit dieser Nr.) |
 | story-03-rotpunkt.jpg | Burris FastFire E 3 MOA (ersetzt RMR, Mark 02.01.: Pascal hat RMR am 01.01. aus Newsletter/Aushang genommen) | 300267 | bexio 02.01.: 1; Shop Januarpreis aktiv |
-| story-04-optik-tresor.jpg | Holosun HS510C + Vaultek DS2e (Mark 02.01.: HS510C heikel; Katalog-Export 02.01. zeigt HS510C aber mit Januarpreis, Entscheid Mark offen) | 78001220, DS2e-BK | bexio je 1 |
+| story-04-optik-tresor.jpg | NUR Vaultek DS2e, Titel «Tresor» (Mark 02.01.: HS510C raus, Aktion beruht auf unzulässigem Vergleichspreis 429.90) | DS2e-BK | bexio 01.01.: 1 |
 | story-05-versand.jpg | Gratisversand ab CHF 199 (ausser Waffen, Munition, Sperrgut, >30 kg) | | |
 | story-06-endspurt.jpg | Nur noch bis Sonntag 31.01., ohne Prozent | | |
 
