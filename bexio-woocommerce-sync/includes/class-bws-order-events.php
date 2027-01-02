@@ -25,7 +25,7 @@ class BWS_Order_Events {
 	const REMINDER_TIME = '07:45';
 
 	/** Zahlungsarten mit Vorkasse. */
-	const PREPAY_METHODS = array( 'bacs', 'cheque' );
+	const PREPAY_METHODS = array( 'bacs', 'cheque', 'cod' ); // cod = Barzahlung bei Abholung (Pascal 02.01.2027), nur Shop-Sammelmail, keine Kundenmail.
 
 	public static function init() {
 		add_action( 'apl_label_created', array( __CLASS__, 'on_label_created' ), 10, 3 );
@@ -585,8 +585,8 @@ class BWS_Order_Events {
 
 		$sent = wp_mail(
 			self::notify_email(),
-			sprintf( '[%s] %d unbezahlte Vorkasse-Bestellung(en) seit über %d Tagen', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), count( $orders ), $days ),
-			sprintf( "Für diese Bestellungen mit Vorkasse ist nach %d Tagen noch keine Zahlung verbucht (in bexio keine bezahlte Rechnung):\n\n%s\n\nJede Bestellung wird nur einmal gemeldet. Frist ändern: WooCommerce > bexio.\n", $days, implode( "\n", $lines ) )
+			sprintf( '[%s] %d unbezahlte Bestellung(en) (Vorkasse/Barzahlung) seit über %d Tagen', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), count( $orders ), $days ),
+			sprintf( "Für diese Bestellungen mit Vorkasse oder Barzahlung bei Abholung ist nach %d Tagen noch keine Zahlung verbucht (in bexio keine bezahlte Rechnung):\n\n%s\n\nJede Bestellung wird nur einmal gemeldet. Frist ändern: WooCommerce > bexio.\n", $days, implode( "\n", $lines ) )
 		);
 		if ( ! $sent ) {
 			bws_log( 'warning', 'Zahlungshinweis: E-Mail an ' . self::notify_email() . ' konnte nicht gesendet werden.' );

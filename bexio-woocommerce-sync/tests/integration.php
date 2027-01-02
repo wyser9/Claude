@@ -694,11 +694,14 @@ t( 'Nicht übertragene Bestellung: nichts', ! as_has_scheduled_action( BWS_Order
 $old1 = $mk( 'on-hold', 812 ); $old1->set_date_created( time() - 12 * DAY_IN_SECONDS ); $old1->save();
 $old2 = $mk( 'on-hold', 813 ); $old2->set_payment_method( 'twint_regular' ); $old2->set_date_created( time() - 12 * DAY_IN_SECONDS ); $old2->save();
 $new1 = $mk( 'on-hold', 814 ); $new1->set_date_created( time() - 3 * DAY_IN_SECONDS ); $new1->save();
+$cod1 = $mk( 'on-hold', 815 ); $cod1->set_payment_method( 'cod' ); $cod1->set_date_created( time() - 12 * DAY_IN_SECONDS ); $cod1->save();
 $GLOBALS['bws_mails'] = array();
 $cnt = BWS_Order_Events::run_reminder();
 $ids = wp_list_pluck( BWS_Order_Events::overdue_orders(), 'id' );
 $mail = $GLOBALS['bws_mails'][0] ?? array();
 t( 'Hinweis-Mail an Shop mit überfälliger Vorkasse', 1 === count( $GLOBALS['bws_mails'] ) && 'shop@armatum.ch' === $mail['to'] && false !== strpos( $mail['message'], '#' . $old1->get_order_number() . ' ' ), wp_json_encode( $mail ) );
+t( '1.16.16: Barzahlung bei Abholung nicht abgeholt -> in Shop-Sammelmail', false !== strpos( $mail['message'] ?? '', '#' . $cod1->get_order_number() . ' ' ) && false !== strpos( $mail['subject'] ?? '', 'Barzahlung' ), wp_json_encode( $mail ) );
+t( '1.16.16: Barzahlung keine Kundenmail mit Bankdaten', ! in_array( $cod1->get_id(), wp_list_pluck( BWS_Order_Events::customer_overdue_orders(), 'id' ), true ) );
 t( 'TWINT und neue Bestellung nicht gemeldet', false === strpos( $mail['message'] ?? '', '#' . $old2->get_order_number() . ' ' ) && false === strpos( $mail['message'] ?? '', '#' . $new1->get_order_number() . ' ' ) );
 t( 'Notiz in gemeldeter Bestellung', false !== strpos( wp_json_encode( wp_list_pluck( wc_get_order_notes( array( 'order_id' => $old1->get_id() ) ), 'content' ) ), 'unbezahlt' ) );
 $GLOBALS['bws_mails'] = array();

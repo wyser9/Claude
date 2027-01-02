@@ -291,6 +291,7 @@ WordPress ≥ 6.0, WooCommerce ≥ 7.0 (HPOS-kompatibel), PHP ≥ 7.4.
 
 - Bestellungen immer nach bexio (Pascal 02.01.2027): «In Wartestellung» (Banküberweisung, Scheck, später Barzahlung bei Abholung) wird sofort als Auftrag übertragen, nicht erst ab «In Bearbeitung». In bexio und im Shop bleibt die Bestellung unbezahlt, bis die Zahlung eingeht; TWINT-Rechnung nur bei bezahlten TWINT-Bestellungen wie bisher. Beim Update wird «In Wartestellung» in den Einstellungen ergänzt und wartende Bestellungen der letzten 60 Tage ohne Auftrag werden nachgeholt. «Zahlung ausstehend» und «Fehlgeschlagen» (abgebrochene Zahlungen) bleiben bewusst aussen vor.
 - Preise der Seriennummer-Kopien folgen dem Shop: nach jedem Produkt-Abgleich (auch bei Beginn und Ende einer Aktion, die WooCommerce als Speichern ausführt) erhalten alle Kopien den aktuellen Shop-Preis. Ausgenommen: Kopien mit eigenem Shop-Produkt (Kommission, Occasion), Artikelnummer auf -OCC, Produkt-Meta `_bws_copy_price_own=yes`, Option `bws_copy_price_keep` (Liste Artikelnummern), Filter `bws_copy_price_keep`.
+- Barzahlung bei Abholung (`cod`, Pascal 02.01.2027): nicht abgeholte Bestellungen erscheinen nach der eingestellten Frist in der Sammelmail an den Shop. Keine Kundenmail mit Bankdaten.
 - Nächtlicher Preisabgleich im Lagerimport: Hauptartikel und Kopien werden mit dem Shop-Preis verglichen. Abweichungen (z. B. Preis direkt in bexio geändert) werden auf den Shop-Preis gesetzt und in der Tagesprüfung gemeldet (Option `bws_price_check`).
 
 ## 1.16.15
